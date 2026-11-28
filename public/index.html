@@ -5988,7 +5988,7 @@ function freeDraw(){
     if(show){const mc=myCard();
       hm.innerHTML=`<div class="hd"><h3><i class="lv"></i>${t("wdT")}</h3>${L.length?`<button class="mk" id="fmk" type="button">${t("wdDrop")}</button>`:""}</div><div class="row"><button class="pp" id="fme" type="button">${freeOn()?`<span class="a">${avc("fx",avIdx({id:me(),av:mc.av,ph:mc.ph}))}</span>`:`<span class="mine">+</span>`}<b>${t("wdYou")}</b></button>${L.map(p=>`<button class="pp" data-f="${esc(p.id)}" type="button"><span class="a">${avc("fx",avIdx(p))}</span><b>${esc(p.nickname||"?")}</b></button>`).join("")}</div>`;
       hm.querySelector("#fme").onclick=()=>freeSheet(null);
-      const mk=hm.querySelector("#fmk");if(mk)mk.onclick=()=>{vib(8);freeDrop(L.map(p=>p.id))};
+      const mk=hm.querySelector("#fmk");if(mk)mk.onclick=()=>{vib(8);freeDrop([])};
       hm.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>freeSheet(L.find(p=>p.id===b.dataset.f)))}}
   if(ch){ch.hidden=!L.length;if(L.length)ch.innerHTML=`<i class="lv"></i><span>${esc(freeNum(L.length))}</span><span class="st">${L.slice(0,3).map(p=>avc("mini",avIdx(p))).join("")}</span><span class="ar">›</span>`}
   freeLoad()}
