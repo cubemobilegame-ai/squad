@@ -252,11 +252,14 @@ struct SquadLiveActivity: Widget {
                     else { IslandBottom(ctx: ctx).padding(.horizontal, 12).padding(.top, 2).padding(.bottom, 4) }
                 }
             } compactLeading: {
-                HStack(spacing: 6) {
-                    HostDot(s: ctx.state, idx: ctx.state.hi, size: 24).overlay(Circle().stroke(Color.white.opacity(0.16), lineWidth: 0.5))
-                    Text("Drop").font(.system(size: 15, weight: .semibold)).foregroundColor(peri).lineLimit(1).fixedSize()
+                // ikona ma pierwszeństwo – gdy brakuje miejsca, ucina się napis, nie zdjęcie
+                HStack(spacing: 5) {
+                    HostDot(s: ctx.state, idx: ctx.state.hi, size: 24)
+                        .overlay(Circle().stroke(Color.white.opacity(0.16), lineWidth: 0.5))
+                        .fixedSize().layoutPriority(2)
+                    Text("Drop").font(.system(size: 15, weight: .semibold)).foregroundColor(peri)
+                        .lineLimit(1).minimumScaleFactor(1).layoutPriority(0)
                 }
-                .fixedSize()
             } compactTrailing: {
                 if ctx.state.none {
                     Text(ctx.state.short).font(.system(size: 15, weight: .heavy)).foregroundColor(Color(red: 0.04, green: 0.04, blue: 0.07))
