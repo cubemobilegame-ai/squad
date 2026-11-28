@@ -1884,6 +1884,9 @@ nav.nv5 .gl::after{display:none}
 
 /* cienka jasna krawedz u gory, wygaszana na bokach */
 nav.nv5::before{display:block!important;content:"";position:absolute;inset:0;border-radius:inherit;padding:0;height:auto;background:none;border:1px solid rgba(255,255,255,.11);-webkit-mask:linear-gradient(180deg,#000 0,rgba(0,0,0,.55) 22%,transparent 62%);mask:linear-gradient(180deg,#000 0,rgba(0,0,0,.55) 22%,transparent 62%);pointer-events:none}
+
+/* na mapie menu w pelni czarne (pod spodem jasna mapa) */
+html:has(.scr.pmx) nav.nv5{background:#000!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 </style>
 </head>
 <body style="background:#000;margin:0">
