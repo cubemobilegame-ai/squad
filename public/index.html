@@ -1873,6 +1873,13 @@ nav.nv5 .gl.mv{animation:jel .75s ease-out}
 /* czarny wariant */
 nav.nv5{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0) 50%),rgba(0,0,0,.72)!important}
 nav.nv5 .bd{box-shadow:0 0 0 2px #000!important}
+
+/* czysta czerń, bez ramek i poświat */
+nav.nv5{background:rgba(0,0,0,.82)!important;box-shadow:0 16px 40px rgba(0,0,0,.5)!important;-webkit-backdrop-filter:blur(18px)!important;backdrop-filter:blur(18px)!important}
+nav.nv5::before{display:none!important}
+
+nav.nv5 .gl{background:rgba(255,255,255,.075)!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+nav.nv5 .gl::after{display:none}
 </style>
 </head>
 <body style="background:#000;margin:0">
