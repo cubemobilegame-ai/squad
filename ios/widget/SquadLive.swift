@@ -368,22 +368,15 @@ private struct HostDot: View {
     }
 }
 
-/// Ikona organizatora w małej wyspie: zawsze rysuje się tło + inicjał/sylwetka, a zdjęcie (jeśli jest) ląduje na wierzchu.
+/// Mała wyspa: zdjęcia tam się nie rysują, więc zamiast zdjęcia – kolorowy okrąg z inicjałem organizatora (sam tekst i kształt, działa zawsze).
 @available(iOS 16.2, *)
 private struct CompactFace: View {
     let s: SquadLiveAttributes.ContentState
     var body: some View {
-        ZStack {
-            Circle().fill(slate)
-            if !s.ini.isEmpty { Text(s.ini).font(.system(size: 12, weight: .heavy)).foregroundColor(peri) }
-            else { Image(systemName: "person.fill").font(.system(size: 11)).foregroundColor(peri) }
-            if s.hi < s.faces.count, let im = faceImage(s.faces[s.hi]) {
-                Image(uiImage: im).resizable().aspectRatio(contentMode: .fill)
-                    .frame(width: 24, height: 24).clipShape(Circle())
-            }
-            Circle().stroke(Color.white.opacity(0.16), lineWidth: 0.5)
-        }
-        .frame(width: 24, height: 24)
+        let l = s.ini.isEmpty ? "D" : s.ini
+        Text(l).font(.system(size: 13, weight: .heavy, design: .rounded)).foregroundColor(Color(red: 0.04, green: 0.04, blue: 0.09))
+            .frame(width: 24, height: 24)
+            .background(Circle().fill(peri))
     }
 }
 
