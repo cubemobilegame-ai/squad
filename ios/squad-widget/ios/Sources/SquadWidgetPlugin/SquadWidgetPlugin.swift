@@ -33,6 +33,9 @@ struct SquadLiveAttributes: ActivityAttributes {
         var msg2: String
         var cta: String
         var short: String
+        var nxl: String? = nil
+        var nxt: String? = nil
+        var nxs: Date? = nil
     }
     var id: String
 }
@@ -170,7 +173,9 @@ public class SquadWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
                 pre: o["pre"] as? String ?? "", open: o["open"] as? String ?? "", live: o["lv"] as? String ?? "",
                 seg: (o["seg"] as? [Double]) ?? [], hi: o["hi"] as? Int ?? 1,
                 ini: o["ini"] as? String ?? "", none: ((o["none"] as? Int) ?? 0) == 1, msg1: o["m1"] as? String ?? "", msg2: o["m2"] as? String ?? "",
-                cta: o["cta"] as? String ?? "", short: o["sh"] as? String ?? "")
+                cta: o["cta"] as? String ?? "", short: o["sh"] as? String ?? "",
+                nxl: (o["nx"] as? String).flatMap { $0.isEmpty ? nil : $0 }, nxt: o["nt"] as? String,
+                nxs: (o["ns"] as? Double).flatMap { $0 > 0 ? Date(timeIntervalSince1970: $0 / 1000) : nil })
             // Aktywność nie może być „stale” od razu po starcie (drop już trwa) – wtedy iOS jej nie pokazuje w wyspie.
             let staleAt: Date? = st.none ? nil : (start.timeIntervalSinceNow > 5 ? start : (start.addingTimeInterval(2 * 3600).timeIntervalSinceNow > 5 ? start.addingTimeInterval(2 * 3600) : nil))
             let content = ActivityContent(state: st, staleDate: staleAt)

@@ -25,6 +25,9 @@ struct SquadLiveAttributes: ActivityAttributes {
         var msg2: String      // „Dołącz lub utwórz drop”
         var cta: String       // „Utwórz drop”
         var short: String     // „Brak”
+        var nxl: String? = nil   // „Następny”
+        var nxt: String? = nil   // tytuł kolejnego dropa
+        var nxs: Date? = nil     // start kolejnego dropa
     }
     var id: String
 }
@@ -61,15 +64,7 @@ private struct CompactMin: View {
                     Text(state.start, style: .time).monospacedDigit().lineLimit(1).fixedSize()
                         .font(.system(size: 15, weight: .heavy))
                 } else {
-                HStack(spacing: 3) {
-                    Text(timerInterval: now...state.start, pauseTime: nil, countsDown: true, showsHours: false)
-                        .monospacedDigit()
-                        .lineLimit(1)
-                        .fixedSize()
-                        .frame(width: digits * 9.4, alignment: .leading)
-                        .clipped()
-                    Text("min").lineLimit(1).fixedSize()
-                }
+                Text(state.start, style: .relative).monospacedDigit().lineLimit(1).fixedSize()
                 .font(.system(size: 15, weight: .heavy))
                 }
             }
@@ -293,10 +288,7 @@ private struct PeriTime: View {
             } else {
             HStack(spacing: 4) {
                 Text(cap(s.pre)).lineLimit(1).fixedSize()
-                Text(timerInterval: now...s.start, pauseTime: nil, countsDown: true, showsHours: false)
-                    .monospacedDigit().lineLimit(1).fixedSize()
-                    .frame(width: digits * size * 0.6, alignment: .leading).clipped()
-                Text("min").lineLimit(1).fixedSize()
+                Text(s.start, style: .relative).monospacedDigit().lineLimit(1).fixedSize()
             }
             .font(.system(size: size, weight: .medium)).foregroundColor(peri)
             .frame(maxWidth: .infinity, alignment: .leading).clipped()
@@ -313,9 +305,10 @@ private struct PeriClock: View {
     }
 }
 
-private let barTrack = Color(red: 0.165, green: 0.169, blue: 0.227)   // tor: ciemny granat
-private let barDone = Color(red: 0.30, green: 0.31, blue: 0.38)         // przebyta droga: szary, lekko jaśniejszy od toru
-private let barDrop = Color(red: 0.333, green: 0.388, blue: 0.910)     // dropy: mocny fiolet
+private let barTrack = Color(red: 0.198, green: 0.203, blue: 0.272)   // tor: ciemny granat, +20% jaśniejszy
+private let barDone = Color(red: 0.257, green: 0.264, blue: 0.354)    // przebyta droga: 30% jaśniejsza od toru
+private let barDrop = Color(red: 0.749, green: 1.0, blue: 0.31)          // dropy: seledyn jak przycisk „Next”
+private let barDropOver = Color(red: 0.55, green: 0.76, blue: 0.20)   // nakładanie się dropów: ciemniejszy seledyn
 
 /// Oś czasu dnia: jasny fiolet = minęło, odcinki = dropy (jeden mocny fiolet), twoja fotka = „teraz”.
 @available(iOS 16.2, *)
@@ -339,6 +332,16 @@ private struct TimelineBar: View {
                     let b = min(max((s.seg[2 * i + 1] - t0) / span, 0), 1)
                     Capsule().fill(barDrop)
                         .frame(width: max(thick, w * (b - a)), height: thick).offset(x: min(w * a, w - max(thick, w * (b - a))))
+                }
+                // miejsca nakładania się dropów: lekko ciemniejszy seledyn
+                ForEach(0..<(s.seg.count / 2), id: \.self) { i in
+                    ForEach(0..<(s.seg.count / 2), id: \.self) { j in
+                        let lo = max(s.seg[2 * i], s.seg[2 * j]), hi = min(s.seg[2 * i + 1], s.seg[2 * j + 1])
+                        if j > i && hi > lo {
+                            let a = min(max((lo - t0) / span, 0), 1), b = min(max((hi - t0) / span, 0), 1)
+                            Capsule().fill(barDropOver).frame(width: max(2, w * (b - a)), height: thick).offset(x: min(w * a, w - max(2, w * (b - a))))
+                        }
+                    }
                 }
                 HostDot(s: s, idx: 0, size: knob)
                     .offset(x: min(max(w * nowF - knob / 2, 0), w - knob))
@@ -535,6 +538,15 @@ private struct DropBody: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack { PeriTime(ctx: ctx); Spacer(minLength: 8); PeriClock(ctx: ctx) }
             IslandBottom(ctx: ctx)
+            if let l = ctx.state.nxl, let t = ctx.state.nxt, let at = ctx.state.nxs, at > Date() {
+                Rectangle().fill(Color.white.opacity(0.10)).frame(height: 1)
+                HStack(spacing: 6) {
+                    Text(l + " " + ctx.state.pre).foregroundColor(peri).lineLimit(1).fixedSize()
+                    Text(at, style: .relative).monospacedDigit().foregroundColor(peri).lineLimit(1).fixedSize()
+                    Text(t).foregroundColor(.white).lineLimit(1).truncationMode(.tail)
+                }
+                .font(.system(size: 15, weight: .semibold))
+            }
         }
     }
 }
