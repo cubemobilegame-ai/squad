@@ -231,7 +231,7 @@ struct SquadLiveActivity: Widget {
             Group { if ctx.state.none { NoneBody(ctx: ctx) } else { DropBody(ctx: ctx) } }
                 .padding(.horizontal, 20).padding(.vertical, 12)
                 .widgetURL(URL(string: laSite + (ctx.state.none ? "" : "/d/" + ctx.attributes.id)))
-                .activityBackgroundTint(Color.black)
+                .activityBackgroundTint(Color(red: 0.04, green: 0.024, blue: 0.094).opacity(0.58))
                 .activitySystemActionForegroundColor(.white)
         } dynamicIsland: { ctx in
             DynamicIsland {
