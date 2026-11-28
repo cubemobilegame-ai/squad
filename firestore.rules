@@ -99,6 +99,7 @@ service cloud.firestore {
         && request.resource.data.get('ed', false) == true
         && okText(request.resource.data.text)
         && resource.data.get('del', false) != true
+        && resource.data.createdAt + duration.value(21, 'm') > request.time
         && !('poll' in resource.data) && !('drop' in resource.data) && !('em' in resource.data);
     }
     function okMsgShape() {
