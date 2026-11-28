@@ -71,7 +71,8 @@ public class SquadWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "pending", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "live", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "week", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "liveLog", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "liveLog", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "liveToken", returnType: CAPPluginReturnPromise)
     ]
     private let group = "group.com.cubemobilegames.squad"
 
@@ -83,6 +84,29 @@ public class SquadWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
         l.append(f.string(from: Date()) + " " + m)
         d.set(Array(l.suffix(12)), forKey: "liveLog")
     }
+    /// Token „push-to-start”: pozwala serwerowi uruchomić wyspę, gdy aplikacja jest zamknięta (iOS 17.2+).
+    public override func load() {
+        #if canImport(ActivityKit)
+        if #available(iOS 17.2, *) {
+            Task {
+                for await d in Activity<SquadLiveAttributes>.pushToStartTokenUpdates {
+                    UserDefaults(suiteName: "group.com.cubemobilegames.squad")?.set(d.map { String(format: "%02x", $0) }.joined(), forKey: "liveStartTok")
+                }
+            }
+        }
+        #endif
+    }
+
+    @objc func liveToken(_ call: CAPPluginCall) {
+        var v = UserDefaults(suiteName: group)?.string(forKey: "liveStartTok") ?? ""
+        #if canImport(ActivityKit)
+        if #available(iOS 17.2, *), let d = Activity<SquadLiveAttributes>.pushToStartToken {
+            v = d.map { String(format: "%02x", $0) }.joined()
+        }
+        #endif
+        call.resolve(["v": v])
+    }
+
     private var watched = Set<String>()
     #if canImport(ActivityKit)
     @available(iOS 16.2, *)

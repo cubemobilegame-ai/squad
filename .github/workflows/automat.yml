@@ -27,4 +27,7 @@ jobs:
         run: npm install --prefix tools --no-audit --no-fund
       - name: Powiadomienia i sprzątanie
         if: env.SKIP != '1'
+        env:
+          APNS_KEY_P8: ${{ secrets.APNS_KEY_P8 }}
+          APNS_KEY_ID: ${{ secrets.APNS_KEY_ID }}
         run: node tools/cron.cjs

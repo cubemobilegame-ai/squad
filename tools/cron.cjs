@@ -134,6 +134,45 @@ const step = async (name, fn) => { try { await fn(); } catch (e) { errs.push(nam
   }
 
   });
+  await step("wyspa", async () => {
+  // 2b) Wyspa (Live Activity) uruchamiana z serwera, gdy do dropu zostało ≤ 2 h – działa przy zamkniętej aplikacji (iOS 17.2+).
+  const KEY = (process.env.APNS_KEY_P8 || "").replace(/\\n/g, "\n"), KID = process.env.APNS_KEY_ID;
+  if (!KEY || !KID) { console.log("::notice::Wyspa z serwera: brak sekretów APNS_KEY_P8 / APNS_KEY_ID – pomijam"); return; }
+  const crypto = require("crypto"), http2 = require("http2"), b64u = (b) => Buffer.from(b).toString("base64url");
+  const h = b64u(JSON.stringify({ alg: "ES256", kid: KID })), cl = b64u(JSON.stringify({ iss: "QSZS4P7LQB", iat: Math.floor(Date.now() / 1000) }));
+  const jwt = h + "." + cl + "." + b64u(crypto.sign("sha256", Buffer.from(h + "." + cl), { key: KEY, dsaEncoding: "ieee-p1363" }));
+  const near = (await db.collection("drops").where("startsAt", ">=", TS.fromMillis(now)).where("startsAt", "<=", TS.fromMillis(now + 2 * 36e5)).get()).docs;
+  const best = new Map();
+  for (const doc of near) {
+    const d = doc.data();
+    const ids = new Set([d.hostId, ...(await people(`drops/${doc.id}/participants`)).filter((p) => ["in", "late"].includes(p.data().status)).map((p) => p.id)].filter(Boolean));
+    for (const uid of ids) { const b = best.get(uid); if (!b || d.startsAt.toMillis() < b.d.startsAt.toMillis()) best.set(uid, { doc, d }); }
+  }
+  if (!best.size) return;
+  const client = http2.connect("https://api.push.apple.com");
+  client.on("error", (e) => console.log("::warning::APNs " + e.message));
+  const send = (tok, payload) => new Promise((res) => {
+    const req = client.request({ ":method": "POST", ":path": "/3/device/" + tok, authorization: "bearer " + jwt, "apns-push-type": "liveactivity", "apns-topic": "com.cubemobilegames.squad.push-type.liveactivity", "apns-priority": "10" });
+    let body = "", st = 0; req.setTimeout(15000, () => { req.close(); });
+    req.on("response", (hd) => { st = hd[":status"]; }); req.on("data", (x) => { body += x; }); req.on("end", () => res({ st, body })); req.on("error", (e) => res({ st: 0, body: String(e.message) }));
+    req.end(JSON.stringify(payload));
+  });
+  const ref = (ms) => ms / 1000 - 978307200; // ActivityKit czyta daty jako sekundy od 2001
+  let started = 0;
+  for (const [uid, { doc, d }] of best) {
+    const u = await user(uid), mark = db.doc(`liveSent/${doc.id}_${uid}`);
+    if (!u || !u.liveTok || u.liveOn === false || u.liveId === doc.id || (await mark.get()).exists) continue;
+    const cfg = u.liveCfg || {}, st = d.startsAt.toMillis();
+    const r = await send(u.liveTok, { aps: { timestamp: Math.floor(Date.now() / 1000), event: "start", "stale-date": Math.floor(st / 1000), "attributes-type": "SquadLiveAttributes", attributes: { id: doc.id },
+      "content-state": { title: cut(d.title, 60), place: d.surprise ? "" : cut(d.place, 40), cat: "", start: ref(st), from: ref(st - 72e5), faces: [], people: "", more: 0, pre: cfg.pre || "za", open: cfg.open || "Otwórz drop", live: cfg.lv || "Trwa", seg: [], hi: 1, ini: "", none: false, msg1: "", msg2: "", cta: "", short: "" },
+      alert: { title: cut(d.title, 60), body: hhmm(d.startsAt) } } });
+    if (r.st === 200) { started++; await mark.set({ at: TS.now() }); }
+    else { console.log(`::warning::Wyspa APNs ${r.st} ${r.body.slice(0, 120)}`); if (r.st === 410 || /BadDeviceToken|Unregistered/.test(r.body)) await db.doc(`users/${uid}`).update({ liveTok: admin.firestore.FieldValue.delete() }).catch(() => {}); }
+  }
+  client.close();
+  console.log(`Wyspa z serwera: uruchomiona ${started}`);
+  const oldM = (await db.collection("liveSent").where("at", "<", TS.fromMillis(now - 3 * 864e5)).limit(200).get()).docs; for (const x of oldM) await x.ref.delete();
+  });
   await step("sprzątanie", async () => {
   // 3) sprzątanie: dropy 24 h po starcie (z odpowiedziami, czatem i albumem)
   old = (await db.collection("drops").where("expiresAt", "<", TS.fromMillis(now)).limit(200).get()).docs;
