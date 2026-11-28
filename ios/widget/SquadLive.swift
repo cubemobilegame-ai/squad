@@ -704,6 +704,7 @@ private struct NoneBody: View {
             HStack(alignment: .center, spacing: 12) {
                 Text(s.msg2).font(.system(size: 14, weight: .regular)).foregroundColor(Color.white.opacity(0.55)).lineLimit(2).layoutPriority(1)
                     .frame(maxWidth: .infinity, alignment: .leading)
+                if !island {
                 Link(destination: URL(string: laSite + "/new") ?? URL(string: laSite)!) {
                     HStack(spacing: 6) {
                         Image(systemName: "plus").font(.system(size: 14, weight: .heavy))
@@ -711,6 +712,7 @@ private struct NoneBody: View {
                     }
                     .foregroundColor(btnInk)
                     .padding(.leading, 12).padding(.trailing, 16).frame(height: 36).background(Capsule().fill(pearlWhite))
+                }
                 }
             }
         }
