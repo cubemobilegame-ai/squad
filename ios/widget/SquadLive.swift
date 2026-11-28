@@ -254,11 +254,9 @@ struct SquadLiveActivity: Widget {
             } compactLeading: {
                 // ikona ma pierwszeństwo – gdy brakuje miejsca, ucina się napis, nie zdjęcie
                 HStack(spacing: 5) {
-                    HostDot(s: ctx.state, idx: ctx.state.hi, size: 24)
-                        .overlay(Circle().stroke(Color.white.opacity(0.16), lineWidth: 0.5))
-                        .fixedSize().layoutPriority(2)
+                    CompactFace(s: ctx.state).layoutPriority(2)
                     Text("Drop").font(.system(size: 15, weight: .semibold)).foregroundColor(peri)
-                        .lineLimit(1).minimumScaleFactor(1).layoutPriority(0)
+                        .lineLimit(1).layoutPriority(0)
                 }
             } compactTrailing: {
                 if ctx.state.none {
@@ -367,6 +365,25 @@ private struct HostDot: View {
             }
         }
         .frame(width: size, height: size).background(slate).clipShape(Circle())
+    }
+}
+
+/// Ikona organizatora w małej wyspie: zawsze rysuje się tło + inicjał/sylwetka, a zdjęcie (jeśli jest) ląduje na wierzchu.
+@available(iOS 16.2, *)
+private struct CompactFace: View {
+    let s: SquadLiveAttributes.ContentState
+    var body: some View {
+        ZStack {
+            Circle().fill(slate)
+            if !s.ini.isEmpty { Text(s.ini).font(.system(size: 12, weight: .heavy)).foregroundColor(peri) }
+            else { Image(systemName: "person.fill").font(.system(size: 11)).foregroundColor(peri) }
+            if s.hi < s.faces.count, let im = faceImage(s.faces[s.hi]) {
+                Image(uiImage: im).resizable().aspectRatio(contentMode: .fill)
+                    .frame(width: 24, height: 24).clipShape(Circle())
+            }
+            Circle().stroke(Color.white.opacity(0.16), lineWidth: 0.5)
+        }
+        .frame(width: 24, height: 24)
     }
 }
 
