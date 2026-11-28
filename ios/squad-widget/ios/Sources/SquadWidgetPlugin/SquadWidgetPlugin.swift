@@ -67,9 +67,44 @@ public class SquadWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "update", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "pending", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "live", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "week", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "week", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "liveLog", returnType: CAPPluginReturnPromise)
     ]
     private let group = "group.com.cubemobilegames.squad"
+
+    /// Dziennik stanów Live Activity (diagnostyka): zapisywany w App Group, odczyt przez liveLog.
+    private func logLive(_ m: String) {
+        guard let d = UserDefaults(suiteName: group) else { return }
+        let f = DateFormatter(); f.dateFormat = "HH:mm:ss"
+        var l = d.stringArray(forKey: "liveLog") ?? []
+        l.append(f.string(from: Date()) + " " + m)
+        d.set(Array(l.suffix(12)), forKey: "liveLog")
+    }
+    private var watched = Set<String>()
+    #if canImport(ActivityKit)
+    @available(iOS 16.2, *)
+    private func watch(_ a: Activity<SquadLiveAttributes>) {
+        if watched.contains(a.id) { return }
+        watched.insert(a.id)
+        logLive("start " + a.attributes.id + " " + String(describing: a.activityState))
+        Task { [weak self] in
+            for await st in a.activityStateUpdates { self?.logLive("stan " + String(describing: st)) }
+        }
+    }
+    #endif
+
+    @objc func liveLog(_ call: CAPPluginCall) {
+        var l: [String] = []
+        #if canImport(ActivityKit)
+        if #available(iOS 16.2, *) {
+            let cur = Activity<SquadLiveAttributes>.activities
+            l.append("teraz: " + cur.map { String($0.attributes.id.prefix(6)) + "=" + String(describing: $0.activityState) }.joined(separator: ","))
+            l.append("wlaczone=" + String(ActivityAuthorizationInfo().areActivitiesEnabled))
+        }
+        #endif
+        if let d = UserDefaults(suiteName: group) { l += d.stringArray(forKey: "liveLog") ?? []; d.removeObject(forKey: "liveLog") }
+        call.resolve(["log": l.joined(separator: " | ")])
+    }
 
     @objc func update(_ call: CAPPluginCall) {
         let json = call.getString("json") ?? "[]"
@@ -140,9 +175,10 @@ public class SquadWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
             for a in cur where a.attributes.id != id { await a.end(nil, dismissalPolicy: .immediate) }
             if let a = cur.first(where: { $0.attributes.id == id }) {
                 await a.update(content)
+                self.watch(a)
             } else {
-                do { _ = try Activity.request(attributes: SquadLiveAttributes(id: id), content: content, pushType: nil) }
-                catch { call.resolve(["err": String(describing: error).prefix(120).description]); return }
+                do { let na = try Activity.request(attributes: SquadLiveAttributes(id: id), content: content, pushType: nil); self.watch(na) }
+                catch { self.logLive("blad " + String(describing: error).prefix(80)); call.resolve(["err": String(describing: error).prefix(120).description]); return }
             }
             call.resolve()
         }
