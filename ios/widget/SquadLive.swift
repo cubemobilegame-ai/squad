@@ -41,6 +41,7 @@ private let slate = Color(red: 0.29, green: 0.32, blue: 0.45)
 private let peri = Color(red: 0.557, green: 0.608, blue: 0.878)
 private let sky = Color(red: 0.435, green: 0.804, blue: 0.973)
 private let pillGray = Color(red: 0.47, green: 0.47, blue: 0.52)   // tło pigułki małej wyspy: wyraźnie ciemniejsze niż biel
+private let pillLav = Color(red: 0.839, green: 0.78, blue: 0.953)
 private let mute = Color(red: 0.60, green: 0.60, blue: 0.66)
 
 private func faceImage(_ n: String) -> UIImage? {
@@ -71,7 +72,7 @@ private struct CompactMin: View {
         }
         .foregroundColor(Color(red: 0.04, green: 0.04, blue: 0.07))
         .padding(.vertical, 5).padding(.horizontal, 9)
-        .background(Capsule().fill(pillGray))
+        .background(Capsule().fill(pillLav))
     }
 }
 
@@ -228,42 +229,41 @@ struct SquadLiveActivity: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: SquadLiveAttributes.self) { ctx in
             Group { if ctx.state.none { NoneBody(ctx: ctx) } else { DropBody(ctx: ctx) } }
-                .padding(.horizontal, 20).padding(.vertical, 14)
+                .padding(.horizontal, 20).padding(.vertical, 12)
                 .widgetURL(URL(string: laSite + (ctx.state.none ? "" : "/d/" + ctx.attributes.id)))
-                .activityBackgroundTint(Color(red: 0.086, green: 0.086, blue: 0.11))
+                .activityBackgroundTint(Color.black)
                 .activitySystemActionForegroundColor(.white)
         } dynamicIsland: { ctx in
             DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
-                    if ctx.state.none { Color.clear.frame(width: 1, height: 1) }
-                    else { PeriTime(ctx: ctx).padding(.leading, 12) }
+                    if ctx.state.none { Text("SQUAD").font(.system(size: 12.5, weight: .semibold)).tracking(2).foregroundColor(lav).padding(.leading, 12) }
+                    else { Text(ctx.state.title.uppercased()).font(.system(size: 12.5, weight: .semibold)).tracking(2).foregroundColor(lav).lineLimit(1).padding(.leading, 12) }
                 }
                 DynamicIslandExpandedRegion(.trailing) {
                     if ctx.state.none { Color.clear.frame(width: 1, height: 1) }
-                    else { PeriClock(ctx: ctx).padding(.trailing, 12) }
+                    else { Text(ctx.state.start, style: .time).font(.system(size: 12.5, weight: .semibold).monospacedDigit()).tracking(1).foregroundColor(lav).padding(.trailing, 12) }
                 }
                 DynamicIslandExpandedRegion(.bottom) {
-                    if ctx.state.none { NoneBody(ctx: ctx).padding(.horizontal, 12).padding(.top, 0).padding(.bottom, 4) }
-                    else { IslandBottom(ctx: ctx).padding(.horizontal, 12).padding(.top, 2).padding(.bottom, 4) }
+                    if ctx.state.none { NoneBody(ctx: ctx, island: true).padding(.horizontal, 12).padding(.top, 2).padding(.bottom, 4) }
+                    else { DropBody(ctx: ctx, island: true).padding(.horizontal, 12).padding(.top, 2).padding(.bottom, 4) }
                 }
             } compactLeading: {
-                // ikona ma pierwszeństwo – gdy brakuje miejsca, ucina się napis, nie zdjęcie
                 HStack(spacing: 5) {
-                    CompactFace(s: ctx.state).layoutPriority(2)
-                    Text("Drop").font(.system(size: 15, weight: .semibold)).foregroundColor(peri)
+                    IconDot(size: 24).layoutPriority(2)
+                    Text("Drop").font(.system(size: 15, weight: .semibold)).foregroundColor(lav)
                         .lineLimit(1).layoutPriority(0)
                 }
             } compactTrailing: {
                 if ctx.state.none {
-                    Text(ctx.state.short).font(.system(size: 15, weight: .heavy)).foregroundColor(Color(red: 0.04, green: 0.04, blue: 0.07))
-                        .lineLimit(1).fixedSize().padding(.vertical, 5).padding(.horizontal, 10).background(Capsule().fill(pillGray))
+                    Text(ctx.state.short).font(.system(size: 15, weight: .heavy)).foregroundColor(Color(red: 0.08, green: 0.04, blue: 0.15))
+                        .lineLimit(1).fixedSize().padding(.vertical, 5).padding(.horizontal, 10).background(Capsule().fill(pillLav))
                         .frame(width: 72, alignment: .trailing)
                 } else {
                     CompactMin(state: ctx.state, stale: ctx.isStale)
                         .frame(width: 72, alignment: .trailing)
                 }
             } minimal: {
-                HostDot(s: ctx.state, idx: ctx.state.hi, size: 22).overlay(Circle().stroke(Color.white.opacity(0.16), lineWidth: 0.5))
+                IconDot(size: 24)
             }
             .widgetURL(URL(string: laSite + (ctx.state.none ? "" : "/d/" + ctx.attributes.id)))
         }
@@ -530,46 +530,188 @@ struct SquadWeekActivity: Widget {
 
 private func cap(_ t: String) -> String { t.prefix(1).uppercased() + t.dropFirst() }
 
-/// Całość treści dropa (napis + godzina, oś dnia, organizator + przycisk) – ta sama na blokadzie i w rozwiniętej wyspie.
+// ---------- styl „perła”: czarne tło, fioletowa linia, perła jako znacznik czasu ----------
+private let lav = Color(red: 0.741, green: 0.655, blue: 0.867)
+private let pearlWhite = Color(red: 0.984, green: 0.953, blue: 1.0)
+private let violTrack = Color(red: 0.169, green: 0.129, blue: 0.251)
+private let btnInk = Color(red: 0.082, green: 0.039, blue: 0.149)
+private let iconFillB64 = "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"
+
+private func iconFillImage() -> UIImage? {
+    guard let d = Data(base64Encoded: iconFillB64) else { return nil }
+    return UIImage(data: d)
+}
+
+/// Kółko w stylu ikony aplikacji (świetlne pasy) – tylko w małej wyspie.
+@available(iOS 16.2, *)
+private struct IconDot: View {
+    var size: CGFloat = 24
+    var body: some View {
+        Group {
+            if let im = iconFillImage() { Image(uiImage: im).resizable().scaledToFill() }
+            else { Circle().fill(lav) }
+        }
+        .frame(width: size, height: size).clipShape(Circle())
+    }
+}
+
+private let sparkles: [(CGFloat, CGFloat, CGFloat)] = [
+    (0.18, 0.30, 1.6), (0.32, 0.68, 1.2), (0.45, 0.28, 1.4), (0.55, 0.62, 1.8), (0.66, 0.34, 1.2),
+    (0.76, 0.70, 1.4), (0.86, 0.40, 1.1), (0.26, 0.48, 1.0), (0.60, 0.48, 1.0), (0.40, 0.80, 1.0)
+]
+
+@available(iOS 16.2, *)
+private struct PearlGlyph: View {
+    var w: CGFloat = 36
+    var h: CGFloat = 24
+    var body: some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: h / 2)
+                .fill(RadialGradient(colors: [Color(red: 0.984, green: 0.918, blue: 1.0), Color(red: 0.886, green: 0.655, blue: 1.0), Color(red: 0.714, green: 0.424, blue: 1.0)],
+                                    center: UnitPoint(x: 0.32, y: 0.28), startRadius: 0, endRadius: w * 0.75))
+            RoundedRectangle(cornerRadius: h / 2)
+                .fill(LinearGradient(colors: [Color.clear, Color(red: 0.541, green: 0.239, blue: 1.0).opacity(0.55)], startPoint: UnitPoint(x: 0.5, y: 0.5), endPoint: .trailing))
+            ForEach(0..<sparkles.count, id: \.self) { i in
+                Circle().fill(Color.white.opacity(0.9)).frame(width: sparkles[i].2, height: sparkles[i].2)
+                    .position(x: w * sparkles[i].0, y: h * sparkles[i].1)
+            }
+            RoundedRectangle(cornerRadius: h / 2).stroke(Color.white.opacity(0.33), lineWidth: 0.8)
+        }
+        .frame(width: w, height: h)
+    }
+}
+
+/// Jedna zaokrąglona linia: lewa strona = start paska, prawa = start dropa; perła pokazuje „teraz”.
+@available(iOS 16.2, *)
+private struct PearlBar: View {
+    let from: Date
+    let to: Date
+    var thick: CGFloat = 14
+    var body: some View {
+        let total = max(60, to.timeIntervalSince(from))
+        let f = min(max(Date().timeIntervalSince(from) / total, 0), 1)
+        GeometryReader { g in
+            let w = max(g.size.width, 60)
+            let pw: CGFloat = 36
+            let px = pw / 2 + (w - pw) * CGFloat(f)
+            ZStack(alignment: .leading) {
+                Capsule().fill(violTrack).frame(height: thick)
+                Capsule().fill(LinearGradient(colors: [Color(red: 0.416, green: 0.271, blue: 0.769), Color(red: 0.71, green: 0.549, blue: 1.0)], startPoint: .leading, endPoint: .trailing))
+                    .frame(width: max(thick, px), height: thick)
+                Capsule().fill(RadialGradient(colors: [Color(red: 0.75, green: 0.6, blue: 1.0).opacity(0.55), Color.clear], center: .center, startRadius: 0, endRadius: 30))
+                    .frame(width: 60, height: thick).offset(x: min(max(px - 30, 0), w - 60))
+                    .clipShape(Capsule()).frame(height: thick)
+                PearlGlyph(w: pw, h: 24).offset(x: px - pw / 2)
+            }
+            .frame(width: w, height: 24, alignment: .leading)
+        }
+        .frame(height: 24)
+    }
+}
+
+/// Duży napis „Za 30 min” / „Trwa”.
+@available(iOS 16.2, *)
+private struct Headline: View {
+    let ctx: ActivityViewContext<SquadLiveAttributes>
+    var body: some View {
+        let s = ctx.state
+        let now = Date()
+        Group {
+            if ctx.isStale || s.start <= now.addingTimeInterval(1) {
+                Text(s.live)
+            } else {
+                let mins = max(0, Int(s.start.timeIntervalSince(now) / 60))
+                if mins >= 180 {
+                    Text(cap(s.pre) + " " + String(mins / 60) + " h")
+                } else {
+                    HStack(spacing: 8) {
+                        Text(cap(s.pre)).lineLimit(1).fixedSize()
+                        Text(s.start, style: .relative).monospacedDigit().lineLimit(1).fixedSize()
+                    }
+                }
+            }
+        }
+        .font(.system(size: 33, weight: .bold)).foregroundColor(pearlWhite)
+        .lineLimit(1).minimumScaleFactor(0.6)
+    }
+}
+
+@available(iOS 16.2, *)
+private struct OpenBtn: View {
+    let ctx: ActivityViewContext<SquadLiveAttributes>
+    var body: some View {
+        Link(destination: URL(string: laSite + "/d/" + ctx.attributes.id) ?? URL(string: laSite)!) {
+            Text(ctx.state.open).font(.system(size: 16, weight: .bold)).foregroundColor(btnInk)
+                .lineLimit(1).truncationMode(.tail).padding(.horizontal, 18).frame(minWidth: 96).frame(height: 36)
+                .background(Capsule().fill(pearlWhite))
+        }
+    }
+}
+
+/// Treść dropa: (podpis) + duży napis, linia z perłą, „Następny za …” + przycisk. `island` = rozwinięta wyspa (podpis jest w bokach wyspy).
 @available(iOS 16.2, *)
 private struct DropBody: View {
     let ctx: ActivityViewContext<SquadLiveAttributes>
+    var island = false
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack { PeriTime(ctx: ctx); Spacer(minLength: 8); PeriClock(ctx: ctx) }
-            IslandBottom(ctx: ctx)
-            if let l = ctx.state.nxl, let t = ctx.state.nxt, let at = ctx.state.nxs, at > Date() {
-                Rectangle().fill(Color.white.opacity(0.10)).frame(height: 1)
-                HStack(spacing: 6) {
-                    Text(l + " " + ctx.state.pre).foregroundColor(peri).lineLimit(1).fixedSize()
-                    Text(at, style: .relative).monospacedDigit().foregroundColor(peri).lineLimit(1).fixedSize()
-                    Text(t).foregroundColor(.white).lineLimit(1).truncationMode(.tail)
+        let s = ctx.state
+        VStack(alignment: .leading, spacing: island ? 12 : 9) {
+            VStack(alignment: .leading, spacing: 3) {
+                if !island {
+                    HStack(spacing: 6) {
+                        Text(s.title.uppercased()).lineLimit(1).truncationMode(.tail)
+                        Text("·").fixedSize()
+                        Text(s.start, style: .time).monospacedDigit().fixedSize()
+                    }
+                    .font(.system(size: 12.5, weight: .semibold)).tracking(1.6).foregroundColor(lav)
                 }
-                .font(.system(size: 15, weight: .semibold))
+                Headline(ctx: ctx)
+            }
+            PearlBar(from: s.from, to: s.start).padding(.vertical, island ? 4 : 0)
+            HStack(alignment: .center, spacing: 12) {
+                if let l = s.nxl, let t = s.nxt, let at = s.nxs, at > Date() {
+                    VStack(alignment: .leading, spacing: 1) {
+                        HStack(spacing: 4) {
+                            Text(l + " " + s.pre).lineLimit(1).fixedSize()
+                            Text(at, style: .relative).monospacedDigit().lineLimit(1).fixedSize()
+                        }
+                        .font(.system(size: 13, weight: .regular)).foregroundColor(Color.white.opacity(0.5))
+                        Text(t).font(.system(size: 16, weight: .semibold)).foregroundColor(pearlWhite).lineLimit(1).truncationMode(.tail)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                } else {
+                    Spacer(minLength: 0)
+                }
+                OpenBtn(ctx: ctx)
             }
         }
     }
 }
 
-/// Stan „brak dropów dziś”: komunikat, oś dnia z Twoją fotką i przycisk „Utwórz drop”.
+/// Stan „brak dropów dziś”: komunikat, oś dnia z perłą i przycisk „Utwórz drop”.
 @available(iOS 16.2, *)
 private struct NoneBody: View {
     let ctx: ActivityViewContext<SquadLiveAttributes>
+    var island = false
     var body: some View {
         let s = ctx.state
-        VStack(alignment: .leading, spacing: 10) {
-            Text(s.msg1).font(.system(size: 16.7, weight: .medium)).foregroundColor(peri).lineLimit(1).truncationMode(.tail)
-            TimelineBar(ctx: ctx)
-            HStack(spacing: 12) {
-                Text(s.msg2).font(.system(size: 16, weight: .medium)).foregroundColor(.white).lineLimit(2).layoutPriority(1)
+        let d0 = Calendar.current.startOfDay(for: Date())
+        VStack(alignment: .leading, spacing: island ? 12 : 9) {
+            VStack(alignment: .leading, spacing: 3) {
+                if !island { Text("SQUAD").font(.system(size: 12.5, weight: .semibold)).tracking(2).foregroundColor(lav) }
+                Text(s.msg1).font(.system(size: 28, weight: .bold)).foregroundColor(pearlWhite).lineLimit(1).minimumScaleFactor(0.55)
+            }
+            PearlBar(from: d0, to: d0.addingTimeInterval(86400)).padding(.vertical, island ? 4 : 0)
+            HStack(alignment: .center, spacing: 12) {
+                Text(s.msg2).font(.system(size: 14, weight: .regular)).foregroundColor(Color.white.opacity(0.55)).lineLimit(2).layoutPriority(1)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                Link(destination: URL(string: laSite + "/new")!) {
+                Link(destination: URL(string: laSite + "/new") ?? URL(string: laSite)!) {
                     HStack(spacing: 6) {
                         Image(systemName: "plus").font(.system(size: 14, weight: .heavy))
                         Text(s.cta).font(.system(size: 16, weight: .bold)).lineLimit(1).truncationMode(.tail)
                     }
-                    .foregroundColor(Color(red: 0.04, green: 0.04, blue: 0.07))
-                    .padding(.leading, 12).padding(.trailing, 16).frame(height: 36).background(Capsule().fill(Color.white))
+                    .foregroundColor(btnInk)
+                    .padding(.leading, 12).padding(.trailing, 16).frame(height: 36).background(Capsule().fill(pearlWhite))
                 }
             }
         }
