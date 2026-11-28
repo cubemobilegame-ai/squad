@@ -27,9 +27,7 @@
     },
     "FirebaseMessaging": {
       "presentationOptions": [
-        "alert",
-        "badge",
-        "sound"
+        "badge"
       ]
     }
   }
