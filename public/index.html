@@ -6964,7 +6964,7 @@ async function chatView(code,g){
     else if(!$("#mf")&&$(".chlock")){try{window.__rest=null;route()}catch{location.reload()}return}
     drawM();if(on)return;on=true;
     unsubs.push(onSnapshot(query(collection(ref,"messages"),orderBy("createdAt","desc"),limit(100)),s=>{M=visM((g?"g_":"")+code,s.docs.map(x=>({...x.data(),id:x.id})).reverse());drawM();markRead();if(Date.now()-(window.__justSent||0)<1500){const l=[...document.querySelectorAll("#msgs .m.me")].pop();l?.classList.add("new");window.__justSent=0}sset(key,Date.now());badges()},()=>{}));
-    {const mi=$("#mi"),fit=()=>{mi.style.height="auto";mi.style.height=Math.min(Math.max(mi.scrollHeight,44),108)+"px"};window.__miFit=fit;mi.addEventListener("input",ev=>{if(ev.inputType==="insertText"&&ev.data===" "&&mi.selectionStart===mi.value.length){const v=mi.value,n=emo(v);if(n!==v){mi.value=n;fit()}}});
+    {const mi=$("#mi"),fit=()=>{const mb=$("#msgs"),ae=!!mb&&mb.scrollHeight-mb.scrollTop-mb.clientHeight<80;mi.style.height="auto";mi.style.height=Math.min(Math.max(mi.scrollHeight,44),108)+"px";if(ae)mb.scrollTop=mb.scrollHeight};window.__miFit=fit;mi.addEventListener("input",ev=>{if(ev.inputType==="insertText"&&ev.data===" "&&mi.selectionStart===mi.value.length){const v=mi.value,n=emo(v);if(n!==v){mi.value=n;fit()}}});
       mi.oninput=()=>{fit();typing(!!mi.value.trim())};
       mi.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing&&!matchMedia("(pointer:coarse)").matches){e.preventDefault();$("#mf").requestSubmit()}}}
     {const fab=$("#fab"),emp=$("#emp"),pl=$("#mpl");
