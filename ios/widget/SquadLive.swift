@@ -244,8 +244,8 @@ struct SquadLiveActivity: Widget {
                     else { Text(ctx.state.start, style: .time).font(.system(size: 12.5, weight: .semibold).monospacedDigit()).tracking(1).foregroundColor(lav).padding(.trailing, 12) }
                 }
                 DynamicIslandExpandedRegion(.bottom) {
-                    if ctx.state.none { NoneBody(ctx: ctx, island: true).padding(.horizontal, 12).padding(.top, 2).padding(.bottom, 4) }
-                    else { DropBody(ctx: ctx, island: true).padding(.horizontal, 12).padding(.top, 2).padding(.bottom, 4) }
+                    if ctx.state.none { NoneBody(ctx: ctx, island: true).padding(.horizontal, 12).padding(.top, 0).padding(.bottom, 0) }
+                    else { DropBody(ctx: ctx, island: true).padding(.horizontal, 12).padding(.top, 0).padding(.bottom, 0) }
                 }
             } compactLeading: {
                 HStack(spacing: 5) {
@@ -512,7 +512,7 @@ struct SquadWeekActivity: Widget {
                     WeekPill(t: ctx.state.pill).padding(.trailing, 12)
                 }
                 DynamicIslandExpandedRegion(.bottom) {
-                    WeekBars(s: ctx.state, bar: 24, unit: 7, base: 5).padding(.horizontal, 12).padding(.top, 2).padding(.bottom, 4)
+                    WeekBars(s: ctx.state, bar: 24, unit: 7, base: 5).padding(.horizontal, 12).padding(.top, 0).padding(.bottom, 0)
                 }
             } compactLeading: {
                 WeekBars(s: ctx.state, count: 5, bar: 6, unit: 4, base: 4, labels: false, spread: false)
@@ -613,6 +613,7 @@ private struct PearlBar: View {
 @available(iOS 16.2, *)
 private struct Headline: View {
     let ctx: ActivityViewContext<SquadLiveAttributes>
+    var island = false
     var body: some View {
         let s = ctx.state
         let now = Date()
@@ -631,7 +632,7 @@ private struct Headline: View {
                 }
             }
         }
-        .font(.system(size: 33, weight: .bold)).foregroundColor(pearlWhite)
+        .font(.system(size: island ? 28 : 33, weight: .bold)).foregroundColor(pearlWhite)
         .lineLimit(1).minimumScaleFactor(0.6)
     }
 }
@@ -655,7 +656,7 @@ private struct DropBody: View {
     var island = false
     var body: some View {
         let s = ctx.state
-        VStack(alignment: .leading, spacing: island ? 12 : 9) {
+        VStack(alignment: .leading, spacing: island ? 6 : 9) {
             VStack(alignment: .leading, spacing: 3) {
                 if !island {
                     HStack(spacing: 6) {
@@ -665,9 +666,9 @@ private struct DropBody: View {
                     }
                     .font(.system(size: 12.5, weight: .semibold)).tracking(1.6).foregroundColor(lav)
                 }
-                Headline(ctx: ctx)
+                Headline(ctx: ctx, island: island)
             }
-            PearlBar(from: s.from, to: s.start).padding(.vertical, island ? 4 : 0)
+            PearlBar(from: s.from, to: s.start).padding(.vertical, island ? 2 : 0)
             HStack(alignment: .center, spacing: 12) {
                 if let l = s.nxl, let t = s.nxt, let at = s.nxs, at > Date() {
                     VStack(alignment: .leading, spacing: 1) {
@@ -695,13 +696,11 @@ private struct NoneBody: View {
     var island = false
     var body: some View {
         let s = ctx.state
-        let d0 = Calendar.current.startOfDay(for: Date())
-        VStack(alignment: .leading, spacing: island ? 12 : 9) {
+        VStack(alignment: .leading, spacing: island ? 6 : 9) {
             VStack(alignment: .leading, spacing: 3) {
                 if !island { Text("SQUAD").font(.system(size: 12.5, weight: .semibold)).tracking(2).foregroundColor(lav) }
-                Text(s.msg1).font(.system(size: 28, weight: .bold)).foregroundColor(pearlWhite).lineLimit(1).minimumScaleFactor(0.55)
+                Text(s.msg1).font(.system(size: island ? 24 : 28, weight: .bold)).foregroundColor(pearlWhite).lineLimit(1).minimumScaleFactor(0.55)
             }
-            PearlBar(from: d0, to: d0.addingTimeInterval(86400)).padding(.vertical, island ? 4 : 0)
             HStack(alignment: .center, spacing: 12) {
                 Text(s.msg2).font(.system(size: 14, weight: .regular)).foregroundColor(Color.white.opacity(0.55)).lineLimit(2).layoutPriority(1)
                     .frame(maxWidth: .infinity, alignment: .leading)
