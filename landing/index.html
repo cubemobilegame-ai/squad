@@ -63,7 +63,7 @@ nav>.wrap>ul a:hover{color:#fff}
 
 /* hero */
 .hero{display:grid;grid-template-columns:1.02fr 1fr;gap:20px;align-items:center;padding:62px 0 40px;min-height:min(820px,calc(100vh - 68px))}
-.hero h1{font-size:clamp(52px,8.4vw,112px);margin:22px 0 26px;letter-spacing:-.06em}
+.hero h1{font-size:clamp(48px,7.2vw,100px);margin:22px 0 26px;letter-spacing:-.06em}
 .hero h1 span{color:#6f6f7e;display:block}
 .stores{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
 .store{padding:11px 22px 11px 18px;border-radius:16px;min-width:172px}
@@ -92,6 +92,11 @@ nav>.wrap>ul a:hover{color:#fff}
  .c1{left:0;bottom:30px}.c2{right:0}
 }
 @media(max-width:520px){.stage{height:470px}.ph{width:188px;border-radius:38px}.ph img{border-radius:32px;padding:10px 7px 7px}.ph::after{width:60px;height:18px;top:12px}.stage .p2{left:calc(50% - 94px)}.chip{font-size:13px;padding:8px 12px}}
+
+
+.stage.one{height:auto;display:flex;justify-content:center}
+.stage.one .ph{position:relative;transform:none;width:min(290px,100%)}
+@media(max-width:980px){.stage.one{margin-top:20px}.stage.one .ph{width:min(250px,70vw)}}
 
 /* sections */
 section{padding:110px 0}
@@ -206,8 +211,8 @@ details p{padding:0 40px 26px 0;font-size:17px}
 /* cta + foot */
 .cta{text-align:center;padding:120px 0 90px}
 .cta.top{padding:clamp(70px,14vh,150px) 0 clamp(40px,8vh,90px);min-height:min(640px,calc(100vh - 68px));display:flex;flex-direction:column;justify-content:center}
-.cta.top{position:relative;top:-27px}
-@media(max-width:700px){.cta.top{top:-36px}}
+.cta.top{position:relative;top:-36px}
+@media(max-width:700px){.cta.top{top:-45px}}
 .cta.top h2{font-size:clamp(40px,7.2vw,100px);max-width:14em;margin:0 auto}
 .hero{min-height:0}
 .cta img{width:84px;height:84px;margin:0 auto 28px;filter:drop-shadow(0 0 40px rgba(77,163,255,.35))}
@@ -250,17 +255,11 @@ footer .wrap .sp{margin-left:auto}
 <!-- HERO -->
 <header class="hero">
  <div>
-  <span class="tag">Komunikator do spotkań</span>
   <h1>Umów się<span>w 15 minut.</span></h1>
-  <p class="lead">Każdy plan dostaje własny czat. Dropnij pomysł, wyślij link, a ekipa odpowie IN, LATE albo OUT i dogada resztę w jednym miejscu. Bez zakładania grup.</p>
-
+  <p class="lead">Każdy plan dostaje własny czat.</p>
  </div>
- <div class="stage" aria-hidden="true">
-  <div class="ph p1"><img src="img/app-chats.webp" width="660" height="1428" alt=""></div>
-  <div class="ph p3"><img src="img/app-drop.webp" width="660" height="1428" alt=""></div>
-  <div class="ph p2"><img src="img/app-chat.webp" width="660" height="1428" alt=""></div>
-  <div class="chip c1"><i>✓ IN 4</i> &nbsp;·&nbsp; <em>LATE 1</em></div>
-  <div class="chip c2">Start za 42 min</div>
+ <div class="stage one" aria-hidden="true">
+  <div class="ph"><img src="img/app-chat.webp" width="660" height="1428" alt=""></div>
  </div>
 </header>
 
