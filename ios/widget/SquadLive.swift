@@ -37,7 +37,7 @@ private let blueDk = Color(red: 0.18, green: 0.33, blue: 0.84)
 private let slate = Color(red: 0.29, green: 0.32, blue: 0.45)
 private let peri = Color(red: 0.557, green: 0.608, blue: 0.878)
 private let sky = Color(red: 0.435, green: 0.804, blue: 0.973)
-private let pillGray = Color(red: 0.56, green: 0.56, blue: 0.60)   // tło pigułki małej wyspy: wyraźnie ciemniejsze niż biel
+private let pillGray = Color(red: 0.47, green: 0.47, blue: 0.52)   // tło pigułki małej wyspy: wyraźnie ciemniejsze niż biel
 private let mute = Color(red: 0.60, green: 0.60, blue: 0.66)
 
 private func faceImage(_ n: String) -> UIImage? {
@@ -368,15 +368,18 @@ private struct HostDot: View {
     }
 }
 
-/// Mała wyspa: zdjęcia tam się nie rysują, więc zamiast zdjęcia – kolorowy okrąg z inicjałem organizatora (sam tekst i kształt, działa zawsze).
+/// Mała wyspa: pierścień czasu z kropką (same kształty – rysuje się zawsze, niezależnie od zdjęć).
 @available(iOS 16.2, *)
 private struct CompactFace: View {
     let s: SquadLiveAttributes.ContentState
     var body: some View {
-        let l = s.ini.isEmpty ? "D" : s.ini
-        Text(l).font(.system(size: 13, weight: .heavy, design: .rounded)).foregroundColor(Color(red: 0.04, green: 0.04, blue: 0.09))
-            .frame(width: 24, height: 24)
-            .background(Circle().fill(peri))
+        ZStack {
+            Circle().stroke(Color(red: 0.17, green: 0.17, blue: 0.23), lineWidth: 3.5)
+            Circle().trim(from: 0, to: 0.67).stroke(Color(red: 0.54, green: 0.59, blue: 0.91), style: StrokeStyle(lineWidth: 3.5, lineCap: .butt))
+                .rotationEffect(.degrees(-90))
+            Circle().fill(Color(red: 0.67, green: 0.71, blue: 1.0)).frame(width: 7, height: 7)
+        }
+        .frame(width: 22, height: 22)
     }
 }
 
