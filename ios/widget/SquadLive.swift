@@ -598,9 +598,9 @@ private struct PearlBar: View {
                 Capsule().fill(violTrack).frame(height: thick)
                 Capsule().fill(LinearGradient(colors: [Color(red: 0.416, green: 0.271, blue: 0.769), Color(red: 0.71, green: 0.549, blue: 1.0)], startPoint: .leading, endPoint: .trailing))
                     .frame(width: max(thick, px), height: thick)
-                Capsule().fill(RadialGradient(colors: [Color(red: 0.75, green: 0.6, blue: 1.0).opacity(0.55), Color.clear], center: .center, startRadius: 0, endRadius: 30))
-                    .frame(width: 60, height: thick).offset(x: min(max(px - 30, 0), w - 60))
-                    .clipShape(Capsule()).frame(height: thick)
+                Rectangle().fill(LinearGradient(colors: [Color(red: 0.77, green: 0.63, blue: 1.0).opacity(0.62), Color(red: 0.77, green: 0.63, blue: 1.0).opacity(0.2), Color.clear], startPoint: .leading, endPoint: .trailing))
+                    .frame(width: 90, height: thick).offset(x: min(px + 4, w))
+                    .frame(width: w, height: thick, alignment: .leading).clipShape(Capsule())
                 PearlGlyph(w: pw, h: 24).offset(x: px - pw / 2)
             }
             .frame(width: w, height: 24, alignment: .leading)
@@ -656,7 +656,7 @@ private struct DropBody: View {
     var island = false
     var body: some View {
         let s = ctx.state
-        VStack(alignment: .leading, spacing: island ? 6 : 9) {
+        VStack(alignment: .leading, spacing: island ? 14 : 9) {
             VStack(alignment: .leading, spacing: 3) {
                 if !island {
                     HStack(spacing: 6) {
@@ -683,7 +683,7 @@ private struct DropBody: View {
                 } else {
                     Spacer(minLength: 0)
                 }
-                OpenBtn(ctx: ctx)
+                if !island { OpenBtn(ctx: ctx) }
             }
         }
     }
@@ -694,23 +694,34 @@ private struct DropBody: View {
 private struct NoneBody: View {
     let ctx: ActivityViewContext<SquadLiveAttributes>
     var island = false
+    private func btn(_ s: SquadLiveAttributes.ContentState) -> some View {
+        Link(destination: URL(string: laSite + "/new") ?? URL(string: laSite)!) {
+            HStack(spacing: 6) {
+                Image(systemName: "plus").font(.system(size: 14, weight: .heavy))
+                Text(s.cta).font(.system(size: 16, weight: .bold)).lineLimit(1).truncationMode(.tail)
+            }
+            .foregroundColor(btnInk)
+            .padding(.leading, 12).padding(.trailing, 16).frame(height: 36).background(Capsule().fill(pearlWhite))
+        }
+    }
     var body: some View {
         let s = ctx.state
-        VStack(alignment: .leading, spacing: island ? 6 : 9) {
-            VStack(alignment: .leading, spacing: 3) {
-                if !island { Text("SQUAD").font(.system(size: 12.5, weight: .semibold)).tracking(2).foregroundColor(lav) }
-                Text(s.msg1).font(.system(size: island ? 24 : 28, weight: .bold)).foregroundColor(pearlWhite).lineLimit(1).minimumScaleFactor(0.55)
+        if island {
+            VStack(alignment: .leading, spacing: 0) {
+                Text(s.msg1).font(.system(size: 27, weight: .bold)).foregroundColor(pearlWhite).lineLimit(1).minimumScaleFactor(0.55)
+                Text(s.msg2).font(.system(size: 14, weight: .regular)).foregroundColor(Color.white.opacity(0.55)).lineLimit(1).padding(.top, 6)
+                HStack { Spacer(minLength: 0); btn(s) }.padding(.top, 14)
             }
-            HStack(alignment: .center, spacing: 12) {
-                Text(s.msg2).font(.system(size: 14, weight: .regular)).foregroundColor(Color.white.opacity(0.55)).lineLimit(2).layoutPriority(1)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                Link(destination: URL(string: laSite + "/new") ?? URL(string: laSite)!) {
-                    HStack(spacing: 6) {
-                        Image(systemName: "plus").font(.system(size: 14, weight: .heavy))
-                        Text(s.cta).font(.system(size: 16, weight: .bold)).lineLimit(1).truncationMode(.tail)
-                    }
-                    .foregroundColor(btnInk)
-                    .padding(.leading, 12).padding(.trailing, 16).frame(height: 36).background(Capsule().fill(pearlWhite))
+        } else {
+            VStack(alignment: .leading, spacing: 9) {
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("SQUAD").font(.system(size: 12.5, weight: .semibold)).tracking(2).foregroundColor(lav)
+                    Text(s.msg1).font(.system(size: 28, weight: .bold)).foregroundColor(pearlWhite).lineLimit(1).minimumScaleFactor(0.55)
+                }
+                HStack(alignment: .center, spacing: 12) {
+                    Text(s.msg2).font(.system(size: 14, weight: .regular)).foregroundColor(Color.white.opacity(0.55)).lineLimit(2).layoutPriority(1)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    btn(s)
                 }
             }
         }
