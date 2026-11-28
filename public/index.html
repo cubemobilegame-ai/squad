@@ -5705,7 +5705,7 @@ const weekSync=(W,now,off)=>{try{if(!W.week)return;const u=auth.currentUser;
   const lb=days.map((_,i)=>i===0?cap(td):cap(wd(d0.getTime()+i*DAY+36e5*12)));
   const o={id:"week",days,lb,hd:t("wkT"),pill:days[0]>0?days[0]+" "+td:cap(wd(nx.ts)),n:days[0],nt:nx.t,ni:(i0===0?td:wd(nx.ts))+" "+hm(nx.ts),ts:nx.ts,pre:t("islPre"),open:t("islOpen"),nid:nx.id};
   const j=JSON.stringify(o);if(j===wkLast)return;wkLast=j;W.week({json:j}).catch(()=>{})}catch{}};
-const liveSync=async(W,a,now)=>{try{if(!IOSAPP||!W||!W.live)return;const dk=new Date(now).toDateString(),x=sget("n_isl")==="0"?null:a.find(q=>new Date(q.ts).toDateString()===dk);
+const liveSync=async(W,a,now)=>{try{if(!IOSAPP||!W||!W.live)return;const dk=new Date(now).toDateString(),x=sget("n_isl")==="0"?null:(a.find(q=>new Date(q.ts).toDateString()===dk&&q.ts>now)||a.find(q=>new Date(q.ts).toDateString()===dk));
   if(W.week&&!window.__wkEnd){window.__wkEnd=1;W.week({json:""}).catch(()=>{})}
   if(!x){const u0=auth.currentUser;if(window.__isdbg&&sget("n_isl")!=="0"){window.__isdbg=0;toast("Wyspa: brak dzisiejszego dropa ("+a.length+")")}if(sget("n_isl")==="0"||!u0||u0.isAnonymous){if(liveLast!==""){liveLast="";W.live({json:""}).catch(()=>{})}return}
     const myPh0=sget("photo");let f0="";try{f0=myPh0||await genAv(myAv(),true)}catch{}
