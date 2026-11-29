@@ -77,12 +77,12 @@ private struct CompactMin: View {
                 Text(state.live).font(.system(size: 15, weight: .heavy)).lineLimit(1).fixedSize()
             } else {
                 let mins = max(0, Int(state.start.timeIntervalSince(now) / 60))
-                if mins >= 60 {
-                    Text(state.start, style: .time).monospacedDigit().lineLimit(1)
+                if mins >= 1 {
+                    Text(mins >= 600 ? "\(mins / 60) h" : "\(mins) min").lineLimit(1).fixedSize()
                         .font(.system(size: 15, weight: .heavy))
                 } else {
                     Text(state.start, style: .timer).monospacedDigit().lineLimit(1).multilineTextAlignment(.center)
-                        .frame(width: mins >= 10 ? 56 : 36, alignment: .center).minimumScaleFactor(0.75)
+                        .frame(width: 36, alignment: .center)
                         .font(.system(size: 15, weight: .heavy))
                 }
             }
