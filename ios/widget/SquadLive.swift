@@ -637,6 +637,20 @@ private struct ArrowBtn: View {
     }
 }
 
+/// Szerokość napisu w pigułce (system rozciąga napis z licznikiem na całą szerokość, więc dopasowujemy ją ręcznie do długości tekstu).
+@available(iOS 16.2, *)
+private func chipTextW(_ ctx: ActivityViewContext<SquadLiveAttributes>, _ size: CGFloat) -> CGFloat {
+    let k = size * 0.5
+    let secs = ctx.state.start.timeIntervalSinceNow
+    if ctx.isStale || secs <= 1 { return k * 4 }
+    let mins = Int(secs / 60)
+    if mins >= 180 { return k * 7 }
+    if mins >= 60 { return k * 19 }
+    if mins >= 10 { return k * 16 }
+    if mins >= 1 { return k * 15 }
+    return k * 7
+}
+
 /// Pigułka z kalendarzem i odliczaniem („za 26 min 55 s”).
 @available(iOS 16.2, *)
 private struct CountChip: View {
@@ -646,7 +660,7 @@ private struct CountChip: View {
     var body: some View {
         HStack(spacing: 6) {
             Image(systemName: "calendar").font(.system(size: size, weight: .semibold))
-            StatusTxt(ctx: ctx)
+            StatusTxt(ctx: ctx).frame(width: chipTextW(ctx, size), alignment: .leading)
         }
         .font(.system(size: size, weight: .bold)).foregroundColor(gray ? Color.white : Color(red: 0.082, green: 0.082, blue: 0.102))
         .padding(.horizontal, 10).frame(height: size + 13)
