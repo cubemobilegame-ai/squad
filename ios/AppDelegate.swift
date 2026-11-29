@@ -27,7 +27,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         FirebaseApp.configure(options: o)
         ApplicationDelegate.shared.application(application, didFinishLaunchingWithOptions: launchOptions)
         // przyciski w powiadomieniu „Będziesz na czas?”: odpowiedź idzie prosto na serwer (bez otwierania aplikacji)
-        let lg = Locale.current.languageCode ?? "en"
+        let lg = String((Locale.preferredLanguages.first ?? "en").prefix(2))
         let ask: [String: [String]] = [
             "pl": ["Na czas", "Spóźnię się", "Nie dotrę", "Tak, wypisz mnie", "Wróć"], "en": ["On time", "Running late", "Can’t make it", "Yes, remove me", "Back"],
             "es": ["A tiempo", "Llegaré tarde", "No llego", "Sí, quítame", "Volver"], "de": ["Pünktlich", "Komme später", "Schaffe es nicht", "Ja, entfernen", "Zurück"],
