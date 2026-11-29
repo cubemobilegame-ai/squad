@@ -19,6 +19,24 @@ const ST = { in: "IN ⚡", out: "OUT" };
 // ---------- narzędzia ----------
 const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 const b64uStr = (s) => b64u(new TextEncoder().encode(s));
+
+// ---------- odpowiedź „Będziesz na czas?” bezpośrednio z powiadomienia (bez uruchamiania aplikacji) ----------
+const ASK_URL = "https://squad-push.cubemobilegame.workers.dev/ask";
+async function askSig(env, str) { const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(env.SA.private_key), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]); return b64u(await crypto.subtle.sign("HMAC", k, new TextEncoder().encode(str))).slice(0, 32); }
+const askTok = async (env, id, uid, exp) => `${id}.${uid}.${exp}.${await askSig(env, `${id}.${uid}.${exp}`)}`;
+async function askParse(env, t) { const p = String(t || "").split("."); if (p.length !== 4) return null; const [id, uid, exp, sig] = p; if (!/^[A-Za-z0-9_]{3,40}$/.test(id) || !/^[A-Za-z0-9_-]{6,40}$/.test(uid) || !(+exp > Date.now())) return null; return (await askSig(env, `${id}.${uid}.${exp}`)) === sig ? { id, uid } : null; }
+const AL = {
+  pl: { in: "Na czas", late: "Spóźnię się", out: "Nie dotrę", lq: "O ile się spóźnisz?", sq: "Na pewno nie dotrzesz?", sd: "Zostaniesz wypisany z dropa i z jego czatu.", yes: "Tak, wypisz mnie", back: "Wróć", mi: "✅ Będę na czas", ml: (n) => `🐢 Spóźnię się ok. ${n} min`, mo: "👋 Nie dotrę", done: "Zapisane ✓" },
+  en: { in: "On time", late: "Running late", out: "Can’t make it", lq: "How late will you be?", sq: "Are you sure you can’t make it?", sd: "You’ll be removed from the drop and its chat.", yes: "Yes, remove me", back: "Back", mi: "✅ I’ll be on time", ml: (n) => `🐢 Running late, about ${n} min`, mo: "👋 Can’t make it", done: "Saved ✓" },
+  es: { in: "A tiempo", late: "Llegaré tarde", out: "No llego", lq: "¿Cuánto tarde llegarás?", sq: "¿Seguro que no llegas?", sd: "Te quitaremos del drop y de su chat.", yes: "Sí, quítame", back: "Volver", mi: "✅ Llegaré a tiempo", ml: (n) => `🐢 Llego tarde, unos ${n} min`, mo: "👋 No llego", done: "Guardado ✓" },
+  de: { in: "Pünktlich", late: "Komme später", out: "Schaffe es nicht", lq: "Wie spät kommst du?", sq: "Wirklich nicht dabei?", sd: "Du wirst aus dem Drop und seinem Chat entfernt.", yes: "Ja, entfernen", back: "Zurück", mi: "✅ Ich bin pünktlich", ml: (n) => `🐢 Ich komme ca. ${n} Min. später`, mo: "👋 Ich schaffe es nicht", done: "Gespeichert ✓" },
+  fr: { in: "À l’heure", late: "En retard", out: "Je ne viens pas", lq: "De combien seras-tu en retard ?", sq: "Tu es sûr de ne pas venir ?", sd: "Tu seras retiré du drop et de son chat.", yes: "Oui, retirez-moi", back: "Retour", mi: "✅ Je serai à l’heure", ml: (n) => `🐢 Je serai en retard d’environ ${n} min`, mo: "👋 Je ne viens pas", done: "Enregistré ✓" },
+  it: { in: "In orario", late: "Farò tardi", out: "Non ce la faccio", lq: "Di quanto farai tardi?", sq: "Sicuro di non venire?", sd: "Verrai rimosso dal drop e dalla sua chat.", yes: "Sì, rimuovimi", back: "Indietro", mi: "✅ Sarò puntuale", ml: (n) => `🐢 Farò tardi, circa ${n} min`, mo: "👋 Non ce la faccio", done: "Salvato ✓" },
+  cs: { in: "Včas", late: "Zpozdím se", out: "Nedorazím", lq: "O kolik se zpozdíš?", sq: "Opravdu nedorazíš?", sd: "Budeš odebrán z dropu a jeho chatu.", yes: "Ano, odeber mě", back: "Zpět", mi: "✅ Přijdu včas", ml: (n) => `🐢 Zpozdím se asi o ${n} min`, mo: "👋 Nedorazím", done: "Uloženo ✓" },
+  uk: { in: "Вчасно", late: "Запізнюся", out: "Не прийду", lq: "На скільки запізнишся?", sq: "Точно не прийдеш?", sd: "Тебе буде видалено з дропу та його чату.", yes: "Так, видалити", back: "Назад", mi: "✅ Буду вчасно", ml: (n) => `🐢 Запізнюся приблизно на ${n} хв`, mo: "👋 Не прийду", done: "Збережено ✓" },
+};
+const askL = (lang) => AL[lang] || AL.en;
+const askActs = (l) => [["in", l.in], ["late", l.late], ["out", l.out]];
 const fromB64u = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), (c) => c.charCodeAt(0));
 const cut = (s, n = 110) => { s = String(s || ""); return s.length > n ? s.slice(0, n - 1) + "…" : s; };
 const json = (o, st = 200, h = {}) => new Response(JSON.stringify(o), { status: st, headers: { "Content-Type": "application/json", ...h } });
@@ -93,13 +111,14 @@ async function notify(env, db, uids, kind, build, link, from, muteKey, ask) {
     if (kind && u.notif && u.notif[kind] === false) { st.errs.push("wyłączone " + uid.slice(0, 6)); return; }
     if (muteKey && u.muted && u.muted[muteKey]) { st.errs.push("wyciszony czat " + uid.slice(0, 6)); return; }
     const L = TX[u.lang] ? u.lang : "en", [title, body] = build(TX[L], L);
+    const tk = ask ? await askTok(env, ask.id, uid, ask.exp) : null, acts = ask ? ask.acts(askL(u.lang)) : null;
     // kopia w aplikacji (dzwonek): wszystko poza czatem i odpowiedziami IN/LATE/OUT (te są pokazywane osobno)
-    if (kind !== "chat" && kind !== "rsp") await db.add(`users/${uid}/inbox`, { title, body, link, kind: kind || "inv", from: from || "", at: new Date().toISOString() });
+    if (kind !== "chat" && kind !== "rsp" && kind !== "ask2") await db.add(`users/${uid}/inbox`, { title, body, link, kind: kind || "inv", from: from || "", at: new Date().toISOString() });
     const toks = await db.list(`users/${uid}/tokens`); st.users++; if (!toks.length) { st.errs.push("brak tokenu " + uid.slice(0, 6)); return; } st.toks += toks.length;
     await Promise.all(toks.map(async (t) => {
       const r = await fetch(`https://fcm.googleapis.com/v1/projects/${env.PID}/messages:send`, {
         method: "POST", headers: { Authorization: "Bearer " + (await access(env.SA)), "Content-Type": "application/json" },
-        body: JSON.stringify(ask && t.native && t.cap && verGE(t.v, "2.1.0") ? { message: { token: t.id, data: { kind: "ask", title, body, url: `https://${env.PID}.web.app${link}` }, android: { priority: "HIGH", ttl: "3600s" } } } : t.ios ? { message: { token: t.id, notification: { title, body }, data: { url: link }, apns: { headers: { "apns-priority": "10" }, payload: { aps: { sound: "default", ...(ask ? { category: "SQUAD_ASK" } : {}) } } } } } : t.native && t.cap ? { message: { token: t.id, notification: { title, body }, data: { url: link }, android: { priority: "HIGH", ttl: "86400s", notification: { channel_id: "squad", sound: "default", tag: link, color: "#FF4F86", notification_priority: "PRIORITY_HIGH" } } } } : t.native && verGE(t.v, "1.0.7") ? { message: { token: t.id, data: { title, body, url: link, tag: link, icon }, android: { priority: "HIGH", ttl: "86400s" } } } : { message: { token: t.id, notification: { title, body }, data: { url: link }, ...(t.native ? { android: { priority: "HIGH", notification: { channel_id: "squad", sound: "default", tag: link, default_vibrate_timings: true, color: "#FF4F86", icon: "ic_stat_squad", notification_priority: "PRIORITY_HIGH" } } } : {}),
+        body: JSON.stringify(ask && t.native && t.cap && verGE(t.v, "2.1.0") ? { message: { token: t.id, data: { kind: "ask", title, body, url: `https://${env.PID}.web.app${link}`, tok: tk, ep: ASK_URL, acts: JSON.stringify(acts), nid: ask.id }, android: { priority: "HIGH", ttl: "3600s" } } } : t.ios ? { message: { token: t.id, notification: { title, body }, data: { url: link, ...(tk ? { tok: tk } : {}) }, apns: { headers: { "apns-priority": "10" }, payload: { aps: { sound: "default", ...(ask ? { category: ask.cat || "SQUAD_ASK" } : {}) } } } } } : t.native && t.cap ? { message: { token: t.id, notification: { title, body }, data: { url: link }, android: { priority: "HIGH", ttl: "86400s", notification: { channel_id: "squad", sound: "default", tag: link, color: "#FF4F86", notification_priority: "PRIORITY_HIGH" } } } } : t.native && verGE(t.v, "1.0.7") ? { message: { token: t.id, data: { title, body, url: link, tag: link, icon }, android: { priority: "HIGH", ttl: "86400s" } } } : { message: { token: t.id, notification: { title, body }, data: { url: link }, ...(t.native ? { android: { priority: "HIGH", notification: { channel_id: "squad", sound: "default", tag: link, default_vibrate_timings: true, color: "#FF4F86", icon: "ic_stat_squad", notification_priority: "PRIORITY_HIGH" } } } : {}),
           webpush: { headers: { Urgency: "high", TTL: "86400" }, fcm_options: { link: `https://${env.PID}.web.app${link}` },
             notification: { icon, badge: `https://${env.PID}.web.app/badge-96.png`, tag: link, renotify: true, vibrate: [200, 100, 200], silent: false, timestamp: Date.now() } } } }),
       });
@@ -267,7 +286,7 @@ async function reminders(envRaw) {
     const up = await fetch(`${base}/drops/${id}?updateMask.fieldPaths=askPing&currentDocument.updateTime=${encodeURIComponent(r.document.updateTime)}`, { method: "PATCH", headers: H, body: JSON.stringify({ fields: { askPing: { booleanValue: true } } }) });
     if (!up.ok) continue;
     const to = [d.hostId, ...(await db.list(`drops/${id}/participants`)).filter((p) => p.status === "in" || p.status === "late").map((p) => p.id)].filter(Boolean);
-    n += await notify(env, db, to, "rem", (T) => (T.ask || TX.en.ask)(d.title, hhmm(d.startsAt), d.place), `/d/${id}?ask=1`, undefined, undefined, true);
+    n += await notify(env, db, to, "rem", (T) => (T.ask || TX.en.ask)(d.title, hhmm(d.startsAt), d.place), `/d/${id}?ask=1`, undefined, undefined, { id, exp: d.startsAt, cat: "SQUAD_ASK", acts: askActs });
   }
   // album: tuż po starcie dropu – zaproszenie do wrzucenia zdjęcia
   const q2 = { structuredQuery: { from: [{ collectionId: "drops" }], where: { compositeFilter: { op: "AND", filters: [
@@ -416,6 +435,34 @@ async function linkPreview(u, cors, ctx) {
   return resp;
 }
 
+
+async function askAct(env, tokStr, a) {
+  const tk = await askParse(env, tokStr); if (!tk) return { ok: false, error: "token" };
+  const db = fs(env), { id, uid } = tk, d = await db.get(`drops/${id}`); if (!d || !(d.startsAt > Date.now())) return { ok: false, error: "closed" };
+  const u = (await db.get(`users/${uid}`)) || {}, l = askL(u.lang), p = await db.get(`drops/${id}/participants/${uid}`), host = d.hostId === uid;
+  if (!host && !p) return { ok: false, error: "nopart" };
+  const nick = (p && p.nickname) || u.nickname || d.hostNick || "?", exp = d.startsAt;
+  const ask = (cat, acts) => ({ id, exp, cat, acts });
+  const base = `https://firestore.googleapis.com/v1/projects/${env.PID}/databases/(default)/documents`, H = { Authorization: "Bearer " + (await access(env.SA)), "Content-Type": "application/json" }, nowIso = new Date().toISOString();
+  const say = (text, em) => fetch(`${base}/drops/${id}/messages`, { method: "POST", headers: H, body: JSON.stringify({ fields: { authorId: { stringValue: uid }, nickname: { stringValue: nick }, text: { stringValue: text }, em: { stringValue: em }, createdAt: { timestampValue: nowIso } } }) });
+  const apply = async (st, eta) => {
+    const prev = p ? p.status : "in";
+    if (!host) {
+      const f = { status: { stringValue: st }, ack: { integerValue: "1" }, updatedAt: { timestampValue: nowIso }, ...(st === "late" ? { etaMin: { integerValue: String(eta) } } : {}) };
+      await say(st === "late" ? l.ml(eta) : st === "out" ? l.mo : l.mi, st === "late" ? "ar:l:" + eta : st === "out" ? "ar:o" : "ar:i");
+      await fetch(`${base}/drops/${id}/participants/${uid}?updateMask.fieldPaths=status&updateMask.fieldPaths=ack&updateMask.fieldPaths=updatedAt&updateMask.fieldPaths=etaMin`, { method: "PATCH", headers: H, body: JSON.stringify({ fields: f }) });
+    } else await say(st === "late" ? l.ml(eta) : l.mi, st === "late" ? "ar:l:" + eta : "ar:i");
+    return { ok: true };
+  };
+  if (a === "in") return apply("in");
+  if (/^l(10|20|30)$/.test(a)) return apply("late", +a.slice(1));
+  if (a === "yes") { if (host) return { ok: false, error: "host" }; return apply("out"); }
+  if (a === "late") { await notify(env, db, [uid], "ask2", () => ["🕒 " + l.lq, d.title], `/d/${id}?ask=late`, undefined, undefined, ask("SQUAD_LATE", () => [["l10", "+10 min"], ["l20", "+20 min"], ["l30", "+30 min"]])); return { ok: true, next: "late" }; }
+  if (a === "out") { if (host) return { ok: false, error: "host" }; await notify(env, db, [uid], "ask2", () => ["🕒 " + l.sq, l.sd], `/d/${id}?ask=out`, undefined, undefined, ask("SQUAD_SURE", (L2) => [["yes", L2.yes], ["back", L2.back]])); return { ok: true, next: "sure" }; }
+  if (a === "back") { await notify(env, db, [uid], "ask2", (T, lg) => (T.ask || TX.en.ask)(d.title, hhmm(d.startsAt), d.place), `/d/${id}?ask=1`, undefined, undefined, { id, exp, cat: "SQUAD_ASK", acts: askActs }); return { ok: true, next: "ask" }; }
+  return { ok: false, error: "act" };
+}
+
 export default {
   async scheduled(ev, envRaw, ctx) { ctx.waitUntil(launchMail(envRaw).catch(() => {})); ctx.waitUntil(liveStart(envRaw).catch((e) => logEv({ SA: JSON.parse(envRaw.FIREBASE_SA), PID: JSON.parse(envRaw.FIREBASE_SA).project_id }, { kind: "live", err: String(e.message || e).slice(0, 120) }))); ctx.waitUntil(reminders(envRaw).catch((e) => logEv({ SA: JSON.parse(envRaw.FIREBASE_SA), PID: JSON.parse(envRaw.FIREBASE_SA).project_id }, { kind: "rem", err: e.message }))); },
   async fetch(req, envRaw, ctx) {
@@ -428,6 +475,10 @@ export default {
     if (req.method === "GET" && url.pathname === "/lp") return linkPreview(url.searchParams.get("u") || "", cors, ctx);
     if (req.method === "GET" && url.pathname === "/geo") { const c = req.cf || {}; return json(c.latitude ? { la: +c.latitude, lo: +c.longitude } : {}, 200, cors); }
     if (req.method === "GET") return json({ ok: true, app: "squad-push" }, 200, cors);
+    if (req.method === "POST" && url.pathname === "/ask") {
+      let env0; try { const SA = JSON.parse(envRaw.FIREBASE_SA); env0 = { SA, PID: SA.project_id }; } catch { return json({ error: "config" }, 500, cors); }
+      try { const b = await req.json(), r = await askAct(env0, b.t, String(b.a || "")); return json(r, r.ok ? 200 : 400, cors); } catch (e) { return json({ ok: false, error: String(e.message || e).slice(0, 80) }, 500, cors); }
+    }
     if (req.method !== "POST" || url.pathname !== "/notify") return json({ error: "not found" }, 404, cors);
     let env;
     try { const SA = JSON.parse(envRaw.FIREBASE_SA); env = { SA, PID: SA.project_id, SELF: url.origin }; } catch { return json({ error: "config" }, 500, cors); }

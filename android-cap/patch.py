@@ -105,10 +105,12 @@ for _d, _, _fs in os.walk(os.path.join(proj, "node_modules", "@capacitor-firebas
             _m = re.search(r"package ([\w.]+);[\s\S]*?public class (\w+) extends FirebaseMessagingService", _t)
             if _m: _sup = _m.group(1) + "." + _m.group(2)
 print("MessagingService super:", _sup)
+shutil.copy(os.path.join(root, "android-cap/SquadAskReceiver.java"), pk)
 open(os.path.join(pk, "SquadMessagingService.java"), "w", encoding="utf-8").write(open(os.path.join(root, "android-cap/SquadMessagingService.java"), encoding="utf-8").read().replace("__SUPER__", _sup))
 x = open(m).read()
 if "SquadMessagingService" not in x:
-    x = x.replace("</application>", '''    <service android:name=".SquadMessagingService" android:exported="false">
+    x = x.replace("</application>", '''    <receiver android:name=".SquadAskReceiver" android:exported="false" />
+        <service android:name=".SquadMessagingService" android:exported="false">
             <intent-filter android:priority="100"><action android:name="com.google.firebase.MESSAGING_EVENT" /></intent-filter>
         </service>
     </application>''', 1)
