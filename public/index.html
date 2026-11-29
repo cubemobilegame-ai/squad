@@ -6677,7 +6677,7 @@ function newView(){
 
 /* ---------- DROP / ZAPROSZENIE ---------- */
 let pendingShare=null;
-async function dropView(code){
+async function dropView(code){window.__askOn=0;
   sset("dn_"+code,Date.now());try{badges()}catch{}
   /* szybki start: drop znamy już z listy czatów/dropów – pokazujemy od razu, bez ekranu ładowania; dane i tak odświeżają się na żywo */
   const pc0=S.items.get(code),fast=!!(pc0&&typeof pc0.startsAt?.toMillis==="function"&&typeof pc0.expiresAt?.toMillis==="function"&&pc0.expiresAt.toMillis()>Date.now());
@@ -6799,6 +6799,7 @@ async function dropView(code){
     P=dedupP(sn.docs.map(x=>({...x.data(),id:x.id})));fixMine(code,P);P=P.sort((a,b)=>(a.updatedAt?.seconds||9e9)-(b.updatedAt?.seconds||9e9));
     mine=P.find(p=>p.id===me())||null;
     if(!window.__askOn&&!closed()&&(isHost||(mine&&["in","late"].includes(mine.status)))){let ak=(location.search.match(/[?&]ask=(1|in|late|out)\b/)||[])[1];if(!ak){try{const o=JSON.parse(localStorage.getItem("askP")||"null");if(o&&o.c===String(code).toUpperCase()&&Date.now()-o.t<30*6e4)ak=o.a}catch{}}
+      try{if(ak&&localStorage.getItem("askA_"+code))ak=null}catch{}
       if(ak){window.__askOn=1;try{localStorage.removeItem("askP")}catch{}try{if(/[?&]ask=/.test(location.search))history.replaceState(history.state,"","/d/"+code)}catch{}setTimeout(()=>askArrive(code,d,ref,mine,ak),450)}}
     if(SAFE&&logged&&mine&&mine.status!=="out"&&Date.now()>=start)safeBtn(d,code,P);
     {const cy=window.__carry;if(cy&&cy.code===code){window.__carry=null;try{history.replaceState(history.state,"","/d/"+code)}catch{}
@@ -7535,12 +7536,12 @@ const askArrive=(code,d,ref,mine0,act)=>{
   const host=d.hostId===me(),mine=mine0||{status:"in",nickname:sget("nick")||d.hostNick||"?"};
   const sh=sheet("");const box=sh.firstChild,ti=esc(clean(d.title||"")),when_=d.startsAt?.toMillis?when(d.startsAt.toMillis()):"";
   const save=async(st,eta)=>{try{const u=await ensureUser();
-      if(host){if(st==="late"||st==="in"){try{await sendMsg(collection(ref,"messages"),{authorId:u.uid,nickname:mine.nickname,text:st==="late"?t("arMsgL",eta):t("arMsgI"),createdAt:serverTimestamp()})}catch{}}vib(12);sh.close();toast(st==="late"?t("arLateT",eta):t("arInT"));return}
+      if(host){try{localStorage.setItem("askA_"+code,"1")}catch{}if(st==="late"||st==="in"){try{await sendMsg(collection(ref,"messages"),{authorId:u.uid,nickname:mine.nickname,text:st==="late"?t("arMsgL",eta):t("arMsgI"),createdAt:serverTimestamp()})}catch{}}vib(12);sh.close();toast(st==="late"?t("arLateT",eta):t("arInT"));return}
       if(st==="in"&&mine.status==="in"){try{await sendMsg(collection(ref,"messages"),{authorId:u.uid,nickname:mine.nickname,text:t("arMsgI"),createdAt:serverTimestamp()})}catch{}}
       if(st!=="in"||mine.status!=="in"){
         if(true){const tx=st==="late"?t("arMsgL",eta):st==="out"?t("arMsgO"):t("arMsgI");if(tx){try{await sendMsg(collection(ref,"messages"),{authorId:u.uid,nickname:mine.nickname,text:tx,createdAt:serverTimestamp()})}catch{}}}
         await setDoc(doc(ref,"participants",u.uid),{nickname:mine.nickname,status:st,av:myAv(),ph:sget("photo")||null,...(st==="late"?{etaMin:eta}:{}),isGuest:u.isAnonymous,uid:u.uid,updatedAt:serverTimestamp()});pushNow({kind:"rsp",code,prev:mine.status});if(!u.isAnonymous)setHist(code,st)}
-      vib(st==="in"?[30,40,30]:20);sfx(st);sh.close();toast(st==="out"?t("arOutT"):st==="late"?t("arLateT",eta):t("arInT"))}catch{toast(t("err"))}};
+      try{localStorage.setItem("askA_"+code,"1")}catch{}vib(st==="in"?[30,40,30]:20);sfx(st);sh.close();toast(st==="out"?t("arOutT"):st==="late"?t("arLateT",eta):t("arInT"))}catch{toast(t("err"))}};
   const main=()=>{box.innerHTML=`<div class="grab"></div><h2 class="arh">${ti}</h2><p class="arp">${esc(when_)} · ${t("arQ")}</p><div class="arr"><button class="arb" id="ar1">${t("arIn")}</button><button class="arb" id="ar2">${t("arLate")}</button>${host?"":`<button class="arb" id="ar3">${t("arOut")}</button>`}</div><div class="arl" id="arl" hidden><p class="arq">${t("arLateQ")}</p><div class="arr">${[10,20,30].map(n=>`<button class="arb arm" data-n="${n}">+${n} min</button>`).join("")}</div></div>`;
     box.querySelector("#ar1").onclick=()=>{vib(10);save("in")};
     box.querySelector("#ar2").onclick=e=>{vib(8);box.querySelectorAll(".arr>.arb").forEach(x=>x.classList.remove("on"));e.currentTarget.classList.add("on");box.querySelector("#arl").hidden=false};
