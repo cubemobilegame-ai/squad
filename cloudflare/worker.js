@@ -282,7 +282,7 @@ async function reminders(envRaw) {
   const rowsA = await (await fetch(base + ":runQuery", { method: "POST", headers: H, body: JSON.stringify(qa) })).json();
   for (const r of rowsA || []) {
     if (!r.document) continue; const id = r.document.name.split("/").pop(), d = obj(r.document.fields);
-    if (d.askPing || (d.createdAt && d.createdAt > d.startsAt - 25 * 6e4)) continue;   // drop zrobiony tuż przed startem – pytanie bez sensu
+    if (d.askPing || (d.createdAt && d.createdAt > d.startsAt - 10 * 6e4)) continue;   // drop zrobiony w ostatnich 10 minutach – pytanie bez sensu
     const up = await fetch(`${base}/drops/${id}?updateMask.fieldPaths=askPing&currentDocument.updateTime=${encodeURIComponent(r.document.updateTime)}`, { method: "PATCH", headers: H, body: JSON.stringify({ fields: { askPing: { booleanValue: true } } }) });
     if (!up.ok) continue;
     const to = [d.hostId, ...(await db.list(`drops/${id}/participants`)).filter((p) => p.status === "in" || p.status === "late").map((p) => p.id)].filter(Boolean);
