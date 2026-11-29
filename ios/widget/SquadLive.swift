@@ -762,7 +762,7 @@ private struct DropBody: View {
             }
             if (ctx.state.lite ?? 0) < 4 { PearlBar(from: s.from, to: s.start, lvl: ctx.state.lite ?? 0).padding(.vertical, 0) }
             HStack(alignment: .center, spacing: 12) {
-                if (ctx.state.lite ?? 0) < 3, let l = s.nxl, let t = s.nxt, let at = s.nxs, at > Date() {
+                if !island, (ctx.state.lite ?? 0) < 3, let l = s.nxl, let t = s.nxt, let at = s.nxs, at > Date() {
                     VStack(alignment: .leading, spacing: 1) {
                         HStack(spacing: 4) {
                             Text(l + " " + s.pre).lineLimit(1).fixedSize()
