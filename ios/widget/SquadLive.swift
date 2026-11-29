@@ -740,7 +740,7 @@ private struct DropBody: View {
     var island = false
     var body: some View {
         let s = ctx.state
-        VStack(alignment: .leading, spacing: island ? 14 : 9) {
+        VStack(alignment: .leading, spacing: island ? 8 : 9) {
             VStack(alignment: .leading, spacing: 3) {
                 if !island {
                     HStack(spacing: 6) {
@@ -760,7 +760,7 @@ private struct DropBody: View {
                     .font(.system(size: 28, weight: .bold)).foregroundColor(pearlWhite)
                 }
             }
-            if (ctx.state.lite ?? 0) < 4 { PearlBar(from: s.from, to: s.start, lvl: ctx.state.lite ?? 0).padding(.vertical, island ? 2 : 0) }
+            if (ctx.state.lite ?? 0) < 4 { PearlBar(from: s.from, to: s.start, lvl: ctx.state.lite ?? 0).padding(.vertical, 0) }
             HStack(alignment: .center, spacing: 12) {
                 if (ctx.state.lite ?? 0) < 3, let l = s.nxl, let t = s.nxt, let at = s.nxs, at > Date() {
                     VStack(alignment: .leading, spacing: 1) {
@@ -775,7 +775,6 @@ private struct DropBody: View {
                 } else {
                     Spacer(minLength: 0)
                 }
-                if !island && (ctx.state.lite ?? 0) < 3 { OpenBtn(ctx: ctx) }
             }
         }
     }
