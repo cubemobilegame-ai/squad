@@ -119,11 +119,12 @@ public class SquadWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
             let sw = scene.screen.bounds.width
             let island = sb >= 54
             let w1 = min(sw - 24, 420)
-            let h1: CGFloat = island ? 87 : 70
+            let h1: CGFloat = 70
             let w0: CGFloat = island ? 126 : 100
             let h0: CGFloat = island ? 37 : 28
-            let topEnd: CGFloat = island ? 11 : sb + 6
-            let startRect = CGRect(x: (sw - w0) / 2, y: topEnd, width: w0, height: h0)
+            let topEnd: CGFloat = island ? 56 : sb + 6
+            let topStart: CGFloat = island ? 11 : sb + 6
+            let startRect = CGRect(x: (sw - w0) / 2, y: topStart, width: w0, height: h0)
             let endRect = CGRect(x: (sw - w1) / 2, y: topEnd, width: w1, height: h1)
 
             let win = BannerWindow(windowScene: scene)
@@ -139,13 +140,15 @@ public class SquadWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
             pill.clipsToBounds = true
             pill.layer.cornerRadius = h0 / 2
             pill.layer.cornerCurve = .continuous
+            pill.layer.borderWidth = 1
+            pill.layer.borderColor = UIColor(white: 1, alpha: 0.13).cgColor
             rvc.view.addSubview(pill)
 
             let cv = UIView(frame: CGRect(x: (w0 - w1) / 2, y: 0, width: w1, height: h1))
             cv.autoresizingMask = [.flexibleLeftMargin, .flexibleRightMargin]
             cv.alpha = 0
             pill.addSubview(cv)
-            let cy = h1 / 2 + (island ? 3 : 0)
+            let cy = h1 / 2
 
             let ring = UIView(frame: CGRect(x: 30, y: cy - 20, width: 40, height: 40))
             cv.addSubview(ring)
