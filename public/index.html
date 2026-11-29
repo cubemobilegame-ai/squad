@@ -6986,7 +6986,7 @@ async function chatView(code,g){
     $("#mem").onclick=e=>{const c=e.target.closest("[data-u]");if(!c)return;const q=P.find(x=>x.id===c.dataset.u);if(q&&!isMe(q.id))userActions(q,{target:"user",chat:g?"group":"drop",code},drawM)};
     $("#cnt").textContent=t("members",P.length)+" · "+(g?t("grChH"):t("chH")).split(" · ")[0];
     if(!mine){const f=$("#mf");if(f){f.outerHTML=`<button class="cta" id="jn" style="margin:0">${t(g?"joinG":"joinC")}</button>`;$("#jn").onclick=()=>go((g?"/g/":"/d/")+code)}return}
-    if(!g&&owner!==me()&&mine.status==="out"){go("/d/"+code);return}
+    if(!g&&owner!==me()&&mine.status==="out"){try{history.replaceState(0,"","/")}catch{}route();return}   /* wypisany z dropa: czat jest zamknięty – wracamy na listę (wcześniej przekierowanie na drop robiło pętlę i mruganie przy „wstecz”) */
     if(!g&&owner!==me()&&!["in","late"].includes(mine.status)){const f=$("#mf");if(f){const started=d.startsAt.toMillis()<=Date.now();f.outerHTML=`<div class="chlock"><p class="hint" style="margin:0 0 10px;text-align:center">${t(started?"chClosed":"chOut")}</p>${started?"":`<button class="cta" id="jn" style="margin:0">${t("chChange")}</button>`}</div>`;const j=$("#jn");if(j)j.onclick=()=>go("/d/"+code)}}
     else if(!$("#mf")&&$(".chlock")){try{window.__rest=null;route()}catch{location.reload()}return}
     drawM();if(on)return;on=true;
