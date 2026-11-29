@@ -232,7 +232,7 @@ struct SquadLiveActivity: Widget {
             Group { if (ctx.state.lite ?? 0) >= 5 { SimpleBody(ctx: ctx) } else if ctx.state.none { NoneBody(ctx: ctx) } else { DropBody(ctx: ctx) } }
                 .padding(.horizontal, 20).padding(.vertical, 12)
                 .widgetURL(URL(string: laSite + (ctx.state.none ? "" : "/d/" + ctx.attributes.id)))
-                .activityBackgroundTint(Color(red: 0.03, green: 0.03, blue: 0.035).opacity(0.6))
+                .activityBackgroundTint(Color.black.opacity(0.58))
                 .activitySystemActionForegroundColor(.white)
         } dynamicIsland: { ctx in
             DynamicIsland {
@@ -760,7 +760,7 @@ private struct DropBody: View {
                     .font(.system(size: 28, weight: .bold)).foregroundColor(pearlWhite)
                 }
             }
-            if (ctx.state.lite ?? 0) < 4 { PearlBar(from: s.from, to: s.start, lvl: ctx.state.lite ?? 0).padding(.vertical, 0) }
+            if (ctx.state.lite ?? 0) < 4 { PearlBar(from: s.from, to: s.start, thick: island ? 14 : 10, lvl: ctx.state.lite ?? 0).padding(.vertical, 0) }
             HStack(alignment: .center, spacing: 12) {
                 if !island, (ctx.state.lite ?? 0) < 3, let l = s.nxl, let t = s.nxt, let at = s.nxs, at > Date() {
                     VStack(alignment: .leading, spacing: 1) {
