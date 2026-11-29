@@ -238,15 +238,16 @@ struct SquadLiveActivity: Widget {
             DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
                     if ctx.state.none { Text("SQUAD").font(.system(size: 12.5, weight: .semibold)).tracking(2).foregroundColor(lav).padding(.leading, 12) }
-                    else { Color.clear.frame(width: 1, height: 1) }
+                    else { Text("Squad").font(.system(size: 13, weight: .bold)).foregroundColor(Color.white.opacity(0.5)).lineLimit(1).padding(.leading, 12) }
                 }
                 DynamicIslandExpandedRegion(.trailing) {
-                    Color.clear.frame(width: 1, height: 1)
+                    if ctx.state.none { Color.clear.frame(width: 1, height: 1) }
+                    else { PeopleTxt(s: ctx.state, op: 0.5).padding(.trailing, 12) }
                 }
                 DynamicIslandExpandedRegion(.bottom) {
                     if (ctx.state.lite ?? 0) >= 5 { SimpleBody(ctx: ctx) }
                     else if ctx.state.none { NoneBody(ctx: ctx, island: true).padding(.horizontal, 12).padding(.top, 0).padding(.bottom, 0) }
-                    else { DropBody(ctx: ctx, island: true).padding(.horizontal, 12).padding(.top, 0).padding(.bottom, 0) }
+                    else { DropBody(ctx: ctx, island: true).padding(.horizontal, 12).padding(.top, 8).padding(.bottom, 12) }
                 }
             } compactLeading: {
                 if ctx.state.none {
@@ -256,7 +257,7 @@ struct SquadLiveActivity: Widget {
                             .lineLimit(1).layoutPriority(0)
                     }
                 } else {
-                    AppCross(size: 24).frame(maxWidth: .infinity, alignment: .trailing)
+                    OrgAvatar(s: ctx.state, size: 26, plain: (ctx.state.lite ?? 0) >= 1).frame(maxWidth: .infinity, alignment: .trailing)
                 }
             } compactTrailing: {
                 if ctx.state.none {
@@ -615,8 +616,8 @@ private struct OrgAvatar: View {
                 Image(uiImage: im).resizable().scaledToFill()
             } else {
                 ZStack {
-                    Circle().fill(Color(red: 0.36, green: 0.36, blue: 0.41))
-                    Text(s.ini).font(.system(size: size * 0.45, weight: .bold)).foregroundColor(.white)
+                    Circle().fill(lav)
+                    Text(s.ini).font(.system(size: size * 0.45, weight: .bold)).foregroundColor(btnInk)
                 }
             }
         }
@@ -645,10 +646,9 @@ private func chipTextW(_ ctx: ActivityViewContext<SquadLiveAttributes>, _ size: 
     if ctx.isStale || secs <= 1 { return k * 4 }
     let mins = Int(secs / 60)
     if mins >= 180 { return k * 7 }
-    if mins >= 60 { return k * 13 }
-    if mins >= 10 { return k * 16 }
-    if mins >= 1 { return k * 15 }
-    return k * 7
+    if mins >= 100 { return k * 11 }
+    if mins >= 10 { return k * 10 }
+    return k * 6
 }
 
 /// Pigułka z kalendarzem i odliczaniem („za 26 min 55 s”).
@@ -739,7 +739,7 @@ private struct PearlBar: View {
                 .frame(height: thick)
             }
             FracLayout(f: f, mode: 1) {
-                PearlGlyph(w: 26, h: 26, simple: lvl >= 2 || glass)
+                PearlGlyph(w: 26, h: 26, simple: true)
             }
             .frame(height: 26)
         }
@@ -801,17 +801,35 @@ private struct StatusTxt: View {
                 let mins = max(0, Int(s.start.timeIntervalSince(now) / 60))
                 if mins >= 180 {
                     Text(s.pre + " " + String(mins / 60) + " h")
-                } else if mins >= 60 {
-                    Text(s.pre + " " + String(mins / 60) + " h " + String(mins % 60) + " min")
+                } else if mins >= 10 {
+                    Text(s.pre + " " + String(mins) + " min")
                 } else {
-                    HStack(spacing: 4) {
-                        Text(s.pre).lineLimit(1)
-                        Text(s.start, style: .relative).monospacedDigit().lineLimit(1)
-                    }
+                    Text(s.start, style: .timer).monospacedDigit().lineLimit(1)
                 }
             }
         }
         .lineLimit(1)
+    }
+}
+
+/// „5 osób in” (liczba osób w dropie; „in” na zielono). Gdy brak liczby – nic.
+@available(iOS 16.2, *)
+private struct PeopleTxt: View {
+    let s: SquadLiveAttributes.ContentState
+    var op: Double = 0.62
+    var body: some View {
+        let d = s.people.prefix(while: { $0.isNumber })
+        if let n = Int(d) {
+            let last = n % 10
+            let tail = n % 100
+            let plural = (last >= 2 && last <= 4 && !(tail >= 12 && tail <= 14)) ? "osoby" : "osób"
+            let w = s.pre == "za" ? (n == 1 ? "osoba" : plural) : ""
+            HStack(spacing: 3) {
+                Text(w.isEmpty ? String(n) : String(n) + " " + w).foregroundColor(Color.white.opacity(op))
+                Text("in").foregroundColor(Color(red: 0.294, green: 0.71, blue: 0.427))
+            }
+            .font(.system(size: 13, weight: .bold)).lineLimit(1).fixedSize()
+        }
     }
 }
 
@@ -823,25 +841,27 @@ private struct DropBody: View {
     var body: some View {
         let s = ctx.state
         let lv = s.lite ?? 0
-        VStack(alignment: .leading, spacing: island ? 11 : 9) {
-            HStack(alignment: .center, spacing: 10) {
-                Text(s.title).font(.system(size: 25, weight: .heavy)).tracking(-0.4).foregroundColor(.white)
+        VStack(alignment: .leading, spacing: island ? 20 : 10) {
+            if !island {
+                HStack(alignment: .center, spacing: 8) {
+                    Text("Squad").font(.system(size: 13, weight: .bold)).foregroundColor(Color.white.opacity(0.62)).lineLimit(1)
+                    Spacer(minLength: 8)
+                    PeopleTxt(s: s, op: 0.62)
+                }
+            }
+            if lv < 4 {
+                PearlBar(from: s.from, to: s.start, thick: 10, lvl: lv, glass: !island).frame(maxWidth: .infinity)
+            }
+            HStack(alignment: .center, spacing: 11) {
+                if lv < 3 { OrgAvatar(s: s, size: 33, plain: lv >= 1) }
+                Text(s.title).font(.system(size: island ? 27 : 25, weight: .heavy)).tracking(-0.4).foregroundColor(.white)
                     .lineLimit(1).truncationMode(.tail).frame(maxWidth: .infinity, alignment: .leading)
-                CountChip(ctx: ctx, size: 13).layoutPriority(1)
+                CountChip(ctx: ctx, size: 14.5).layoutPriority(1)
             }
             if !island && !s.place.isEmpty {
                 Text(s.place).font(.system(size: 15, weight: .medium)).foregroundColor(Color.white.opacity(0.72))
-                    .lineLimit(1).truncationMode(.tail).padding(.top, -3)
+                    .lineLimit(1).truncationMode(.tail)
             }
-            HStack(alignment: .center, spacing: 12) {
-                if lv < 4 { PearlBar(from: s.from, to: s.start, thick: 10, lvl: lv, glass: !island).frame(maxWidth: .infinity) }
-                else { Spacer(minLength: 0) }
-                if lv < 3 {
-                    OrgAvatar(s: s, size: island ? 34 : 36, plain: lv >= 1)
-                    ArrowBtn(size: island ? 36 : 38)
-                }
-            }
-            .padding(.top, 1)
         }
     }
 }
