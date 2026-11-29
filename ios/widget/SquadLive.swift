@@ -645,7 +645,7 @@ private func chipTextW(_ ctx: ActivityViewContext<SquadLiveAttributes>, _ size: 
     if ctx.isStale || secs <= 1 { return k * 4 }
     let mins = Int(secs / 60)
     if mins >= 180 { return k * 7 }
-    if mins >= 60 { return k * 19 }
+    if mins >= 60 { return k * 13 }
     if mins >= 10 { return k * 16 }
     if mins >= 1 { return k * 15 }
     return k * 7
@@ -656,15 +656,11 @@ private func chipTextW(_ ctx: ActivityViewContext<SquadLiveAttributes>, _ size: 
 private struct CountChip: View {
     let ctx: ActivityViewContext<SquadLiveAttributes>
     var size: CGFloat = 13
-    var gray = false
     var body: some View {
-        HStack(spacing: 6) {
-            Image(systemName: "calendar").font(.system(size: size, weight: .semibold))
-            StatusTxt(ctx: ctx).frame(width: chipTextW(ctx, size), alignment: .leading)
-        }
-        .font(.system(size: size, weight: .bold)).foregroundColor(gray ? Color.white : Color(red: 0.082, green: 0.082, blue: 0.102))
-        .padding(.horizontal, 10).frame(height: size + 13)
-        .background(Capsule().fill(gray ? nbTrack : Color(red: 0.957, green: 0.957, blue: 0.973).opacity(0.92)))
+        StatusTxt(ctx: ctx).frame(width: chipTextW(ctx, size), alignment: .leading)
+            .font(.system(size: size, weight: .bold)).foregroundColor(.white)
+            .padding(.horizontal, 11).frame(height: size + 13)
+            .background(Capsule().fill(Color.white.opacity(0.26)))
     }
 }
 
@@ -805,6 +801,8 @@ private struct StatusTxt: View {
                 let mins = max(0, Int(s.start.timeIntervalSince(now) / 60))
                 if mins >= 180 {
                     Text(s.pre + " " + String(mins / 60) + " h")
+                } else if mins >= 60 {
+                    Text(s.pre + " " + String(mins / 60) + " h " + String(mins % 60) + " min")
                 } else {
                     HStack(spacing: 4) {
                         Text(s.pre).lineLimit(1)
@@ -827,9 +825,9 @@ private struct DropBody: View {
         let lv = s.lite ?? 0
         VStack(alignment: .leading, spacing: island ? 11 : 9) {
             HStack(alignment: .center, spacing: 10) {
-                Text(s.title).font(.system(size: 28, weight: .heavy)).tracking(-0.4).foregroundColor(.white)
+                Text(s.title).font(.system(size: 25, weight: .heavy)).tracking(-0.4).foregroundColor(.white)
                     .lineLimit(1).truncationMode(.tail).frame(maxWidth: .infinity, alignment: .leading)
-                CountChip(ctx: ctx, size: 13, gray: island).layoutPriority(1)
+                CountChip(ctx: ctx, size: 13).layoutPriority(1)
             }
             if !island && !s.place.isEmpty {
                 Text(s.place).font(.system(size: 15, weight: .medium)).foregroundColor(Color.white.opacity(0.72))
