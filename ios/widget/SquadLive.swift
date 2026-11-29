@@ -229,7 +229,7 @@ private struct LiveBody: View {
 struct SquadLiveActivity: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: SquadLiveAttributes.self) { ctx in
-            Group { if (ctx.state.lite ?? 0) >= 2 { SimpleBody(ctx: ctx) } else if ctx.state.none { NoneBody(ctx: ctx) } else { DropBody(ctx: ctx) } }
+            Group { if (ctx.state.lite ?? 0) >= 5 { SimpleBody(ctx: ctx) } else if ctx.state.none { NoneBody(ctx: ctx) } else { DropBody(ctx: ctx) } }
                 .padding(.horizontal, 20).padding(.vertical, 12)
                 .widgetURL(URL(string: laSite + (ctx.state.none ? "" : "/d/" + ctx.attributes.id)))
                 .activityBackgroundTint(Color(red: 0.04, green: 0.024, blue: 0.094).opacity(0.58))
@@ -245,7 +245,7 @@ struct SquadLiveActivity: Widget {
                     else { Text(ctx.state.start, style: .time).font(.system(size: 12.5, weight: .semibold).monospacedDigit()).tracking(1).foregroundColor(lav).padding(.trailing, 12) }
                 }
                 DynamicIslandExpandedRegion(.bottom) {
-                    if (ctx.state.lite ?? 0) >= 2 { SimpleBody(ctx: ctx) }
+                    if (ctx.state.lite ?? 0) >= 5 { SimpleBody(ctx: ctx) }
                     else if ctx.state.none { NoneBody(ctx: ctx, island: true).padding(.horizontal, 12).padding(.top, 0).padding(.bottom, 0) }
                     else { DropBody(ctx: ctx, island: true).padding(.horizontal, 12).padding(.top, 0).padding(.bottom, 0) }
                 }
@@ -584,7 +584,11 @@ private let sparkles: [(CGFloat, CGFloat, CGFloat)] = [
 private struct PearlGlyph: View {
     var w: CGFloat = 36
     var h: CGFloat = 24
+    var simple = false
     var body: some View {
+        if simple {
+            Capsule().fill(Color(red: 0.886, green: 0.655, blue: 1.0)).frame(width: w, height: h)
+        } else {
         ZStack {
             RoundedRectangle(cornerRadius: h / 2)
                 .fill(RadialGradient(colors: [Color(red: 0.984, green: 0.918, blue: 1.0), Color(red: 0.886, green: 0.655, blue: 1.0), Color(red: 0.714, green: 0.424, blue: 1.0)],
@@ -598,6 +602,7 @@ private struct PearlGlyph: View {
             RoundedRectangle(cornerRadius: h / 2).stroke(Color.white.opacity(0.33), lineWidth: 0.8)
         }
         .frame(width: w, height: h)
+        }
     }
 }
 
@@ -607,6 +612,7 @@ private struct PearlBar: View {
     let from: Date
     let to: Date
     var thick: CGFloat = 14
+    var lvl = 0
     var body: some View {
         let total = max(60, to.timeIntervalSince(from))
         let f = min(max(Date().timeIntervalSince(from) / total, 0), 1)
@@ -616,12 +622,16 @@ private struct PearlBar: View {
             let px = pw / 2 + (w - pw) * CGFloat(f)
             ZStack(alignment: .leading) {
                 Capsule().fill(violTrack).frame(height: thick)
-                Capsule().fill(LinearGradient(colors: [Color(red: 0.416, green: 0.271, blue: 0.769), Color(red: 0.71, green: 0.549, blue: 1.0)], startPoint: .leading, endPoint: .trailing))
-                    .frame(width: max(thick, px), height: thick)
-                Rectangle().fill(LinearGradient(colors: [Color(red: 0.77, green: 0.63, blue: 1.0).opacity(0.62), Color(red: 0.77, green: 0.63, blue: 1.0).opacity(0.2), Color.clear], startPoint: .leading, endPoint: .trailing))
-                    .frame(width: 90, height: thick).offset(x: min(px + 4, w))
-                    .frame(width: w, height: thick, alignment: .leading).clipShape(Capsule())
-                PearlGlyph(w: pw, h: 24).offset(x: px - pw / 2)
+                if lvl >= 3 {
+                    Capsule().fill(Color(red: 0.55, green: 0.4, blue: 0.9)).frame(width: max(thick, px), height: thick)
+                } else {
+                    Capsule().fill(LinearGradient(colors: [Color(red: 0.416, green: 0.271, blue: 0.769), Color(red: 0.71, green: 0.549, blue: 1.0)], startPoint: .leading, endPoint: .trailing))
+                        .frame(width: max(thick, px), height: thick)
+                    Rectangle().fill(LinearGradient(colors: [Color(red: 0.77, green: 0.63, blue: 1.0).opacity(0.62), Color(red: 0.77, green: 0.63, blue: 1.0).opacity(0.2), Color.clear], startPoint: .leading, endPoint: .trailing))
+                        .frame(width: 90, height: thick).offset(x: min(px + 4, w))
+                        .frame(width: w, height: thick, alignment: .leading).clipShape(Capsule())
+                }
+                PearlGlyph(w: pw, h: 24, simple: lvl >= 2).offset(x: px - pw / 2)
             }
             .frame(width: w, height: 24, alignment: .leading)
         }
@@ -688,9 +698,9 @@ private struct DropBody: View {
                 }
                 Headline(ctx: ctx, island: island)
             }
-            PearlBar(from: s.from, to: s.start).padding(.vertical, island ? 2 : 0)
+            PearlBar(from: s.from, to: s.start, lvl: ctx.state.lite ?? 0).padding(.vertical, island ? 2 : 0)
             HStack(alignment: .center, spacing: 12) {
-                if let l = s.nxl, let t = s.nxt, let at = s.nxs, at > Date() {
+                if (ctx.state.lite ?? 0) < 4, let l = s.nxl, let t = s.nxt, let at = s.nxs, at > Date() {
                     VStack(alignment: .leading, spacing: 1) {
                         HStack(spacing: 4) {
                             Text(l + " " + s.pre).lineLimit(1).fixedSize()
@@ -703,7 +713,7 @@ private struct DropBody: View {
                 } else {
                     Spacer(minLength: 0)
                 }
-                if !island { OpenBtn(ctx: ctx) }
+                if !island && (ctx.state.lite ?? 0) < 4 { OpenBtn(ctx: ctx) }
             }
         }
     }
