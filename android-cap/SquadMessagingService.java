@@ -45,7 +45,8 @@ public class SquadMessagingService extends __SUPER__ {
                 org.json.JSONArray arr = new org.json.JSONArray(acts);
                 for (int k = 0; k < arr.length() && k < 3; k++) {
                     org.json.JSONArray x = arr.getJSONArray(k);
-                    b.addAction(0, x.getString(1), act(tok, ep, x.getString(0), id, id * 10 + k));
+                    if ("late".equals(x.getString(0))) b.addAction(0, x.getString(1), open(base + "?ask=late", id * 10 + k));
+                    else b.addAction(0, x.getString(1), act(tok, ep, x.getString(0), id, id * 10 + k));
                 }
             }
             NotificationManagerCompat.from(this).notify(id, b.build());

@@ -34,7 +34,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             "fr": ["À l’heure", "En retard", "Je ne viens pas", "Oui, retirez-moi", "Retour"], "it": ["In orario", "Farò tardi", "Non ce la faccio", "Sì, rimuovimi", "Indietro"],
             "cs": ["Včas", "Zpozdím se", "Nedorazím", "Ano, odeber mě", "Zpět"], "uk": ["Вчасно", "Запізнюся", "Не прийду", "Так, видалити", "Назад"]]
         let L = ask[lg] ?? ask["en"]!
-        func act(_ id: String, _ t: String) -> UNNotificationAction { UNNotificationAction(identifier: id, title: t, options: []) }
+        func act(_ id: String, _ t: String) -> UNNotificationAction { UNNotificationAction(identifier: id, title: t, options: id == "late" ? [.foreground] : []) }
         UNUserNotificationCenter.current().setNotificationCategories([
             UNNotificationCategory(identifier: "SQUAD_ASK", actions: [act("in", L[0]), act("late", L[1]), act("out", L[2])], intentIdentifiers: [], options: []),
             UNNotificationCategory(identifier: "SQUAD_LATE", actions: [act("l10", "+10 min"), act("l20", "+20 min"), act("l30", "+30 min")], intentIdentifiers: [], options: []),
@@ -93,7 +93,7 @@ final class AskDelegate: NSObject, UNUserNotificationCenterDelegate {
 
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse, withCompletionHandler completionHandler: @escaping () -> Void) {
         let ui = response.notification.request.content.userInfo, a = response.actionIdentifier
-        if response.notification.request.content.categoryIdentifier.hasPrefix("SQUAD_"), a != UNNotificationDefaultActionIdentifier, a != UNNotificationDismissActionIdentifier, let tok = ui["tok"] as? String {
+        if response.notification.request.content.categoryIdentifier.hasPrefix("SQUAD_"), a != UNNotificationDefaultActionIdentifier, a != UNNotificationDismissActionIdentifier, a != "late", let tok = ui["tok"] as? String {
             var rq = URLRequest(url: URL(string: "https://squad-push.cubemobilegame.workers.dev/ask")!)
             rq.httpMethod = "POST"; rq.timeoutInterval = 15
             rq.setValue("application/json", forHTTPHeaderField: "Content-Type")
