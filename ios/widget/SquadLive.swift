@@ -82,7 +82,7 @@ private struct CompactMin: View {
                         .font(.system(size: 15, weight: .heavy))
                 } else {
                     Text(state.start, style: .timer).monospacedDigit().lineLimit(1).multilineTextAlignment(.center)
-                        .frame(width: mins >= 10 ? 46 : 35, alignment: .center)
+                        .frame(width: mins >= 10 ? 56 : 36, alignment: .center).minimumScaleFactor(0.75)
                         .font(.system(size: 15, weight: .heavy))
                 }
             }
