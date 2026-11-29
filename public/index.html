@@ -2101,7 +2101,7 @@ imgTag:"TYLKO CZATY GRUPOWE · ZERO DM",imgQ:"Jesteś w tym?",imgQG:"Wbijasz do 
 imgIn:n=>n+(n==1?" osoba już wbija":n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?" osoby już wbijają":" osób już wbija"),imgMem:n=>n+(n==1?" osoba w ekipie":n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?" osoby w ekipie":" osób w ekipie"),imgJoin:"DOŁĄCZ",
 sAddPh:"Dodaj zdjęcie",sChPh:"Zmień zdjęcie",sRmPh:"Usuń zdjęcie",phSaved:"Zdjęcie zapisane ✓",phErr:"Nie udało się wczytać zdjęcia",
 cropT:"Dopasuj zdjęcie",cropHint:"Przesuń zdjęcie palcem, a suwakiem je przybliż",cropOk:"Gotowe",cancel:"Anuluj",
-sNotif:"Powiadomienia",n_chat:"Nowe wiadomości na czatach",n_rsp:"Odpowiedzi na moje dropy",n_grp:"Nowe osoby w moich grupach",n_rem:"Przypomnienie 30 min przed startem",n_snd:"Dźwięki i wibracje",nHint:"Przy pierwszym uruchomieniu aplikacja zapyta o zgodę na powiadomienia.",
+dnShare:"Udostępnij drop ekipie",sNotif:"Powiadomienia",n_chat:"Nowe wiadomości na czatach",n_rsp:"Odpowiedzi na moje dropy",n_grp:"Nowe osoby w moich grupach",n_rem:"Przypomnienie 30 min przed startem",n_snd:"Dźwięki i wibracje",nHint:"Przy pierwszym uruchomieniu aplikacja zapyta o zgodę na powiadomienia.",
 sSafe:"Bezpieczeństwo",safety:"Zasady bezpieczeństwa",chS:"Standardy bezpieczeństwa dzieci",blocked:"Zablokowane osoby",blockedE:"Nikogo nie blokujesz. Żeby kogoś zablokować, dotknij jego wiadomości na czacie.",unblock:"Odblokuj",unblocked:"Odblokowano ✓",
 sInfo:"Informacje",terms:"Regulamin",privacy:"Polityka prywatności",help:"Pomoc i kontakt",version:"Wersja",
 more:"Więcej opcji konta",delAcc:"Usuń konto",delAccT:"Usunąć konto?",delAccD:"Usuniemy twój profil, zdjęcie oraz twoje dropy i grupy. Tego nie da się cofnąć.",delWord:"USUŃ",delType:"Wpisz USUŃ, żeby potwierdzić",delGo:"Usuń konto na zawsze",accDel:"Konto usunięte. Do zobaczenia!",reLogin:"Ze względów bezpieczeństwa zaloguj się ponownie i spróbuj jeszcze raz",
@@ -2138,7 +2138,7 @@ imgTag:"GROUP CHATS ONLY · NO DMS",imgQ:"Are you in?",imgQG:"Joining the crew?"
 imgIn:n=>n+(n==1?" person is in":" people are in"),imgMem:n=>n+(n==1?" person in the crew":" people in the crew"),imgJoin:"JOIN",
 sAddPh:"Add photo",sChPh:"Change photo",sRmPh:"Remove photo",phSaved:"Photo saved ✓",phErr:"Couldn't load that photo",
 cropT:"Adjust your photo",cropHint:"Drag to move, use the slider to zoom",cropOk:"Done",cancel:"Cancel",
-sNotif:"Notifications",n_chat:"New chat messages",n_rsp:"Replies to my drops",n_grp:"New people in my groups",n_rem:"Reminder 30 min before the start",n_snd:"Sounds & vibration",nHint:"The app will ask for permission to send notifications the first time you open it.",
+dnShare:"Share the drop with your squad",sNotif:"Notifications",n_chat:"New chat messages",n_rsp:"Replies to my drops",n_grp:"New people in my groups",n_rem:"Reminder 30 min before the start",n_snd:"Sounds & vibration",nHint:"The app will ask for permission to send notifications the first time you open it.",
 sSafe:"Safety",safety:"Safety tips",chS:"Child safety standards",blocked:"Blocked people",blockedE:"You're not blocking anyone. To block someone, tap their message in a chat.",unblock:"Unblock",unblocked:"Unblocked ✓",
 sInfo:"About",terms:"Terms of Use",privacy:"Privacy Policy",help:"Help & contact",version:"Version",
 more:"More account options",delAcc:"Delete account",delAccT:"Delete your account?",delAccD:"We'll delete your profile, photo, and your drops and groups. This can't be undone.",delWord:"DELETE",delType:"Type DELETE to confirm",delGo:"Delete my account forever",accDel:"Account deleted. See you!",reLogin:"For security, sign in again and try once more",
@@ -6807,7 +6807,7 @@ async function dropView(code){
   else if(SAFE&&logged&&start-Date.now()>0&&start-Date.now()<2e9){const TS=setTimeout(()=>{if(gp()==="/d/"+code&&(isHost||(mine&&mine.status!=="out")))safeBtn(d,code,P)},start-Date.now()+300);unsubs.push(()=>clearTimeout(TS))}
   /* niespodzianka właśnie ujawniona (np. wejście z powiadomienia): przewiń od razu do mapy, raz */
   if(!isHost&&d.surprise&&!surHid(d)){const mk="mapSeen_"+code;if(!sget(mk)||location.hash==="#map"){sset(mk,"1");setTimeout(()=>{if(gp()==="/d/"+code){const m=$("#dmw");if(m)m.scrollIntoView({behavior:"smooth",block:"center"})}},550);}}
-  if(pendingShare===code){pendingShare=null;setTimeout(()=>{if(gp()==="/d/"+code)openShare("d",{...d,id:code,P},true)},450)}
+  if(pendingShare===code){pendingShare=null;setTimeout(()=>{if(gp()==="/d/"+code)dropBanner(code,d,P)},450)}
 }
 
 /* ---------- CZAT GRUPOWY (drop albo grupa) – zero DM, reakcje, zgłaszanie i blokowanie ---------- */
@@ -7176,6 +7176,38 @@ window.qrGroup=async(c,name)=>{vib(10);const url=base()+"/g/"+c;let svg="";
   try{const Q=await loadQR(),q=Q(0,"M");q.addData(url);q.make();svg=q.createSvgTag({cellSize:8,margin:2,scalable:true})}catch{return toast(t("err"))}
   const s=sheet(`<div class="dsh"><h2>${t("qrT")}</h2><p class="dsub">${t("qrD")}</p><div class="dqr">${svg}</div><p class="dsub" style="text-align:center;color:#fff;font-weight:800">${esc(clean(name||""))}</p><div class="dsb"><button class="dsx g" id="qcl">${t("close")}</button></div></div>`);s
   s.querySelector("#qcl").onclick=s.close};
+function dropBanner(code,d,P){try{
+  document.getElementById("dnb")?.remove();
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches){openShare("d",{...d,id:code,P},true);return}
+  const pr=document.createElement("div");pr.style.cssText="position:fixed;top:0;visibility:hidden;padding-top:env(safe-area-inset-top,0px)";document.body.append(pr);const sat=parseFloat(getComputedStyle(pr).paddingTop)||0;pr.remove();
+  const isl=IOSAPP&&sat>=54,W1=Math.min(innerWidth-24,420),H1=isl?87:70,W0=isl?126:100,H0=isl?37:28,top=isl?sat-48:sat+8;
+  const el=document.createElement("div");el.id="dnb";el.setAttribute("role","button");el.setAttribute("aria-label",t("dnShare"));
+  el.style.cssText=`position:fixed;left:50%;top:${top}px;width:${W0}px;height:${H0}px;margin-left:${-W0/2}px;border-radius:${H0/2}px;background:#000;color:#fff;z-index:7000;overflow:hidden;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;box-shadow:0 10px 28px rgba(0,0,0,.45)`;
+  const ig=document.createElement("div");ig.style.cssText=`position:absolute;top:0;left:50%;width:${W1}px;height:${H1}px;margin-left:${-W1/2}px;display:flex;align-items:center;gap:16px;padding:${isl?6:0}px ${W1<340?20:32}px 0;box-sizing:border-box;opacity:0;font:500 15.5px/1.2 system-ui,-apple-system,sans-serif`;
+  ig.innerHTML=`<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#34D27B" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="flex:none;opacity:0"><circle cx="12" cy="12" r="10" stroke-dasharray="62.9" stroke-dashoffset="62.9"/><path d="M7.5 12.5l3 3 6-6.5" stroke-dasharray="13" stroke-dashoffset="13"/></svg><div style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(t("dnShare"))}</div><div style="width:42px;height:42px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg></div>`;
+  el.append(ig);document.body.append(el);
+  const fr=(f,n)=>{const o=[];for(let i=0;i<=n;i++){const p=f(i/n),w=W0+(W1-W0)*p,h=H0+(H1-H0)*p;o.push({width:w+"px",height:h+"px",marginLeft:(-w/2)+"px",borderRadius:(h/2)+"px"})}return o};
+  const wn=18,z=.62,wd=wn*Math.sqrt(1-z*z),T=.6;
+  const sp=u=>{const x=u*T;return 1-Math.exp(-z*wn*x)*(Math.cos(wd*x)+(z*wn/wd)*Math.sin(wd*x))};
+  el.animate(fr(sp,40),{duration:T*1000,fill:"forwards"});
+  ig.animate([{opacity:0,filter:"blur(10px)",transform:"scale(.92)"},{opacity:1,filter:"blur(0)",transform:"scale(1)"}],{duration:340,delay:160,easing:"cubic-bezier(.2,.8,.2,1)",fill:"both"});
+  const sv0=ig.querySelector("svg"),c0=sv0.querySelector("circle"),k0=sv0.querySelector("path");
+  sv0.animate([{opacity:1},{opacity:1}],{duration:1,delay:500,fill:"both"});
+  c0.animate([{strokeDashoffset:62.9},{strokeDashoffset:0}],{duration:500,delay:500,easing:"cubic-bezier(.2,.8,.2,1)",fill:"both"});
+  k0.animate([{strokeDashoffset:13},{strokeDashoffset:0}],{duration:350,delay:900,easing:"cubic-bezier(.2,.8,.2,1)",fill:"both"});
+  sv0.animate([{transform:"scale(1)"},{transform:"scale(1.18)"},{transform:"scale(1)"}],{duration:400,delay:1200});
+  vib(10);
+  let gone=false,tm=null;
+  const cls=()=>{if(gone)return;gone=true;clearTimeout(tm);
+    ig.animate([{opacity:1,filter:"blur(0)",transform:"scale(1)"},{opacity:0,filter:"blur(10px)",transform:"scale(.92)"}],{duration:200,easing:"ease-in",fill:"forwards"});
+    const io=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
+    const a=el.animate(fr(u=>1-io(u),30),{duration:450,delay:160,fill:"forwards"});
+    a.onfinish=()=>el.remove();setTimeout(()=>el.remove(),900)};
+  tm=setTimeout(cls,4200);
+  const go=()=>{if(gone)return;cls();setTimeout(()=>openShare("d",{...d,id:code,P},true),260)};
+  el.onclick=go;
+  let y0=null;el.addEventListener("touchstart",e=>{y0=e.touches[0].clientY},{passive:true});el.addEventListener("touchmove",e=>{if(y0!=null&&e.touches[0].clientY-y0<-24){y0=null;cls()}},{passive:true});
+}catch(e){try{openShare("d",{...d,id:code,P},true)}catch{}}}
 window.shareDrop=c=>{const d=S.items.get(c)||(typeof PUB!=="undefined"&&((PUB.items&&PUB.items.get&&PUB.items.get(c))||(PUB.list||[]).find(x=>x.id===c)));if(d)openShare("d",{...d,P:S.ppl[c]||[]})};
 const dStarted=o=>{try{return o&&o.startsAt&&o.startsAt.toMillis()<=Date.now()}catch{return false}};
 function openShare(k,o,first){const G=k==="g",url=base()+(G?"/g/":"/d/")+o.id;if(!G&&dStarted(o)){vib([30,30]);return toast(t("invClosed"))}
