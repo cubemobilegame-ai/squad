@@ -760,7 +760,7 @@ private struct DropBody: View {
                     .font(.system(size: 28, weight: .bold)).foregroundColor(pearlWhite)
                 }
             }
-            if (ctx.state.lite ?? 0) < 4 { PearlBar(from: s.from, to: s.start, thick: island ? 14 : 10, lvl: ctx.state.lite ?? 0).padding(.vertical, 0) }
+            if (ctx.state.lite ?? 0) < 4 { PearlBar(from: s.from, to: s.start, thick: 10, lvl: ctx.state.lite ?? 0).padding(.vertical, 0) }
             HStack(alignment: .center, spacing: 12) {
                 if (ctx.state.lite ?? 0) < 3, let l = s.nxl, let t = s.nxt, let at = s.nxs, at > Date() {
                     VStack(alignment: .leading, spacing: 1) {
