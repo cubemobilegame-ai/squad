@@ -451,7 +451,11 @@ async function askAct(env, tokStr, a) {
       const f = { status: { stringValue: st }, ack: { integerValue: "1" }, updatedAt: { timestampValue: nowIso }, ...(st === "late" ? { etaMin: { integerValue: String(eta) } } : {}) };
       await say(st === "late" ? l.ml(eta) : st === "out" ? l.mo : l.mi, st === "late" ? "ar:l:" + eta : st === "out" ? "ar:o" : "ar:i");
       await fetch(`${base}/drops/${id}/participants/${uid}?updateMask.fieldPaths=status&updateMask.fieldPaths=ack&updateMask.fieldPaths=updatedAt&updateMask.fieldPaths=etaMin`, { method: "PATCH", headers: H, body: JSON.stringify({ fields: f }) });
-    } else await say(st === "late" ? l.ml(eta) : l.mi, st === "late" ? "ar:l:" + eta : "ar:i");
+    } else {
+      await say(st === "late" ? l.ml(eta) : l.mi, st === "late" ? "ar:l:" + eta : "ar:i");
+      const f = { status: { stringValue: st === "late" ? "late" : "in" }, ack: { integerValue: "1" }, updatedAt: { timestampValue: nowIso }, ...(st === "late" ? { etaMin: { integerValue: String(eta) } } : {}) };
+      await fetch(`${base}/drops/${id}/participants/${uid}?updateMask.fieldPaths=status&updateMask.fieldPaths=ack&updateMask.fieldPaths=updatedAt&updateMask.fieldPaths=etaMin`, { method: "PATCH", headers: H, body: JSON.stringify({ fields: f }) });
+    }
     return { ok: true };
   };
   if (a === "in") return apply("in");
