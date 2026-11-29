@@ -94,6 +94,9 @@ import shutil
 W = os.path.join(root, "android-cap/widget")
 pk = os.path.dirname(ma)
 for f in ("SquadWidgetPlugin.java", "SquadWidgetProvider.java", "SquadWidgetMedium.java"): shutil.copy(os.path.join(W, f), pk)
+_g = open(g).read()
+if "firebase-messaging:" not in _g:
+    _g = re.sub(r"dependencies\s*\{", "dependencies {\n    implementation 'com.google.firebase:firebase-messaging:24.1.0'", _g, 1); open(g, "w").write(_g)
 _sup = "com.google.firebase.messaging.FirebaseMessagingService"
 for _d, _, _fs in os.walk(os.path.join(proj, "node_modules", "@capacitor-firebase", "messaging", "android")):
     for _f in _fs:
