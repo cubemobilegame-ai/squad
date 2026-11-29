@@ -71,9 +71,9 @@ private struct CompactMin: View {
                 }
             }
         }
-        .foregroundColor(Color(red: 0.04, green: 0.04, blue: 0.07))
+        .foregroundColor(.white)
         .padding(.vertical, 5).padding(.horizontal, 9)
-        .background(Capsule().fill(pillLav))
+        .background(Capsule().fill(Color(red: 0.165, green: 0.165, blue: 0.184)))
     }
 }
 
@@ -230,7 +230,7 @@ struct SquadLiveActivity: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: SquadLiveAttributes.self) { ctx in
             Group { if (ctx.state.lite ?? 0) >= 5 { SimpleBody(ctx: ctx) } else if ctx.state.none { NoneBody(ctx: ctx) } else { DropBody(ctx: ctx) } }
-                .padding(.horizontal, 20).padding(.vertical, 12)
+                .padding(.horizontal, 20).padding(.vertical, 10)
                 .widgetURL(URL(string: laSite + (ctx.state.none ? "" : "/d/" + ctx.attributes.id)))
                 .activityBackgroundTint(Color.black.opacity(0.58))
                 .activitySystemActionForegroundColor(.white)
@@ -238,10 +238,11 @@ struct SquadLiveActivity: Widget {
             DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
                     if ctx.state.none { Text("SQUAD").font(.system(size: 12.5, weight: .semibold)).tracking(2).foregroundColor(lav).padding(.leading, 12) }
-                    else { StatusTxt(ctx: ctx).font(.system(size: 12.5, weight: .semibold)).tracking(2).foregroundColor(lav).padding(.leading, 12) }
+                    else { CountChip(ctx: ctx, size: 13).padding(.leading, 12) }
                 }
                 DynamicIslandExpandedRegion(.trailing) {
-                    Color.clear.frame(width: 1, height: 1)
+                    if ctx.state.none { Color.clear.frame(width: 1, height: 1) }
+                    else { AppCross(size: 26).padding(.trailing, 12) }
                 }
                 DynamicIslandExpandedRegion(.bottom) {
                     if (ctx.state.lite ?? 0) >= 5 { SimpleBody(ctx: ctx) }
@@ -249,10 +250,18 @@ struct SquadLiveActivity: Widget {
                     else { DropBody(ctx: ctx, island: true).padding(.horizontal, 12).padding(.top, 0).padding(.bottom, 0) }
                 }
             } compactLeading: {
-                HStack(spacing: 5) {
-                    IconDot(size: 24, plain: (ctx.state.lite ?? 0) >= 1).layoutPriority(2)
-                    Text("Drop").font(.system(size: 15, weight: .semibold)).foregroundColor(lav)
-                        .lineLimit(1).layoutPriority(0)
+                if ctx.state.none {
+                    HStack(spacing: 5) {
+                        IconDot(size: 24, plain: (ctx.state.lite ?? 0) >= 1).layoutPriority(2)
+                        Text("Drop").font(.system(size: 15, weight: .semibold)).foregroundColor(lav)
+                            .lineLimit(1).layoutPriority(0)
+                    }
+                } else {
+                    HStack(spacing: 6) {
+                        OrgAvatar(s: ctx.state, size: 24, plain: (ctx.state.lite ?? 0) >= 1).layoutPriority(2)
+                        Text(firstWord(ctx.state.title)).font(.system(size: 15, weight: .bold)).foregroundColor(Color(white: 0.81))
+                            .lineLimit(1).truncationMode(.tail).frame(maxWidth: 76, alignment: .leading).layoutPriority(0)
+                    }
                 }
             } compactTrailing: {
                 if ctx.state.none {
@@ -264,7 +273,8 @@ struct SquadLiveActivity: Widget {
                         .frame(width: 72, alignment: .trailing)
                 }
             } minimal: {
-                IconDot(size: 24, plain: (ctx.state.lite ?? 0) >= 1)
+                if ctx.state.none { IconDot(size: 24, plain: (ctx.state.lite ?? 0) >= 1) }
+                else { OrgAvatar(s: ctx.state, size: 24, plain: (ctx.state.lite ?? 0) >= 1) }
             }
             .widgetURL(URL(string: laSite + (ctx.state.none ? "" : "/d/" + ctx.attributes.id)))
         }
@@ -529,6 +539,7 @@ struct SquadWeekActivity: Widget {
     }
 }
 
+private func firstWord(_ t: String) -> String { t.split(separator: " ").first.map(String.init) ?? t }
 private func cap(_ t: String) -> String { t.prefix(1).uppercased() + t.dropFirst() }
 
 /// Najprostszy wygląd (zapas, gdy iOS odrzuca pełny).
@@ -574,96 +585,153 @@ private struct IconDot: View {
     }
 }
 
-private let sparkles: [(CGFloat, CGFloat, CGFloat)] = [
-    (0.18, 0.30, 1.6), (0.32, 0.68, 1.2), (0.45, 0.28, 1.4), (0.55, 0.62, 1.8), (0.66, 0.34, 1.2),
-    (0.76, 0.70, 1.4), (0.86, 0.40, 1.1), (0.26, 0.48, 1.0), (0.60, 0.48, 1.0), (0.40, 0.80, 1.0)
-]
+private let barTrack = Color(red: 0.165, green: 0.165, blue: 0.184)
+private let barGreenA = Color(red: 0.122, green: 0.616, blue: 0.333)
+private let barGreenB = Color(red: 0.204, green: 0.824, blue: 0.482)
+private let appCrossB64 = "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"
 
+private func crossImage() -> UIImage? {
+    guard let d = Data(base64Encoded: appCrossB64) else { return nil }
+    return UIImage(data: d)
+}
+
+/// Logo aplikacji (sam krzyżyk, bez tła).
+@available(iOS 16.2, *)
+private struct AppCross: View {
+    var size: CGFloat = 28
+    var body: some View {
+        Group {
+            if let im = crossImage() { Image(uiImage: im).resizable().scaledToFit() } else { Color.clear }
+        }
+        .frame(width: size, height: size)
+    }
+}
+
+/// Zdjęcie organizatora (albo jego inicjał).
+@available(iOS 16.2, *)
+private struct OrgAvatar: View {
+    let s: SquadLiveAttributes.ContentState
+    var size: CGFloat = 36
+    var plain = false
+    var body: some View {
+        let i = (s.hi >= 0 && s.hi < s.faces.count) ? s.hi : 0
+        Group {
+            if !plain, i < s.faces.count, let im = faceImage(s.faces[i]) {
+                Image(uiImage: im).resizable().scaledToFill()
+            } else {
+                ZStack {
+                    Circle().fill(Color(red: 0.36, green: 0.36, blue: 0.41))
+                    Text(s.ini).font(.system(size: size * 0.45, weight: .bold)).foregroundColor(.white)
+                }
+            }
+        }
+        .frame(width: size, height: size).clipShape(Circle())
+    }
+}
+
+/// Biały okrągły przycisk ze strzałką.
+@available(iOS 16.2, *)
+private struct ArrowBtn: View {
+    var size: CGFloat = 38
+    var body: some View {
+        ZStack {
+            Circle().fill(Color.white)
+            Image(systemName: "arrow.up.right").font(.system(size: size * 0.4, weight: .heavy)).foregroundColor(.black)
+        }
+        .frame(width: size, height: size)
+    }
+}
+
+/// Pigułka z kalendarzem i odliczaniem („za 26 min 55 s”).
+@available(iOS 16.2, *)
+private struct CountChip: View {
+    let ctx: ActivityViewContext<SquadLiveAttributes>
+    var size: CGFloat = 13
+    var body: some View {
+        HStack(spacing: 6) {
+            Image(systemName: "calendar").font(.system(size: size, weight: .semibold))
+            StatusTxt(ctx: ctx)
+        }
+        .font(.system(size: size, weight: .bold)).foregroundColor(.white)
+        .padding(.horizontal, 10).frame(height: size + 13)
+        .background(Capsule().fill(barTrack))
+    }
+}
+
+/// Kulka na pasku (bez poświaty).
 @available(iOS 16.2, *)
 private struct PearlGlyph: View {
-    var w: CGFloat = 36
-    var h: CGFloat = 24
+    var w: CGFloat = 26
+    var h: CGFloat = 26
     var simple = false
     var body: some View {
         if simple {
-            Capsule().fill(Color(red: 0.886, green: 0.655, blue: 1.0)).frame(width: w, height: h)
+            Circle().fill(Color.white).frame(width: w, height: h)
         } else {
-        ZStack {
-            RoundedRectangle(cornerRadius: h / 2)
-                .fill(RadialGradient(colors: [Color(red: 0.984, green: 0.918, blue: 1.0), Color(red: 0.886, green: 0.655, blue: 1.0), Color(red: 0.714, green: 0.424, blue: 1.0)],
-                                    center: UnitPoint(x: 0.32, y: 0.28), startRadius: 0, endRadius: w * 0.75))
-            RoundedRectangle(cornerRadius: h / 2)
-                .fill(LinearGradient(colors: [Color.clear, Color(red: 0.541, green: 0.239, blue: 1.0).opacity(0.55)], startPoint: UnitPoint(x: 0.5, y: 0.5), endPoint: .trailing))
-            ForEach(0..<sparkles.count, id: \.self) { i in
-                Circle().fill(Color.white.opacity(0.9)).frame(width: sparkles[i].2, height: sparkles[i].2)
-                    .position(x: w * sparkles[i].0, y: h * sparkles[i].1)
-            }
-            RoundedRectangle(cornerRadius: h / 2).stroke(Color.white.opacity(0.33), lineWidth: 0.8)
-        }
-        .frame(width: w, height: h)
+            Circle()
+                .fill(RadialGradient(gradient: Gradient(stops: [
+                    .init(color: Color.white, location: 0),
+                    .init(color: Color(red: 0.918, green: 1.0, blue: 0.949), location: 0.35),
+                    .init(color: Color(red: 0.71, green: 0.94, blue: 0.81), location: 0.7),
+                    .init(color: Color(red: 0.435, green: 0.863, blue: 0.627), location: 1)]),
+                    center: UnitPoint(x: 0.34, y: 0.26), startRadius: 0, endRadius: w * 0.85))
+                .frame(width: w, height: h)
         }
     }
 }
 
-/// Układ bez GeometryReader: mode 0 = wypełnienie + poświata (od lewej), mode 1 = perła wyśrodkowana na pozycji f.
+/// Układ bez GeometryReader: mode 0 = wypełnienie (od lewej do środka kulki), mode 1 = kulka wyśrodkowana na pozycji f.
 @available(iOS 16.2, *)
 private struct FracLayout: Layout {
     var f: CGFloat
     var mode: Int
-    var thick: CGFloat = 14
+    var thick: CGFloat = 10
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout Void) -> CGSize {
-        CGSize(width: proposal.width ?? 120, height: mode == 1 ? 24 : thick)
+        CGSize(width: proposal.width ?? 120, height: mode == 1 ? 26 : thick)
     }
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout Void) {
         let w = bounds.width
-        let pw: CGFloat = 36
+        let pw: CGFloat = 26
         let px = pw / 2 + max(0, w - pw) * f
         if mode == 1 {
             for sv in subviews {
-                sv.place(at: CGPoint(x: bounds.minX + px, y: bounds.midY), anchor: .center, proposal: ProposedViewSize(width: pw, height: 24))
+                sv.place(at: CGPoint(x: bounds.minX + px, y: bounds.midY), anchor: .center, proposal: ProposedViewSize(width: pw, height: 26))
             }
-        } else {
-            if subviews.count > 0 {
-                subviews[0].place(at: CGPoint(x: bounds.minX, y: bounds.midY), anchor: .leading, proposal: ProposedViewSize(width: max(thick, px), height: thick))
-            }
-            if subviews.count > 1 {
-                subviews[1].place(at: CGPoint(x: bounds.minX + min(px + 4, w), y: bounds.midY), anchor: .leading, proposal: ProposedViewSize(width: 90, height: thick))
-            }
+        } else if subviews.count > 0 {
+            subviews[0].place(at: CGPoint(x: bounds.minX, y: bounds.midY), anchor: .leading, proposal: ProposedViewSize(width: max(thick, px), height: thick))
         }
     }
 }
 
-/// Jedna zaokrąglona linia: lewa strona = start paska, prawa = start dropa; perła pokazuje „teraz”.
+/// Zielony pasek postępu: lewa strona = start paska, prawa = start dropa; kulka pokazuje „teraz”.
 @available(iOS 16.2, *)
 private struct PearlBar: View {
     let from: Date
     let to: Date
-    var thick: CGFloat = 14
+    var thick: CGFloat = 10
     var lvl = 0
     var body: some View {
         let total = max(60, to.timeIntervalSince(from))
         let f = CGFloat(min(max(Date().timeIntervalSince(from) / total, 0), 1))
         ZStack {
-            Capsule().fill(violTrack).frame(height: thick)
+            Capsule().fill(barTrack).frame(height: thick)
             if lvl >= 2 {
                 FracLayout(f: f, mode: 0, thick: thick) {
-                    Capsule().fill(Color(red: 0.55, green: 0.4, blue: 0.9))
+                    Capsule().fill(barGreenB)
                 }
                 .frame(height: thick)
             } else {
                 FracLayout(f: f, mode: 0, thick: thick) {
-                    Capsule().fill(LinearGradient(colors: [Color(red: 0.416, green: 0.271, blue: 0.769), Color(red: 0.71, green: 0.549, blue: 1.0)], startPoint: .leading, endPoint: .trailing))
-                    Rectangle().fill(LinearGradient(colors: [Color(red: 0.77, green: 0.63, blue: 1.0).opacity(0.62), Color(red: 0.77, green: 0.63, blue: 1.0).opacity(0.2), Color.clear], startPoint: .leading, endPoint: .trailing))
+                    Capsule().fill(LinearGradient(colors: [barGreenA, barGreenB], startPoint: .leading, endPoint: .trailing))
                 }
                 .frame(height: thick)
-                .clipShape(Capsule())
             }
             FracLayout(f: f, mode: 1) {
-                PearlGlyph(w: 36, h: 24, simple: lvl >= 2)
+                PearlGlyph(w: 26, h: 26, simple: lvl >= 2)
             }
-            .frame(height: 24)
+            .frame(height: 26)
         }
-        .frame(height: 24)
+        .frame(height: 26)
     }
 }
 
@@ -720,65 +788,54 @@ private struct StatusTxt: View {
             } else {
                 let mins = max(0, Int(s.start.timeIntervalSince(now) / 60))
                 if mins >= 180 {
-                    Text(cap(s.pre) + " " + String(mins / 60) + " h")
+                    Text(s.pre + " " + String(mins / 60) + " h")
                 } else {
                     HStack(spacing: 4) {
-                        Text(cap(s.pre)).lineLimit(1)
+                        Text(s.pre).lineLimit(1)
                         Text(s.start, style: .relative).monospacedDigit().lineLimit(1)
                     }
                 }
             }
         }
-        .textCase(.uppercase).lineLimit(1)
+        .lineLimit(1)
     }
 }
 
-/// Treść dropa: (podpis) + duży napis, linia z perłą, „Następny za …” + przycisk. `island` = rozwinięta wyspa (podpis jest w bokach wyspy).
+/// Treść dropa w stylu karty: (pigułka z odliczaniem + logo – tylko blokada), tytuł, (miejsce – tylko blokada), pasek postępu + organizator + strzałka.
 @available(iOS 16.2, *)
 private struct DropBody: View {
     let ctx: ActivityViewContext<SquadLiveAttributes>
     var island = false
     var body: some View {
         let s = ctx.state
-        VStack(alignment: .leading, spacing: island ? 8 : 9) {
-            VStack(alignment: .leading, spacing: 3) {
-                if !island {
-                    HStack(spacing: 6) {
-                        StatusTxt(ctx: ctx)
-                        Text("·").fixedSize()
-                        Text(s.start, style: .time).monospacedDigit().fixedSize()
-                    }
-                    .font(.system(size: 12.5, weight: .semibold)).tracking(1.6).foregroundColor(lav)
-                    Text(s.title).font(.system(size: 33, weight: .bold)).foregroundColor(pearlWhite)
-                        .lineLimit(1).truncationMode(.tail)
-                } else {
-                    HStack(alignment: .firstTextBaseline, spacing: 10) {
-                        Text(s.title).lineLimit(1).truncationMode(.tail)
-                        Spacer(minLength: 0)
-                        Text(s.start, style: .time).monospacedDigit().lineLimit(1).fixedSize()
-                    }
-                    .font(.system(size: 28, weight: .bold)).foregroundColor(pearlWhite)
+        let lv = s.lite ?? 0
+        VStack(alignment: .leading, spacing: 5) {
+            if !island {
+                HStack(alignment: .center, spacing: 8) {
+                    CountChip(ctx: ctx, size: 13)
+                    Spacer(minLength: 8)
+                    AppCross(size: 30)
                 }
             }
-            if (ctx.state.lite ?? 0) < 4 { PearlBar(from: s.from, to: s.start, thick: 10, lvl: ctx.state.lite ?? 0).padding(.vertical, 0) }
+            Text(s.title).font(.system(size: 27, weight: .heavy)).tracking(-0.5).foregroundColor(.white)
+                .lineLimit(1).truncationMode(.tail)
+            if !island && !s.place.isEmpty {
+                Text(s.place).font(.system(size: 15, weight: .medium)).foregroundColor(Color(red: 0.56, green: 0.56, blue: 0.59))
+                    .lineLimit(1).truncationMode(.tail).padding(.top, -2)
+            }
             HStack(alignment: .center, spacing: 12) {
-                if (ctx.state.lite ?? 0) < 3, let l = s.nxl, let t = s.nxt, let at = s.nxs, at > Date() {
-                    VStack(alignment: .leading, spacing: 1) {
-                        HStack(spacing: 4) {
-                            Text(l + " " + s.pre).lineLimit(1).fixedSize()
-                            Text(at, style: .relative).monospacedDigit().lineLimit(1)
-                        }
-                        .font(.system(size: 13, weight: .regular)).foregroundColor(Color.white.opacity(0.5))
-                        Text(t).font(.system(size: 16, weight: .semibold)).foregroundColor(pearlWhite).lineLimit(1).truncationMode(.tail)
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                } else {
-                    Spacer(minLength: 0)
+                if lv < 4 { PearlBar(from: s.from, to: s.start, thick: 10, lvl: lv).frame(maxWidth: .infinity) }
+                else { Spacer(minLength: 0) }
+                if lv < 3 {
+                    OrgAvatar(s: s, size: island ? 34 : 36, plain: lv >= 1)
+                    ArrowBtn(size: island ? 36 : 38)
                 }
             }
+            .padding(.top, 2)
         }
     }
 }
+
 
 /// Stan „brak dropów dziś”: komunikat, oś dnia z perłą i przycisk „Utwórz drop”.
 @available(iOS 16.2, *)
