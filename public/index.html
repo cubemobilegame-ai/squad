@@ -6802,7 +6802,7 @@ async function dropView(code){window.__askOn=0;
     P=dedupP(sn.docs.map(x=>({...x.data(),id:x.id})));fixMine(code,P);P=P.sort((a,b)=>(a.updatedAt?.seconds||9e9)-(b.updatedAt?.seconds||9e9));
     mine=P.find(p=>p.id===me())||null;
     if(!window.__askOn&&!closed()&&(isHost||(mine&&["in","late"].includes(mine.status)))){let ak=(location.search.match(/[?&]ask=(1|in|late|out)\b/)||[])[1];if(!ak){try{const o=JSON.parse(localStorage.getItem("askP")||"null");if(o&&o.c===String(code).toUpperCase()&&Date.now()-o.t<30*6e4)ak=o.a}catch{}}
-      try{if(ak&&localStorage.getItem("askA_"+code))ak=null}catch{}
+      try{if(ak&&(mine&&mine.ack||(!mine||!mine.ack)&&localStorage.getItem("askA_"+code)&&!/[?&]ask=|askP/.test(location.search+"")&&0))ak=null}catch{}
       if(ak){window.__askOn=1;try{localStorage.removeItem("askP")}catch{}try{if(/[?&]ask=/.test(location.search))history.replaceState(history.state,"","/d/"+code)}catch{}setTimeout(()=>askArrive(code,d,ref,mine,ak),450)}}
     if(SAFE&&logged&&mine&&mine.status!=="out"&&Date.now()>=start)safeBtn(d,code,P);
     {const cy=window.__carry;if(cy&&cy.code===code){window.__carry=null;try{history.replaceState(history.state,"","/d/"+code)}catch{}
