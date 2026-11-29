@@ -1890,6 +1890,7 @@ html:has(.scr.pmx) nav.nv5{background:#000!important;-webkit-backdrop-filter:non
 
 /* przytrzymanie wiersza Drop na wyspie (log): bez zaznaczania tekstu */
 #nbd .srow{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.cta.wdw{background:#fff!important}
 </style>
 </head>
 <body style="background:#000;margin:0">
@@ -5979,8 +5980,8 @@ async function freeSet(on){try{const u=auth.currentUser;if(!u||u.isAnonymous)ret
 function freeSheet(p){vib(8);
   const me=!p,on=freeOn();
   const h=me?(on?`<h2>${t("wdSetT")}</h2><p class="mut">${t("wdOnD")}</p><div class="dsb"><button class="dsx g" id="fo" type="button">${t("wdOff")}</button></div>`
-    :`<h2>${t("wdSetT")}</h2><p class="mut">${t("wdSetD")}</p><div class="dsb"><button class="cta" id="fo" type="button">${t("wdOn")}</button><button class="dsx g" id="fx" type="button">${t("cancel")}</button></div>`)
-    :`<h2>${esc(p.nickname||"?")}</h2><p class="mut">${t("wdFrD")}</p><div class="dsb"><button class="cta" id="fo" type="button">${esc(t("wdFr").replace("{n}",p.nickname||"?"))}</button><button class="dsx g" id="fx" type="button">${t("cancel")}</button></div>`;
+    :`<h2>${t("wdSetT")}</h2><p class="mut">${t("wdSetD")}</p><div class="dsb"><button class="cta wdw" id="fo" type="button">${t("wdOn")}</button><button class="dsx g" id="fx" type="button">${t("cancel")}</button></div>`)
+    :`<h2>${esc(p.nickname||"?")}</h2><p class="mut">${t("wdFrD")}</p><div class="dsb"><button class="cta wdw" id="fo" type="button">${esc(t("wdFr").replace("{n}",p.nickname||"?"))}</button><button class="dsx g" id="fx" type="button">${t("cancel")}</button></div>`;
   const s=sheet(`<div class="dsh">${h}</div>`);
   s.querySelector("#fx")&&(s.querySelector("#fx").onclick=()=>s.close());
   s.querySelector("#fo").onclick=()=>{s.close();if(me)freeSet(!on);else freeDrop([p.id])}}
