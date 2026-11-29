@@ -199,7 +199,7 @@ public class SquadWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
             for a in cur { await a.end(nil, dismissalPolicy: .immediate) }
             return nil
         }
-        let lvl = UserDefaults(suiteName: group)?.integer(forKey: "liteLvl2") ?? 0
+        let lvl = UserDefaults(suiteName: group)?.integer(forKey: "liteLvl3") ?? 0
         var faces: [String] = []
         for s in (o["av"] as? [String] ?? []).prefix(3) { faces.append(await saveFace(s) ?? "") }
         let start = Date(timeIntervalSince1970: ts / 1000)
@@ -230,7 +230,7 @@ public class SquadWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
                     Task {
                         try? await Task.sleep(nanoseconds: 3_000_000_000)
                         if na.activityState == .dismissed {
-                            UserDefaults(suiteName: self.group)?.set(lvl + 1, forKey: "liteLvl2")
+                            UserDefaults(suiteName: self.group)?.set(lvl + 1, forKey: "liteLvl3")
                             self.logLive("zniknela przy poziomie \(lvl) – proba poziomu \(lvl + 1)")
                             _ = await self.liveRun(json)
                         } else if lvl > 0 { self.logLive("dziala na poziomie \(lvl)") }

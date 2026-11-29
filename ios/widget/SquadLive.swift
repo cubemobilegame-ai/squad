@@ -61,13 +61,13 @@ private struct CompactMin: View {
                 Text(state.live).font(.system(size: 15, weight: .heavy)).lineLimit(1).fixedSize()
             } else {
                 let mins = max(0, Int(state.start.timeIntervalSince(now) / 60))
-                let digits = CGFloat(String(mins).count)
-                if mins >= 180 {
-                    Text(state.start, style: .time).monospacedDigit().lineLimit(1).fixedSize()
+                if mins >= 60 {
+                    Text(state.start, style: .time).monospacedDigit().lineLimit(1)
                         .font(.system(size: 15, weight: .heavy))
                 } else {
-                Text(state.start, style: .relative).monospacedDigit().lineLimit(1).fixedSize()
-                .font(.system(size: 15, weight: .heavy))
+                    Text(state.start, style: .timer).monospacedDigit().lineLimit(1).multilineTextAlignment(.trailing)
+                        .frame(maxWidth: 52, alignment: .trailing)
+                        .font(.system(size: 15, weight: .heavy))
                 }
             }
         }
@@ -290,7 +290,7 @@ private struct PeriTime: View {
             } else {
             HStack(spacing: 4) {
                 Text(cap(s.pre)).lineLimit(1).fixedSize()
-                Text(s.start, style: .relative).monospacedDigit().lineLimit(1).fixedSize()
+                Text(s.start, style: .relative).monospacedDigit().lineLimit(1)
             }
             .font(.system(size: size, weight: .medium)).foregroundColor(peri)
             .frame(maxWidth: .infinity, alignment: .leading).clipped()
@@ -606,6 +606,34 @@ private struct PearlGlyph: View {
     }
 }
 
+/// Układ bez GeometryReader: mode 0 = wypełnienie + poświata (od lewej), mode 1 = perła wyśrodkowana na pozycji f.
+@available(iOS 16.2, *)
+private struct FracLayout: Layout {
+    var f: CGFloat
+    var mode: Int
+    var thick: CGFloat = 14
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout Void) -> CGSize {
+        CGSize(width: proposal.width ?? 120, height: mode == 1 ? 24 : thick)
+    }
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout Void) {
+        let w = bounds.width
+        let pw: CGFloat = 36
+        let px = pw / 2 + max(0, w - pw) * f
+        if mode == 1 {
+            for sv in subviews {
+                sv.place(at: CGPoint(x: bounds.minX + px, y: bounds.midY), anchor: .center, proposal: ProposedViewSize(width: pw, height: 24))
+            }
+        } else {
+            if subviews.count > 0 {
+                subviews[0].place(at: CGPoint(x: bounds.minX, y: bounds.midY), anchor: .leading, proposal: ProposedViewSize(width: max(thick, px), height: thick))
+            }
+            if subviews.count > 1 {
+                subviews[1].place(at: CGPoint(x: bounds.minX + min(px + 4, w), y: bounds.midY), anchor: .leading, proposal: ProposedViewSize(width: 90, height: thick))
+            }
+        }
+    }
+}
+
 /// Jedna zaokrąglona linia: lewa strona = start paska, prawa = start dropa; perła pokazuje „teraz”.
 @available(iOS 16.2, *)
 private struct PearlBar: View {
@@ -615,25 +643,26 @@ private struct PearlBar: View {
     var lvl = 0
     var body: some View {
         let total = max(60, to.timeIntervalSince(from))
-        let f = min(max(Date().timeIntervalSince(from) / total, 0), 1)
-        GeometryReader { g in
-            let w = max(g.size.width, 60)
-            let pw: CGFloat = 36
-            let px = pw / 2 + (w - pw) * CGFloat(f)
-            ZStack(alignment: .leading) {
-                Capsule().fill(violTrack).frame(height: thick)
-                if lvl >= 3 {
-                    Capsule().fill(Color(red: 0.55, green: 0.4, blue: 0.9)).frame(width: max(thick, px), height: thick)
-                } else {
-                    Capsule().fill(LinearGradient(colors: [Color(red: 0.416, green: 0.271, blue: 0.769), Color(red: 0.71, green: 0.549, blue: 1.0)], startPoint: .leading, endPoint: .trailing))
-                        .frame(width: max(thick, px), height: thick)
-                    Rectangle().fill(LinearGradient(colors: [Color(red: 0.77, green: 0.63, blue: 1.0).opacity(0.62), Color(red: 0.77, green: 0.63, blue: 1.0).opacity(0.2), Color.clear], startPoint: .leading, endPoint: .trailing))
-                        .frame(width: 90, height: thick).offset(x: min(px + 4, w))
-                        .frame(width: w, height: thick, alignment: .leading).clipShape(Capsule())
+        let f = CGFloat(min(max(Date().timeIntervalSince(from) / total, 0), 1))
+        ZStack {
+            Capsule().fill(violTrack).frame(height: thick)
+            if lvl >= 2 {
+                FracLayout(f: f, mode: 0, thick: thick) {
+                    Capsule().fill(Color(red: 0.55, green: 0.4, blue: 0.9))
                 }
-                PearlGlyph(w: pw, h: 24, simple: lvl >= 2).offset(x: px - pw / 2)
+                .frame(height: thick)
+            } else {
+                FracLayout(f: f, mode: 0, thick: thick) {
+                    Capsule().fill(LinearGradient(colors: [Color(red: 0.416, green: 0.271, blue: 0.769), Color(red: 0.71, green: 0.549, blue: 1.0)], startPoint: .leading, endPoint: .trailing))
+                    Rectangle().fill(LinearGradient(colors: [Color(red: 0.77, green: 0.63, blue: 1.0).opacity(0.62), Color(red: 0.77, green: 0.63, blue: 1.0).opacity(0.2), Color.clear], startPoint: .leading, endPoint: .trailing))
+                }
+                .frame(height: thick)
+                .clipShape(Capsule())
             }
-            .frame(width: w, height: 24, alignment: .leading)
+            FracLayout(f: f, mode: 1) {
+                PearlGlyph(w: 36, h: 24, simple: lvl >= 2)
+            }
+            .frame(height: 24)
         }
         .frame(height: 24)
     }
@@ -657,7 +686,7 @@ private struct Headline: View {
                 } else {
                     HStack(spacing: 8) {
                         Text(cap(s.pre)).lineLimit(1).fixedSize()
-                        Text(s.start, style: .relative).monospacedDigit().lineLimit(1).fixedSize()
+                        Text(s.start, style: .relative).monospacedDigit().lineLimit(1)
                     }
                 }
             }
@@ -692,19 +721,19 @@ private struct DropBody: View {
                     HStack(spacing: 6) {
                         Text(s.title.uppercased()).lineLimit(1).truncationMode(.tail)
                         Text("·").fixedSize()
-                        Text(s.start, style: .time).monospacedDigit().fixedSize()
+                        Text(s.start, style: .time).monospacedDigit()
                     }
                     .font(.system(size: 12.5, weight: .semibold)).tracking(1.6).foregroundColor(lav)
                 }
                 Headline(ctx: ctx, island: island)
             }
-            PearlBar(from: s.from, to: s.start, lvl: ctx.state.lite ?? 0).padding(.vertical, island ? 2 : 0)
+            if (ctx.state.lite ?? 0) < 4 { PearlBar(from: s.from, to: s.start, lvl: ctx.state.lite ?? 0).padding(.vertical, island ? 2 : 0) }
             HStack(alignment: .center, spacing: 12) {
-                if (ctx.state.lite ?? 0) < 4, let l = s.nxl, let t = s.nxt, let at = s.nxs, at > Date() {
+                if (ctx.state.lite ?? 0) < 3, let l = s.nxl, let t = s.nxt, let at = s.nxs, at > Date() {
                     VStack(alignment: .leading, spacing: 1) {
                         HStack(spacing: 4) {
                             Text(l + " " + s.pre).lineLimit(1).fixedSize()
-                            Text(at, style: .relative).monospacedDigit().lineLimit(1).fixedSize()
+                            Text(at, style: .relative).monospacedDigit().lineLimit(1)
                         }
                         .font(.system(size: 13, weight: .regular)).foregroundColor(Color.white.opacity(0.5))
                         Text(t).font(.system(size: 16, weight: .semibold)).foregroundColor(pearlWhite).lineLimit(1).truncationMode(.tail)
@@ -713,7 +742,7 @@ private struct DropBody: View {
                 } else {
                     Spacer(minLength: 0)
                 }
-                if !island && (ctx.state.lite ?? 0) < 4 { OpenBtn(ctx: ctx) }
+                if !island && (ctx.state.lite ?? 0) < 3 { OpenBtn(ctx: ctx) }
             }
         }
     }
