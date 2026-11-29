@@ -71,9 +71,9 @@ private struct CompactMin: View {
                 }
             }
         }
-        .foregroundColor(.white)
+        .foregroundColor(Color(red: 0.082, green: 0.082, blue: 0.102))
         .padding(.vertical, 5).padding(.horizontal, 9)
-        .background(Capsule().fill(Color(red: 0.165, green: 0.165, blue: 0.184)))
+        .background(Capsule().fill(Color(red: 0.957, green: 0.957, blue: 0.973).opacity(0.92)))
     }
 }
 
@@ -230,7 +230,7 @@ struct SquadLiveActivity: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: SquadLiveAttributes.self) { ctx in
             Group { if (ctx.state.lite ?? 0) >= 5 { SimpleBody(ctx: ctx) } else if ctx.state.none { NoneBody(ctx: ctx) } else { DropBody(ctx: ctx) } }
-                .padding(.horizontal, 20).padding(.vertical, 10)
+                .padding(.horizontal, 20).padding(.vertical, 15)
                 .widgetURL(URL(string: laSite + (ctx.state.none ? "" : "/d/" + ctx.attributes.id)))
                 .activityBackgroundTint(Color.black.opacity(0.22))
                 .activitySystemActionForegroundColor(.white)
@@ -238,11 +238,10 @@ struct SquadLiveActivity: Widget {
             DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
                     if ctx.state.none { Text("SQUAD").font(.system(size: 12.5, weight: .semibold)).tracking(2).foregroundColor(lav).padding(.leading, 12) }
-                    else { CountChip(ctx: ctx, size: 13).padding(.leading, 12) }
+                    else { Color.clear.frame(width: 1, height: 1) }
                 }
                 DynamicIslandExpandedRegion(.trailing) {
-                    if ctx.state.none { Color.clear.frame(width: 1, height: 1) }
-                    else { AppCross(size: 26).padding(.trailing, 12) }
+                    Color.clear.frame(width: 1, height: 1)
                 }
                 DynamicIslandExpandedRegion(.bottom) {
                     if (ctx.state.lite ?? 0) >= 5 { SimpleBody(ctx: ctx) }
@@ -257,11 +256,7 @@ struct SquadLiveActivity: Widget {
                             .lineLimit(1).layoutPriority(0)
                     }
                 } else {
-                    HStack(spacing: 6) {
-                        OrgAvatar(s: ctx.state, size: 24, plain: (ctx.state.lite ?? 0) >= 1).layoutPriority(2)
-                        Text(firstWord(ctx.state.title)).font(.system(size: 15, weight: .bold)).foregroundColor(Color(white: 0.81))
-                            .lineLimit(1).truncationMode(.tail).frame(maxWidth: 76, alignment: .leading).layoutPriority(0)
-                    }
+                    AppCross(size: 24).padding(.leading, -2)
                 }
             } compactTrailing: {
                 if ctx.state.none {
@@ -270,11 +265,11 @@ struct SquadLiveActivity: Widget {
                         .frame(width: 72, alignment: .trailing)
                 } else {
                     CompactMin(state: ctx.state, stale: ctx.isStale)
-                        .frame(width: 72, alignment: .trailing)
+                        .frame(width: 66, alignment: .trailing).padding(.trailing, -2)
                 }
             } minimal: {
                 if ctx.state.none { IconDot(size: 24, plain: (ctx.state.lite ?? 0) >= 1) }
-                else { OrgAvatar(s: ctx.state, size: 24, plain: (ctx.state.lite ?? 0) >= 1) }
+                else { AppCross(size: 24) }
             }
             .widgetURL(URL(string: laSite + (ctx.state.none ? "" : "/d/" + ctx.attributes.id)))
         }
@@ -653,10 +648,9 @@ private struct CountChip: View {
             Image(systemName: "calendar").font(.system(size: size, weight: .semibold))
             StatusTxt(ctx: ctx)
         }
-        .font(.system(size: size, weight: .bold)).foregroundColor(.white)
+        .font(.system(size: size, weight: .bold)).foregroundColor(Color(red: 0.082, green: 0.082, blue: 0.102))
         .padding(.horizontal, 10).frame(height: size + 13)
-        .background(Capsule().fill(glass ? Color.white.opacity(0.16) : nbTrack))
-        .overlay(Capsule().stroke(Color.white.opacity(glass ? 0.28 : 0), lineWidth: 1))
+        .background(Capsule().fill(Color(red: 0.957, green: 0.957, blue: 0.973).opacity(0.92)))
     }
 }
 
@@ -817,19 +811,15 @@ private struct DropBody: View {
     var body: some View {
         let s = ctx.state
         let lv = s.lite ?? 0
-        VStack(alignment: .leading, spacing: 5) {
-            if !island {
-                HStack(alignment: .center, spacing: 8) {
-                    CountChip(ctx: ctx, size: 13, glass: true)
-                    Spacer(minLength: 8)
-                    AppCross(size: 30)
-                }
+        VStack(alignment: .leading, spacing: island ? 11 : 9) {
+            HStack(alignment: .center, spacing: 10) {
+                Text(s.title).font(.system(size: 28, weight: .heavy)).tracking(-0.4).foregroundColor(.white)
+                    .lineLimit(1).truncationMode(.tail).frame(maxWidth: .infinity, alignment: .leading)
+                CountChip(ctx: ctx, size: 13).layoutPriority(1)
             }
-            Text(s.title).font(.system(size: 27, weight: .heavy)).tracking(-0.5).foregroundColor(.white)
-                .lineLimit(1).truncationMode(.tail)
             if !island && !s.place.isEmpty {
                 Text(s.place).font(.system(size: 15, weight: .medium)).foregroundColor(Color.white.opacity(0.72))
-                    .lineLimit(1).truncationMode(.tail).padding(.top, -2)
+                    .lineLimit(1).truncationMode(.tail).padding(.top, -3)
             }
             HStack(alignment: .center, spacing: 12) {
                 if lv < 4 { PearlBar(from: s.from, to: s.start, thick: 10, lvl: lv, glass: !island).frame(maxWidth: .infinity) }
@@ -839,7 +829,7 @@ private struct DropBody: View {
                     ArrowBtn(size: island ? 36 : 38)
                 }
             }
-            .padding(.top, 2)
+            .padding(.top, 1)
         }
     }
 }
