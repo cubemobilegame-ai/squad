@@ -28,6 +28,7 @@ struct SquadLiveAttributes: ActivityAttributes {
         var nxl: String? = nil   // „Następny”
         var nxt: String? = nil   // tytuł kolejnego dropa
         var nxs: Date? = nil     // start kolejnego dropa
+        var lite: Int? = nil     // poziom uproszczenia wyglądu (0 = pełny)
     }
     var id: String
 }
@@ -228,7 +229,7 @@ private struct LiveBody: View {
 struct SquadLiveActivity: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: SquadLiveAttributes.self) { ctx in
-            Group { if ctx.state.none { NoneBody(ctx: ctx) } else { DropBody(ctx: ctx) } }
+            Group { if (ctx.state.lite ?? 0) >= 2 { SimpleBody(ctx: ctx) } else if ctx.state.none { NoneBody(ctx: ctx) } else { DropBody(ctx: ctx) } }
                 .padding(.horizontal, 20).padding(.vertical, 12)
                 .widgetURL(URL(string: laSite + (ctx.state.none ? "" : "/d/" + ctx.attributes.id)))
                 .activityBackgroundTint(Color(red: 0.04, green: 0.024, blue: 0.094).opacity(0.58))
@@ -244,12 +245,13 @@ struct SquadLiveActivity: Widget {
                     else { Text(ctx.state.start, style: .time).font(.system(size: 12.5, weight: .semibold).monospacedDigit()).tracking(1).foregroundColor(lav).padding(.trailing, 12) }
                 }
                 DynamicIslandExpandedRegion(.bottom) {
-                    if ctx.state.none { NoneBody(ctx: ctx, island: true).padding(.horizontal, 12).padding(.top, 0).padding(.bottom, 0) }
+                    if (ctx.state.lite ?? 0) >= 2 { SimpleBody(ctx: ctx) }
+                    else if ctx.state.none { NoneBody(ctx: ctx, island: true).padding(.horizontal, 12).padding(.top, 0).padding(.bottom, 0) }
                     else { DropBody(ctx: ctx, island: true).padding(.horizontal, 12).padding(.top, 0).padding(.bottom, 0) }
                 }
             } compactLeading: {
                 HStack(spacing: 5) {
-                    IconDot(size: 24).layoutPriority(2)
+                    IconDot(size: 24, plain: (ctx.state.lite ?? 0) >= 1).layoutPriority(2)
                     Text("Drop").font(.system(size: 15, weight: .semibold)).foregroundColor(lav)
                         .lineLimit(1).layoutPriority(0)
                 }
@@ -263,7 +265,7 @@ struct SquadLiveActivity: Widget {
                         .frame(width: 72, alignment: .trailing)
                 }
             } minimal: {
-                IconDot(size: 24)
+                IconDot(size: 24, plain: (ctx.state.lite ?? 0) >= 1)
             }
             .widgetURL(URL(string: laSite + (ctx.state.none ? "" : "/d/" + ctx.attributes.id)))
         }
@@ -530,6 +532,23 @@ struct SquadWeekActivity: Widget {
 
 private func cap(_ t: String) -> String { t.prefix(1).uppercased() + t.dropFirst() }
 
+/// Najprostszy wygląd (zapas, gdy iOS odrzuca pełny).
+@available(iOS 16.2, *)
+private struct SimpleBody: View {
+    let ctx: ActivityViewContext<SquadLiveAttributes>
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(ctx.state.title).font(.system(size: 18, weight: .bold)).foregroundColor(.white).lineLimit(1)
+            HStack(spacing: 6) {
+                Text(ctx.state.pre).foregroundColor(Color.white.opacity(0.7))
+                Text(ctx.state.start, style: .relative).monospacedDigit().foregroundColor(.white)
+            }
+            .font(.system(size: 16, weight: .semibold))
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
 // ---------- styl „perła”: czarne tło, fioletowa linia, perła jako znacznik czasu ----------
 private let lav = Color(red: 0.741, green: 0.655, blue: 0.867)
 private let pearlWhite = Color(red: 0.984, green: 0.953, blue: 1.0)
@@ -546,9 +565,10 @@ private func iconFillImage() -> UIImage? {
 @available(iOS 16.2, *)
 private struct IconDot: View {
     var size: CGFloat = 24
+    var plain = false
     var body: some View {
         Group {
-            if let im = iconFillImage() { Image(uiImage: im).resizable().scaledToFill() }
+            if !plain, let im = iconFillImage() { Image(uiImage: im).resizable().scaledToFill() }
             else { Circle().fill(lav) }
         }
         .frame(width: size, height: size).clipShape(Circle())
