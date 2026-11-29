@@ -184,6 +184,7 @@ public class SquadWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
             guard !json.isEmpty, ActivityAuthorizationInfo().areActivitiesEnabled,
                   let o = (try? JSONSerialization.jsonObject(with: Data(json.utf8))) as? [String: Any],
                   let id = o["id"] as? String, let ts = o["ts"] as? Double else {
+                if !cur.isEmpty { self.logLive("koniec: pusty json z aplikacji") }
                 for a in cur { await a.end(nil, dismissalPolicy: .immediate) }
                 call.resolve(); return
             }
@@ -203,7 +204,7 @@ public class SquadWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
             // Aktywność nie może być „stale” od razu po starcie (drop już trwa) – wtedy iOS jej nie pokazuje w wyspie.
             let staleAt: Date? = st.none ? nil : (start.timeIntervalSinceNow > 5 ? start : (start.addingTimeInterval(2 * 3600).timeIntervalSinceNow > 5 ? start.addingTimeInterval(2 * 3600) : nil))
             let content = ActivityContent(state: st, staleDate: staleAt)
-            for a in cur where a.attributes.id != id { await a.end(nil, dismissalPolicy: .immediate) }
+            for a in cur where a.attributes.id != id { self.logLive("koniec: inny drop"); await a.end(nil, dismissalPolicy: .immediate) }
             if let a = cur.first(where: { $0.attributes.id == id }) {
                 await a.update(content)
                 self.watch(a)
