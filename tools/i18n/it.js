@@ -28,7 +28,7 @@ imgTag:"SOLO CHAT DI GRUPPO · NIENTE DM",imgQ:"Ci sei?",imgQG:"Entri nella crew
 imgIn:n=>n+(n==1?" persona c'è":" persone ci sono"),imgMem:n=>n+(n==1?" persona nella crew":" persone nella crew"),imgJoin:"ENTRA",
 sAddPh:"Aggiungi foto",sChPh:"Cambia foto",sRmPh:"Rimuovi foto",phSaved:"Foto salvata ✓",phErr:"Impossibile caricare la foto",
 cropT:"Sistema la foto",cropHint:"Trascina per spostare, usa il cursore per lo zoom",cropOk:"Fatto",cancel:"Annulla",
-sNotif:"Notifiche",n_chat:"Nuovi messaggi in chat",n_rsp:"Risposte ai miei drop",n_grp:"Nuove persone nei miei gruppi",n_rem:"Promemoria 30 min prima dell'inizio",n_snd:"Suoni e vibrazione",nHint:"Alla prima apertura l'app ti chiederà il permesso di inviare notifiche.",
+sNotif:"Notifiche",n_chat:"Nuovi messaggi in chat",n_rsp:"Risposte ai miei drop",n_grp:"Nuove persone nei miei gruppi",n_rem:"Promemoria 1 ora prima dell'inizio",n_snd:"Suoni e vibrazione",nHint:"Alla prima apertura l'app ti chiederà il permesso di inviare notifiche.",
 sSafe:"Sicurezza",safety:"Consigli di sicurezza",blocked:"Persone bloccate",blockedE:"Non stai bloccando nessuno. Per bloccare qualcuno, tocca un suo messaggio in chat.",unblock:"Sblocca",unblocked:"Sbloccato ✓",
 sInfo:"Info",terms:"Termini d'uso",privacy:"Informativa sulla privacy",help:"Aiuto e contatti",version:"Versione",
 more:"Altre opzioni dell'account",delAcc:"Elimina account",delAccT:"Eliminare l'account?",delAccD:"Elimineremo il profilo, la foto e i tuoi drop e gruppi. Non si può annullare.",delWord:"ELIMINA",delType:"Scrivi ELIMINA per confermare",delGo:"Elimina il mio account per sempre",accDel:"Account eliminato. A presto!",reLogin:"Per sicurezza, accedi di nuovo e riprova",

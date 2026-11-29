@@ -28,7 +28,7 @@ imgTag:"SOLO CHATS DE GRUPO · SIN PRIVADOS",imgQ:"¿Te apuntas?",imgQG:"¿Te un
 imgIn:n=>n+(n==1?" persona se apunta":" personas se apuntan"),imgMem:n=>n+(n==1?" persona en la crew":" personas en la crew"),imgJoin:"UNIRME",
 sAddPh:"Añadir foto",sChPh:"Cambiar foto",sRmPh:"Quitar foto",phSaved:"Foto guardada ✓",phErr:"No se pudo cargar la foto",
 cropT:"Ajusta tu foto",cropHint:"Arrastra para mover y usa el control para hacer zoom",cropOk:"Listo",cancel:"Cancelar",
-sNotif:"Notificaciones",n_chat:"Mensajes nuevos en los chats",n_rsp:"Respuestas a mis drops",n_grp:"Gente nueva en mis grupos",n_rem:"Recordatorio 30 min antes del inicio",n_snd:"Sonidos y vibración",nHint:"La app te pedirá permiso para enviar notificaciones la primera vez que la abras.",
+sNotif:"Notificaciones",n_chat:"Mensajes nuevos en los chats",n_rsp:"Respuestas a mis drops",n_grp:"Gente nueva en mis grupos",n_rem:"Recordatorio 1 hora antes del inicio",n_snd:"Sonidos y vibración",nHint:"La app te pedirá permiso para enviar notificaciones la primera vez que la abras.",
 sSafe:"Seguridad",safety:"Consejos de seguridad",blocked:"Personas bloqueadas",blockedE:"No has bloqueado a nadie. Para bloquear a alguien, toca su mensaje en un chat.",unblock:"Desbloquear",unblocked:"Desbloqueado ✓",
 sInfo:"Información",terms:"Términos de uso",privacy:"Política de privacidad",help:"Ayuda y contacto",version:"Versión",
 more:"Más opciones de la cuenta",delAcc:"Eliminar cuenta",delAccT:"¿Eliminar tu cuenta?",delAccD:"Borraremos tu perfil, tu foto y tus drops y grupos. No se puede deshacer.",delWord:"BORRAR",delType:"Escribe BORRAR para confirmar",delGo:"Eliminar mi cuenta para siempre",accDel:"Cuenta eliminada. ¡Hasta pronto!",reLogin:"Por seguridad, vuelve a iniciar sesión e inténtalo otra vez",

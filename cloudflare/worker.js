@@ -256,7 +256,7 @@ function ics(q) {
 }
 
 
-// ---------- przypomnienia ok. 30 min przed startem (Cloudflare Cron co 5 min – GitHub Actions bywa spóźniony o godziny) ----------
+// ---------- przypomnienia ok. 1 h przed startem (Cloudflare Cron co 5 min – GitHub Actions bywa spóźniony o godziny) ----------
 async function reminders(envRaw) {
   const SA = JSON.parse(envRaw.FIREBASE_SA), env = { SA, PID: SA.project_id, SELF: "https://squad-push.workers.dev" }, db = fs(env);
   const now = Date.now(), H = { Authorization: "Bearer " + (await access(SA)), "Content-Type": "application/json" };

@@ -28,7 +28,7 @@ imgTag:"NUR GRUPPENCHATS · KEINE DMS",imgQ:"Bist du dabei?",imgQG:"Kommst du in
 imgIn:n=>n+(n==1?" Person ist dabei":" Personen sind dabei"),imgMem:n=>n+(n==1?" Person in der Crew":" Personen in der Crew"),imgJoin:"BEITRETEN",
 sAddPh:"Foto hinzufügen",sChPh:"Foto ändern",sRmPh:"Foto entfernen",phSaved:"Foto gespeichert ✓",phErr:"Das Foto konnte nicht geladen werden",
 cropT:"Foto anpassen",cropHint:"Zum Verschieben ziehen, mit dem Regler zoomen",cropOk:"Fertig",cancel:"Abbrechen",
-sNotif:"Benachrichtigungen",n_chat:"Neue Chatnachrichten",n_rsp:"Antworten auf meine Drops",n_grp:"Neue Leute in meinen Gruppen",n_rem:"Erinnerung 30 Min. vor dem Start",n_snd:"Töne & Vibration",nHint:"Beim ersten Öffnen fragt die App, ob sie Benachrichtigungen senden darf.",
+sNotif:"Benachrichtigungen",n_chat:"Neue Chatnachrichten",n_rsp:"Antworten auf meine Drops",n_grp:"Neue Leute in meinen Gruppen",n_rem:"Erinnerung 1 Std. vor dem Start",n_snd:"Töne & Vibration",nHint:"Beim ersten Öffnen fragt die App, ob sie Benachrichtigungen senden darf.",
 sSafe:"Sicherheit",safety:"Sicherheitstipps",blocked:"Blockierte Personen",blockedE:"Du blockierst niemanden. Um jemanden zu blockieren, tippe im Chat auf die Nachricht.",unblock:"Entsperren",unblocked:"Entsperrt ✓",
 sInfo:"Info",terms:"Nutzungsbedingungen",privacy:"Datenschutzerklärung",help:"Hilfe & Kontakt",version:"Version",
 more:"Weitere Kontooptionen",delAcc:"Konto löschen",delAccT:"Konto löschen?",delAccD:"Wir löschen dein Profil, dein Foto sowie deine Drops und Gruppen. Das kann nicht rückgängig gemacht werden.",delWord:"LÖSCHEN",delType:"Tippe LÖSCHEN zur Bestätigung",delGo:"Mein Konto endgültig löschen",accDel:"Konto gelöscht. Bis bald!",reLogin:"Melde dich zur Sicherheit erneut an und versuch es noch einmal",
