@@ -50,6 +50,22 @@ private func faceImage(_ n: String) -> UIImage? {
     return UIImage(contentsOfFile: u.appendingPathComponent("la").appendingPathComponent(n).path)
 }
 
+/// Małe, przycięte do koła zdjęcie (duże obrazy w małej wyspie potrafią się nie wyrenderować).
+private func faceSmall(_ n: String, _ pt: CGFloat) -> UIImage? {
+    guard let im = faceImage(n), im.size.width > 0, im.size.height > 0 else { return nil }
+    let px = pt * 3
+    let r = UIGraphicsImageRendererFormat.default()
+    r.scale = 1
+    r.opaque = false
+    return UIGraphicsImageRenderer(size: CGSize(width: px, height: px), format: r).image { _ in
+        let rect = CGRect(x: 0, y: 0, width: px, height: px)
+        UIBezierPath(ovalIn: rect).addClip()
+        let k = max(px / im.size.width, px / im.size.height)
+        let w = im.size.width * k, h = im.size.height * k
+        im.draw(in: CGRect(x: (px - w) / 2, y: (px - h) / 2, width: w, height: h))
+    }
+}
+
 @available(iOS 16.2, *)
 private struct CompactMin: View {
     let state: SquadLiveAttributes.ContentState
@@ -65,14 +81,14 @@ private struct CompactMin: View {
                     Text(state.start, style: .time).monospacedDigit().lineLimit(1)
                         .font(.system(size: 15, weight: .heavy))
                 } else {
-                    Text(state.start, style: .timer).monospacedDigit().lineLimit(1).multilineTextAlignment(.trailing)
-                        .frame(maxWidth: 52, alignment: .trailing)
+                    Text(state.start, style: .timer).monospacedDigit().lineLimit(1).multilineTextAlignment(.center)
+                        .frame(width: mins >= 10 ? 46 : 35, alignment: .center)
                         .font(.system(size: 15, weight: .heavy))
                 }
             }
         }
         .foregroundColor(.white)
-        .padding(.vertical, 5).padding(.horizontal, 9)
+        .padding(.vertical, 3).padding(.horizontal, 8)
         .background(Capsule().fill(nbTrack))
     }
 }
@@ -612,8 +628,8 @@ private struct OrgAvatar: View {
     var body: some View {
         let i = (s.hi >= 0 && s.hi < s.faces.count) ? s.hi : 0
         Group {
-            if !plain, i < s.faces.count, let im = faceImage(s.faces[i]) {
-                Image(uiImage: im).resizable().scaledToFill()
+            if !plain, i < s.faces.count, let im = faceSmall(s.faces[i], size) {
+                Image(uiImage: im).resizable().renderingMode(.original).scaledToFit()
             } else {
                 ZStack {
                     Circle().fill(lav)
@@ -648,7 +664,7 @@ private func chipTextW(_ ctx: ActivityViewContext<SquadLiveAttributes>, _ size: 
     if mins >= 180 { return k * 7 }
     if mins >= 100 { return k * 11 }
     if mins >= 10 { return k * 10 }
-    return k * 6
+    return k * 4.7
 }
 
 /// Pigułka z kalendarzem i odliczaniem („za 26 min 55 s”).
@@ -657,9 +673,9 @@ private struct CountChip: View {
     let ctx: ActivityViewContext<SquadLiveAttributes>
     var size: CGFloat = 13
     var body: some View {
-        StatusTxt(ctx: ctx).frame(width: chipTextW(ctx, size), alignment: .leading)
+        StatusTxt(ctx: ctx).frame(width: chipTextW(ctx, size), alignment: .center)
             .font(.system(size: size, weight: .bold)).foregroundColor(.white)
-            .padding(.horizontal, 11).frame(height: size + 13)
+            .padding(.horizontal, 10).frame(height: size + 10)
             .background(Capsule().fill(Color.white.opacity(0.26)))
     }
 }
