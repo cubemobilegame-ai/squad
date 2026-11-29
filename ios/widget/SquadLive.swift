@@ -864,7 +864,7 @@ private struct DropBody: View {
     var body: some View {
         let s = ctx.state
         let lv = s.lite ?? 0
-        VStack(alignment: .leading, spacing: island ? 20 : 10) {
+        VStack(alignment: .leading, spacing: island ? 16 : 10) {
             if !island {
                 HStack(alignment: .center, spacing: 8) {
                     Text("Squad").font(.system(size: 13, weight: .bold)).foregroundColor(Color.white.opacity(0.62)).lineLimit(1)
@@ -876,7 +876,7 @@ private struct DropBody: View {
                 PearlBar(from: s.from, to: s.start, thick: 10, lvl: lv, glass: !island).frame(maxWidth: .infinity)
             }
             HStack(alignment: .center, spacing: 11) {
-                if lv < 3 { OrgAvatar(s: s, size: 33, plain: lv >= 1) }
+                if lv < 3 { OrgAvatar(s: s, size: island ? 26.4 : 33, plain: lv >= 1) }
                 Text(s.title).font(.system(size: island ? 27 : 25, weight: .heavy)).tracking(-0.4).foregroundColor(.white)
                     .lineLimit(1).truncationMode(.tail).frame(maxWidth: .infinity, alignment: .leading)
                 CountChip(ctx: ctx, size: 14.5).layoutPriority(1)
