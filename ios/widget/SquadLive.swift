@@ -71,9 +71,9 @@ private struct CompactMin: View {
                 }
             }
         }
-        .foregroundColor(Color(red: 0.082, green: 0.082, blue: 0.102))
+        .foregroundColor(.white)
         .padding(.vertical, 5).padding(.horizontal, 9)
-        .background(Capsule().fill(Color(red: 0.957, green: 0.957, blue: 0.973).opacity(0.92)))
+        .background(Capsule().fill(nbTrack))
     }
 }
 
@@ -642,15 +642,15 @@ private struct ArrowBtn: View {
 private struct CountChip: View {
     let ctx: ActivityViewContext<SquadLiveAttributes>
     var size: CGFloat = 13
-    var glass = false
+    var gray = false
     var body: some View {
         HStack(spacing: 6) {
             Image(systemName: "calendar").font(.system(size: size, weight: .semibold))
             StatusTxt(ctx: ctx)
         }
-        .font(.system(size: size, weight: .bold)).foregroundColor(Color(red: 0.082, green: 0.082, blue: 0.102))
+        .font(.system(size: size, weight: .bold)).foregroundColor(gray ? Color.white : Color(red: 0.082, green: 0.082, blue: 0.102))
         .padding(.horizontal, 10).frame(height: size + 13)
-        .background(Capsule().fill(Color(red: 0.957, green: 0.957, blue: 0.973).opacity(0.92)))
+        .background(Capsule().fill(gray ? nbTrack : Color(red: 0.957, green: 0.957, blue: 0.973).opacity(0.92)))
     }
 }
 
@@ -815,7 +815,7 @@ private struct DropBody: View {
             HStack(alignment: .center, spacing: 10) {
                 Text(s.title).font(.system(size: 28, weight: .heavy)).tracking(-0.4).foregroundColor(.white)
                     .lineLimit(1).truncationMode(.tail).frame(maxWidth: .infinity, alignment: .leading)
-                CountChip(ctx: ctx, size: 13).layoutPriority(1)
+                CountChip(ctx: ctx, size: 13, gray: island).layoutPriority(1)
             }
             if !island && !s.place.isEmpty {
                 Text(s.place).font(.system(size: 15, weight: .medium)).foregroundColor(Color.white.opacity(0.72))
