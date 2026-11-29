@@ -232,7 +232,7 @@ struct SquadLiveActivity: Widget {
             Group { if (ctx.state.lite ?? 0) >= 5 { SimpleBody(ctx: ctx) } else if ctx.state.none { NoneBody(ctx: ctx) } else { DropBody(ctx: ctx) } }
                 .padding(.horizontal, 20).padding(.vertical, 10)
                 .widgetURL(URL(string: laSite + (ctx.state.none ? "" : "/d/" + ctx.attributes.id)))
-                .activityBackgroundTint(Color.black.opacity(0.58))
+                .activityBackgroundTint(Color.black.opacity(0.22))
                 .activitySystemActionForegroundColor(.white)
         } dynamicIsland: { ctx in
             DynamicIsland {
@@ -647,6 +647,7 @@ private struct ArrowBtn: View {
 private struct CountChip: View {
     let ctx: ActivityViewContext<SquadLiveAttributes>
     var size: CGFloat = 13
+    var glass = false
     var body: some View {
         HStack(spacing: 6) {
             Image(systemName: "calendar").font(.system(size: size, weight: .semibold))
@@ -654,7 +655,8 @@ private struct CountChip: View {
         }
         .font(.system(size: size, weight: .bold)).foregroundColor(.white)
         .padding(.horizontal, 10).frame(height: size + 13)
-        .background(Capsule().fill(nbTrack))
+        .background(Capsule().fill(glass ? Color.white.opacity(0.16) : nbTrack))
+        .overlay(Capsule().stroke(Color.white.opacity(glass ? 0.28 : 0), lineWidth: 1))
     }
 }
 
@@ -710,12 +712,18 @@ private struct PearlBar: View {
     let to: Date
     var thick: CGFloat = 10
     var lvl = 0
+    var glass = false
     var body: some View {
         let total = max(60, to.timeIntervalSince(from))
         let f = CGFloat(min(max(Date().timeIntervalSince(from) / total, 0), 1))
         ZStack {
-            Capsule().fill(nbTrack).frame(height: thick)
-            if lvl >= 2 {
+            Capsule().fill(glass ? Color.white.opacity(0.22) : nbTrack).frame(height: thick)
+            if glass {
+                FracLayout(f: f, mode: 0, thick: thick) {
+                    Capsule().fill(lvl >= 2 ? AnyShapeStyle(Color.white.opacity(0.85)) : AnyShapeStyle(LinearGradient(colors: [Color.white.opacity(0.55), Color.white.opacity(0.92)], startPoint: .leading, endPoint: .trailing)))
+                }
+                .frame(height: thick)
+            } else if lvl >= 2 {
                 FracLayout(f: f, mode: 0, thick: thick) {
                     Capsule().fill(barGreenB)
                 }
@@ -727,7 +735,7 @@ private struct PearlBar: View {
                 .frame(height: thick)
             }
             FracLayout(f: f, mode: 1) {
-                PearlGlyph(w: 26, h: 26, simple: lvl >= 2)
+                PearlGlyph(w: 26, h: 26, simple: lvl >= 2 || glass)
             }
             .frame(height: 26)
         }
@@ -812,7 +820,7 @@ private struct DropBody: View {
         VStack(alignment: .leading, spacing: 5) {
             if !island {
                 HStack(alignment: .center, spacing: 8) {
-                    CountChip(ctx: ctx, size: 13)
+                    CountChip(ctx: ctx, size: 13, glass: true)
                     Spacer(minLength: 8)
                     AppCross(size: 30)
                 }
@@ -820,11 +828,11 @@ private struct DropBody: View {
             Text(s.title).font(.system(size: 27, weight: .heavy)).tracking(-0.5).foregroundColor(.white)
                 .lineLimit(1).truncationMode(.tail)
             if !island && !s.place.isEmpty {
-                Text(s.place).font(.system(size: 15, weight: .medium)).foregroundColor(Color(red: 0.56, green: 0.56, blue: 0.59))
+                Text(s.place).font(.system(size: 15, weight: .medium)).foregroundColor(Color.white.opacity(0.72))
                     .lineLimit(1).truncationMode(.tail).padding(.top, -2)
             }
             HStack(alignment: .center, spacing: 12) {
-                if lv < 4 { PearlBar(from: s.from, to: s.start, thick: 10, lvl: lv).frame(maxWidth: .infinity) }
+                if lv < 4 { PearlBar(from: s.from, to: s.start, thick: 10, lvl: lv, glass: !island).frame(maxWidth: .infinity) }
                 else { Spacer(minLength: 0) }
                 if lv < 3 {
                     OrgAvatar(s: s, size: island ? 34 : 36, plain: lv >= 1)
