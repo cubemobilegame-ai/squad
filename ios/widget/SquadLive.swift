@@ -256,16 +256,16 @@ struct SquadLiveActivity: Widget {
                             .lineLimit(1).layoutPriority(0)
                     }
                 } else {
-                    AppCross(size: 24).padding(.leading, -2)
+                    AppCross(size: 24).frame(maxWidth: .infinity, alignment: .trailing)
                 }
             } compactTrailing: {
                 if ctx.state.none {
                     Text(ctx.state.short).font(.system(size: 15, weight: .heavy)).foregroundColor(Color(red: 0.08, green: 0.04, blue: 0.15))
                         .lineLimit(1).fixedSize().padding(.vertical, 5).padding(.horizontal, 10).background(Capsule().fill(pillLav))
-                        .frame(width: 72, alignment: .trailing)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                 } else {
                     CompactMin(state: ctx.state, stale: ctx.isStale)
-                        .frame(width: 66, alignment: .trailing).padding(.trailing, -2)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                 }
             } minimal: {
                 if ctx.state.none { IconDot(size: 24, plain: (ctx.state.lite ?? 0) >= 1) }
