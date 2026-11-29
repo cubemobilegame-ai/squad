@@ -285,6 +285,47 @@ async function reminders(envRaw) {
   if (n) await logEv(env, { kind: "rem", sent: n });
 }
 
+// ---------- Wyspa (Live Activity) uruchamiana z serwera na 2 h przed dropem (push-to-start przez APNs; sekrety APNS_KEY_P8, APNS_KEY_ID) ----------
+async function liveStart(envRaw) {
+  if (!envRaw.APNS_KEY_P8 || !envRaw.APNS_KEY_ID) return;
+  const SA = JSON.parse(envRaw.FIREBASE_SA), env = { SA, PID: SA.project_id }, db = fs(env), now = Date.now();
+  const H = { Authorization: "Bearer " + (await access(SA)), "Content-Type": "application/json" };
+  const base = `https://firestore.googleapis.com/v1/projects/${env.PID}/databases/(default)/documents`;
+  const q = { structuredQuery: { from: [{ collectionId: "drops" }], where: { compositeFilter: { op: "AND", filters: [
+    { fieldFilter: { field: { fieldPath: "startsAt" }, op: "GREATER_THAN_OR_EQUAL", value: { timestampValue: new Date(now).toISOString() } } },
+    { fieldFilter: { field: { fieldPath: "startsAt" }, op: "LESS_THAN_OR_EQUAL", value: { timestampValue: new Date(now + 2 * 36e5).toISOString() } } }] } }, limit: 100 } };
+  const rows = await (await fetch(base + ":runQuery", { method: "POST", headers: H, body: JSON.stringify(q) })).json();
+  const best = new Map();
+  for (const r of rows || []) {
+    if (!r.document) continue; const id = r.document.name.split("/").pop(), d = obj(r.document.fields);
+    const ids = new Set([d.hostId, ...(await db.list(`drops/${id}/participants`)).filter((p) => p.status === "in" || p.status === "late").map((p) => p.id)].filter(Boolean));
+    for (const uid of ids) { const b = best.get(uid); if (!b || d.startsAt < b.d.startsAt) best.set(uid, { id, d }); }
+  }
+  if (!best.size) return;
+  const pem = envRaw.APNS_KEY_P8.replace(/\\n/g, "\n").replace(/-----[^-]+-----/g, "").replace(/\s+/g, "");
+  const key = await crypto.subtle.importKey("pkcs8", Uint8Array.from(atob(pem), (c) => c.charCodeAt(0)), { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]);
+  const hd = b64uStr(JSON.stringify({ alg: "ES256", kid: envRaw.APNS_KEY_ID })), cl = b64uStr(JSON.stringify({ iss: "QSZS4P7LQB", iat: Math.floor(now / 1000) }));
+  const jwt = hd + "." + cl + "." + b64u(await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, key, new TextEncoder().encode(hd + "." + cl)));
+  const ref = (ms) => ms / 1000 - 978307200; // ActivityKit czyta daty jako sekundy od 2001
+  let n = 0;
+  for (const [uid, { id, d }] of best) {
+    const u = await db.get(`users/${uid}`);
+    if (!u || !u.liveTok || u.liveOn === false || u.liveId === id) continue;
+    const mk = await fetch(`${base}/liveSent?documentId=${id}_${uid}`, { method: "POST", headers: H, body: JSON.stringify({ fields: { at: { timestampValue: new Date(now).toISOString() } } }) });
+    if (!mk.ok) continue; // już wysłane (albo wysłał automat z GitHuba)
+    const cfg = u.liveCfg || {}, st = d.startsAt;
+    const res = await fetch("https://api.push.apple.com/3/device/" + u.liveTok, { method: "POST", headers: { authorization: "bearer " + jwt, "apns-push-type": "liveactivity", "apns-topic": "com.cubemobilegames.squad.push-type.liveactivity", "apns-priority": "10", "content-type": "application/json" },
+      body: JSON.stringify({ aps: { timestamp: Math.floor(now / 1000), event: "start", "stale-date": Math.floor(st / 1000), "attributes-type": "SquadLiveAttributes", attributes: { id },
+        "content-state": { title: cut(d.title, 60), place: d.surprise ? "" : cut(d.place, 40), cat: "", start: ref(st), from: ref(st - 72e5), faces: [], people: "", more: 0, pre: cfg.pre || "za", open: cfg.open || "Otwórz drop", live: cfg.lv || "Trwa", seg: [], hi: 1, ini: "", none: false, msg1: "", msg2: "", cta: "", short: "" },
+        alert: { title: cut(d.title, 60), body: hhmm(st) } } }) }).catch(() => null);
+    if (res && res.ok) { n++; continue; }
+    const t = res ? await res.text().catch(() => "") : "brak połączenia";
+    await logEv(env, { kind: "live", err: ((res && res.status) || 0) + " " + t.slice(0, 100) });
+    if (!res || res.status >= 500 || res.status === 429) await db.del(`liveSent/${id}_${uid}`); // błąd chwilowy – spróbuj ponownie za 5 min
+  }
+  if (n) await logEv(env, { kind: "live", sent: n });
+}
+
 // ---------- e-mail w dniu premiery do osób zapisanych na stronie getsquad.web.app (Brevo; sekret BREVO_KEY) ----------
 const MAIL = {
   pl: { s: "Squad jest już dostępny! 🎉", h: "Zbierz ekipę. Wbijajcie razem.", p: "Obiecaliśmy, że napiszemy raz, w dniu premiery. Squad już działa – jeden link i odpowiedź IN, LATE albo OUT. Znajomi nie muszą nic instalować.",
@@ -363,7 +404,7 @@ async function linkPreview(u, cors, ctx) {
 }
 
 export default {
-  async scheduled(ev, envRaw, ctx) { ctx.waitUntil(launchMail(envRaw).catch(() => {})); ctx.waitUntil(reminders(envRaw).catch((e) => logEv({ SA: JSON.parse(envRaw.FIREBASE_SA), PID: JSON.parse(envRaw.FIREBASE_SA).project_id }, { kind: "rem", err: e.message }))); },
+  async scheduled(ev, envRaw, ctx) { ctx.waitUntil(launchMail(envRaw).catch(() => {})); ctx.waitUntil(liveStart(envRaw).catch((e) => logEv({ SA: JSON.parse(envRaw.FIREBASE_SA), PID: JSON.parse(envRaw.FIREBASE_SA).project_id }, { kind: "live", err: String(e.message || e).slice(0, 120) }))); ctx.waitUntil(reminders(envRaw).catch((e) => logEv({ SA: JSON.parse(envRaw.FIREBASE_SA), PID: JSON.parse(envRaw.FIREBASE_SA).project_id }, { kind: "rem", err: e.message }))); },
   async fetch(req, envRaw, ctx) {
     const origin = req.headers.get("Origin") || "", allow = ORIGINS.includes(origin) || /^https:\/\/[a-z0-9-]+\.squad-64cd5\.web\.app$/.test(origin);
     const cors = { "Access-Control-Allow-Origin": allow ? origin : ORIGINS[0], "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Authorization, Content-Type", "Access-Control-Max-Age": "86400" };
