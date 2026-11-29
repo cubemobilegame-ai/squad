@@ -83,7 +83,7 @@ async function logEv(env, o) {
 }
 
 // ---------- wysyłka ----------
-async function notify(env, db, uids, kind, build, link, from, muteKey) {
+async function notify(env, db, uids, kind, build, link, from, muteKey, ask) {
   // duża ikona = awatar osoby, która napisała (albo logo Squad)
   let icon = `https://${env.PID}.web.app/icon-192.png`;
   if (from) { const f = await db.get(`users/${from}`); if (f && f.avUrl) icon = f.avUrl; else if (f && f.avImg) icon = `${env.SELF}/av/${from}?v=${f.avV || 0}`; }
@@ -99,7 +99,7 @@ async function notify(env, db, uids, kind, build, link, from, muteKey) {
     await Promise.all(toks.map(async (t) => {
       const r = await fetch(`https://fcm.googleapis.com/v1/projects/${env.PID}/messages:send`, {
         method: "POST", headers: { Authorization: "Bearer " + (await access(env.SA)), "Content-Type": "application/json" },
-        body: JSON.stringify(t.ios ? { message: { token: t.id, notification: { title, body }, data: { url: link }, apns: { headers: { "apns-priority": "10" }, payload: { aps: { sound: "default" } } } } } : t.native && t.cap ? { message: { token: t.id, notification: { title, body }, data: { url: link }, android: { priority: "HIGH", ttl: "86400s", notification: { channel_id: "squad", sound: "default", tag: link, color: "#FF4F86", notification_priority: "PRIORITY_HIGH" } } } } : t.native && verGE(t.v, "1.0.7") ? { message: { token: t.id, data: { title, body, url: link, tag: link, icon }, android: { priority: "HIGH", ttl: "86400s" } } } : { message: { token: t.id, notification: { title, body }, data: { url: link }, ...(t.native ? { android: { priority: "HIGH", notification: { channel_id: "squad", sound: "default", tag: link, default_vibrate_timings: true, color: "#FF4F86", icon: "ic_stat_squad", notification_priority: "PRIORITY_HIGH" } } } : {}),
+        body: JSON.stringify(ask && t.native && t.cap && verGE(t.v, "2.1.0") ? { message: { token: t.id, data: { kind: "ask", title, body, url: `https://${env.PID}.web.app${link}` }, android: { priority: "HIGH", ttl: "3600s" } } } : t.ios ? { message: { token: t.id, notification: { title, body }, data: { url: link }, apns: { headers: { "apns-priority": "10" }, payload: { aps: { sound: "default", ...(ask ? { category: "SQUAD_ASK" } : {}) } } } } } : t.native && t.cap ? { message: { token: t.id, notification: { title, body }, data: { url: link }, android: { priority: "HIGH", ttl: "86400s", notification: { channel_id: "squad", sound: "default", tag: link, color: "#FF4F86", notification_priority: "PRIORITY_HIGH" } } } } : t.native && verGE(t.v, "1.0.7") ? { message: { token: t.id, data: { title, body, url: link, tag: link, icon }, android: { priority: "HIGH", ttl: "86400s" } } } : { message: { token: t.id, notification: { title, body }, data: { url: link }, ...(t.native ? { android: { priority: "HIGH", notification: { channel_id: "squad", sound: "default", tag: link, default_vibrate_timings: true, color: "#FF4F86", icon: "ic_stat_squad", notification_priority: "PRIORITY_HIGH" } } } : {}),
           webpush: { headers: { Urgency: "high", TTL: "86400" }, fcm_options: { link: `https://${env.PID}.web.app${link}` },
             notification: { icon, badge: `https://${env.PID}.web.app/badge-96.png`, tag: link, renotify: true, vibrate: [200, 100, 200], silent: false, timestamp: Date.now() } } } }),
       });
@@ -267,7 +267,7 @@ async function reminders(envRaw) {
     const up = await fetch(`${base}/drops/${id}?updateMask.fieldPaths=askPing&currentDocument.updateTime=${encodeURIComponent(r.document.updateTime)}`, { method: "PATCH", headers: H, body: JSON.stringify({ fields: { askPing: { booleanValue: true } } }) });
     if (!up.ok) continue;
     const to = [d.hostId, ...(await db.list(`drops/${id}/participants`)).filter((p) => p.status === "in" || p.status === "late").map((p) => p.id)].filter(Boolean);
-    n += await notify(env, db, to, "rem", (T) => (T.ask || TX.en.ask)(d.title, hhmm(d.startsAt), d.place), `/d/${id}?ask=1`);
+    n += await notify(env, db, to, "rem", (T) => (T.ask || TX.en.ask)(d.title, hhmm(d.startsAt), d.place), `/d/${id}?ask=1`, undefined, undefined, true);
   }
   // album: tuż po starcie dropu – zaproszenie do wrzucenia zdjęcia
   const q2 = { structuredQuery: { from: [{ collectionId: "drops" }], where: { compositeFilter: { op: "AND", filters: [

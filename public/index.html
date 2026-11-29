@@ -6796,7 +6796,7 @@ async function dropView(code){
     PPC.delete(code);
     P=dedupP(sn.docs.map(x=>({...x.data(),id:x.id})));fixMine(code,P);P=P.sort((a,b)=>(a.updatedAt?.seconds||9e9)-(b.updatedAt?.seconds||9e9));
     mine=P.find(p=>p.id===me())||null;
-    if(!window.__askOn&&/[?&]ask=1/.test(location.search)&&(isHost||(mine&&["in","late"].includes(mine.status)))&&!closed()){window.__askOn=1;try{history.replaceState(history.state,"","/d/"+code)}catch{}setTimeout(()=>askArrive(code,d,ref,mine),450)}
+    if(!window.__askOn&&/[?&]ask=(1|in|late|out)\b/.test(location.search)&&(isHost||(mine&&["in","late"].includes(mine.status)))&&!closed()){window.__askOn=1;try{history.replaceState(history.state,"","/d/"+code)}catch{}{const ak=(location.search.match(/[?&]ask=(1|in|late|out)\b/)||[])[1];setTimeout(()=>askArrive(code,d,ref,mine,ak),450)}}
     if(SAFE&&logged&&mine&&mine.status!=="out"&&Date.now()>=start)safeBtn(d,code,P);
     {const cy=window.__carry;if(cy&&cy.code===code){window.__carry=null;try{history.replaceState(history.state,"","/d/"+code)}catch{}
       if(!mine&&["in","late","out"].includes(cy.s)&&!d.public&&!closed()&&cy.o!==me())(async()=>{try{const u=await ensureUser();remember(code);await setDoc(doc(ref,"participants",u.uid),{nickname:sget("nick"),status:cy.s,av:myAv(),ph:null,isGuest:u.isAnonymous,uid:u.uid,prev:cy.o||null,updatedAt:serverTimestamp()});if(u.isAnonymous)sset("guest","1");toast(t("carryOk"))}catch{}})()}}
@@ -7528,7 +7528,7 @@ function editDrop(code,ref,d){const sc=x=>{x=String(x).toLowerCase();return x.ch
 const askLate=cur=>new Promise(res=>{const s=sheet(`<h2>${t("lateT")}</h2><div class="lopts">${[5,15,30].map(n=>`<button class="rb late ${n===(cur||15)?"sel":""}" data-n="${n}"><b>${n}</b><small>min</small></button>`).join("")}</div><button class="ghost" id="lcn">${t("cancel")}</button>`);
   const done=v=>{s.close();res(v)};s.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{vib(10);done(+b.dataset.n)});s.querySelector("#lcn").onclick=()=>done(0);s.onclick=e=>{if(e.target===s)done(0)}});
 /* pytanie „Będziesz na czas?” (po tapnięciu powiadomienia 20 min przed startem): Na czas / Spóźnię się (+10/+20/+30) / Nie dotrę (z potwierdzeniem) */
-const askArrive=(code,d,ref,mine0)=>{
+const askArrive=(code,d,ref,mine0,act)=>{
   const host=d.hostId===me(),mine=mine0||{status:"in",nickname:sget("nick")||d.hostNick||"?"};
   const sh=sheet("");const box=sh.firstChild,ti=esc(clean(d.title||"")),when_=d.startsAt?.toMillis?when(d.startsAt.toMillis()):"";
   const save=async(st,eta)=>{try{const u=await ensureUser();
@@ -7544,7 +7544,7 @@ const askArrive=(code,d,ref,mine0)=>{
     {const o=box.querySelector("#ar3");if(o)o.onclick=()=>{vib(10);sure()}}};
   const sure=()=>{box.innerHTML=`<div class="grab"></div><h2 class="arh">${t("arSure")}</h2><p class="arp">${t("arSureD")}</p><div class="arr two"><button class="arb" id="arb">${t("arBack")}</button><button class="arb red" id="ary">${t("arYes")}</button></div>`;
     box.querySelector("#arb").onclick=()=>{vib(8);main()};box.querySelector("#ary").onclick=()=>{vib(14);save("out")}};
-  main()};
+  if(act==="in"){sh.style.visibility="hidden";main();save("in")}else if(act==="out"&&!host)sure();else if(act==="late"){main();box.querySelector("#ar2").click()}else main()};
 
 
 
@@ -7584,9 +7584,10 @@ const reqPerm=()=>Promise.race([Notification.requestPermission(),new Promise(r=>
 (()=>{try{const q=new URLSearchParams(location.search),f=q.get("fcm"),av=q.get("av");if(av){sset("appV",av);sset("appFcm",f?"tak":"nie: "+(q.get("fcmerr")||"brak tokenu"));sset("twa","1");q.delete("av");q.delete("fcmerr");history.replaceState(null,"",location.pathname+(q.toString()?"?"+q:"")+location.hash)}if(f){sset("natTok",f);sset("twa","1");q.delete("fcm");history.replaceState(null,"",location.pathname+(q.toString()?"?"+q:"")+location.hash)}}catch{}})();
 const saveAppInfo=()=>{const u=auth.currentUser;if(DEMO||!u||u.isAnonymous||!sget("appV"))return;setDoc(doc(db,"users",u.uid),{app:{v:sget("appV"),fcm:sget("appFcm"),at:new Date().toISOString()}},{merge:true}).catch(()=>{})};
 const saveNatTok=async()=>{const u=auth.currentUser,tk=sget("natTok");if(DEMO||!u||u.isAnonymous||!tk)return false;const old=sget("pushTok"),oldU=sget("pushUid");if(old&&oldU&&(oldU!==u.uid||old!==tk))deleteDoc(doc(db,"users",oldU,"tokens",old)).catch(()=>{});
+  if(ANDAPP){try{const i=await NP("App")?.getInfo();if(i&&i.version)sset("appV",i.version)}catch{}}
   await setDoc(doc(db,"users",u.uid,"tokens",tk),{at:serverTimestamp(),native:true,ua:IOSAPP?"ios-app":"android-app",...(IOSAPP?{ios:true}:{}),...(ANDAPP?{cap:true}:{}),v:sget("appV")||""});sset("pushTok",tk);sset("pushUid",u.uid);setDoc(doc(db,"users",u.uid),{pushErr:null},{merge:true}).catch(()=>{});window.__pushOk=1;return true};
 if(NATAPP){try{const M=NP("FirebaseMessaging");let pendGo=null,pgT=0;const flushGo=()=>{if(!pendGo)return;let ok=false;try{ok=!!(auth.currentUser&&typeof window.go==="function"&&document.readyState!=="loading")}catch{}if(ok){const p=pendGo;pendGo=null;clearInterval(pgT);setTimeout(()=>window.go(p),150)}};
-  const wantGo=e=>{try{const d=e&&e.notification&&e.notification.data,u=d&&(d.url||(d.data&&d.data.url));if(u&&/^\//.test(u)){pendGo=u;clearInterval(pgT);let n=0;pgT=setInterval(()=>{flushGo();if(++n>60)clearInterval(pgT)},400);flushGo()}}catch{}};
+  const wantGo=e=>{try{const d=e&&e.notification&&e.notification.data;let u=d&&(d.url||(d.data&&d.data.url));const ac=e&&e.actionId;if(u&&/[?&]ask=1\b/.test(u)&&(ac==="in"||ac==="late"||ac==="out"))u=u.replace(/ask=1\b/,"ask="+ac);if(u&&/^\//.test(u)){pendGo=u;clearInterval(pgT);let n=0;pgT=setInterval(()=>{flushGo();if(++n>60)clearInterval(pgT)},400);flushGo()}}catch{}};
   M&&M.addListener("notificationActionPerformed",wantGo);
   /* otwarty ten sam czat: nie pokazuj systemowego powiadomienia o nim (inne czaty i dropy – jak dotąd) */
   M&&M.addListener("notificationReceived",e=>{try{const nt=e&&e.notification,d=nt&&nt.data,u=d&&(d.url||(d.data&&d.data.url)),nz=x=>String(x||"").replace(/[?#].*$/,"").replace(/(.)\/$/,"$1");if(!nt||!u||!/^\/(c|gc)\//.test(nz(u))||nz(u)!==nz(gp())||document.visibilityState!=="visible")return;M.removeDeliveredNotifications({notifications:[nt]}).catch(()=>{})}catch{}});

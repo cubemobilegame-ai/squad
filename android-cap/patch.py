@@ -94,6 +94,22 @@ import shutil
 W = os.path.join(root, "android-cap/widget")
 pk = os.path.dirname(ma)
 for f in ("SquadWidgetPlugin.java", "SquadWidgetProvider.java", "SquadWidgetMedium.java"): shutil.copy(os.path.join(W, f), pk)
+_sup = "com.google.firebase.messaging.FirebaseMessagingService"
+for _d, _, _fs in os.walk(os.path.join(proj, "node_modules", "@capacitor-firebase", "messaging", "android")):
+    for _f in _fs:
+        if _f.endswith(".java"):
+            _t = open(os.path.join(_d, _f), encoding="utf-8", errors="ignore").read()
+            _m = re.search(r"package ([\w.]+);[\s\S]*?public class (\w+) extends FirebaseMessagingService", _t)
+            if _m: _sup = _m.group(1) + "." + _m.group(2)
+print("MessagingService super:", _sup)
+open(os.path.join(pk, "SquadMessagingService.java"), "w", encoding="utf-8").write(open(os.path.join(root, "android-cap/SquadMessagingService.java"), encoding="utf-8").read().replace("__SUPER__", _sup))
+x = open(m).read()
+if "SquadMessagingService" not in x:
+    x = x.replace("</application>", '''    <service android:name=".SquadMessagingService" android:exported="false">
+            <intent-filter android:priority="100"><action android:name="com.google.firebase.MESSAGING_EVENT" /></intent-filter>
+        </service>
+    </application>''', 1)
+    open(m, "w").write(x)
 for d, f in (("layout", "squad_widget.xml"), ("drawable", "squad_widget_bg.xml"), ("xml", "squad_widget_info.xml"), ("xml", "squad_widget_info_m.xml"), ("layout", "squad_widget_m.xml"), ("drawable", "squad_orb.xml"), ("drawable", "squad_pill.xml"), ("drawable", "squad_badge.xml"), ("drawable", "squad_av1.xml"), ("drawable", "squad_av2.xml"), ("drawable", "squad_av3.xml"), ("drawable-nodpi", "squad_preview_s.png"), ("drawable-nodpi", "squad_preview_m.png")):
     o = os.path.join(A, "src/main/res", d); os.makedirs(o, exist_ok=True); shutil.copy(os.path.join(W, f), o)
 for _f in os.listdir(os.path.join(W, "icons")):

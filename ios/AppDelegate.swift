@@ -3,6 +3,7 @@ import Capacitor
 import FirebaseCore
 import FBSDKCoreKit
 import WebKit
+import UserNotifications
 
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -18,6 +19,20 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         o.storageBucket = "__STORAGE_BUCKET__"
         FirebaseApp.configure(options: o)
         ApplicationDelegate.shared.application(application, didFinishLaunchingWithOptions: launchOptions)
+        // przyciski w powiadomieniu „Będziesz na czas?” (20 min przed dropem); wybór trafia do aplikacji jako actionId (in / late / out)
+        let lg = Locale.current.languageCode ?? "en"
+        let ask: [String: [String]] = [
+            "pl": ["Na czas", "Spóźnię się", "Nie dotrę"], "en": ["On time", "Running late", "Can’t make it"],
+            "es": ["A tiempo", "Llegaré tarde", "No llego"], "de": ["Pünktlich", "Komme später", "Schaffe es nicht"],
+            "fr": ["À l’heure", "En retard", "Je ne viens pas"], "it": ["In orario", "Farò tardi", "Non ce la faccio"],
+            "cs": ["Včas", "Zpozdím se", "Nedorazím"], "uk": ["Вчасно", "Запізнюся", "Не прийду"]]
+        let L = ask[lg] ?? ask["en"]!
+        let cat = UNNotificationCategory(identifier: "SQUAD_ASK", actions: [
+            UNNotificationAction(identifier: "in", title: L[0], options: [.foreground]),
+            UNNotificationAction(identifier: "late", title: L[1], options: [.foreground]),
+            UNNotificationAction(identifier: "out", title: L[2], options: [.foreground])
+        ], intentIdentifiers: [], options: [])
+        UNUserNotificationCenter.current().setNotificationCategories([cat])
         // własne cofanie krawędzią działa w aplikacji (JS) – wyłączamy systemowe, bo animacje się dublowały i ekran migał
         for d in [0.2, 0.6, 1.2, 2.5, 5.0] { DispatchQueue.main.asyncAfter(deadline: .now() + d) { [weak self] in self?.disableNativeSwipeBack() } }
         return true
