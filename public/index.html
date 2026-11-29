@@ -7542,7 +7542,7 @@ const askArrive=(code,d,ref,mine0,act)=>{
   const save=async(st,eta)=>{try{const u=await ensureUser();
       const say=async()=>{try{await sendMsg(collection(ref,"messages"),{authorId:u.uid,nickname:mine.nickname,text:st==="late"?t("arMsgL",eta):st==="out"?t("arMsgO"):t("arMsgI"),em:st==="late"?"ar:l:"+eta:st==="out"?"ar:o":"ar:i",createdAt:serverTimestamp()})}catch{}};
       try{localStorage.setItem("askA_"+code,"1")}catch{}
-      if(host){await say();vib(12);sh.close();toast(st==="late"?t("arLateT",eta):t("arInT"));return}
+      if(host){await say();try{await setDoc(doc(ref,"participants",u.uid),{nickname:mine.nickname,status:st==="late"?"late":"in",ack:1,av:myAv(),ph:sget("photo")||null,...(st==="late"?{etaMin:eta}:{etaMin:deleteField()}),isGuest:false,uid:u.uid,updatedAt:serverTimestamp()},{merge:true})}catch{}vib(12);sh.close();toast(st==="late"?t("arLateT",eta):t("arInT"));return}
       await say();
       await setDoc(doc(ref,"participants",u.uid),{nickname:mine.nickname,status:st,ack:1,av:myAv(),ph:sget("photo")||null,...(st==="late"?{etaMin:eta}:{}),isGuest:u.isAnonymous,uid:u.uid,updatedAt:serverTimestamp()});if(!u.isAnonymous)setHist(code,st);   /* bez powiadomień dla organizatora i ekipy – wystarczy wpis na czacie i status */
       vib(st==="in"?[30,40,30]:20);sfx(st);sh.close();toast(st==="out"?t("arOutT"):st==="late"?t("arLateT",eta):t("arInT"))}catch{toast(t("err"))}};
