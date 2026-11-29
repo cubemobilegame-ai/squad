@@ -396,6 +396,7 @@ public class SquadWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
         let lvl = UserDefaults(suiteName: group)?.integer(forKey: "liteLvl3") ?? 0
         var faces: [String] = []
         for s in (o["av"] as? [String] ?? []).prefix(3) { faces.append(await saveFace(s) ?? "") }
+        if let f0 = faces.first, !f0.isEmpty { UserDefaults(suiteName: group)?.set(f0, forKey: "meFace") }
         let start = Date(timeIntervalSince1970: ts / 1000)
         let st = SquadLiveAttributes.ContentState(
             title: o["t"] as? String ?? "", place: o["pl"] as? String ?? "", cat: o["k"] as? String ?? "",

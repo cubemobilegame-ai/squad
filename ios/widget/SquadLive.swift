@@ -50,6 +50,13 @@ private func faceImage(_ n: String) -> UIImage? {
     return UIImage(contentsOfFile: u.appendingPathComponent("la").appendingPathComponent(n).path)
 }
 
+/// Zdjęcie organizatora: z danych aktywności, a gdy go brak (np. drop uruchomiony z serwera) – ostatnie zdjęcie właściciela zapisane przez aplikację.
+private func orgFaceName(_ s: SquadLiveAttributes.ContentState, _ i: Int) -> String? {
+    if i < s.faces.count, !s.faces[i].isEmpty, faceImage(s.faces[i]) != nil { return s.faces[i] }
+    if s.hi <= 0, let d = UserDefaults(suiteName: laGroup), let m = d.string(forKey: "meFace"), !m.isEmpty, faceImage(m) != nil { return m }
+    return nil
+}
+
 /// Małe, przycięte do koła zdjęcie (duże obrazy w małej wyspie potrafią się nie wyrenderować).
 private func faceSmall(_ n: String, _ pt: CGFloat) -> UIImage? {
     guard let im = faceImage(n), im.size.width > 0, im.size.height > 0 else { return nil }
@@ -628,7 +635,7 @@ private struct OrgAvatar: View {
     var body: some View {
         let i = (s.hi >= 0 && s.hi < s.faces.count) ? s.hi : 0
         Group {
-            if !plain, i < s.faces.count, let im = faceSmall(s.faces[i], size) {
+            if !plain, let nm = orgFaceName(s, i), let im = faceSmall(nm, size) {
                 Image(uiImage: im).resizable().renderingMode(.original).scaledToFit()
             } else {
                 ZStack {
