@@ -73,7 +73,9 @@ public class SquadWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "live", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "week", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "liveLog", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "liveToken", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "liveToken", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "haptic", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "banner", returnType: CAPPluginReturnPromise)
     ]
     private let group = "group.com.cubemobilegames.squad"
 
@@ -96,6 +98,194 @@ public class SquadWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
             }
         }
         #endif
+    }
+
+    private var bannerWin: UIWindow?
+    private var bannerAct: BannerAct?
+    private var bannerKill: (() -> Void)?
+
+    /// Belka „Udostępnij drop ekipie”: rozwija się z wyspy, leży NAD paskiem stanu (osobne okno), wraca do wyspy.
+    @objc func banner(_ call: CAPPluginCall) {
+        let text = call.getString("text") ?? ""
+        let hold = call.getDouble("hold") ?? 4.2
+        DispatchQueue.main.async {
+            self.bannerKill?()
+            guard let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first(where: { $0.activationState == .foregroundActive }) else {
+                call.reject("brak sceny")
+                return
+            }
+            let sb = scene.windows.first?.safeAreaInsets.top ?? 0
+            let sw = scene.screen.bounds.width
+            let island = sb >= 54
+            let w1 = min(sw - 24, 420)
+            let h1: CGFloat = island ? 87 : 70
+            let w0: CGFloat = island ? 126 : 100
+            let h0: CGFloat = island ? 37 : 28
+            let topEnd: CGFloat = island ? 11 : sb + 6
+            let startRect = CGRect(x: (sw - w0) / 2, y: topEnd, width: w0, height: h0)
+            let endRect = CGRect(x: (sw - w1) / 2, y: topEnd, width: w1, height: h1)
+
+            let win = BannerWindow(windowScene: scene)
+            win.windowLevel = UIWindow.Level.statusBar + 1
+            win.backgroundColor = .clear
+            let rvc = UIViewController()
+            rvc.view.backgroundColor = .clear
+            win.rootViewController = rvc
+            win.isHidden = false
+
+            let pill = UIView(frame: startRect)
+            pill.backgroundColor = .black
+            pill.clipsToBounds = true
+            pill.layer.cornerRadius = h0 / 2
+            pill.layer.cornerCurve = .continuous
+            rvc.view.addSubview(pill)
+
+            let cv = UIView(frame: CGRect(x: (w0 - w1) / 2, y: 0, width: w1, height: h1))
+            cv.autoresizingMask = [.flexibleLeftMargin, .flexibleRightMargin]
+            cv.alpha = 0
+            pill.addSubview(cv)
+            let cy = h1 / 2 + (island ? 3 : 0)
+
+            let ring = UIView(frame: CGRect(x: 30, y: cy - 20, width: 40, height: 40))
+            cv.addSubview(ring)
+            let green = UIColor(red: 0.204, green: 0.824, blue: 0.482, alpha: 1)
+            let circ = CAShapeLayer()
+            circ.path = UIBezierPath(arcCenter: CGPoint(x: 20, y: 20), radius: 16.7, startAngle: -CGFloat.pi / 2, endAngle: CGFloat.pi * 1.5, clockwise: true).cgPath
+            circ.fillColor = UIColor.clear.cgColor
+            circ.strokeColor = green.cgColor
+            circ.lineWidth = 3.5
+            circ.lineCap = .round
+            circ.strokeEnd = 0
+            ring.layer.addSublayer(circ)
+            let chk = CAShapeLayer()
+            let cp = UIBezierPath()
+            cp.move(to: CGPoint(x: 12.5, y: 20.8))
+            cp.addLine(to: CGPoint(x: 17.5, y: 25.8))
+            cp.addLine(to: CGPoint(x: 27.5, y: 15))
+            chk.path = cp.cgPath
+            chk.fillColor = UIColor.clear.cgColor
+            chk.strokeColor = green.cgColor
+            chk.lineWidth = 3.5
+            chk.lineCap = .round
+            chk.lineJoin = .round
+            chk.strokeEnd = 0
+            ring.layer.addSublayer(chk)
+
+            let btnSize: CGFloat = 42
+            let btn = UIView(frame: CGRect(x: w1 - 30 - btnSize, y: cy - btnSize / 2, width: btnSize, height: btnSize))
+            btn.backgroundColor = .white
+            btn.layer.cornerRadius = btnSize / 2
+            let cfg = UIImage.SymbolConfiguration(pointSize: 17, weight: .bold)
+            let iv = UIImageView(image: UIImage(systemName: "square.and.arrow.up", withConfiguration: cfg))
+            iv.tintColor = .black
+            iv.contentMode = .center
+            iv.frame = btn.bounds
+            btn.addSubview(iv)
+            cv.addSubview(btn)
+
+            let lx: CGFloat = 30 + 40 + 16
+            let lab = UILabel(frame: CGRect(x: lx, y: cy - 12, width: btn.frame.minX - 14 - lx, height: 24))
+            lab.text = text
+            lab.textColor = .white
+            lab.font = UIFont.systemFont(ofSize: 15.5, weight: .medium)
+            lab.adjustsFontSizeToFitWidth = true
+            lab.minimumScaleFactor = 0.8
+            cv.addSubview(lab)
+
+            var dismissed = false
+            let finish: () -> Void = { [weak self] in
+                win.isHidden = true
+                if self?.bannerWin === win { self?.bannerWin = nil; self?.bannerKill = nil }
+            }
+            let dismiss: () -> Void = {
+                if dismissed { return }
+                dismissed = true
+                UIView.animate(withDuration: 0.2, delay: 0, options: [.curveEaseIn]) { cv.alpha = 0 }
+                let ca = CABasicAnimation(keyPath: "cornerRadius")
+                ca.fromValue = h1 / 2
+                ca.toValue = h0 / 2
+                ca.duration = 0.45
+                ca.beginTime = CACurrentMediaTime() + 0.16
+                ca.fillMode = .backwards
+                ca.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
+                pill.layer.cornerRadius = h0 / 2
+                pill.layer.add(ca, forKey: "cr")
+                UIView.animate(withDuration: 0.45, delay: 0.16, options: [.curveEaseInOut], animations: { pill.frame = startRect }, completion: { _ in finish() })
+            }
+            self.bannerWin = win
+            self.bannerKill = { dismissed = true; finish() }
+
+            let act = BannerAct()
+            act.onTap = { [weak self] in
+                dismiss()
+                self?.notifyListeners("bannerTap", data: [:])
+            }
+            act.onSwipe = { dismiss() }
+            self.bannerAct = act
+            let tap = UITapGestureRecognizer(target: act, action: #selector(BannerAct.tap))
+            pill.addGestureRecognizer(tap)
+            let sw2 = UISwipeGestureRecognizer(target: act, action: #selector(BannerAct.swipe))
+            sw2.direction = .up
+            pill.addGestureRecognizer(sw2)
+
+            let gen = UIImpactFeedbackGenerator(style: .soft)
+            gen.prepare()
+            gen.impactOccurred()
+
+            UIView.animate(withDuration: 0.6, delay: 0, usingSpringWithDamping: 0.62, initialSpringVelocity: 0, options: [], animations: { pill.frame = endRect }, completion: nil)
+            let cr = CABasicAnimation(keyPath: "cornerRadius")
+            cr.fromValue = h0 / 2
+            cr.toValue = h1 / 2
+            cr.duration = 0.45
+            cr.timingFunction = CAMediaTimingFunction(name: .easeOut)
+            pill.layer.cornerRadius = h1 / 2
+            pill.layer.add(cr, forKey: "cr")
+            UIView.animate(withDuration: 0.34, delay: 0.16, options: [.curveEaseOut]) { cv.alpha = 1 }
+
+            let a1 = CABasicAnimation(keyPath: "strokeEnd")
+            a1.fromValue = 0
+            a1.toValue = 1
+            a1.duration = 0.5
+            a1.beginTime = CACurrentMediaTime() + 0.5
+            a1.fillMode = .backwards
+            a1.timingFunction = CAMediaTimingFunction(name: .easeOut)
+            circ.strokeEnd = 1
+            circ.add(a1, forKey: "s")
+            let a2 = CABasicAnimation(keyPath: "strokeEnd")
+            a2.fromValue = 0
+            a2.toValue = 1
+            a2.duration = 0.35
+            a2.beginTime = CACurrentMediaTime() + 0.9
+            a2.fillMode = .backwards
+            a2.timingFunction = CAMediaTimingFunction(name: .easeOut)
+            chk.strokeEnd = 1
+            chk.add(a2, forKey: "s")
+            let pop = CAKeyframeAnimation(keyPath: "transform.scale")
+            pop.values = [1.0, 1.18, 1.0]
+            pop.duration = 0.4
+            pop.beginTime = CACurrentMediaTime() + 1.2
+            ring.layer.add(pop, forKey: "pop")
+
+            DispatchQueue.main.asyncAfter(deadline: .now() + hold) { dismiss() }
+            call.resolve()
+        }
+    }
+
+    /// Delikatna natywna wibracja (iOS nie pozwala na nią z przeglądarki bez dotyku).
+    @objc func haptic(_ call: CAPPluginCall) {
+        let k = call.getString("k") ?? "soft"
+        DispatchQueue.main.async {
+            if k == "success" {
+                let g = UINotificationFeedbackGenerator()
+                g.prepare()
+                g.notificationOccurred(.success)
+            } else {
+                let g = UIImpactFeedbackGenerator(style: k == "light" ? .light : .soft)
+                g.prepare()
+                g.impactOccurred()
+            }
+        }
+        call.resolve()
     }
 
     @objc func liveToken(_ call: CAPPluginCall) {
@@ -274,4 +464,20 @@ public class SquadWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
         call.resolve()
         #endif
     }
+}
+
+/// Okno nad paskiem stanu: przepuszcza dotyk, poza samą belką.
+final class BannerWindow: UIWindow {
+    override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
+        let v = super.hitTest(point, with: event)
+        if v === self || v === rootViewController?.view { return nil }
+        return v
+    }
+}
+
+final class BannerAct: NSObject {
+    var onTap: (() -> Void)?
+    var onSwipe: (() -> Void)?
+    @objc func tap() { onTap?() }
+    @objc func swipe() { onSwipe?() }
 }
