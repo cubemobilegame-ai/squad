@@ -6820,7 +6820,7 @@ async function dropView(code){window.__askOn=0;
   },()=>{}));
   unsubs.push(onSnapshot(collection(ref,"photos"),s=>{PH=s.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>(a.createdAt?.toMillis?.()||0)-(b.createdAt?.toMillis?.()||0));drawAlbum()},()=>{}));
   const sig=x=>[x.title,x.place,x.startsAt?.toMillis?.(),!!x.surprise].join("|"),sig0=sig(d);
-  unsubs.push(onSnapshot(ref,x=>{if(!x.exists())return gone();if(sig(x.data())!==sig0){if(!isHost)toast(t("dropChanged"));dropView(code)}},()=>{}));
+  unsubs.push(onSnapshot(ref,x=>{if(!x.exists())return gone();if(sig(x.data())!==sig0){/* najpierw aktualizujemy lokalną kopię dropa – inaczej ponowne rysowanie bierze starą godzinę, widzi „zmianę” jeszcze raz i pętla miga ekranem oraz mnoży komunikaty */try{S.items.set(code,{...(S.items.get(code)||{}),...x.data(),id:code})}catch{}if(!isHost&&Date.now()-(window.__dcT||0)>4000){window.__dcT=Date.now();toast(t("dropChanged"))}dropView(code)}},()=>{}));
   if(!isHost&&d.surprise){const ms=d.startsAt.toMillis()-36e5-Date.now();if(ms>0&&ms<2e9){const TT=setTimeout(()=>{if(gp()==="/d/"+code){dropView(code)}},ms+500);unsubs.push(()=>clearTimeout(TT))}}
   drawAlbum();
   if(SAFE&&logged&&(isHost||mine)&&Date.now()>=start)safeBtn(d,code,P);
@@ -6873,7 +6873,7 @@ async function chatView(code,g){
   const applyPoll=async(id,i)=>{const m=M.find(x=>x.id===id);if(!m||g)return;const pl=m.poll,val=String(pl.o[i]||"");vib(12);
     try{if(pl.k==="place"){await setDoc(ref,{place:val.slice(0,80),editedAt:serverTimestamp()},{merge:true})}
       else{const [h,mn]=val.split(":").map(Number);if(isNaN(h))return toast(t("err"));const st=new Date(d.startsAt.toMillis());st.setHours(h,mn||0,0,0);if(st.getTime()<=Date.now()+60e3)return toast(t("edPast"));
-        await setDoc(ref,{startsAt:Timestamp.fromDate(st),expiresAt:Timestamp.fromMillis(st.getTime()+24*36e5),reminded:false,albumPing:false,editedAt:serverTimestamp()},{merge:true});d.startsAt=Timestamp.fromDate(st)}
+        await setDoc(ref,{startsAt:Timestamp.fromDate(st),expiresAt:Timestamp.fromMillis(st.getTime()+24*36e5),reminded:false,albumPing:false,askPing:false,revealPing:false,editedAt:serverTimestamp()},{merge:true});d.startsAt=Timestamp.fromDate(st)}
       if(pl.k==="place")d.place=val;pushNow({kind:"edit",code});
       const r=await sendMsg(collection(ref,"messages"),{authorId:me(),nickname:mine.nickname,text:"✅ "+t(pl.k==="place"?"pDoneP":"pDoneT",val),createdAt:serverTimestamp()});pushNow({kind:"msg",code,id:r.id,group:false});sfx("in");toast(t("edSaved"))}catch{toast(t("err"))}};
   const pollSheet=()=>{vib(10);if(!mine)return toast(t("chOut"));let k=g?"other":"place";
@@ -7531,7 +7531,7 @@ function editDrop(code,ref,d){const sc=x=>{x=String(x).toLowerCase();return x.ch
   if(q("#es"))q("#es").onclick=()=>{if(!sur&&d.public){vib([50,30,50]);return toast(t("surPubX"))}vib(8);sur=!sur;q("#es").classList.toggle("on",sur)};q("#ecn").onclick=s.close;
   q("#eok").onclick=async()=>{const place=q("#ep").value.trim();if(!place){vib([50,30,50]);return toast(t("edPlace"))}if(isBad(place)||isBad(q("#et").value)){vib([50,30,50]);return toast(t("noBad"))}if(d.public){const pk=pubChk(q("#et").value,place);if(pk){vib([50,30,50]);return toast(t(pk))}}
     const tm=cur();if(tm.getTime()<=Date.now()+60e3){vib([50,30,50]);return toast(t("edPast"))}
-    q("#eok").disabled=true;const eg=place===d.place?(d.pt||null):await placeGeo(place,d.pt||null);await setDoc(ref,{pt:eg?{la:eg.la,lo:eg.lo,ap:eg.ap?1:0}:null,title:q("#et").value.trim()||d.title,place,surprise:sur,repeat:(rep==="no"?null:rep),startsAt:Timestamp.fromDate(tm),expiresAt:Timestamp.fromMillis(tm.getTime()+24*36e5),reminded:false,albumPing:false,editedAt:serverTimestamp()},{merge:true});pushNow({kind:"edit",code});
+    q("#eok").disabled=true;const eg=place===d.place?(d.pt||null):await placeGeo(place,d.pt||null);await setDoc(ref,{pt:eg?{la:eg.la,lo:eg.lo,ap:eg.ap?1:0}:null,title:q("#et").value.trim()||d.title,place,surprise:sur,repeat:(rep==="no"?null:rep),startsAt:Timestamp.fromDate(tm),expiresAt:Timestamp.fromMillis(tm.getTime()+24*36e5),reminded:false,albumPing:false,askPing:false,revealPing:false,editedAt:serverTimestamp()},{merge:true});pushNow({kind:"edit",code});
     s.close();sfx("in");vib([20,30,20]);toast(t("edSaved"))}}
 const askLate=cur=>new Promise(res=>{const s=sheet(`<h2>${t("lateT")}</h2><div class="lopts">${[5,15,30].map(n=>`<button class="rb late ${n===(cur||15)?"sel":""}" data-n="${n}"><b>${n}</b><small>min</small></button>`).join("")}</div><button class="ghost" id="lcn">${t("cancel")}</button>`);
   const done=v=>{s.close();res(v)};s.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{vib(10);done(+b.dataset.n)});s.querySelector("#lcn").onclick=()=>done(0);s.onclick=e=>{if(e.target===s)done(0)}});
