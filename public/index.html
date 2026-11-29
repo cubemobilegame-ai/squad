@@ -7182,7 +7182,7 @@ function dropBanner(code,d,P){try{
   if(W&&W.banner&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
     window.__bnTap=()=>{try{openShare("d",{...d,id:code,P},true)}catch{}};setTimeout(()=>{window.__bnTap=null},6000);
     if(!window.__bnL){window.__bnL=1;try{W.addListener("bannerTap",()=>{const f=window.__bnTap;window.__bnTap=null;if(f)f()})}catch{}}
-    W.banner({text:t("dnShare"),hold:4.2}).then(()=>{try{sfx("react")}catch{}}).catch(()=>dropBannerWeb(code,d,P));
+    W.banner({text:t("dnShare"),hold:4.2}).then(()=>{try{sfx("react")}catch{}}).catch(e=>{try{toast("Belka: "+String((e&&e.message)||e).slice(0,80))}catch{}dropBannerWeb(code,d,P)});
     return}
 }catch{}dropBannerWeb(code,d,P)}
 function dropBannerWeb(code,d,P){try{

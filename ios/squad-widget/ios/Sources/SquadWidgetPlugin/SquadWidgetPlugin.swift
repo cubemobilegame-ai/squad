@@ -110,7 +110,8 @@ public class SquadWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
         let hold = call.getDouble("hold") ?? 4.2
         DispatchQueue.main.async {
             self.bannerKill?()
-            guard let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first(where: { $0.activationState == .foregroundActive }) else {
+            let scenes = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene })
+            guard let scene = scenes.first(where: { $0.activationState == .foregroundActive }) ?? scenes.first(where: { $0.activationState == .foregroundInactive }) ?? scenes.first else {
                 call.reject("brak sceny")
                 return
             }
