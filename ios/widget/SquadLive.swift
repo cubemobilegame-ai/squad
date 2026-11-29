@@ -238,11 +238,10 @@ struct SquadLiveActivity: Widget {
             DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
                     if ctx.state.none { Text("SQUAD").font(.system(size: 12.5, weight: .semibold)).tracking(2).foregroundColor(lav).padding(.leading, 12) }
-                    else { Text(ctx.state.title.uppercased()).font(.system(size: 12.5, weight: .semibold)).tracking(2).foregroundColor(lav).lineLimit(1).padding(.leading, 12) }
+                    else { StatusTxt(ctx: ctx).font(.system(size: 12.5, weight: .semibold)).tracking(2).foregroundColor(lav).padding(.leading, 12) }
                 }
                 DynamicIslandExpandedRegion(.trailing) {
-                    if ctx.state.none { Color.clear.frame(width: 1, height: 1) }
-                    else { Text(ctx.state.start, style: .time).font(.system(size: 12.5, weight: .semibold).monospacedDigit()).tracking(1).foregroundColor(lav).padding(.trailing, 12) }
+                    Color.clear.frame(width: 1, height: 1)
                 }
                 DynamicIslandExpandedRegion(.bottom) {
                     if (ctx.state.lite ?? 0) >= 5 { SimpleBody(ctx: ctx) }
@@ -708,6 +707,32 @@ private struct OpenBtn: View {
     }
 }
 
+/// Mały status: „Trwa” albo „Za 26 min …” (odlicza system).
+@available(iOS 16.2, *)
+private struct StatusTxt: View {
+    let ctx: ActivityViewContext<SquadLiveAttributes>
+    var body: some View {
+        let s = ctx.state
+        let now = Date()
+        Group {
+            if ctx.isStale || s.start <= now.addingTimeInterval(1) {
+                Text(s.live)
+            } else {
+                let mins = max(0, Int(s.start.timeIntervalSince(now) / 60))
+                if mins >= 180 {
+                    Text(cap(s.pre) + " " + String(mins / 60) + " h")
+                } else {
+                    HStack(spacing: 4) {
+                        Text(cap(s.pre)).lineLimit(1)
+                        Text(s.start, style: .relative).monospacedDigit().lineLimit(1)
+                    }
+                }
+            }
+        }
+        .textCase(.uppercase).lineLimit(1)
+    }
+}
+
 /// Treść dropa: (podpis) + duży napis, linia z perłą, „Następny za …” + przycisk. `island` = rozwinięta wyspa (podpis jest w bokach wyspy).
 @available(iOS 16.2, *)
 private struct DropBody: View {
@@ -719,13 +744,21 @@ private struct DropBody: View {
             VStack(alignment: .leading, spacing: 3) {
                 if !island {
                     HStack(spacing: 6) {
-                        Text(s.title.uppercased()).lineLimit(1).truncationMode(.tail)
+                        StatusTxt(ctx: ctx)
                         Text("·").fixedSize()
-                        Text(s.start, style: .time).monospacedDigit()
+                        Text(s.start, style: .time).monospacedDigit().fixedSize()
                     }
                     .font(.system(size: 12.5, weight: .semibold)).tracking(1.6).foregroundColor(lav)
+                    Text(s.title).font(.system(size: 33, weight: .bold)).foregroundColor(pearlWhite)
+                        .lineLimit(1).truncationMode(.tail)
+                } else {
+                    HStack(alignment: .firstTextBaseline, spacing: 10) {
+                        Text(s.title).lineLimit(1).truncationMode(.tail)
+                        Spacer(minLength: 0)
+                        Text(s.start, style: .time).monospacedDigit().lineLimit(1).fixedSize()
+                    }
+                    .font(.system(size: 28, weight: .bold)).foregroundColor(pearlWhite)
                 }
-                Headline(ctx: ctx, island: island)
             }
             if (ctx.state.lite ?? 0) < 4 { PearlBar(from: s.from, to: s.start, lvl: ctx.state.lite ?? 0).padding(.vertical, island ? 2 : 0) }
             HStack(alignment: .center, spacing: 12) {
