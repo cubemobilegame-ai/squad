@@ -306,7 +306,8 @@ a.calb,button.calb{width:100%!important;height:52px!important;min-height:52px;ma
 .seatl{display:flex;align-items:center;gap:9px;padding:11px 14px;border-radius:14px;background:rgba(255,255,255,.9);color:#0b0b12;font-weight:800;font-size:13.5px}.seatl[hidden]{display:none}.seatl svg{flex:none}.seatl.full{background:rgba(255,143,163,.92);color:#3a0a14}
 .pubr{padding:22px 18px;margin:8px 0;border-radius:22px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}.pubr>img{display:block;width:64px;height:64px;margin:0 auto}.pubr h3{text-align:center;margin:10px 0 6px;font-size:20px;text-transform:none;letter-spacing:0;color:#fff}.prl{text-align:center;color:rgba(255,255,255,.7);font-size:14.5px;margin:0 0 14px;line-height:1.45}
 .pubr ol,.prs{list-style:none;padding:0;margin:0 0 14px}.pubr li,.prs li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.07)}.pubr li span,.prs li span{font-size:22px;line-height:1.2}.pubr li p,.prs li p{margin:0;font-size:14.5px;line-height:1.45;color:rgba(255,255,255,.85)}
-.pru18{background:rgba(255,184,0,.12);border:1px solid rgba(255,184,0,.35);color:#ffd36b;border-radius:14px;padding:11px 13px;font-size:14px;font-weight:700;line-height:1.4;margin-bottom:10px}.pubs a{color:var(--acc);font-weight:800}
+.pru18{position:relative;background:#17171b;border:1px solid rgba(255,255,255,.12);color:#d6d6de;border-radius:18px;padding:14px 16px 14px 18px;font-size:14.5px;font-weight:500;line-height:1.45;margin-bottom:12px;text-align:left}.pru18 b{display:block;color:#fff;font-weight:800;font-size:15.5px;margin-bottom:3px}.pru18:before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px;background:#fff}
+.pubg .cta,.pubr .cta{background:#fff;color:#0a0a0c;border-radius:20px;box-shadow:none;height:58px;padding:0 16px;font:800 18px Brico,BricoCyr,system-ui;text-transform:none;letter-spacing:0}.pubs a{color:var(--acc);font-weight:800}
 .pc{background:#1a1a21;border:1px solid rgba(255,255,255,.06);border-radius:24px;padding:12px;margin:0 0 16px;cursor:pointer;animation:in .3s ease}
 .pch{display:flex;align-items:center;gap:10px;padding:2px 2px 10px}.pca .av{width:40px;height:40px}.pcn{flex:1;min-width:0}.pcn b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pcn small{color:rgba(255,255,255,.55);font-size:12px;font-weight:600}
 .ptg{font-size:10px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:rgba(255,255,255,.1);margin-left:7px;vertical-align:1px}.ptg.h{background:rgba(255,216,74,.18);color:#ffd84a}.ptg.p{background:#1d1d1d;color:rgba(255,255,255,.72);padding:3px 9px}.ptg.i{background:rgba(255,79,134,.2);color:#ff9cc0}
@@ -6163,7 +6164,7 @@ async function loadPub(){if(PUB.busy)return;PUB.busy=true;try{
   PUB.at=Date.now()}catch(e){PUB.err=e?.code===1||/denied/i.test(e?.message||"")?"deny":"err"}finally{PUB.busy=false}}
 const PR=["pr1","pr2","pr3","pr4","pr5","pr6"],PRI=["👀","🔒","📣","🚫","🆘","⛔"];
 const pubRulesHtml=()=>`<div class="pubr"><img src="/e/lock.webp" alt=""><h3>${t("prT")}</h3><p class="prl">${t("prLead")}</p>
-  ${sget("pubU18")==="1"?`<div class="pru18">👨‍👩‍👧 ${t("prU18")}</div>`:""}
+  ${sget("pubU18")==="1"?`<div class="pru18">${(u=>{const i=u.search(/[.!。] /);return i>0?`<b>${esc(u.slice(0,i+1))}</b>${esc(u.slice(i+2))}`:esc(u)})(t("prU18"))}</div>`:""}
   <ol>${PR.map((k,i)=>`<li><span>${PRI[i]}</span><p>${t(k)}</p></li>`).join("")}</ol>
   <label class="agec" id="prw"><input type="checkbox" id="prc"><span>${t("prOk")}</span></label>
   <button class="cta" id="prgo">${t("prGo")}</button></div>`;
