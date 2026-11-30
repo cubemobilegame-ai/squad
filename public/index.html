@@ -1029,7 +1029,7 @@ html:has(.scr.pf),body:has(.scr.pf){background:#000}
 .kn2 .kr{min-height:71px;padding:6px 10px 6px 8px;gap:14px;border:0;background:none}
 .kn2 .kr.hi{background:none}
 .kn2 .kr .av.mini{width:58px!important;height:58px!important;min-width:58px}
-.kn2 .kr .kt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.kn2 .kr .kt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
 .kn2 .kr .kt b{font:800 17px Brico,BricoCyr,system-ui;color:#fff!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:none}
 .kn2 .kr .kt small{font:500 14px Brico,BricoCyr,system-ui;color:#6f6f6f}
 .kn2 .kx{min-width:34px;height:34px;border:0;background:none;color:#7a7a7a;font:400 20px Brico,system-ui}
@@ -6043,7 +6043,7 @@ function conShare(){const u=auth.currentUser;if(!u)return;pubSync();const nick=s
   shareSheet({title:t("kLink"),url,txt:t("kLinkTxt",url,nick),fname:"squad-kontakt.jpg",make:st=>makeContactCard(nick,url,st),opts:[],ar:"1200/630"})}
 window.qrContact=async()=>{const u=auth.currentUser;if(!u)return;pubSync();if(u.isAnonymous)return guestUp("/k");vib(10);const url=base()+"/k/"+u.uid+"?n="+encodeURIComponent(sget("nick")||"")+"&a="+myAv();let svg="";
   try{const Q=await loadQR(),q=Q(0,"M");q.addData(url);q.make();svg=q.createSvgTag({cellSize:8,margin:2,scalable:true})}catch{return toast(t("err"))}
-  const s=sheet(`<div class="dsh"><h2>${t("qcT")}</h2><p class="dsub">${t("qcD")}</p><div class="dqr">${svg}</div><p class="dsub" style="text-align:center;color:#fff;font-weight:800">${esc(clean(sget("nick")||""))}</p><div class="dsb"><button class="dsx" id="qsh">${t("kLink")}</button><button class="dsx g" id="qcl">${t("close")}</button></div></div>`);s
+  const s=sheet(`<div class="dsh"><h2>${t("qcT")}</h2><p class="dsub">${t("qcD")}</p><div class="dqr">${svg}</div><p class="dsub" style="text-align:center;color:#fff;font-weight:800${HN()?";margin-bottom:0":""}">${esc(clean(sget("nick")||""))}</p>${HN()?`<p class="dsub" style="text-align:center;color:#6f6f6f;font-weight:500;margin-top:2px">@${esc(HN())}</p>`:""}<div class="dsb"><button class="dsx" id="qsh">${t("kLink")}</button><button class="dsx g" id="qcl">${t("close")}</button></div></div>`);s
   s.querySelector("#qsh").onclick=()=>{s.close();conShare()};s.querySelector("#qcl").onclick=s.close};
 /* kropka „online" w kontaktach: aplikacja co 4 min (gdy jest na wierzchu) zapisuje presence/<uid>.at; kontakt widzi ją, jeśli jest w jego kontaktach (reguły) */
 const presBeat=()=>{try{const u=auth.currentUser;if(DEMO||!u||u.isAnonymous||document.hidden||!S.con.size)return;if(Date.now()-(+sget("presT")||0)<2.5*6e4)return;sset("presT",String(Date.now()));setDoc(doc(db,"presence",u.uid),{at:serverTimestamp()}).catch(()=>{})}catch{}};
