@@ -6946,7 +6946,7 @@ async function dropView(code){window.__askOn=0;
   unsubs.push(onSnapshot(collection(ref,"participants"),sn=>{
     PPC.delete(code);
     P=dedupP(sn.docs.map(x=>({...x.data(),id:x.id})));fixMine(code,P);P=P.sort((a,b)=>(a.updatedAt?.seconds||9e9)-(b.updatedAt?.seconds||9e9));
-    mine=P.find(p=>p.id===me())||null;
+    mine=P.find(p=>p.id===me())||null;if(mine&&mine.ack)clearAskN(code);
     if(!window.__askOn&&!closed()&&(isHost||(mine&&["in","late"].includes(mine.status)))){let ak=(location.search.match(/[?&]ask=(1|in|late|out)\b/)||[])[1];if(!ak){try{const o=JSON.parse(localStorage.getItem("askP")||"null");if(o&&o.c===String(code).toUpperCase()&&Date.now()-o.t<30*6e4)ak=o.a}catch{}}
       try{if(ak&&(mine&&mine.ack||(!mine||!mine.ack)&&localStorage.getItem("askA_"+code)&&!/[?&]ask=|askP/.test(location.search+"")&&0))ak=null}catch{}
       if(ak){window.__askOn=1;try{localStorage.removeItem("askP")}catch{}try{if(/[?&]ask=/.test(location.search))history.replaceState(history.state,"","/d/"+code)}catch{}setTimeout(()=>askArrive(code,d,ref,mine,ak),450)}}
@@ -7689,16 +7689,17 @@ function editDrop(code,ref,d){const sc=x=>{x=String(x).toLowerCase();return x.ch
 const askLate=cur=>new Promise(res=>{const s=sheet(`<h2>${t("lateT")}</h2><div class="lopts">${[5,15,30].map(n=>`<button class="rb late ${n===(cur||15)?"sel":""}" data-n="${n}"><b>${n}</b><small>min</small></button>`).join("")}</div><button class="ghost" id="lcn">${t("cancel")}</button>`);
   const done=v=>{s.close();res(v)};s.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{vib(10);done(+b.dataset.n)});s.querySelector("#lcn").onclick=()=>done(0);s.onclick=e=>{if(e.target===s)done(0)}});
 /* pytanie „Będziesz na czas?” (po tapnięciu powiadomienia 20 min przed startem): Na czas / Spóźnię się (+10/+20/+30) / Nie dotrę (z potwierdzeniem) */
+const clearAskN=async code=>{try{if(!CAPN||DEMO)return;const M=NP("FirebaseMessaging");if(!M||!M.getDeliveredNotifications||!M.removeDeliveredNotifications)return;const r=await M.getDeliveredNotifications(),c=String(code).toUpperCase(),L=(r.notifications||[]).filter(n=>{const dd=n.data||{},u=String(dd.url||(dd.data&&dd.data.url)||"").toUpperCase();return(dd.kind==="ask"||/[?&]ASK=/.test(u))&&u.includes("/D/"+c)});if(L.length)await M.removeDeliveredNotifications({notifications:L})}catch{}};
 const askArrive=(code,d,ref,mine0,act)=>{
   const host=d.hostId===me(),mine=mine0||{status:"in",nickname:sget("nick")||d.hostNick||"?"};
   const sh=sheet("");const box=sh.firstChild,ti=esc(clean(d.title||"")),when_=d.startsAt?.toMillis?when(d.startsAt.toMillis()):"";
   const save=async(st,eta)=>{try{if(mine0&&mine0.ack&&mine0.status===st&&(st!=="late"||+mine0.etaMin===+eta)){vib(8);sh.close();toast(st==="late"?t("arLateT",eta):t("arInT"));return}const u=await ensureUser();
       const say=async()=>{try{await sendMsg(collection(ref,"messages"),{authorId:u.uid,nickname:mine.nickname,text:st==="late"?t("arMsgL",eta):st==="out"?t("arMsgO"):t("arMsgI"),em:st==="late"?"ar:l:"+eta:st==="out"?"ar:o":"ar:i",createdAt:serverTimestamp()})}catch{}};
       try{localStorage.setItem("askA_"+code,"1")}catch{}
-      if(host){await say();try{await setDoc(doc(ref,"participants",u.uid),{nickname:mine.nickname,status:st==="late"?"late":"in",ack:1,av:myAv(),ph:sget("photo")||null,...(st==="late"?{etaMin:eta}:{etaMin:deleteField()}),isGuest:false,uid:u.uid,updatedAt:serverTimestamp()},{merge:true})}catch{}vib(12);sh.close();toast(st==="late"?t("arLateT",eta):t("arInT"));return}
+      if(host){await say();try{await setDoc(doc(ref,"participants",u.uid),{nickname:mine.nickname,status:st==="late"?"late":"in",ack:1,av:myAv(),ph:sget("photo")||null,...(st==="late"?{etaMin:eta}:{etaMin:deleteField()}),isGuest:false,uid:u.uid,updatedAt:serverTimestamp()},{merge:true})}catch{}vib(12);sh.close();clearAskN(code);toast(st==="late"?t("arLateT",eta):t("arInT"));return}
       await say();
       await setDoc(doc(ref,"participants",u.uid),{nickname:mine.nickname,status:st,ack:1,av:myAv(),ph:sget("photo")||null,...(st==="late"?{etaMin:eta}:{}),isGuest:u.isAnonymous,uid:u.uid,updatedAt:serverTimestamp()});if(!u.isAnonymous)setHist(code,st);   /* bez powiadomień dla organizatora i ekipy – wystarczy wpis na czacie i status */
-      vib(st==="in"?[30,40,30]:20);sfx(st);sh.close();toast(st==="out"?t("arOutT"):st==="late"?t("arLateT",eta):t("arInT"))}catch{toast(t("err"))}};
+      vib(st==="in"?[30,40,30]:20);sfx(st);sh.close();clearAskN(code);toast(st==="out"?t("arOutT"):st==="late"?t("arLateT",eta):t("arInT"))}catch{toast(t("err"))}};
   const main=()=>{box.innerHTML=`<div class="grab"></div><h2 class="arh">${ti}</h2><p class="arp">${esc(when_)} · ${t("arQ")}</p><div class="arr"><button class="arb" id="ar1">${t("arIn")}</button><button class="arb" id="ar2">${t("arLate")}</button>${host?"":`<button class="arb" id="ar3">${t("arOut")}</button>`}</div><div class="arl" id="arl" hidden><p class="arq">${t("arLateQ")}</p><div class="arr">${[10,20,30].map(n=>`<button class="arb arm" data-n="${n}">+${n} min</button>`).join("")}</div></div>`;
     box.querySelector("#ar1").onclick=()=>{vib(10);save("in")};
     box.querySelector("#ar2").onclick=e=>{vib(8);box.querySelectorAll(".arr>.arb").forEach(x=>x.classList.remove("on"));e.currentTarget.classList.add("on");box.querySelector("#arl").hidden=false};
