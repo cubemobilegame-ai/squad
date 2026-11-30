@@ -110,5 +110,30 @@ console.log("— enforce = true (faza 2: limity wymuszane)");
   await check("adm: zapis admina: OK", assertSucceeds(setDoc(doc(adm, "adm", "downloads"), { ios: 5 })));
   await t.cleanup();
 }
+console.log("— @nazwa (handles / hfind)");
+{
+  const t = await env(true); await t.clearFirestore();
+  const u1 = t.authenticatedContext("u1", G).firestore(), u2 = t.authenticatedContext("u2", G).firestore();
+  const guest = t.authenticatedContext("g1", { firebase: { sign_in_provider: "anonymous" } }).firestore();
+  const claim = (db, uid, h) => { const b = writeBatch(db); b.set(doc(db, "handles", h), { uid, at: serverTimestamp() }); b.set(doc(db, "users", uid), { handle: h }, { merge: true }); return b.commit(); };
+  await check("@nazwa: rezerwacja: OK", assertSucceeds(claim(u1, "u1", "kuba.w")));
+  await check("@nazwa: zajęta przez kogoś innego: ODMOWA", assertFails(claim(u2, "u2", "kuba.w")));
+  await check("@nazwa: druga nazwa dla tego samego konta: ODMOWA", assertFails(claim(u1, "u1", "kuba2")));
+  await check("@nazwa: zła składnia: ODMOWA", assertFails(claim(u2, "u2", "Ab")));
+  await check("@nazwa: zarezerwowane słowo: ODMOWA", assertFails(claim(u2, "u2", "admin")));
+  await check("@nazwa: gość: ODMOWA", assertFails(claim(guest, "g1", "gosc123")));
+  await check("@nazwa: cudzy uid w rezerwacji: ODMOWA", assertFails(claim(u2, "u1", "inna.nazwa")));
+  await check("@nazwa: zmiana handle w profilu: ODMOWA", assertFails(updateDoc(doc(u1, "users", "u1"), { handle: "nowa.nazwa" })));
+  await check("@nazwa: sprawdzenie dostępności (get): OK", assertSucceeds(getDoc(doc(u2, "handles", "kuba.w"))));
+  await check("hfind: wpis właściciela: OK", assertSucceeds(setDoc(doc(u1, "hfind", "kuba.w"), { h: "kuba.w", uid: "u1", nick: "Kuba", av: 3 })));
+  await check("hfind: wpis cudzej nazwy: ODMOWA", assertFails(setDoc(doc(u2, "hfind", "kuba.w"), { h: "kuba.w", uid: "u2", nick: "Kuba", av: 3 })));
+  await check("hfind: odczyt przez gościa: ODMOWA", assertFails(getDoc(doc(guest, "hfind", "kuba.w"))));
+  await check("hfind: odczyt przez zalogowanego: OK", assertSucceeds(getDoc(doc(u2, "hfind", "kuba.w"))));
+  await check("hfind: usunięcie (wyłączenie wyszukiwania): OK", assertSucceeds(deleteDoc(doc(u1, "hfind", "kuba.w"))));
+  await seed(t, async (d) => { await setDoc(doc(d, "drops", "d9"), dropData("u1", false)); await setDoc(doc(d, "drops", "d9", "participants", "u1"), { uid: "u1", nickname: "Kuba", status: "in" }); await setDoc(doc(d, "drops", "d9", "participants", "u2"), { uid: "u2", nickname: "Ola", status: "in" }); });
+  await check("wiadomość z własną @nazwą: OK", assertSucceeds((() => { const b = writeBatch(u1); b.set(doc(u1, "drops", "d9", "messages", "h1"), { authorId: "u1", nickname: "Kuba", h: "kuba.w", text: "hej", createdAt: serverTimestamp() }); b.set(doc(u1, "users", "u1", "lim", "m"), { at: serverTimestamp() }); return b.commit(); })()));
+  await check("wiadomość z cudzą @nazwą: ODMOWA", assertFails((() => { const b = writeBatch(u2); b.set(doc(u2, "drops", "d9", "messages", "h2"), { authorId: "u2", nickname: "Ola", h: "kuba.w", text: "hej", createdAt: serverTimestamp() }); b.set(doc(u2, "users", "u2", "lim", "m"), { at: serverTimestamp() }); return b.commit(); })()));
+  await t.cleanup();
+}
 console.log(fails ? `\nBŁĘDY: ${fails}` : "\nWSZYSTKO OK");
 process.exit(fails ? 1 : 0);
