@@ -456,12 +456,12 @@ input.zr{width:min(84vw,340px);padding:0;border:0;background:none;accent-color:v
 .cfx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:98}
 @media (prefers-reduced-motion:reduce){.fly,.cel i,.rxc,.aph,.bbig{animation:none}}
 .lopts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:6px}.lopts .rb{aspect-ratio:1}.lopts .rb b{font-size:34px;color:inherit}.lopts .rb.sel b{color:#0b0b12}
-.edt{display:flex;gap:10px;align-items:center}.edt input{flex:0 0 132px;color-scheme:dark}
+.etm{display:flex;gap:10px;align-items:center}.etm input{flex:0 0 132px;color-scheme:dark}
 /* Okno „Edytuj drop": jedna siatka pól 52 px, odstęp 20 px między grupami, chipsy zawsze w całości */
 .eds .lbl{margin:20px 2px 8px}.eds .lbl:first-child{margin-top:6px}
 .eds input{margin:0;height:52px;padding:0 16px;border-radius:16px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05)}.eds input:focus{border-color:var(--acc)}
-.eds .edt{display:grid;grid-template-columns:1fr 1fr;gap:10px}.eds .edt input{flex:none;width:100%;min-width:0;text-align:center;-webkit-appearance:none;appearance:none;display:block;line-height:50px}
-.eds .edt input::-webkit-date-and-time-value{text-align:center;min-height:0}
+.eds .etm{display:grid;grid-template-columns:1fr 1fr;gap:10px}.eds .etm input{flex:none;width:100%;min-width:0;text-align:center;-webkit-appearance:none;appearance:none;display:block;line-height:50px}
+.eds .etm input::-webkit-date-and-time-value{text-align:center;min-height:0}
 .eds .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;overflow:visible;margin:10px 0 0;padding:0}
 .eds #erp{grid-template-columns:repeat(2,1fr);margin-top:0}
 .eds .chip{height:38px;padding:0 8px;display:flex;align-items:center;justify-content:center;white-space:nowrap;text-transform:none!important;letter-spacing:0!important;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);font-size:13px}.eds .chip.on{background:var(--acc);border-color:var(--acc)}
@@ -471,7 +471,7 @@ input.zr{width:min(84vw,340px);padding:0;border:0;background:none;accent-color:v
 /* nowy wygląd okna edycji: duże pola godziny i dnia, białe przyciski aktywne, wszystko czytelne */
 .eds .lbl{font-size:12.5px;letter-spacing:.6px;color:#9a9aa6}
 .eds input{height:54px;border-radius:17px;font-size:17px;font-weight:600;background:#141417;border-color:rgba(255,255,255,.09)}
-.eds .edt{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.eds .etm{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .eds .tb{height:72px;border-radius:19px;border:1px solid rgba(255,255,255,.09);background:#141417;color:#fff;text-align:left;padding:11px 18px;font-family:inherit;cursor:pointer;display:block;width:100%;min-width:0}
 .eds .tb small{display:block;font-size:12px;font-weight:700;color:#8b8b96;letter-spacing:0;text-transform:none}.eds .tb b{display:block;margin-top:3px;font-size:26px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.eds .tb.d b{font-size:20px;margin-top:6px;text-transform:capitalize}
 .eds .chips{gap:8px;margin-top:10px}.eds .chips .chip,.eds .chip{height:46px;border-radius:14px;background:#1b1b1f;color:#fff;border:1px solid rgba(255,255,255,.09);font-size:15px;font-weight:700}
@@ -1598,7 +1598,7 @@ h1,h2,h3,.pnm,.pft{word-spacing:.04em}
 .dpg{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:14px}.dpw{font:800 11px Brico,BricoCyr,system-ui;text-align:center;color:rgba(255,255,255,.45);font-style:normal;padding:4px 0;text-transform:uppercase}
 .dpd{aspect-ratio:1;border-radius:14px;border:1px solid transparent;background:rgba(255,255,255,.05);color:#fff;font:800 16px Brico,BricoCyr,system-ui;cursor:pointer;padding:0}.dpd:disabled{opacity:.22;cursor:default}
 .dpd.td{border-color:rgba(var(--accr),.7)}.dpd.on{background:var(--acc);color:#15151c;border-color:transparent}
-.eddb{width:100%;height:52px;border-radius:16px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font:700 16px Brico,BricoCyr,system-ui;cursor:pointer;text-transform:capitalize}.edt .eddb{flex:0 0 132px}.eds .edt .eddb{flex:none}
+.eddb{width:100%;height:52px;border-radius:16px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font:700 16px Brico,BricoCyr,system-ui;cursor:pointer;text-transform:capitalize}.etm .eddb{flex:0 0 132px}.eds .etm .eddb{flex:none}
 .pmeta .ci,.pxm .ci{width:13px;height:13px;vertical-align:-2px;margin-right:5px;flex:none}
 .pcat{position:absolute;inset:14px auto auto 14px;display:inline-flex;align-items:center;max-width:calc(100% - 82px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10.5px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;line-height:1.2;padding:5px 9px;border-radius:99px;background:rgba(255,255,255,.55);color:#17171f;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);z-index:2}
 .pcm.ph .pcat,.pcm.pcp .pcat{background:rgba(0,0,0,.4);color:#fff}
@@ -7537,7 +7537,7 @@ function editDrop(code,ref,d){const sc=x=>{x=String(x).toLowerCase();return x.ch
   const s=sheet(`<h2>${t("edT")}</h2><div class="eds">
   <label class="lbl" for="et">${t("nameD")}</label><input id="et" maxlength="40" value="${esc(clean(d.title))}" autocomplete="off">
   <label class="lbl" for="ep">${t("where")}</label><input id="ep" maxlength="80" value="${esc(d.place)}" autocomplete="off">
-  <label class="lbl">${t("when")}</label><div class="edt"><input id="eh" type="hidden" value="${pad(st.getHours())}:${pad(st.getMinutes())}"><button type="button" id="ehb" class="tb"><small>${t("edHr")}</small><b>${pad(st.getHours())}:${pad(st.getMinutes())}</b></button><button type="button" id="edd" class="tb d" data-v="${ymd(st)}"><small>${t("edDy")}</small><b>${new Date(ymd(st)+"T12:00").toLocaleDateString(LANG,{weekday:"short",day:"numeric",month:"short"})}</b></button></div>
+  <label class="lbl">${t("when")}</label><div class="etm"><input id="eh" type="hidden" value="${pad(st.getHours())}:${pad(st.getMinutes())}"><button type="button" id="ehb" class="tb"><small>${t("edHr")}</small><b>${pad(st.getHours())}:${pad(st.getMinutes())}</b></button><button type="button" id="edd" class="tb d" data-v="${ymd(st)}"><small>${t("edDy")}</small><b>${new Date(ymd(st)+"T12:00").toLocaleDateString(LANG,{weekday:"short",day:"numeric",month:"short"})}</b></button></div>
   <div class="chips" id="eq">${[-15,15,30,60].map(m=>`<button class="chip" data-m="${m}">${m>0?"+":"−"}${Math.abs(m)>=60?Math.abs(m)/60+" h":Math.abs(m)+" min"}</button>`).join("")}<button class="chip" data-dd="0">${sc(t("today"))}</button><button class="chip" data-dd="1">${sc(t("tomorrow"))}</button></div>
   <label class="lbl">${t("rep")}</label><div class="chips" id="erp">${REP.map(k=>`<button class="chip ${k===rep?"on":""}" data-r="${k}">${t("rep_"+k)}</button>`).join("")}</div>
   ${d.category==="biz"?"":`<div class="sw">${t("sur")}<div class="tg ${sur?"on":""}" id="es" role="switch"></div></div>`}
