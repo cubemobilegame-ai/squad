@@ -1858,6 +1858,12 @@ html.noxmas .sfk,html.noxmas .pmhat,html.noxmas canvas.frost,html.noxmas canvas.
 .scr.hm .zb .cal .cd small{color:rgba(255,255,255,.72);opacity:1;font-size:11px}.scr.hm .zb .cal .cd b{font-size:16px;margin:4px 0 4px}
 .scr.hm .zb .cal .cd .cdt i{background:#fff}.scr.hm .zb .cal .cd.on{background:#fff!important}.scr.hm .zb .cal .cd.on small{color:#8a8a90}.scr.hm .zb .cal .cd.on b{color:#111}.scr.hm .zb .cal .cd.on .cdt i{background:#2f55d6}
 .scr.pmx .zb{display:none!important}
+.scr.hm .how{gap:0;background:#121214;border:1px solid rgba(255,255,255,.07);border-radius:28px;padding:6px 20px;margin:8px 0 0}
+.scr.hm .how>div{background:none;border:0;border-radius:0;padding:17px 0;gap:16px;font:600 15px/1.38 Brico,BricoCyr,system-ui}
+.scr.hm .how>div+div{border-top:1px solid rgba(255,255,255,.07)}
+.scr.hm .how>div span{color:#fff;opacity:.92}
+.scr.hm .hfd{display:block;width:100%;height:58px;margin:12px 0 0;border:0;border-radius:20px;background:#fff;color:#0b0b0e;font:900 17px Brico,BricoCyr,system-ui;cursor:pointer}
+.scr.hm .how b{width:34px;height:34px;background:#fff;color:#0b0b0e;font:900 15px Brico,BricoCyr,system-ui;display:flex;align-items:center;justify-content:center;box-shadow:none}
 .dzs{margin:0 3px;padding:15px 4px;color:rgba(255,255,255,.42);font:700 12px/12px Brico,BricoCyr,system-ui}.dz{margin-left:-3px!important;margin-right:-3px!important;position:relative;background:#17171c;border-radius:26px;padding:14px 14px 12px;margin:0 0 10px;color:#fff;cursor:pointer;animation:in .3s ease;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
 .dz.f{background:#cfe0ff;color:#111;box-shadow:none}
 .dz.f .dzd.lv{position:relative;isolation:isolate;background:rgba(79,134,255,.28)}.dz.f .dzd.lv:before,.dz.f .dzd.lv:after{content:"";position:absolute;inset:0;border-radius:99px;background:#4f86ff;opacity:0;animation:dzlv 2.4s ease-out infinite;pointer-events:none;z-index:-1}.dz.f .dzd.lv:after{animation-delay:1.2s}@keyframes dzlv{0%{transform:scale(1);opacity:.5}100%{transform:scale(1.35,1.6);opacity:0}}@media(prefers-reduced-motion:reduce){.dz.f .dzd.lv:before,.dz.f .dzd.lv:after{animation:none}}
@@ -5955,7 +5961,8 @@ uk:["{0}Squad{/} допомагає тобі створювати {1}зустр�
 hu:["A {0}Squad{/} segít {1}találkozókat{/} szervezni, ápolni a {2}barátságaidat{/}, és több {3}örömöt{/} hozni az életedbe azokkal, akiket szeretsz.","Létrehozol egy dropot, kiválasztod a helyet és az időt, a csapat pedig {0}IN{/}, {0}LATE{/} vagy {0}OUT{/} választ ad. Végtelen egyeztetés nélkül."],
 pt:["O {0}Squad{/} ajuda-te a criar {1}encontros{/}, cuidar das tuas {2}amizades{/} e ter mais {3}alegria{/} com as pessoas de quem gostas.","Crias um drop, escolhes o local e a hora, e a malta responde {0}IN{/}, {0}LATE{/} ou {0}OUT{/}. Sem conversas intermináveis."],
 ru:["{0}Squad{/} помогает тебе создавать {1}встречи{/}, беречь {2}дружбу{/} и получать больше {3}радости{/} от общения с теми, кого ты любишь.","Ты создаёшь дроп, выбираешь место и время, а компания отвечает {0}IN{/}, {0}LATE{/} или {0}OUT{/}. Без бесконечных договорённостей."]};
-for(const k in X)if(L[k])Object.assign(L[k],{stH:X[k][0],stH2:X[k][1]})}
+const F1={pl:"Utwórz pierwszy drop",en:"Create your first drop",es:"Crea tu primer drop",de:"Erstelle deinen ersten Drop",fr:"Crée ton premier drop",it:"Crea il tuo primo drop",cs:"Vytvoř první drop",uk:"Створи перший дроп",hu:"Hozd létre az első dropodat",pt:"Cria o teu primeiro drop",ru:"Создай первый дроп"};
+for(const k in X)if(L[k])Object.assign(L[k],{stH:X[k][0],stH2:X[k][1],hFirst:F1[k]||F1.en})}
 function stNodes(){let h='';ST_SIX.forEach(([id,s,x,y,o],i)=>{h+=`<div class="stf an${"abc"[i%3]}" data-o="${o}" style="width:${s}px;height:${s}px;left:${x-s/2-8}px;top:${y+14-s/2}px;opacity:0;scale:.5;animation-delay:-${(i*1.1)%6}s;background-image:url(/st/${id}.webp)"></div>`});
   ST_BB.forEach(([x,y,r,k,l,fi],i)=>{h+=`<div class="stbb${k==="IN"?" in":k==="stB3"?" late":""}" data-fi="${fi}" data-l="${l}" style="left:${x}px;top:${y-4}px;--r:${r}deg;animation-delay:-${i*1.3}s">${k==="IN"?"IN":t(k)}</div>`});
   return h}
@@ -6137,7 +6144,7 @@ function home(){
     const dk=ms=>{const x=new Date(ms);return x.getFullYear()*10000+(x.getMonth()+1)*100+x.getDate()},tk=dk(Date.now()),dOf=d=>{const m=d.startsAt?.toMillis?.();return m?Math.max(dk(m),tk):tk};
     {const cal=$("#cal"),SRC=all.filter(d=>["host","in","late"].includes(r(d))),days=[...Array(14)].map((_,i)=>{const x=new Date();x.setHours(12,0,0,0);x.setDate(x.getDate()+i);return x});
       if(homeDay&&!days.some(x=>dk(x)===homeDay))homeDay=null;
-      if(tab==="inv"||tab==="out"||(!SRC.length&&!homeDay)){cal.hidden=true;cal.innerHTML=""}else{
+      if(tab==="inv"||tab==="out"){cal.hidden=true;cal.innerHTML=""}else{
         const sl=cal.scrollLeft,TDY={pl:"Dziś",en:"Today",es:"Hoy",de:"Heute",fr:"Auj.",it:"Oggi",cs:"Dnes",uk:"Сьог.",pt:"Hoje",ru:"Сегодня",hu:"Ma"},wd=new Intl.DateTimeFormat(LANG,{weekday:"short"}),cnt={};SRC.forEach(d=>{const k=dOf(d);cnt[k]=(cnt[k]||0)+1});
         cal.hidden=false;cal.innerHTML=days.map((x,i)=>{const k=dk(x),n=Math.min(cnt[k]||0,3),w=i===0?(TDY[LANG]||TDY.en):wd.format(x).replace(".","").replace(/^./,c=>c.toUpperCase());
           return`<button type="button" class="cd${k===homeDay?" on":""}${i===0?" td":""}" data-d="${k}" aria-pressed="${k===homeDay}"><small>${w}</small><b>${x.getDate()}</b><span class="cdt">${"<i></i>".repeat(n)}</span></button>`}).join("");
@@ -6145,7 +6152,7 @@ function home(){
     if(tab==="pub"){pubTab($("#list"),draw);tick();return}
     window.__pubSk=1;
     const GI=tab==="inv"?S.ginv.map(i=>`<div class="ginv">${avc("mini",avIdx({id:i.from,av:i.av,ph:i.ph}))}<div class="gi"><small>${t("kGInv",esc(i.nickname||"?"))}</small><b>👥 ${esc(clean(i.title||""))}</b></div><button class="mbtn" data-gv="${esc(i.code)}">${t("kSee")}</button><button class="kx" data-gx="${esc(i.id)}">✕</button></div>`).join(""):"";
-    $("#list").innerHTML=GI+(tab==="mine"&&(homeDay?all.filter(d=>["host","in","late"].includes(r(d))&&dOf(d)===homeDay):G[tab]).length?`<div class="dzs">${fl==="all"?t("dzAll"):HFT(fl)+" "+t(HFK[fl])}</div>`:"")+(homeDay&&tab==="mine"?all.filter(d=>["host","in","late"].includes(r(d))&&dOf(d)===homeDay):G[tab]).map((d,i)=>dCard(d,S.ppl[d.id]||[],r(d),{first:i===0&&tab==="mine"&&!homeDay})).join("")||(tab==="mine"?(fl!=="all"?`<p class="mut" style="margin:6px 8px">${t("hEmp")}</p>`:`<div class="how">${[1,2,3].map(i=>`<div><b>${i}</b><span>${t("how"+i)}</span></div>`).join("")}</div>`):(tab==="inv"?`<div class="emp">${t("eInv")}</div>`:`<p class="mut">${t("eOut")}</p>`));{const em=!GI&&!G[tab].length;if(tab==="inv")$("#hint").hidden=em}
+    $("#list").innerHTML=GI+(tab==="mine"&&(homeDay?all.filter(d=>["host","in","late"].includes(r(d))&&dOf(d)===homeDay):G[tab]).length?`<div class="dzs">${fl==="all"?t("dzAll"):HFT(fl)+" "+t(HFK[fl])}</div>`:"")+(homeDay&&tab==="mine"?all.filter(d=>["host","in","late"].includes(r(d))&&dOf(d)===homeDay):G[tab]).map((d,i)=>dCard(d,S.ppl[d.id]||[],r(d),{first:i===0&&tab==="mine"&&!homeDay})).join("")||(tab==="mine"?(fl!=="all"?`<p class="mut" style="margin:6px 8px">${t("hEmp")}</p>`:`<div class="how">${[1,2,3].map(i=>`<div><b>${i}</b><span>${t("how"+i)}</span></div>`).join("")}</div><button class="hfd" id="hfd">${t("hFirst")}</button>`):(tab==="inv"?`<div class="emp">${t("eInv")}</div>`:`<p class="mut">${t("eOut")}</p>`));{const hb=$("#hfd");if(hb)hb.onclick=()=>{vib(15);if(auth.currentUser?.isAnonymous)return guestUp("/new");go("/new")}}{const em=!GI&&!G[tab].length;if(tab==="inv")$("#hint").hidden=em}
     if(homeDay&&tab==="mine"&&!all.some(d=>["host","in","late"].includes(r(d))&&dOf(d)===homeDay))$("#list").innerHTML=`<p class="mut" style="margin:6px 8px">${t("hDayEmp")}</p>`;
     document.querySelectorAll("[data-gv]").forEach(b=>b.onclick=()=>{vib(8);go("/g/"+b.dataset.gv)});document.querySelectorAll("[data-gx]").forEach(b=>b.onclick=()=>{vib(10);deleteDoc(doc(db,"users",me(),"invites",b.dataset.gx)).catch(()=>{});S.ginv=S.ginv.filter(i=>i.id!==b.dataset.gx);draw()});
     tick()};
