@@ -6826,7 +6826,7 @@ function newView(){
   (async()=>{try{let me=DEMO?{la:52.2297,lo:21.0122}:(typeof PUB!=="undefined"&&PUB.pos?PUB.pos:null);if(!me&&navigator.permissions){const ps=await navigator.permissions.query({name:"geolocation"});if(ps.state==="granted")me=await getPos()}
     if(!me||!$("#cmw")||cmM||$("#pl").value.trim())return;cmMe=me;await cmShow([me.la,me.lo],14);if(!cmPt&&!$("#pl").value.trim())$("#cmst").textContent=t("cmMine")}catch{}})();
   const cmGo=async()=>{const plx=$("#pl"),st=$("#cmst");if(!plx||!st)return;const q=plx.value.trim();if(!q){cmQ="";cmPt=null;st.textContent="";return}if(q===cmQ)return;cmQ=q;const my=++cmSeq;st.textContent=t("cmFind");
-    const pt=DEMO?{la:52.2297,lo:21.0122}:await placeGeo(q,typeof PUB!=="undefined"&&PUB.pos?PUB.pos:null);if(my!==cmSeq||!$("#cmw"))return;if(!pt){cmPt=null;st.innerHTML=esc(t("cmNo"))+` <button type="button" class="lnk" id="cmfix">${esc(t("askPin"))}</button>`;const f=$("#cmfix");if(f)f.onclick=()=>$("#cmx").click();return}
+    const pt=DEMO?{la:52.2297,lo:21.0122}:await placeGeo(q,typeof PUB!=="undefined"&&PUB.pos?PUB.pos:(cmMe||lastPos()||null));if(my!==cmSeq||!$("#cmw"))return;if(!pt){cmPt=null;st.innerHTML=esc(t("cmNo"))+` <button type="button" class="lnk" id="cmfix">${esc(t("askPin"))}</button>`;const f=$("#cmfix");if(f)f.onclick=()=>$("#cmx").click();return}
     cmPt={la:pt.la,lo:pt.lo,q,ap:pt.ap?1:0};try{await loadLeaflet()}catch{st.textContent="";return}if(my!==cmSeq||!$("#cmw"))return;const w=$("#cmw"),ll=[pt.la,pt.lo];
     cmShow(ll);st.textContent=""};
 
@@ -6845,7 +6845,7 @@ function newView(){
       /* gdy nic sensownego nie wyszło (np. „mc donalds” zamiast „McDonald's”, „nazwa miasto”) – próbujemy wariantów zapytania */
       if(nL(fsx)<2||!rel(fsx)){const vs=new Set(),ql=q.replace(/[,;|]+/g," ").replace(/\s+/g," ").trim();if(ql!==q.trim())vs.add(ql);const m1=ql.replace(/\b(mc|mac)\s*(donald|donalds|donald's)\b/i,"McDonald's");if(m1!==ql)vs.add(m1);
         const g1=ql.replace(/\b(mc|mac)\s+(?=\S)/i,"$1");if(g1!==ql)vs.add(g1);const w=ql.split(/\s+/);if(w.length>=2){vs.add(w.slice(0,-1).join(" "));vs.add(w[w.length-1]+" "+w.slice(0,-1).join(" "))}
-        const rs=await Promise.all([...vs].slice(0,4).flatMap(v=>[gj("https://photon.komoot.io/api/?limit=10&q="+encodeURIComponent(v)+(sp?"&lat="+sp.la+"&lon="+sp.lo+"&location_bias_scale=.6":"")),nmQ(v).catch(()=>[])]));fsx=fsx.concat(...rs)}
+        const rs=await Promise.all([...vs].slice(0,3).map(v=>gj("https://photon.komoot.io/api/?limit=10&q="+encodeURIComponent(v)+(sp?"&lat="+sp.la+"&lon="+sp.lo+"&location_bias_scale=.6":""))));fsx=fsx.concat(...rs)}
       const j={features:fsx};if(my!==sgSeq||!sgBox.isConnected)return;const seen={},cc={pl:"PL",cs:"CZ",de:"DE",fr:"FR",it:"IT",es:"ES",uk:"UA",pt:"PT",ru:"RU",hu:"HU"}[LANG];
       const L2=((j&&j.features)||[]).map(f=>{const p=f.properties||{},g=f.geometry&&f.geometry.coordinates;if(!g)return null;const st=[p.street,p.housenumber].filter(Boolean).join(" "),ct=p.city||p.town||p.village||p.district||p.county||"",nm=p.name||st;if(!nm)return null;
         return{la:+g[1],lo:+g[0],nm,sub:[p.name&&st?st:"",ct,p.country&&p.countrycode!==cc?p.country:""].filter(Boolean).join(", "),cc:p.countrycode,ct}}).filter(x=>x&&!seen[x.nm+x.sub]&&(seen[x.nm+x.sub]=1));
@@ -7713,7 +7713,7 @@ async function sugList(q){
       /* gdy nic sensownego nie wyszło (np. „mc donalds” zamiast „McDonald's”, „nazwa miasto”) – próbujemy wariantów zapytania */
       if(nL(fsx)<2||!rel(fsx)){const vs=new Set(),ql=q.replace(/[,;|]+/g," ").replace(/\s+/g," ").trim();if(ql!==q.trim())vs.add(ql);const m1=ql.replace(/\b(mc|mac)\s*(donald|donalds|donald's)\b/i,"McDonald's");if(m1!==ql)vs.add(m1);
         const g1=ql.replace(/\b(mc|mac)\s+(?=\S)/i,"$1");if(g1!==ql)vs.add(g1);const w=ql.split(/\s+/);if(w.length>=2){vs.add(w.slice(0,-1).join(" "));vs.add(w[w.length-1]+" "+w.slice(0,-1).join(" "))}
-        const rs=await Promise.all([...vs].slice(0,4).flatMap(v=>[gj("https://photon.komoot.io/api/?limit=10&q="+encodeURIComponent(v)+(sp?"&lat="+sp.la+"&lon="+sp.lo+"&location_bias_scale=.6":"")),nmQ(v).catch(()=>[])]));fsx=fsx.concat(...rs)}
+        const rs=await Promise.all([...vs].slice(0,3).map(v=>gj("https://photon.komoot.io/api/?limit=10&q="+encodeURIComponent(v)+(sp?"&lat="+sp.la+"&lon="+sp.lo+"&location_bias_scale=.6":""))));fsx=fsx.concat(...rs)}
       const j={features:fsx};if(0)return;const seen={},cc={pl:"PL",cs:"CZ",de:"DE",fr:"FR",it:"IT",es:"ES",uk:"UA",pt:"PT",ru:"RU",hu:"HU"}[LANG];
       const L2=((j&&j.features)||[]).map(f=>{const p=f.properties||{},g=f.geometry&&f.geometry.coordinates;if(!g)return null;const st=[p.street,p.housenumber].filter(Boolean).join(" "),ct=p.city||p.town||p.village||p.district||p.county||"",nm=p.name||st;if(!nm)return null;
         return{la:+g[1],lo:+g[0],nm,sub:[p.name&&st?st:"",ct,p.country&&p.countrycode!==cc?p.country:""].filter(Boolean).join(", "),cc:p.countrycode,ct}}).filter(x=>x&&!seen[x.nm+x.sub]&&(seen[x.nm+x.sub]=1));
