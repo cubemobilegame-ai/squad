@@ -1,7 +1,7 @@
 // Testy reguł Firestore na emulatorze (limity dropów i wiadomości). Uruchamiane w GitHub Actions.
 import fs from "fs";
 import { initializeTestEnvironment, assertSucceeds, assertFails } from "@firebase/rules-unit-testing";
-import { doc, setDoc, writeBatch, serverTimestamp, Timestamp, updateDoc, getDoc, deleteDoc } from "firebase/firestore";
+import { doc, setDoc, writeBatch, serverTimestamp, Timestamp, updateDoc, getDoc, deleteDoc, deleteField } from "firebase/firestore";
 
 const src = fs.readFileSync("firestore.rules", "utf8");
 let fails = 0;
@@ -135,6 +135,19 @@ console.log("— @nazwa (handles / hfind)");
   await seed(t, async (d) => { await setDoc(doc(d, "drops", "d9"), dropData("u1", false)); await setDoc(doc(d, "drops", "d9", "participants", "u1"), { uid: "u1", nickname: "Kuba", status: "in" }); await setDoc(doc(d, "drops", "d9", "participants", "u2"), { uid: "u2", nickname: "Ola", status: "in" }); });
   await check("wiadomość z własną @nazwą: OK", assertSucceeds((() => { const b = writeBatch(u1); b.set(doc(u1, "drops", "d9", "messages", "h1"), { authorId: "u1", nickname: "Kuba", h: "kuba.w", text: "hej", createdAt: serverTimestamp() }); b.set(doc(u1, "users", "u1", "lim", "m"), { at: serverTimestamp() }); return b.commit(); })()));
   await check("wiadomość z cudzą @nazwą: ODMOWA", assertFails((() => { const b = writeBatch(u2); b.set(doc(u2, "drops", "d9", "messages", "h2"), { authorId: "u2", nickname: "Ola", h: "kuba.w", text: "hej", createdAt: serverTimestamp() }); b.set(doc(u2, "users", "u2", "lim", "m"), { at: serverTimestamp() }); return b.commit(); })()));
+  // „Ustalmy razem": głosy na dni i ustawienie terminu przez uczestnika
+  const u3 = t.authenticatedContext("u3", G).firestore();
+  const fitD = { ...dropData("u1", false), code: "fz", fit: { from: "2026-12-01", to: "2026-12-21", h: 19, m: 0, until: Date.now() + 864e5 } };
+  await seed(t, async (d) => { await setDoc(doc(d, "drops", "fz"), fitD); await setDoc(doc(d, "drops", "fz", "participants", "u1"), { uid: "u1", nickname: "Kuba", status: "in" }); await setDoc(doc(d, "drops", "fz", "participants", "u2"), { uid: "u2", nickname: "Ola", status: "in" }); await setDoc(doc(d, "drops", "nf"), { ...dropData("u1", false), code: "nf" }); await setDoc(doc(d, "drops", "nf", "participants", "u2"), { uid: "u2", nickname: "Ola", status: "in" }); });
+  await check("głos na dni: własny uczestnika: OK", assertSucceeds(setDoc(doc(u2, "drops", "fz", "votes", "u2"), { days: ["2026-12-04", "2026-12-05"], at: serverTimestamp() })));
+  await check("głos na dni: za cudzą osobę: ODMOWA", assertFails(setDoc(doc(u2, "drops", "fz", "votes", "u1"), { days: ["2026-12-04"], at: serverTimestamp() })));
+  await check("głos na dni: nie-uczestnik: ODMOWA", assertFails(setDoc(doc(u3, "drops", "fz", "votes", "u3"), { days: ["2026-12-04"], at: serverTimestamp() })));
+  await check("głos na dni: drop bez zbierania terminu: ODMOWA", assertFails(setDoc(doc(u2, "drops", "nf", "votes", "u2"), { days: ["2026-12-04"], at: serverTimestamp() })));
+  await check("głos na dni: odczyt przez uczestnika: OK", assertSucceeds(getDoc(doc(u2, "drops", "fz", "votes", "u2"))));
+  await check("głos na dni: odczyt przez obcego: ODMOWA", assertFails(getDoc(doc(u3, "drops", "fz", "votes", "u2"))));
+  await check("ustalenie terminu przez uczestnika (nie hosta): OK", assertSucceeds(updateDoc(doc(u2, "drops", "fz"), { startsAt: Timestamp.fromMillis(Date.now() + 5 * 864e5), expiresAt: Timestamp.fromMillis(Date.now() + 6 * 864e5), fit: deleteField(), fitDone: { n: 2, of: 2, tot: 2, day: "2026-12-04" } })));
+  await check("zmiana tytułu przez uczestnika: ODMOWA", assertFails(updateDoc(doc(u2, "drops", "nf"), { title: "Hack" })));
+  await check("zmiana terminu przez uczestnika w dropie bez fit: ODMOWA", assertFails(updateDoc(doc(u2, "drops", "nf"), { startsAt: Timestamp.fromMillis(Date.now() + 5 * 864e5) })));
   await t.cleanup();
 }
 console.log(fails ? `\nBŁĘDY: ${fails}` : "\nWSZYSTKO OK");
