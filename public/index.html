@@ -5613,7 +5613,7 @@ const tick=()=>{document.querySelectorAll(".tm").forEach(e=>{const n=Date.now(),
 /* ---------- STAN GLOBALNY (czaty, odpowiedzi) + ODZNAKI ---------- */
 const S={items:new Map(),ppl:{},ms:{},groups:new Map(),gm:{},con:new Map(),creqIn:[],creqOut:[],ginv:[]};let W=[],wUid=null;
 const me=()=>auth.currentUser?.uid,myRead=c=>{const L=c.startsWith("g_")?S.gm?.[c.slice(2)]:S.ppl?.[c];const x=(L||[]).find(p=>p.id===me());return x?.readAt?.toMillis?.()||0},seenT=c=>Math.max(+sget("seen_"+c)||0,myRead(c));
-const dnT=id=>+sget("dn_"+id)||0;const nsSeenDrop=code=>{try{if(!code)return;sset("dn_"+code,Date.now());Object.values(window.__ib||{}).forEach(a=>{if(a&&a.id&&String(a.link||"").includes("/"+code)&&!String(a.link).includes("/g/"))sset("ib_"+a.id,"1")});badges()}catch{}};
+const dnT=id=>+sget("dn_"+id)||0;const nsSeenDrop=code=>{try{if(!code)return;sset("dn_"+code,Date.now());Object.values(window.__ib||{}).forEach(a=>{if(a&&a.id&&String(a.link||"").includes("/"+code))sset("ib_"+a.id,"1")});badges()}catch{}};
 const evUn=e=>e.ts>nsT()&&e.ts>dnT(e.d.id)&&e.ts>(+sget("nr_"+e.d.id+"_"+e.p.id)||0);
 const alUn=a=>!!(a&&a.at?.toMillis&&Date.now()-a.at.toMillis()<48*36e5&&a.at.toMillis()>nsT()&&!sget("ar_"+a.id));
 window.nrMark=(d,p)=>{sset("nr_"+d+"_"+p,Date.now());try{badges()}catch{}};
@@ -6638,6 +6638,7 @@ const accGo=()=>{const u=auth.currentUser;if(u&&u.isAnonymous)guestUp(location.p
 const inAppNow=()=>IOSAPP||CAPN||(typeof inApp==="function"&&inApp());
 const getAppBox=()=>inAppNow()?accBox():`<div class="getapp"><b>${t("getApp")}</b><small>${t("getAppD")}</small><button class="cta" id="dl">${sv(SI.dl)}${t("dlBtn")}</button></div>`;
 async function groupView(code){
+  nsSeenDrop(code);
   view(`<div class="scr">${LDR}</div>`);
   let sn;try{sn=await getDocR(doc(db,"groups",code))}catch{}
   if(!sn||!sn.exists())return gone(1);
@@ -6985,7 +6986,7 @@ async function dropView(code){window.__askOn=0;
 /* ---------- CZAT GRUPOWY (drop albo grupa) – zero DM, reakcje, zgłaszanie i blokowanie ---------- */
 const RX=["🔥","😂","👀","❤️","👍","😮"];
 async function chatView(code,g){
-  if(!g)nsSeenDrop(code);
+  nsSeenDrop(code);
   window.__co=window.__co||{};const BK=(()=>{if(window.__from===(g?"/g/":"/d/")+code)return window.__co[code]||(g?"/g/":"/d/")+code;const bt=window.__from==="/"?"/":window.__from==="/n"?"/n":"/chats";window.__co[code]=bt;return bt})();
   view(`<div class="scr">${LDR}</div>`);
   /* szybki start: dane dropa/grupy mamy już z listy (na żywo) – nie czekamy na serwer */
