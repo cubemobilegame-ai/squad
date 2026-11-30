@@ -307,8 +307,16 @@ service cloud.firestore {
 
     // ZGŁOSZENIA (wiadomość / drop / grupa) – tylko zapis, czyta je moderacja w konsoli
     match /reports/{r} {
+      // limity rozmiaru: zalogowany użytkownik nie może zasypać bazy śmieciami (max 14 pól, krótkie teksty)
       allow create: if signedIn() && request.resource.data.reporterId == request.auth.uid
-        && request.resource.data.reason in ['hate', 'sex', 'vio', 'danger', 'spam', 'other'];
+        && request.resource.data.reason in ['hate', 'sex', 'vio', 'danger', 'spam', 'other']
+        && request.resource.data.keys().size() <= 14
+        && request.resource.data.get('text', '') is string && request.resource.data.get('text', '').size() <= 600
+        && request.resource.data.get('nickname', '') is string && request.resource.data.get('nickname', '').size() <= 60
+        && request.resource.data.get('code', '') is string && request.resource.data.get('code', '').size() <= 60
+        && request.resource.data.get('messageId', '') is string && request.resource.data.get('messageId', '').size() <= 60
+        && request.resource.data.get('authorId', '') is string && request.resource.data.get('authorId', '').size() <= 60
+        && request.resource.data.get('photoId', '') is string && request.resource.data.get('photoId', '').size() <= 60;
     }
 
     // LISTA „POWIADOM MNIE O PREMIERZE” (strona getsquad.web.app) – tylko zapis, bez odczytu. Jednorazowy e-mail w dniu startu wysyła serwer.
