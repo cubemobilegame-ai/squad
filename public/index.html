@@ -7692,7 +7692,7 @@ const askLate=cur=>new Promise(res=>{const s=sheet(`<h2>${t("lateT")}</h2><div c
 const askArrive=(code,d,ref,mine0,act)=>{
   const host=d.hostId===me(),mine=mine0||{status:"in",nickname:sget("nick")||d.hostNick||"?"};
   const sh=sheet("");const box=sh.firstChild,ti=esc(clean(d.title||"")),when_=d.startsAt?.toMillis?when(d.startsAt.toMillis()):"";
-  const save=async(st,eta)=>{try{const u=await ensureUser();
+  const save=async(st,eta)=>{try{if(mine0&&mine0.ack&&mine0.status===st&&(st!=="late"||+mine0.etaMin===+eta)){vib(8);sh.close();toast(st==="late"?t("arLateT",eta):t("arInT"));return}const u=await ensureUser();
       const say=async()=>{try{await sendMsg(collection(ref,"messages"),{authorId:u.uid,nickname:mine.nickname,text:st==="late"?t("arMsgL",eta):st==="out"?t("arMsgO"):t("arMsgI"),em:st==="late"?"ar:l:"+eta:st==="out"?"ar:o":"ar:i",createdAt:serverTimestamp()})}catch{}};
       try{localStorage.setItem("askA_"+code,"1")}catch{}
       if(host){await say();try{await setDoc(doc(ref,"participants",u.uid),{nickname:mine.nickname,status:st==="late"?"late":"in",ack:1,av:myAv(),ph:sget("photo")||null,...(st==="late"?{etaMin:eta}:{etaMin:deleteField()}),isGuest:false,uid:u.uid,updatedAt:serverTimestamp()},{merge:true})}catch{}vib(12);sh.close();toast(st==="late"?t("arLateT",eta):t("arInT"));return}
