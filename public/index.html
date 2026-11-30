@@ -6484,7 +6484,7 @@ function onboard(){
   const gv=sget("gender");
   view(`<div class="scr ob ob2${sget("theme")?" o2th":""}"><div class="o2z"><div class="o2t"><button class="bk ic" id="obk" aria-label="${t("back")}">${sv('<path d="M15 5l-7 7 7 7"/>')}</button></div>
   <div class="phw" id="phw"></div><input type="file" id="pf" accept="image/*" hidden>
-  <button class="o2mk" id="kmk">${t("avMake")}</button>
+  <button class="o2mk" id="kmk">${t("avOr")}</button>
   <h1 class="logo o2ti">${t("obT")}</h1><p class="hint">${t("obD")}</p></div>
   <input id="pn" placeholder="${t("nick")}" value="${esc(u.displayName?.split(" ")[0]||"")}" maxlength="20" autocomplete="off">
   <div class="hnin o2hn"><i>@</i><input id="phn" maxlength="20" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="${t("hnPh")}"></div><div class="hnst o2hs" id="phs"></div>
@@ -6511,6 +6511,7 @@ function onboard(){
 /* ---------- KREATOR AWATARA ---------- */
 Object.assign(L.pl,{avMake:"✨ Stwórz swój awatar",avT:"Twój awatar",kSt:"Fryzura",kSk:"Skóra",kHr:"Kolor włosów",kEy:"Oczy",kAc:"Dodatki",kBg:"Tło",kRnd:"🎲 Losuj",kSave:"Zapisz awatar"});
 Object.assign(L.en,{avMake:"✨ Make your avatar",avT:"Your avatar",kSt:"Hairstyle",kSk:"Skin",kHr:"Hair colour",kEy:"Eyes",kAc:"Extras",kBg:"Background",kRnd:"🎲 Random",kSave:"Save avatar"});
+{const AO={pl:"lub stwórz avatar",en:"or create an avatar",es:"o crea un avatar",de:"oder erstelle einen Avatar",fr:"ou crée un avatar",it:"oppure crea un avatar",cs:"nebo si vytvoř avatara",uk:"або створи аватар",pt:"ou cria um avatar",ru:"или создай аватар",hu:"vagy készíts avatart"};for(const k in L)L[k].avOr=AO[k]||AO.en}
 function avEditor(done){let o=kDec(avCode(myAv()));
   const sw=(k,arr,fn)=>arr.map((c,i)=>`<button class="ksw ${o[k]===i?"on":""}" data-k="${k}" data-v="${i}" style="background:${fn?fn(c,i):c}" aria-label="${i+1}"></button>`).join("");
   const draw=()=>{const v=kEnc(o);s.querySelector("#kp").innerHTML=avc("xl",v);
