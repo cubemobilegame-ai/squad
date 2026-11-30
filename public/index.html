@@ -1949,6 +1949,10 @@ html:has(.scr.pmx) nav.nv5{background:#000!important;-webkit-backdrop-filter:non
 .crop h2{font:900 20px Brico,BricoCyr,system-ui}.cbox{border-radius:20px}.cbox i{border:2px solid rgba(255,255,255,.85)}input.zr{accent-color:#fff}
 .crb>button{border-radius:20px!important;height:58px!important;font:900 17px Brico,BricoCyr,system-ui!important;letter-spacing:0!important;text-transform:none!important;padding:0!important;display:flex;align-items:center;justify-content:center}
 .crb>.ghost{background:#141417!important;border:1px solid rgba(255,255,255,.07)!important;color:#fff!important}
+
+.fre .a{position:relative}.fre .a .onl{position:absolute;right:0;bottom:0;width:16px;height:16px;border-radius:50%;background:#34d27b;border:3px solid #000;box-sizing:border-box}
+.fch .st .avw{position:relative;display:block;width:26px;height:26px;margin-left:-8px}.fch .st .avw:first-child{margin-left:0}.fch .st .avw .av{margin-left:0!important}.fch .st .avw .onl{z-index:2;width:10px;height:10px;border-width:2px;right:-1px;bottom:-1px}
+.kn2 .kr .kt b .fbd{display:inline-block;font:600 9.5px Brico,BricoCyr,system-ui;font-style:normal;color:#b4b4ba;background:#232326;border-radius:7px;padding:3px 7px;margin-left:8px;vertical-align:2px;letter-spacing:0}
 </style>
 </head>
 <body style="background:#000;margin:0">
@@ -6066,11 +6070,11 @@ async function freeSet(on){try{const u=auth.currentUser;if(!u||u.isAnonymous)ret
     if(Date.now()-(+sget("freeN")||0)>2*36e5){sset("freeN",String(Date.now()));pushNow({kind:"free"})}}
   else{await deleteDoc(doc(db,"free",u.uid));FREE.mine=0}
   vib(on?[20,30,20]:10);toast(t(on?"wdOnToast":"wdOffToast"));FREE.fn&&FREE.fn()}catch{toast(t("err"))}}
-function freeSheet(p){vib(8);
+function freeSheet(p,q){vib(8);
   const me=!p,on=freeOn();
   const h=me?(on?`<h2>${t("wdSetT")}</h2><p class="mut">${t("wdOnD")}</p><div class="dsb"><button class="dsx g" id="fo" type="button">${t("wdOff")}</button></div>`
     :`<h2>${t("wdSetT")}</h2><p class="mut">${t("wdSetD")}</p><div class="dsb"><button class="cta wdw" id="fo" type="button">${t("wdOn")}</button><button class="dsx g" id="fx" type="button">${t("cancel")}</button></div>`)
-    :`<h2>${esc(p.nickname||"?")}</h2><p class="mut">${t("wdFrD")}</p><div class="dsb"><button class="cta wdw" id="fo" type="button">${esc(t("wdFr").replace("{n}",p.nickname||"?"))}</button><button class="dsx g" id="fx" type="button">${t("cancel")}</button></div>`;
+    :`<h2>${esc(p.nickname||"?")}</h2><p class="mut">${q?t("wdQ"):t("wdFrD")}</p><div class="dsb"><button class="cta wdw" id="fo" type="button">${esc(t("wdFr").replace("{n}",p.nickname||"?"))}</button><button class="dsx g" id="fx" type="button">${t("cancel")}</button></div>`;
   const s=sheet(`<div class="dsh">${h}</div>`);
   s.querySelector("#fx")&&(s.querySelector("#fx").onclick=()=>s.close());
   s.querySelector("#fo").onclick=()=>{s.close();if(me)freeSet(!on);else freeDrop([p.id])}}
@@ -6081,13 +6085,16 @@ function freeDraw(){
   if(hm){try{sessionStorage.removeItem("freeInv")}catch{}
     const show=freeCan()&&(DEMO||S.con.size||L.length||freeOn());hm.hidden=!show;
     if(show){const mc=myCard();
-      hm.innerHTML=`<div class="hd"><h3><i class="lv"></i>${t("wdT")}</h3>${L.length?`<button class="mk" id="fmk" type="button">${t("wdDrop")}</button>`:""}</div><div class="row"><button class="pp" id="fme" type="button">${freeOn()?`<span class="a">${avc("fx",avIdx({id:me(),av:mc.av,ph:mc.ph}))}</span>`:`<span class="mine">+</span>`}<b>${t("wdYou")}</b></button>${L.map(p=>`<button class="pp" data-f="${esc(p.id)}" type="button"><span class="a">${avc("fx",avIdx(p))}</span><b>${esc(p.nickname||"?")}</b></button>`).join("")}</div>`;
+      hm.innerHTML=`<div class="hd"><h3><i class="lv"></i>${t("wdT")}</h3>${L.length?`<button class="mk" id="fmk" type="button">${t("wdDrop")}</button>`:""}</div><div class="row"><button class="pp" id="fme" type="button">${freeOn()?`<span class="a">${avc("fx",avIdx({id:me(),av:mc.av,ph:mc.ph}))}</span>`:`<span class="mine">+</span>`}<b>${t("wdYou")}</b></button>${L.map(p=>`<button class="pp" data-f="${esc(p.id)}" type="button"><span class="a" data-pu="${esc(p.id)}">${avc("fx",avIdx(p))}</span><b>${esc(p.nickname||"?")}</b></button>`).join("")}</div>`;onlineDots(hm,".pp[data-f] .a");
       hm.querySelector("#fme").onclick=()=>freeSheet(null);
       const mk=hm.querySelector("#fmk");if(mk)mk.onclick=()=>{vib(8);freeDrop([])};
       hm.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>freeSheet(L.find(p=>p.id===b.dataset.f)))}}
-  if(ch){ch.hidden=!L.length;if(L.length)ch.innerHTML=`<i class="lv"></i><span>${esc(freeNum(L.length))}</span><span class="st">${L.slice(0,3).map(p=>avc("mini",avIdx(p))).join("")}</span><span class="ar">›</span>`}
+  if(ch){ch.hidden=!L.length;if(L.length)ch.innerHTML=`<i class="lv"></i><span>${esc(freeNum(L.length))}</span><span class="st">${L.slice(0,3).map(p=>`<span class="avw" data-pu="${esc(p.id)}">${avc("mini",avIdx(p))}</span>`).join("")}</span><span class="ar">›</span>`;onlineDots(ch,".st .avw")}
   freeLoad()}
 FREE.fn=freeDraw;
+const PRES=new Map();
+async function presOf(ids){const now=Date.now();await Promise.all(ids.filter(i=>!PRES.has(i)||now-PRES.get(i).t>6e4).map(async i=>{let on=false;try{const x=await getDoc(doc(db,"presence",i)),m=x.exists()?x.data().at?.toMillis?.():0;on=!!m&&Date.now()-m<7*6e4}catch{}PRES.set(i,{t:now,on})}));return i=>!!PRES.get(i)?.on}
+async function onlineDots(root,sel){try{if(DEMO||!root)return;const els=[...root.querySelectorAll(sel)].filter(e=>e.dataset.pu);if(!els.length)return;const f=await presOf([...new Set(els.map(e=>e.dataset.pu))]);els.forEach(e=>{const on=f(e.dataset.pu),ex=e.querySelector(":scope>.onl");if(on&&!ex)e.insertAdjacentHTML("beforeend",'<i class="onl"></i>');else if(!on&&ex)ex.remove()})}catch{}}
 async function markOnline(el){try{if(DEMO)return;const rows=[...el.querySelectorAll(".kr")].filter(r=>r.querySelector("[data-rm]")&&r.dataset.pu);await Promise.all(rows.map(async r=>{try{const x=await getDoc(doc(db,"presence",r.dataset.pu)),m=x.exists()?x.data().at?.toMillis?.():0;if(m&&Date.now()-m<7*6e4&&r.isConnected&&!r.querySelector(".onl"))r.querySelector(".avw")?.insertAdjacentHTML("beforeend",'<i class="onl"></i>')}catch{}}))}catch{}}
 let hsT=0,hsQ="";
 const hnSearch=q=>{clearTimeout(hsT);const g=$("#ksg");if(!g)return;const h=String(q||"").replace(/^@/,"");if(DEMO||!/^[a-z0-9._]{3,20}$/.test(h)){g.innerHTML="";hsQ="";return}
@@ -6121,6 +6128,8 @@ function contactsView(add){
     el.querySelectorAll("[data-sx]").forEach(b=>b.onclick=()=>{vib(8);try{const L=JSON.parse(sget("sugx")||"[]");L.push(b.dataset.sx);sset("sugx",JSON.stringify(L.slice(-300)))}catch{}draw()});
     {const kc=$("#kcn");if(kc)kc.textContent=t("kSub",C.length)}el.insertAdjacentHTML("beforeend",`<p class="mut kmt" id="kno" hidden>${t("kNone")}</p>`);if($("#ksr")?.value)$("#ksr").oninput();
     markOnline(el);hnFill(el);
+    {const fm=()=>{const ids=new Set(FREE.list.map(x=>x.id));el.querySelectorAll(".kr[data-pu]").forEach(r=>{const b=r.querySelector(".kt b");if(!b||!r.querySelector("[data-rm]"))return;const on=ids.has(r.dataset.pu),ex=b.querySelector(".fbd");if(on&&!ex)b.insertAdjacentHTML("beforeend",'<i class="fbd">'+t("wdB")+'</i>');else if(!on&&ex)ex.remove()})};fm();const pf=FREE.fn;FREE.fn=()=>{try{pf&&pf()}catch{}try{fm()}catch{}};freeLoad()}
+    el.querySelectorAll(".kr[data-pu]").forEach(r=>{if(!r.querySelector("[data-rm]"))return;r.style.cursor="pointer";r.onclick=e=>{if(e.target.closest("button,a"))return;const p=C.find(x=>x.id===r.dataset.pu);if(p)freeSheet(p,1)}});
     el.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{b.disabled=true;b.textContent="✓";conReq(b.dataset.add,known.get(b.dataset.add))});
     el.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{if(!b.classList.contains("arm")){vib(10);b.classList.add("arm");b.textContent=t("kRm");setTimeout(()=>{if(b.isConnected){b.classList.remove("arm");b.textContent="✕"}},3500);return}conDel(b.dataset.rm)})};
   redraw=draw;draw();badges();
@@ -6512,6 +6521,7 @@ function onboard(){
 Object.assign(L.pl,{avMake:"✨ Stwórz swój awatar",avT:"Twój awatar",kSt:"Fryzura",kSk:"Skóra",kHr:"Kolor włosów",kEy:"Oczy",kAc:"Dodatki",kBg:"Tło",kRnd:"🎲 Losuj",kSave:"Zapisz awatar"});
 Object.assign(L.en,{avMake:"✨ Make your avatar",avT:"Your avatar",kSt:"Hairstyle",kSk:"Skin",kHr:"Hair colour",kEy:"Eyes",kAc:"Extras",kBg:"Background",kRnd:"🎲 Random",kSave:"Save avatar"});
 {const AO={pl:"lub stwórz avatar",en:"or create an avatar",es:"o crea un avatar",de:"oder erstelle einen Avatar",fr:"ou crée un avatar",it:"oppure crea un avatar",cs:"nebo si vytvoř avatara",uk:"або створи аватар",pt:"ou cria um avatar",ru:"или создай аватар",hu:"vagy készíts avatart"};for(const k in L)L[k].avOr=AO[k]||AO.en}
+{const WQ={pl:"Stworzyć drop z tą osobą? Dostanie zaproszenie od razu.",en:"Create a drop with this person? They get the invite right away.",es:"¿Crear un drop con esta persona? Recibirá la invitación al instante.",de:"Drop mit dieser Person erstellen? Sie bekommt sofort die Einladung.",fr:"Créer un drop avec cette personne ? Elle reçoit l'invitation tout de suite.",it:"Creare un drop con questa persona? Riceve subito l'invito.",cs:"Vytvořit drop s touto osobou? Pozvánku dostane hned.",uk:"Створити дроп із цією людиною? Вона одразу отримає запрошення.",pt:"Criar um drop com esta pessoa? Ela recebe o convite logo.",ru:"Создать дроп с этим человеком? Приглашение придёт сразу.",hu:"Készítesz egy dropot vele? Azonnal megkapja a meghívót."};const WB={pl:"Wolny dziś",en:"Free today",es:"Libre hoy",de:"Heute frei",fr:"Libre auj.",it:"Libero oggi",cs:"Volný dnes",uk:"Вільний сьогодні",pt:"Livre hoje",ru:"Свободен сегодня",hu:"Ma szabad"};for(const k in L){L[k].wdQ=WQ[k]||WQ.en;L[k].wdB=WB[k]||WB.en}}
 function avEditor(done){let o=kDec(avCode(myAv()));
   const sw=(k,arr,fn)=>arr.map((c,i)=>`<button class="ksw ${o[k]===i?"on":""}" data-k="${k}" data-v="${i}" style="background:${fn?fn(c,i):c}" aria-label="${i+1}"></button>`).join("");
   const draw=()=>{const v=kEnc(o);s.querySelector("#kp").innerHTML=avc("xl",v);
