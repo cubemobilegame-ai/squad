@@ -479,6 +479,8 @@ input.zr{width:min(84vw,340px);padding:0;border:0;background:none;accent-color:v
 .eds #erp .chip{height:48px;border-radius:15px;font-size:16px;background:#141417;color:#d0d0d8}.eds #erp .chip.on{background:#fff;color:#0a0a0c}
 .eds .cta{background:#fff;color:#0a0a0c;height:58px;border-radius:20px;font-size:18px}.eds .ghost{background:#141417;border:1px solid rgba(255,255,255,.09);color:#fff;height:54px;border-radius:18px;font-size:17px;font-weight:700}
 .eds .hint.s{font-size:14px;color:#8b8b96;text-align:center}
+.byb{width:100%;height:54px;border-radius:17px;border:1px solid rgba(255,255,255,.09);background:#141417;color:#8b8b96;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font:700 18px Brico,BricoCyr,system-ui;cursor:pointer}.byb.set{color:#fff}.byb i{font-style:normal;color:#8b8b96;font-size:20px;line-height:1}
+.byl{display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow-y:auto;margin:6px 0 14px;padding:2px}.byi{height:50px;flex:none;border-radius:15px;border:1px solid rgba(255,255,255,.09);background:#141417;color:#fff;font:700 17px Brico,BricoCyr,system-ui;cursor:pointer}.byi.on{background:#fff;color:#0a0a0c;border-color:#fff;font-weight:800}
 .tpw{display:flex;justify-content:center;align-items:center;gap:8px;margin:14px 0 18px}.tpw .wh{width:96px}.tpw .wh div{font-size:32px}.tpc{font:800 30px/1 Brico,system-ui;color:#fff}
 .tpok{background:#fff;color:#0a0a0c;height:58px;border-radius:20px;font-size:18px;font-weight:800;width:100%;border:0}
 
@@ -6176,8 +6178,9 @@ const PUBSK=`<div class="pc sk1" aria-hidden="true"><div class="pch"><div class=
 function pubTab(el,redraw){
   if(sget("pub16")==="no"){el.innerHTML=`<div class="pubg"><img src="/e/lock.webp" alt=""><h3>${t("pubLockT")}</h3><p>${t("pubLockD")}</p></div>`;return}
   if(!pubOk()){const y=new Date().getFullYear();el.innerHTML=`<div class="pubg"><img src="/e/globe.webp" alt=""><h3>${t("pubAgeT")}</h3><p>${t("pubAgeD")}</p>
-    <label class="lbl" for="by">${t("pubYear")}</label><select id="by"><option value="">—</option>${[...Array(70)].map((_,i)=>`<option>${y-10-i}</option>`).join("")}</select>
+    <label class="lbl">${t("pubYear")}</label><input id="by" type="hidden" value=""><button type="button" class="byb" id="byb"><span>—</span><i>⌄</i></button>
     <button class="cta" id="byok" style="margin-top:12px">${t("pubGo")}</button></div>`;
+    $("#byb").onclick=()=>{vib(8);const sh=sheet(`<h2>${t("pubYear")}</h2><div class="byl">${[...Array(70)].map((_,i)=>`<button type="button" class="byi${$("#by").value==y-10-i?" on":""}" data-y="${y-10-i}">${y-10-i}</button>`).join("")}</div><button class="ghost" id="byc">${t("cancel")}</button>`);sh.querySelector("#byc").onclick=sh.close;const on=sh.querySelector(".byi.on");if(on)setTimeout(()=>on.scrollIntoView({block:"center"}),60);sh.querySelectorAll(".byi").forEach(b=>b.onclick=()=>{vib(10);$("#by").value=b.dataset.y;$("#byb span").textContent=b.dataset.y;$("#byb").classList.add("set");sh.close()})};
     $("#byok").onclick=()=>{const v=+$("#by").value;if(!v){vib([50,30,50]);return toast(t("pubYear"))}const ok=y-v>=16;sset("pub16",ok?"1":"no");if(ok)sset("pubU18",y-v<18?"1":"0");
       const u=auth.currentUser;if(u&&!DEMO)setDoc(doc(db,"users",u.uid),{pub16:ok},{merge:true}).catch(()=>{});vib(ok?[20,30,20]:[50,30,50]);redraw()};return}
   if(sget("pubRules")!=="1"){el.innerHTML=pubRulesHtml();bindPubRules(redraw);return}
