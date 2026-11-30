@@ -147,7 +147,8 @@ service cloud.firestore {
       allow list: if signedIn() && !isGuest() && request.query.limit <= 8;
       allow create, update: if signedIn() && !isGuest() && okHandle(h)
         && getAfter(/databases/$(db)/documents/handles/$(h)).data.uid == request.auth.uid
-        && request.resource.data.keys().hasOnly(['h', 'uid', 'nick', 'av'])
+        && request.resource.data.keys().hasOnly(['h', 'uid', 'nick', 'nl', 'av'])
+        && (!('nl' in request.resource.data) || (request.resource.data.nl is string && request.resource.data.nl.size() <= 30))
         && request.resource.data.h == h && request.resource.data.uid == request.auth.uid
         && request.resource.data.nick is string && request.resource.data.nick.size() <= 30
         && (request.resource.data.av is int || request.resource.data.av is float);

@@ -129,6 +129,8 @@ console.log("— @nazwa (handles / hfind)");
   await check("hfind: wpis cudzej nazwy: ODMOWA", assertFails(setDoc(doc(u2, "hfind", "kuba.w"), { h: "kuba.w", uid: "u2", nick: "Kuba", av: 3 })));
   await check("hfind: odczyt przez gościa: ODMOWA", assertFails(getDoc(doc(guest, "hfind", "kuba.w"))));
   await check("hfind: odczyt przez zalogowanego: OK", assertSucceeds(getDoc(doc(u2, "hfind", "kuba.w"))));
+  await check("hfind: wpis z polem nl (ksywka do szukania): OK", assertSucceeds(setDoc(doc(u1, "hfind", "kuba.w"), { h: "kuba.w", uid: "u1", nick: "Kuba", nl: "kuba", av: 3 })));
+  await check("hfind: nl za długie: ODMOWA", assertFails(setDoc(doc(u1, "hfind", "kuba.w"), { h: "kuba.w", uid: "u1", nick: "Kuba", nl: "x".repeat(31), av: 3 })));
   await check("hfind: usunięcie (wyłączenie wyszukiwania): OK", assertSucceeds(deleteDoc(doc(u1, "hfind", "kuba.w"))));
   await seed(t, async (d) => { await setDoc(doc(d, "drops", "d9"), dropData("u1", false)); await setDoc(doc(d, "drops", "d9", "participants", "u1"), { uid: "u1", nickname: "Kuba", status: "in" }); await setDoc(doc(d, "drops", "d9", "participants", "u2"), { uid: "u2", nickname: "Ola", status: "in" }); });
   await check("wiadomość z własną @nazwą: OK", assertSucceeds((() => { const b = writeBatch(u1); b.set(doc(u1, "drops", "d9", "messages", "h1"), { authorId: "u1", nickname: "Kuba", h: "kuba.w", text: "hej", createdAt: serverTimestamp() }); b.set(doc(u1, "users", "u1", "lim", "m"), { at: serverTimestamp() }); return b.commit(); })()));
