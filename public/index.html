@@ -6795,7 +6795,7 @@ function newView(){
   
   <div style="height:1px;background:rgba(255,255,255,.07);margin:20px 4px 0"></div><p class="mut" style="font-size:12px;margin:14px 4px 0">${t("note")}</p>
   <button class="cta" id="go" style="margin-top:12px">${t("send")}</button></div>`);
-  const fitUi=()=>{document.querySelectorAll("#fseg button").forEach(b=>b.classList.toggle("on",(b.dataset.f==="1")===fit));$("#fith").hidden=!fit;const dy=document.querySelector(".dayb"),nr=document.querySelector(".nrep");if(dy)dy.hidden=fit;if(nr)nr.hidden=fit};
+  const fitUi=()=>{document.querySelectorAll("#fseg button").forEach(b=>b.classList.toggle("on",(b.dataset.f==="1")===fit));$("#fith").hidden=!fit;const dy=document.querySelector(".dayb"),nr=document.querySelector(".nrep");if(dy)dy.hidden=fit;if(nr)nr.hidden=fit;if($("#pubw"))$("#pubw").hidden=fit;if(fit&&!window.__fitH){window.__fitH=1;try{$("#hh").scrollTop=18*40;$("#mm").scrollTop=0}catch{}}};
   document.querySelectorAll("#fseg button").forEach(b=>b.onclick=()=>{const on=b.dataset.f==="1";if(on&&pub){vib([50,30,50]);return toast(t("fitPubX"))}vib(8);fit=on;fitUi()});
   $("#tmore").onclick=()=>{vib(8);$("#tmore").parentElement.classList.add("open")};
   const wheel=(el,i)=>{const mark=()=>{const k=Math.round(el.scrollTop/40);[...el.children].forEach((c,j)=>c.classList.toggle("on",j===k))};el.scrollTop=i*40;mark();el.onscroll=mark};
