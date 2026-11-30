@@ -5613,7 +5613,7 @@ const tick=()=>{document.querySelectorAll(".tm").forEach(e=>{const n=Date.now(),
 /* ---------- STAN GLOBALNY (czaty, odpowiedzi) + ODZNAKI ---------- */
 const S={items:new Map(),ppl:{},ms:{},groups:new Map(),gm:{},con:new Map(),creqIn:[],creqOut:[],ginv:[]};let W=[],wUid=null;
 const me=()=>auth.currentUser?.uid,myRead=c=>{const L=c.startsWith("g_")?S.gm?.[c.slice(2)]:S.ppl?.[c];const x=(L||[]).find(p=>p.id===me());return x?.readAt?.toMillis?.()||0},seenT=c=>Math.max(+sget("seen_"+c)||0,myRead(c));
-const dnT=id=>+sget("dn_"+id)||0;
+const dnT=id=>+sget("dn_"+id)||0;const nsSeenDrop=code=>{try{if(!code)return;sset("dn_"+code,Date.now());Object.values(window.__ib||{}).forEach(a=>{if(a&&a.id&&String(a.link||"").includes("/"+code)&&!String(a.link).includes("/g/"))sset("ib_"+a.id,"1")});badges()}catch{}};
 const evUn=e=>e.ts>nsT()&&e.ts>dnT(e.d.id)&&e.ts>(+sget("nr_"+e.d.id+"_"+e.p.id)||0);
 const alUn=a=>!!(a&&a.at?.toMillis&&Date.now()-a.at.toMillis()<48*36e5&&a.at.toMillis()>nsT()&&!sget("ar_"+a.id));
 window.nrMark=(d,p)=>{sset("nr_"+d+"_"+p,Date.now());try{badges()}catch{}};
@@ -6833,7 +6833,7 @@ function newView(){
 /* ---------- DROP / ZAPROSZENIE ---------- */
 let pendingShare=null;
 async function dropView(code){window.__askOn=0;
-  sset("dn_"+code,Date.now());try{badges()}catch{}
+  nsSeenDrop(code);
   /* szybki start: drop znamy już z listy czatów/dropów – pokazujemy od razu, bez ekranu ładowania; dane i tak odświeżają się na żywo */
   const pc0=S.items.get(code),fast=!!(pc0&&typeof pc0.startsAt?.toMillis==="function"&&typeof pc0.expiresAt?.toMillis==="function"&&pc0.expiresAt.toMillis()>Date.now());
   if(!fast)view(`<div class="scr">${LDR}</div>`);
@@ -6985,6 +6985,7 @@ async function dropView(code){window.__askOn=0;
 /* ---------- CZAT GRUPOWY (drop albo grupa) – zero DM, reakcje, zgłaszanie i blokowanie ---------- */
 const RX=["🔥","😂","👀","❤️","👍","😮"];
 async function chatView(code,g){
+  if(!g)nsSeenDrop(code);
   window.__co=window.__co||{};const BK=(()=>{if(window.__from===(g?"/g/":"/d/")+code)return window.__co[code]||(g?"/g/":"/d/")+code;const bt=window.__from==="/"?"/":window.__from==="/n"?"/n":"/chats";window.__co[code]=bt;return bt})();
   view(`<div class="scr">${LDR}</div>`);
   /* szybki start: dane dropa/grupy mamy już z listy (na żywo) – nie czekamy na serwer */
@@ -7695,7 +7696,7 @@ function editDrop(code,ref,d){const sc=x=>{x=String(x).toLowerCase();return x.ch
 const askLate=cur=>new Promise(res=>{const s=sheet(`<h2>${t("lateT")}</h2><div class="lopts">${[5,15,30].map(n=>`<button class="rb late ${n===(cur||15)?"sel":""}" data-n="${n}"><b>${n}</b><small>min</small></button>`).join("")}</div><button class="ghost" id="lcn">${t("cancel")}</button>`);
   const done=v=>{s.close();res(v)};s.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{vib(10);done(+b.dataset.n)});s.querySelector("#lcn").onclick=()=>done(0);s.onclick=e=>{if(e.target===s)done(0)}});
 /* pytanie „Będziesz na czas?” (po tapnięciu powiadomienia 20 min przed startem): Na czas / Spóźnię się (+10/+20/+30) / Nie dotrę (z potwierdzeniem) */
-const clearAskN=async code=>{try{if(!CAPN||DEMO)return;const M=NP("FirebaseMessaging");if(!M||!M.getDeliveredNotifications||!M.removeDeliveredNotifications)return;const r=await M.getDeliveredNotifications(),c=String(code).toUpperCase(),L=(r.notifications||[]).filter(n=>{const dd=n.data||{},u=String(dd.url||(dd.data&&dd.data.url)||"").toUpperCase();return(dd.kind==="ask"||/[?&]ASK=/.test(u))&&u.includes("/D/"+c)});if(L.length)await M.removeDeliveredNotifications({notifications:L})}catch{}};
+const clearAskN=async code=>{nsSeenDrop(code);try{if(!CAPN||DEMO)return;const M=NP("FirebaseMessaging");if(!M||!M.getDeliveredNotifications||!M.removeDeliveredNotifications)return;const r=await M.getDeliveredNotifications(),c=String(code).toUpperCase(),L=(r.notifications||[]).filter(n=>{const dd=n.data||{},u=String(dd.url||(dd.data&&dd.data.url)||"").toUpperCase();return(dd.kind==="ask"||/[?&]ASK=/.test(u))&&u.includes("/D/"+c)});if(L.length)await M.removeDeliveredNotifications({notifications:L})}catch{}};
 const askArrive=(code,d,ref,mine0,act)=>{
   const host=d.hostId===me(),mine=mine0||{status:"in",nickname:sget("nick")||d.hostNick||"?"};
   const sh=sheet("");const box=sh.firstChild,ti=esc(clean(d.title||"")),when_=d.startsAt?.toMillis?when(d.startsAt.toMillis()):"";
