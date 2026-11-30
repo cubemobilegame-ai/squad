@@ -106,6 +106,7 @@ html:has(.scr.chl),body:has(.scr.chl){background:#000!important}
 .alc4 #rnd{margin:8px 0 0!important;height:52px!important;min-height:52px!important;border-radius:18px!important;background:rgba(255,255,255,.05)!important;border:0!important;font:800 15px Brico,BricoCyr,system-ui!important;text-transform:none!important;letter-spacing:0!important}
 /* arkusze (edycja dropa itd.): ten sam język przycisków */
 .sheet .chip{border:0;background:#101010;border-radius:14px;padding:12px 14px;font:800 13px Brico,BricoCyr,system-ui}.sheet .chip.on{background:var(--acc);color:#0b0b12}
+#go.cta{background:#fff;color:#0b0b12;box-shadow:none;border-radius:20px}
 .sheet .cta{border-radius:18px;box-shadow:none;padding:17px 16px}
 .sheet .ghost{border:0;background:#101010;border-radius:18px;padding:17px 14px;font:800 15px Brico,BricoCyr,system-ui;letter-spacing:0}.sheet .ghost.danger{color:#ff6b7a}
 .eds .chips .chip{border:0;border-radius:14px;height:44px}.eds .chips .chip.on{background:var(--acc)}
@@ -6870,8 +6871,9 @@ function newView(){
       L2.length=Math.min(L2.length,5);
       if(!L2.length){sgBox.innerHTML=`<p class="mut sgn">${esc(t("sgNone"))}</p>`;return}
       sgBox.innerHTML=L2.map((x,i)=>`<button type="button" data-i="${i}"><div class="st"><b>${esc(x.nm)}</b><span>${esc(x.sub)||"&nbsp;"}</span></div>${x.d!=null?`<i class="dk">${x.d<10?x.d.toFixed(1).replace(".",LANG==="pl"?",":"."):Math.round(x.d)} km</i>`:""}</button>`).join("");
+      if(document.activeElement===$("#pl")&&!sgBox.dataset.sc){sgBox.dataset.sc=1;setTimeout(()=>{try{const sb=document.querySelector("#cmw .sb")||$("#pl");sb.scrollIntoView({block:"start",behavior:"smooth"})}catch{}},120)}
       sgBox.querySelectorAll("button").forEach(b=>b.onclick=()=>{const x=L2[+b.dataset.i],q2=(x.nm+(x.sub?", "+x.sub.split(", ")[0]:"")).slice(0,80);vib(10);sgSeq++;sgBox.innerHTML="";clearTimeout(cmT);$("#pl").value=q2;cmQ=q2;cmOk=q2;cmPt={la:x.la,lo:x.lo,q:q2,ap:0};cmShow([x.la,x.lo],17);$("#cmst").textContent=t("ppSet");$("#pl").blur()})}catch(e){}};
-  $("#pl").addEventListener("input",()=>{cmPt=null;clearTimeout(cmT);cmT=setTimeout(cmGo,800);clearTimeout(sgT);const q=$("#pl").value.trim();sgT=setTimeout(()=>sgFind(q),450)});document.querySelectorAll(".tile,.swc").forEach(c=>c.addEventListener("click",()=>setTimeout(cmUpd,0)));
+  $("#pl").addEventListener("blur",()=>{delete sgBox.dataset.sc});$("#pl").addEventListener("input",()=>{cmPt=null;clearTimeout(cmT);cmT=setTimeout(cmGo,800);clearTimeout(sgT);const q=$("#pl").value.trim();sgT=setTimeout(()=>sgFind(q),450)});document.querySelectorAll(".tile,.swc").forEach(c=>c.addEventListener("click",()=>setTimeout(cmUpd,0)));
   $("#sw").onclick=()=>{if(!sur&&pub){vib([50,30,50]);return toast(t("surPubX"))}vib(10);sur=!sur;if($("#pbs"))$("#pbs").parentElement.style.opacity=sur?".4":"";$("#sw").classList.toggle("on",sur)};
   const goRun=async()=>{
     if(!$("#pl").value.trim()&&cmPt){$("#pl").value=t("pinPlace");cmPt.q=t("pinPlace")}
