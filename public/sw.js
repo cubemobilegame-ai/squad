@@ -20,7 +20,7 @@ try {
 } catch (e) {}
 const SHELL = "squad-shell-v1", RUN = "squad-run-v1";
 const SDKU = ["app", "auth", "firestore", "storage"].map((n) => "https://www.gstatic.com/firebasejs/10.12.2/firebase-" + n + ".js").concat(["/icon-192.png", "/favicon.png"]);
-self.addEventListener("install", (e) => { e.waitUntil(Promise.all([caches.open(SHELL).then((c) => c.addAll(["/", "/config.js"]).catch(() => {})), caches.open(RUN).then((c) => Promise.all(SDKU.map((u) => c.match(u).then((h) => h || fetch(u).then((r) => (r.ok || r.type === "opaque") && c.put(u, r)).catch(() => {}))))).catch(() => {})]).then(() => self.skipWaiting())); });
+self.addEventListener("install", (e) => { self.skipWaiting(); e.waitUntil(Promise.all([caches.open(SHELL).then((c) => c.addAll(["/", "/config.js"]).catch(() => {})), caches.open(RUN).then((c) => Promise.all(SDKU.map((u) => c.match(u).then((h) => h || fetch(u).then((r) => (r.ok || r.type === "opaque") && c.put(u, r)).catch(() => {}))))).catch(() => {})]).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => e.waitUntil(Promise.all([self.clients.claim(), caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith("squad-") && k !== SHELL && k !== RUN).map((k) => caches.delete(k))))])));
 const OFFLINE = () => new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><body style="background:#0b0b12;color:#fff;font-family:system-ui;display:grid;place-items:center;height:100vh;margin:0;text-align:center"><div><h1>📡</h1><p>Brak internetu – Squad wróci, gdy złapiesz zasięg.</p></div>', { status: 503, headers: { "Content-Type": "text/html; charset=utf-8" } });
 self.addEventListener("fetch", (e) => {
