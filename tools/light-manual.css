@@ -1,7 +1,7 @@
 
 :root[data-theme="light"]{color-scheme:light}
-:root[data-theme="light"]:has(.scr),:root[data-theme="light"]:has(.scr) body{background:#f2f3f7!important}
-:root[data-theme="light"]:has(.scr.hm,.scr.chl,.scr.chs,.scr.dv),:root[data-theme="light"]:has(.scr.hm,.scr.chl,.scr.chs,.scr.dv) body{background:#fff!important}
+:root[data-theme="light"]:has(.scr),:root[data-theme="light"]:has(.scr) body{background:#ecedf2!important}
+:root[data-theme="light"]:has(.scr.hm,.scr.chl,.scr.chs),:root[data-theme="light"]:has(.scr.hm,.scr.chl,.scr.chs) body{background:#fff!important}
 :root[data-theme="light"] .scr.hm,:root[data-theme="light"] .scr.chl,:root[data-theme="light"] .scr.dv{background:#fff}
 :root[data-theme="light"] canvas.snow{display:none!important}
 /* przycisk dodawania dropa: kolor kalendarza */
@@ -36,3 +36,5 @@ html[data-theme="light"] body #app .scr #n2a button i svg,html[data-theme="light
 html[data-theme="light"] body #app .scr #n2a button+button:before,html[data-theme="light"] body #app .scr.gv #shb.n2a.gra .gic+.gic:before{background:rgba(20,30,60,.08)!important}
 html[data-theme="light"] body #app .scr #n2a button:after,html[data-theme="light"] body #app .scr.gv #shb.n2a.gra .gic:after{border-color:rgba(20,30,60,.3)!important}
 :root[data-theme="light"][data-cbg] .sk .m .bub.ebub,:root[data-theme="light"][data-cbg] .sk .m:not(.me) .bub.ebub,:root[data-theme="light"] .cbp .bub.ebub{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border:0!important}
+:root[data-theme="light"]:has(.scr.dv),:root[data-theme="light"]:has(.scr.dv) body{background:#eff0f4!important}
+html[data-theme="light"] body #app .scr.dv,html[data-theme="light"] body #app .scr.pf,html[data-theme="light"] body #app .scr.kn2{background:transparent!important}
