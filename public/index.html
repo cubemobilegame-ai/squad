@@ -2017,10 +2017,10 @@ html:has(.scr.pmx) nav.nv5{background:#000!important;-webkit-backdrop-filter:non
 .nsep:before{background:linear-gradient(90deg,transparent,rgba(255,255,255,.2))!important;height:1px!important}
 .nsep:after{background:linear-gradient(90deg,rgba(255,255,255,.2),transparent)!important;height:1px!important}
 
-/* jeden wygląd każdego przycisku „wstecz" */
-.bk.bkb,.hbk{width:44px!important;height:44px!important;min-width:44px!important;padding:0!important;border-radius:50%!important;display:grid!important;place-items:center;flex:none;background:#1f1f1f!important;border:1px solid rgba(255,255,255,.16)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.1)!important;color:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;margin:0}
-.bk.bkb svg,.hbk svg{width:40px!important;height:40px!important;stroke-width:2.3!important}
-.bk.bkb:active,.hbk:active{background:#2a2a2a!important}
+/* jeden wygląd każdego przycisku „wstecz" (styl iOS: matowe szkło) */
+.bk.bkb,.hbk{width:44px!important;height:44px!important;min-width:44px!important;padding:0!important;border-radius:50%!important;display:grid!important;place-items:center;flex:none;background:rgba(58,58,62,.62)!important;-webkit-backdrop-filter:blur(22px) saturate(1.6)!important;backdrop-filter:blur(22px) saturate(1.6)!important;border:0!important;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.2),inset 0 1px 0 rgba(255,255,255,.14),0 2px 10px rgba(0,0,0,.35)!important;color:#fff!important;margin:0}
+.bk.bkb svg,.hbk svg{width:30px!important;height:30px!important;stroke-width:2.5!important;margin-left:-1px}
+.bk.bkb:active,.hbk:active{background:rgba(84,84,88,.7)!important}
 </style>
 </head>
 <body style="background:#000;margin:0">
