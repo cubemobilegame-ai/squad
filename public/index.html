@@ -7358,7 +7358,7 @@ async function chatView(code,g){
       emp.onclick=e=>{const b=e.target.closest("button[data-s]");if(b)sendS("sx"+b.dataset.s)};
       document.addEventListener("pointerdown",e=>{if(!fab.isConnected||fab.hidden)return;if(e.target.closest(".fab,.epn,#mpl"))return;close()},true);
       {const mi1=$("#mi"),shut=()=>{if(window.__kf)return;if(!fab.hidden||!xpn.hidden)close()};["pointerdown","touchstart","focus","input"].forEach(ev=>mi1.addEventListener(ev,shut,{passive:true}))}
-      $("#mi").addEventListener("focus",()=>{if(window.__kf)return;if(!xpn.hidden)close()})}
+      $("#mi").addEventListener("focus",()=>{if(window.__kf)return;if(!xpn.hidden)close()});{const od=e=>{if(!xpn.isConnected){document.removeEventListener("pointerdown",od,true);return}if(xpn.hidden)return;if(e.target.closest&&e.target.closest("#xpn,#mpl,.sheetbg,.rxbg,.toast"))return;close()};document.addEventListener("pointerdown",od,true)}}
     {const EM=[[/^(:-?\)|=\))$/,"🙂"],[/^;-?\)$/,"😉"],[/^:-?D$/,"😀"],[/^:-?\($/,"🙁"],[/^:-?[Pp]$/,"😛"],[/^:-?[Oo]$/,"😮"],[/^<3$/,"❤️"],[/^:\*$/,"😘"],[/^[xX]D$/,"😆"],[/^:'\($/,"😢"],[/^B\)$/,"😎"],[/^:-?\/$/,"😕"]],mi=$("#mi");
       mi.addEventListener("input",e=>{if(e.isComposing||(e.inputType||"").startsWith("delete"))return;const c=mi.selectionStart;if(c!==mi.selectionEnd)return;const b=mi.value.slice(0,c),m=b.match(/(^|\s)(\S{2,3})$/);if(!m)return;const hit=EM.find(x=>x[0].test(m[2]));if(!hit)return;
         const st=c-m[2].length;mi.value=mi.value.slice(0,st)+hit[1]+mi.value.slice(c);const q=st+hit[1].length;mi.setSelectionRange(q,q);try{window.__miFit()}catch{}})}
