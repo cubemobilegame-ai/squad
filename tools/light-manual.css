@@ -66,3 +66,6 @@ html[data-theme="light"] .hlp .dsub[style*="color:#fff"]{color:#0e1016!important
 html[data-theme="light"] body .dsb.lst .dsx.dsx.dsx{background:none!important;border:0!important}
 
 html[data-theme="light"] .mlist+.mlist>.mrow:first-child:before{background:rgba(20,30,60,.08)}
+:root[data-theme="light"] .scr.prf.kn2 .kshb{border-bottom:1px solid rgba(20,30,60,.1)!important}
+:root[data-theme="light"] .scr.prf.kn2 .kshb i{color:#0e1016!important}
+:root[data-theme="light"] .scr.prf.kn2 .kshb::after{border-color:rgba(20,30,60,.3)}
