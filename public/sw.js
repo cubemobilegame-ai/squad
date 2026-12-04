@@ -28,8 +28,26 @@ self.addEventListener("fetch", (e) => {
   if (r.method !== "GET") return;
   const u = new URL(r.url);
   if (r.mode === "navigate") {
-    /* aplikacja: sieć najpierw, a bez internetu – ostatnia zapamiętana wersja (czaty i dropy z pamięci telefonu) */
-    e.respondWith(fetch(r).then((res) => { if (res.ok && u.origin === self.location.origin && (u.pathname === "/" || u.pathname === "/index.html")) { const cp = res.clone(); caches.open(SHELL).then((c) => c.put("/", cp)); } return res; }).catch(() => caches.open(SHELL).then((c) => c.match("/")).then((m) => m || OFFLINE())));
+    const spa = u.origin === self.location.origin && (u.pathname === "/" || u.pathname === "/index.html" || /^\/(d|c)\//.test(u.pathname));
+    const toCache = (res) => { if (res.ok && u.origin === self.location.origin && (u.pathname === "/" || u.pathname === "/index.html")) { const cp = res.clone(); caches.open(SHELL).then((c) => c.put("/", cp)); } return res; };
+    const offline = () => caches.open(SHELL).then((c) => c.match("/")).then((m) => m || OFFLINE());
+    if (spa) {
+      /* start natychmiast z zapamiętanej wersji; nowszą pobieramy w tle (pojawi się przy następnym uruchomieniu albo od razu, jeśli appka dopiero się otwiera) */
+      e.respondWith(caches.open(SHELL).then((c) => c.match("/")).then((hit) => {
+        if (!hit) return fetch(r).then(toCache).catch(offline);
+        const tag = (x) => x.headers.get("etag") || x.headers.get("last-modified") || x.headers.get("content-length") || "";
+        e.waitUntil(fetch("/", { cache: "no-store" }).then(async (res) => {
+          if (!res.ok) return;
+          const changed = tag(res) !== tag(hit);
+          await caches.open(SHELL).then((c) => c.put("/", res.clone()));
+          if (changed && e.resultingClientId) { await new Promise((ok) => setTimeout(ok, 800)); const cl = await self.clients.get(e.resultingClientId); if (cl) cl.postMessage({ type: "shellnew" }); }
+        }).catch(() => {}));
+        return hit;
+      }));
+      return;
+    }
+    /* pozostałe strony: sieć najpierw, a bez internetu – ostatnia zapamiętana wersja */
+    e.respondWith(fetch(r).then(toCache).catch(offline));
     return;
   }
   const same = u.origin === self.location.origin && /^\/(e|fonts|avatars|ph|st|js|splash|og)\/|^\/(config\.js|manifest\.json|favicon\.png|icon-\d+\.png|apple-touch-icon\.png)$/.test(u.pathname);
