@@ -63,5 +63,6 @@ html[data-theme="light"] .dsb.lst .dsx+.dsx:before{background:rgba(20,30,60,.08)
 html[data-theme="light"] .dsb.lst .dsx:after{border-color:rgba(20,30,60,.3)}
 html[data-theme="light"] body .dsh .dsb.lst .dsx.dsx.dsx{background:none!important;border:0!important}
 html[data-theme="light"] .hlp .dsub[style*="color:#fff"]{color:#0e1016!important}
-html[data-theme="light"] .mlist,html[data-theme="light"] .dsb.lst,html[data-theme="light"] .dsh .dsb:not(:has(.dsx:not(.g))){background:#fff!important;border:0!important;box-shadow:0 1px 2px rgba(20,30,60,.05),0 4px 14px rgba(20,30,60,.05)}
 html[data-theme="light"] body .dsb.lst .dsx.dsx.dsx{background:none!important;border:0!important}
+
+html[data-theme="light"] .mlist+.mlist>.mrow:first-child:before{background:rgba(20,30,60,.08)}
