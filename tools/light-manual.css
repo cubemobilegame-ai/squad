@@ -57,3 +57,9 @@ html[data-theme="light"] .dsh .dsb:not(:has(.dsx:not(.g))) .dsx.g+.dsx.g:before{
 html[data-theme="light"] .dsh .dsb:not(:has(.dsx:not(.g))) .dsx.g:after{border-color:rgba(20,30,60,.3)}
 html[data-theme="light"] .dsh .dsb .dsx.g.cmd,html[data-theme="light"] .dsh .dsb .dsx.g[style*="ff6b7a"]{color:#e5384d}
 html[data-theme="light"] .mrow .rv{color:rgba(20,30,60,.5)!important}
+html[data-theme="light"] .dsb.lst .dsx{color:#0e1016!important}
+html[data-theme="light"] .dsb.lst .dsx.cmd{color:#e5384d!important}
+html[data-theme="light"] .dsb.lst .dsx+.dsx:before{background:rgba(20,30,60,.08)}
+html[data-theme="light"] .dsb.lst .dsx:after{border-color:rgba(20,30,60,.3)}
+html[data-theme="light"] body .dsh .dsb.lst .dsx.dsx.dsx{background:none!important;border:0!important}
+html[data-theme="light"] .hlp .dsub[style*="color:#fff"]{color:#0e1016!important}
