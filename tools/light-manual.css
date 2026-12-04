@@ -40,3 +40,6 @@ html[data-theme="light"] body #app .scr #n2a button:after,html[data-theme="light
 html[data-theme="light"] body #app .scr.dv,html[data-theme="light"] body #app .scr.pf,html[data-theme="light"] body #app .scr.kn2{background:transparent!important}
 html[data-theme="light"] body #app .scr.dv .hv .dtop .bk.ic.ic.ic.ic.ic.ic{background:#fff!important;border:1px solid rgba(20,30,60,.1)!important;color:#0e1016!important;box-shadow:none!important}
 html[data-theme="light"] body #app .scr.dv .hv .dtop .bk.ic svg{stroke:#0e1016!important;color:#0e1016!important}
+html[data-theme="light"] body #app .hv:not(.hasph):not(.hph) h1,html[data-theme="light"] body #app .hv:not(.hasph):not(.hph) .hs,html[data-theme="light"] body #app .hv:not(.hasph):not(.hph) .hring{color:#fff!important}
+html[data-theme="light"] body #app .hv:not(.hasph):not(.hph) .hring{background:#1b348f!important}
+html[data-theme="light"] body #app .hv:not(.hasph):not(.hph) .hpill{background:rgba(255,255,255,.2)!important;color:#fff!important}
