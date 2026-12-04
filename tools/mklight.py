@@ -116,6 +116,7 @@ def process_decls(decls):
         if k=='border-radius':
             m=re.match(r'([\d.]+)px',vv)
             if m:info['radius']=float(m.group(1))
+            if vv.startswith('50%') or (m and float(m.group(1))>=99):info['round']=True
     return items,info
 def css_blocks(css):
     """tokenizuje na (prelude, body, depth) – płasko, z zachowaniem @media"""
@@ -227,7 +228,7 @@ def main():
             elif k in('box-shadow','text-shadow','filter','-webkit-filter') and k!='filter':
                 nv=map_shadow(vv)
                 if nv==vv:nv=None
-            if nv is None and (k in BGP or k in('box-shadow','border','border-color','border-top','border-bottom','color','backdrop-filter','-webkit-backdrop-filter')) and vv.lower().split()[0] in('none','transparent','inherit','initial','unset','currentcolor') and 'gradient' not in vv:
+            if nv is None and (k in BGP or k in('box-shadow','border','border-color','border-top','border-bottom','color','backdrop-filter','-webkit-backdrop-filter')) and vv.lower().split()[0] in('none','transparent','inherit','initial','unset','currentcolor','0','0px') and 'gradient' not in vv:
                 decl.append('%s:%s%s'%(k,vv,imp));continue
             if nv is not None and nv!=vv:decl.append('%s:%s%s'%(k,nv,imp))
         extra=[]
@@ -236,6 +237,8 @@ def main():
                 if k in BGP and 'url(' not in v and not any(d.startswith(k+':') for d in decl):
                     vv=v if v.endswith('!important') else v
                     decl.append('%s:%s'%(k,vv))
+        if info.get('round'):
+            decl=[d.replace('background:#ffffff','background:#eceef3').replace('background-color:#ffffff','background-color:#eceef3') for d in decl]
         card=any(d.startswith('background') and d.split(':',1)[1].split('!')[0].strip()=='#ffffff' for d in decl) and info['radius']>=14
         if card:decl=[d for d in decl if not d.startswith('box-shadow')]
         if card:extra.append('box-shadow:0 1px 2px rgba(20,30,60,.05),0 8px 22px rgba(20,30,60,.06)')
