@@ -18,10 +18,10 @@ html[data-theme="light"] body #app .scr #newd,html[data-theme="light"] body #app
 html[data-theme="light"] body #app .scr #newd .ndp,html[data-theme="light"] body #app .scr #nd .ndp{opacity:0}
 
 html[data-theme="light"] body #app .scr #newd,html[data-theme="light"] body #app .scr #nd{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E")!important;background-size:54%!important;background-position:center!important;background-repeat:no-repeat!important}
-:root[data-theme="light"] .nv5{background:rgba(255,255,255,.97)!important}
+:root[data-theme="light"] .nv5{background:rgba(255,255,255,.7)!important}
 :root[data-theme="light"] .scr.chs,:root[data-theme="light"] .scr.chs .cbar{background:#fff!important}
 
-html[data-theme="light"] body nav.nv5{background:rgba(255,255,255,.97)!important;-webkit-backdrop-filter:blur(20px)!important;backdrop-filter:blur(20px)!important}
+html[data-theme="light"] body nav.nv5{background:rgba(255,255,255,.7)!important;-webkit-backdrop-filter:blur(26px) saturate(1.8)!important;backdrop-filter:blur(26px) saturate(1.8)!important}
 /* rząd akcji dropa/grupy: bez ramek i cieni wokół przycisków */
 html[data-theme="light"] body #app .scr .n2a>button,html[data-theme="light"] body #app .scr .n2a button.gic{background:transparent!important;box-shadow:none!important;border:0!important}
 html[data-theme="light"] body #app .scr .gv #shb.n2a.gra .gic span{border:0!important;box-shadow:none!important}
