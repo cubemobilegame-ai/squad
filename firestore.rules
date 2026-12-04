@@ -282,6 +282,22 @@ service cloud.firestore {
         && request.resource.data.startsAt > request.time
         && request.resource.data.expiresAt < request.time + duration.value(400, 'd');
 
+      // „Ustalmy razem": zmiana zdania – uczestnik może ponownie otworzyć głosowanie, dopóki nie minie pierwotny termin zbierania (24 h od utworzenia)
+      allow update: if signedIn() && resource.data.get('fit', null) == null
+        && resource.data.get('fitDone', null) != null
+        && resource.data.fitDone.get('f', null) != null
+        && request.time.toMillis() < resource.data.fitDone.f.until
+        && exists(/databases/$(db)/documents/drops/$(code)/participants/$(request.auth.uid))
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['fit', 'fitDone'])
+        && !('fitDone' in request.resource.data)
+        && request.resource.data.fit.keys().hasOnly(['from', 'to', 'h', 'm', 'until', 'r2', 'ro', 'by'])
+        && request.resource.data.fit.by == request.auth.uid
+        && request.resource.data.fit.from == resource.data.fitDone.f.from
+        && request.resource.data.fit.to == resource.data.fitDone.f.to
+        && request.resource.data.fit.h == resource.data.fitDone.f.h
+        && request.resource.data.fit.m == resource.data.fitDone.f.m
+        && request.resource.data.fit.until == resource.data.fitDone.f.until;
+
       // „Ustalmy razem": jednorazowe przedłużenie zbierania o kolejne 24 h, gdy nie ma wspólnego dnia
       allow update: if signedIn() && resource.data.get('fit', null) != null
         && resource.data.fit.get('r2', false) != true
