@@ -8393,7 +8393,7 @@ const askArrive=(code,d,ref,mine0,act)=>{
 Object.assign(L.pl,{stMT:"Przerwa techniczna",stMD:"Dopieszczamy Squad, żeby działał jeszcze lepiej. Zaraz wracamy – nie zamykaj ekipy! ✦",stOT:"Ups, mamy awarię",stOD:"Coś się wysypało, ale już nad tym pracujemy. Twoje dropy i czaty są bezpieczne.",stUntil:"Planowany powrót: ",stRetry:"Sprawdź ponownie",stTag:"pracujemy nad tym"});
 Object.assign(L.en,{stMT:"Maintenance break",stMD:"We're polishing Squad to make it even better. Back in a moment – don't leave the crew! ✦",stOT:"Oops, something broke",stOD:"Something went down, but we're already on it. Your drops and chats are safe.",stUntil:"Expected back: ",stRetry:"Check again",stTag:"we're on it"});
 function showStatus(x){let el=document.getElementById("stx");const mode=x&&x.mode&&String(x.mode).toLowerCase();
-  if(!mode||!/^(przerwa|maintenance|awaria|outage)$/.test(mode)){if(el)el.remove();return}
+  if(!mode||!/^(przerwa|maintenance|awaria|outage)$/.test(mode)){if(el&&!el.dataset.auto)el.remove();return}
   const out=/^(awaria|outage)$/.test(mode),E=n=>`/e/${n}.webp`;
   const fl=out?[["electric_plug","f1"],["fire_extinguisher","f2"],["gear","f3 spin"],["boom","f4"]]:[["gear","f1 spin"],["hammer_and_wrench","f2"],["construction","f3"],["gear","f4 spin r"]];
   const h=`<div class="stx ${out?"out":""}" id="stx" role="alertdialog" aria-live="assertive">
@@ -8406,6 +8406,21 @@ function showStatus(x){let el=document.getElementById("stx");const mode=x&&x.mod
   const S2={f:null,d:null},up=()=>showStatus(S2.d&&S2.d.mode?S2.d:S2.f);
   fetch("/status.json",{cache:"no-store"}).then(r=>r.json()).then(x=>{S2.f=x;up()}).catch(()=>{});
   try{onSnapshot(doc(db,"meta","status"),d=>{S2.d=d.exists()?d.data():null;up()},()=>{})}catch{}})();
+/* AUTOMATYCZNA AWARIA – tylko w krytycznej sytuacji: telefon ma internet, nasz hosting odpowiada, a Firestore nie odpowiada (błąd 5xx / brak odpowiedzi) 4 razy z rzędu przez ok. 40 s. Chwilowe zacięcie, brak internetu czy zwolnienie nie wystarczą. Ekran znika sam, gdy Firestore wraca. */
+(()=>{if(DEMO||/[?&]status=/.test(location.search))return;const pid=FB.__c&&FB.__c.projectId;if(!pid)return;
+  const tmo=(u,ms,o={})=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);return fetch(u,{...o,signal:c.signal}).finally(()=>clearTimeout(t))};
+  const fsOk=async()=>{try{const r=await tmo(`https://firestore.googleapis.com/v1/projects/${pid}/databases/(default)/documents/meta/status?k=${Date.now()}`,8000,{cache:"no-store"});return r.status<500&&r.status!==429}catch{return false}};
+  const hostOk=async()=>{try{const r=await tmo("/status.json?k="+Date.now(),8000,{cache:"no-store"});return r.ok}catch{return false}};
+  let busy=0,shown=0;
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  const check=async()=>{if(busy||navigator.onLine===false||document.visibilityState!=="visible")return;busy=1;try{
+    if(await fsOk()){if(shown){const e=document.getElementById("stx");if(e&&e.dataset.auto)e.remove();shown=0}return}
+    if(shown)return;
+    let bad=1;for(let i=0;i<3;i++){await wait(10000);if(navigator.onLine===false)return;if(await fsOk())return;bad++}
+    if(bad>=4&&await hostOk()&&!document.getElementById("stx")){showStatus({mode:"awaria"});const e=document.getElementById("stx");if(e){e.dataset.auto="1";shown=1;const rec=setInterval(async()=>{if(await fsOk()){clearInterval(rec);const x=document.getElementById("stx");if(x&&x.dataset.auto)x.remove();shown=0}},20000)}}
+  }finally{busy=0}};
+  let last=0;const run=()=>{if(Date.now()-last<120000)return;last=Date.now();check()};
+  setTimeout(run,6000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")run()});setInterval(run,300000)})();
 
 
 Object.assign(L.pl,{fbBtn:"Zaloguj przez Facebooka",fbOff:"Logowanie przez Facebooka jeszcze nie działa – użyj Google",fbExists:"To konto już istnieje – zaloguj się przez Google"});Object.assign(L.en,{fbBtn:"Sign in with Facebook",fbOff:"Facebook sign-in isn't available yet – use Google",fbExists:"This account already exists – sign in with Google"});Object.assign(L.es,{fbBtn:"Entrar con Facebook",fbOff:"El acceso con Facebook aún no está disponible: usa Google",fbExists:"Esta cuenta ya existe: entra con Google"});Object.assign(L.de,{fbBtn:"Mit Facebook anmelden",fbOff:"Facebook-Anmeldung ist noch nicht verfügbar – nutze Google",fbExists:"Dieses Konto gibt es schon – melde dich mit Google an"});Object.assign(L.fr,{fbBtn:"Se connecter avec Facebook",fbOff:"La connexion Facebook n'est pas encore disponible : utilise Google",fbExists:"Ce compte existe déjà : connecte-toi avec Google"});Object.assign(L.it,{fbBtn:"Accedi con Facebook",fbOff:"L'accesso con Facebook non è ancora disponibile: usa Google",fbExists:"Questo account esiste già: accedi con Google"});Object.assign(L.cs,{fbBtn:"Přihlásit přes Facebook",fbOff:"Přihlášení přes Facebook zatím nefunguje – použij Google",fbExists:"Tento účet už existuje – přihlas se přes Google"});Object.assign(L.uk,{fbBtn:"Увійти через Facebook",fbOff:"Вхід через Facebook ще недоступний – скористайся Google",fbExists:"Цей акаунт уже існує – увійди через Google"});
