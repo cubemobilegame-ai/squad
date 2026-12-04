@@ -272,6 +272,7 @@ service cloud.firestore {
       allow delete: if signedIn() && resource.data.hostId == request.auth.uid;
       allow update: if signedIn() && resource.data.hostId == request.auth.uid
         && request.resource.data.expiresAt < request.time + duration.value(400, 'd')
+        && (!('desc' in request.resource.data) || (request.resource.data.desc is string && request.resource.data.desc.size() <= 200))
         && (resource.data.get('public', false) == true || request.resource.data.get('public', false) != true || pubFlipOk());
 
       // „Ustalmy razem": dowolny uczestnik może ustawić termin po zebraniu głosów (tylko startsAt/expiresAt, znika pole fit)
@@ -420,7 +421,8 @@ service cloud.firestore {
       allow delete: if signedIn() && resource.data.ownerId == request.auth.uid;
       // organizator zmienia wszystko; zwykły członek tylko przypiętą wiadomość (pin, do 200 znaków)
       allow update: if signedIn() && ((resource.data.ownerId == request.auth.uid
-            && (!('ph' in request.resource.data) || (request.resource.data.ph is string && request.resource.data.ph.size() <= 150000)))
+            && (!('ph' in request.resource.data) || (request.resource.data.ph is string && request.resource.data.ph.size() <= 150000))
+            && (!('desc' in request.resource.data) || (request.resource.data.desc is string && request.resource.data.desc.size() <= 200)))
         || (exists(/databases/$(db)/documents/groups/$(g)/members/$(request.auth.uid))
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['pin'])
             && (!('pin' in request.resource.data)
