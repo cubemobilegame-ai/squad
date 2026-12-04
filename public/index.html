@@ -2551,8 +2551,7 @@ window.__splP=function(){};
 window.__splDone=function(){if(done)return;done=true;var w=deep?0:Math.max(0,(quick?0:700)-(Date.now()-t0));
   setTimeout(function(){if(B){var m=getComputedStyle(B).transform;B.style.transition="none";B.style.transform=m==="none"?"scaleX(0)":m;B.getBoundingClientRect();B.style.transition="transform .24s ease-out";B.style.transform="scaleX(1)"}
     if(deep){S.classList.add("out");setTimeout(function(){S.remove()},400);return}
-    setTimeout(function(){var M=document.getElementById("spm");if(M){M.getBoundingClientRect();S.classList.add("zm");M.style.transform="scale(70)"}else S.classList.add("zm");
-      setTimeout(function(){S.style.transition="opacity .3s ease-in";S.classList.add("out")},300);setTimeout(function(){S.remove()},680)},140)},w)};
+    setTimeout(function(){S.style.transition="opacity .32s ease-out";S.classList.add("out");setTimeout(function(){S.remove()},360)},200)},w)};
 /* wolne łącze: po 6 s krótka informacja, po 20 s i tak pokazujemy aplikację */
 setTimeout(function(){if(done||!S.isConnected)return;var m=document.createElement("p");m.className="sslow";m.textContent=/^pl/i.test(navigator.language||"")?"Wolne połączenie – jeszcze chwila…":"Slow connection – almost there…";S.appendChild(m)},6000);
 setTimeout(function(){window.__splDone()},20000);})();
