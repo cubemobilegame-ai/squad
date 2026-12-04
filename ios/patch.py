@@ -41,6 +41,8 @@ if not fid or not tok:
     print("BRAK FB_APP_ID / FB_CLIENT_TOKEN"); sys.exit(1)
 d["FacebookAppID"] = fid; d["FacebookClientToken"] = tok; d["FacebookDisplayName"] = "Squad"
 d["CFBundleURLTypes"] = d.get("CFBundleURLTypes", []) + [{"CFBundleURLSchemes": ["fb" + fid]}]
+# service worker w WKWebView (tryb offline: zapamiętana wersja aplikacji bez internetu)
+d["WKAppBoundDomains"] = ["squad-64cd5.web.app", "squad-64cd5.firebaseapp.com", "getsquad.web.app"]
 d["LSApplicationQueriesSchemes"] = ["fbapi", "fb-messenger-share-api", "fbauth2", "fbshareextension"]
 plistlib.dump(d, open(pp, "wb"))
 
