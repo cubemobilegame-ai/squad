@@ -1,0 +1,24 @@
+
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="light"]:has(.scr),:root[data-theme="light"]:has(.scr) body{background:#f2f3f7!important}
+:root[data-theme="light"]:has(.scr.hm,.scr.chl,.scr.chs,.scr.dv),:root[data-theme="light"]:has(.scr.hm,.scr.chl,.scr.chs,.scr.dv) body{background:#fff!important}
+:root[data-theme="light"] .scr.hm,:root[data-theme="light"] .scr.chl,:root[data-theme="light"] .scr.dv{background:#fff}
+:root[data-theme="light"] canvas.snow{display:none!important}
+/* przycisk dodawania dropa: kolor kalendarza */
+:root[data-theme="light"] button:has(>.ndp){background:#2d51cc!important;box-shadow:0 4px 12px rgba(45,81,204,.32)!important;padding:0!important}
+:root[data-theme="light"] button:has(>.ndp) .ndp{opacity:0}
+:root[data-theme="light"] button:has(>.ndp){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E")!important;background-size:54%!important;background-position:center!important;background-repeat:no-repeat!important}
+
+:root[data-theme="light"][data-theme] button:has(>img.ndp){background-color:#2d51cc!important}
+:root[data-theme="light"] #nd,:root[data-theme="light"] #newd,:root[data-theme="light"] button#nd.bell,:root[data-theme="light"] button#newd.bell{background-color:#2d51cc!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E")!important;background-size:54%!important;background-position:center!important;background-repeat:no-repeat!important;box-shadow:0 4px 12px rgba(45,81,204,.32)!important}
+:root[data-theme="light"] #nd .ndp,:root[data-theme="light"] #newd .ndp{opacity:0}
+
+:root[data-theme="light"] .nv5{background:rgba(255,255,255,.92)!important;-webkit-backdrop-filter:blur(20px)!important;backdrop-filter:blur(20px)!important}
+html[data-theme="light"] body #app .scr #newd,html[data-theme="light"] body #app .scr #nd{background-color:#2d51cc!important;border-color:transparent!important}
+html[data-theme="light"] body #app .scr #newd .ndp,html[data-theme="light"] body #app .scr #nd .ndp{opacity:0}
+
+html[data-theme="light"] body #app .scr #newd,html[data-theme="light"] body #app .scr #nd{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E")!important;background-size:54%!important;background-position:center!important;background-repeat:no-repeat!important}
+:root[data-theme="light"] .nv5{background:rgba(255,255,255,.97)!important}
+:root[data-theme="light"] .scr.chs,:root[data-theme="light"] .scr.chs .cbar{background:#fff!important}
+
+html[data-theme="light"] body nav.nv5{background:rgba(255,255,255,.97)!important;-webkit-backdrop-filter:blur(20px)!important;backdrop-filter:blur(20px)!important}
