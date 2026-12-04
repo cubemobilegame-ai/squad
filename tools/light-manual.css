@@ -38,3 +38,5 @@ html[data-theme="light"] body #app .scr #n2a button:after,html[data-theme="light
 :root[data-theme="light"][data-cbg] .sk .m .bub.ebub,:root[data-theme="light"][data-cbg] .sk .m:not(.me) .bub.ebub,:root[data-theme="light"] .cbp .bub.ebub{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border:0!important}
 :root[data-theme="light"]:has(.scr.dv),:root[data-theme="light"]:has(.scr.dv) body{background:#eff0f4!important}
 html[data-theme="light"] body #app .scr.dv,html[data-theme="light"] body #app .scr.pf,html[data-theme="light"] body #app .scr.kn2{background:transparent!important}
+html[data-theme="light"] body #app .scr.dv .hv .dtop .bk.ic.ic.ic.ic.ic.ic{background:#fff!important;border:1px solid rgba(20,30,60,.1)!important;color:#0e1016!important;box-shadow:none!important}
+html[data-theme="light"] body #app .scr.dv .hv .dtop .bk.ic svg{stroke:#0e1016!important;color:#0e1016!important}
