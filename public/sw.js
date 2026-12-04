@@ -18,9 +18,25 @@ try {
   firebase.initializeApp(self.SQUAD_CONFIG);
   firebase.messaging(); // powiadomienia w tle pokazuje biblioteka Firebase (z linkiem do czatu / dropa)
 } catch (e) {}
-self.addEventListener("install", () => self.skipWaiting());
-self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
+const SHELL = "squad-shell-v1", RUN = "squad-run-v1";
+self.addEventListener("install", (e) => { e.waitUntil(caches.open(SHELL).then((c) => c.addAll(["/", "/config.js"]).catch(() => {})).then(() => self.skipWaiting())); });
+self.addEventListener("activate", (e) => e.waitUntil(Promise.all([self.clients.claim(), caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith("squad-") && k !== SHELL && k !== RUN).map((k) => caches.delete(k))))])));
+const OFFLINE = () => new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><body style="background:#0b0b12;color:#fff;font-family:system-ui;display:grid;place-items:center;height:100vh;margin:0;text-align:center"><div><h1>📡</h1><p>Brak internetu – Squad wróci, gdy złapiesz zasięg.</p></div>', { status: 503, headers: { "Content-Type": "text/html; charset=utf-8" } });
 self.addEventListener("fetch", (e) => {
-  if (e.request.method !== "GET" || e.request.mode !== "navigate") return;
-  e.respondWith(fetch(e.request).catch(() => new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><body style="background:#0b0b12;color:#fff;font-family:system-ui;display:grid;place-items:center;height:100vh;margin:0;text-align:center"><div><h1>📡</h1><p>Brak internetu – Squad wróci, gdy złapiesz zasięg.</p></div>', { status: 503, headers: { "Content-Type": "text/html; charset=utf-8" } })));
+  const r = e.request;
+  if (r.method !== "GET") return;
+  const u = new URL(r.url);
+  if (r.mode === "navigate") {
+    /* aplikacja: sieć najpierw, a bez internetu – ostatnia zapamiętana wersja (czaty i dropy z pamięci telefonu) */
+    e.respondWith(fetch(r).then((res) => { if (res.ok && u.origin === self.location.origin && (u.pathname === "/" || u.pathname === "/index.html")) { const cp = res.clone(); caches.open(SHELL).then((c) => c.put("/", cp)); } return res; }).catch(() => caches.open(SHELL).then((c) => c.match("/")).then((m) => m || OFFLINE())));
+    return;
+  }
+  const same = u.origin === self.location.origin && /^\/(e|fonts|avatars|ph|st|js|splash|og)\/|^\/(config\.js|manifest\.json|favicon\.png|icon-\d+\.png|apple-touch-icon\.png)$/.test(u.pathname);
+  const sdk = u.hostname === "www.gstatic.com" && /^\/firebasejs\//.test(u.pathname);
+  if (!same && !sdk) return;
+  /* pliki statyczne i biblioteki Firebase: z pamięci, w tle odświeżane */
+  e.respondWith(caches.open(RUN).then((c) => c.match(r).then((hit) => {
+    const net = fetch(r).then((res) => { if (res.ok || res.type === "opaque") c.put(r, res.clone()); return res; }).catch(() => hit);
+    return hit || net;
+  })));
 });
