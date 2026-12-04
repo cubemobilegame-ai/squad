@@ -2016,6 +2016,11 @@ html:has(.scr.pmx) nav.nv5{background:#000!important;-webkit-backdrop-filter:non
 .nsep{color:rgba(255,255,255,.5)!important;font-weight:800;font-size:11.5px;letter-spacing:.07em}
 .nsep:before{background:linear-gradient(90deg,transparent,rgba(255,255,255,.2))!important;height:1px!important}
 .nsep:after{background:linear-gradient(90deg,rgba(255,255,255,.2),transparent)!important;height:1px!important}
+
+/* jeden wygląd każdego przycisku „wstecz" */
+.bk.bkb,.hbk{width:44px!important;height:44px!important;min-width:44px!important;padding:0!important;border-radius:50%!important;display:grid!important;place-items:center;flex:none;background:#1f1f1f!important;border:1px solid rgba(255,255,255,.16)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.1)!important;color:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;margin:0}
+.bk.bkb svg,.hbk svg{width:40px!important;height:40px!important;stroke-width:2.3!important}
+.bk.bkb:active,.hbk:active{background:#2a2a2a!important}
 </style>
 </head>
 <body style="background:#000;margin:0">
@@ -5859,7 +5864,7 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)try{liveLa
 setInterval(()=>{if(!document.hidden)try{widgetSync()}catch{}},60000);
 const loaded=d=>d.hostId===me()||S.ppl[d.id]!==undefined;
 const live=()=>[...S.items.values()].filter(d=>d.expiresAt.toMillis()>Date.now()&&!isHid(d.id)).sort((a,b)=>a.startsAt-b.startsAt);
-const bk=(to,label,icon)=>`<button class="bk ${icon?"ic":""}" onclick="go('${jh(to)}')" aria-label="${t("back")}">${sv('<path d="M15 5l-7 7 7 7"/>')}${icon?"":`<span>${label||t("back")}</span>`}</button>`;
+const bk=(to,label,icon)=>`<button class="bk ic bkb" onclick="go('${jh(to)}')" aria-label="${t("back")}">${sv('<path d="M15 5l-7 7 7 7"/>')}</button>`;
 const lk=h=>h.replace(/(^|[\s>(])((?:https?:\/\/|www\.|squad-64cd5\.(?:web\.app|firebaseapp\.com))[^\s<]*[^\s<.,;:!?)"']|(?:[a-z0-9-]+\.)+(?:com|pl|net|org|io|eu|de|uk|fr|es|it|cz|ua|ru|tv|app|dev|info|link|shop|online|site|be|nl|sk|hu|pt|ch|at)(?![a-z0-9-])(?:\/[^\s<]*[^\s<.,;:!?)"'])?)/gi,(m,p,u)=>`${p}<a class="mlk" href="${/^https?:/i.test(u)?u:"https://"+u}" target="_blank" rel="noopener noreferrer">${u}</a>`);
 const LPC=new Map();
 const lpCard=d=>`<a class="mlk lpc" href="${esc(d.u)}" target="_blank" rel="noopener noreferrer">${d.i?`<img src="${esc(d.i)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}<div><small>${esc(d.s||d.h)}</small><b>${esc(d.t)}</b>${d.d?`<span>${esc(d.d)}</span>`:""}</div></a>`;
@@ -6578,7 +6583,7 @@ async function loadProfile(u){try{const x=await getDoc(doc(db,"users",u.uid));if
 function onboard(){
   const u=auth.currentUser;
   const gv=sget("gender");
-  view(`<div class="scr ob ob2${sget("theme")?" o2th":""}"><div class="o2z"><div class="o2t"><button class="bk ic" id="obk" aria-label="${t("back")}">${sv('<path d="M15 5l-7 7 7 7"/>')}</button></div>
+  view(`<div class="scr ob ob2${sget("theme")?" o2th":""}"><div class="o2z"><div class="o2t"><button class="bk ic bkb" id="obk" aria-label="${t("back")}">${sv('<path d="M15 5l-7 7 7 7"/>')}</button></div>
   <div class="phw" id="phw"></div><input type="file" id="pf" accept="image/*" hidden>
   <button class="o2mk" id="kmk">${t("avOr")}</button>
   <h1 class="logo o2ti">${t("obT")}</h1><p class="hint">${t("obD")}</p></div>
