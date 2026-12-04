@@ -25,3 +25,9 @@ html[data-theme="light"] body nav.nv5{background:rgba(255,255,255,.97)!important
 /* rząd akcji dropa/grupy: bez ramek i cieni wokół przycisków */
 html[data-theme="light"] body #app .scr .n2a>button,html[data-theme="light"] body #app .scr .n2a button.gic{background:transparent!important;box-shadow:none!important;border:0!important}
 html[data-theme="light"] body #app .scr .gv #shb.n2a.gra .gic span{border:0!important;box-shadow:none!important}
+html[data-theme="light"] body #app .hv .dtop .bk.ic{background:rgba(0,0,0,.28)!important;border:0!important;box-shadow:none!important;color:#fff!important}
+html[data-theme="light"] body #app .hv h1,html[data-theme="light"] body #app .hv .hs,html[data-theme="light"] body #app .hv .hring{color:var(--hc)!important}
+html[data-theme="light"] body #app .hv .hring{color:#fff!important}
+html[data-theme="light"] body #app .hv .hpill{background:rgba(255,255,255,.55)!important;color:#17171f!important}
+html[data-theme="light"] body #app .hv.hph .hpill{background:rgba(0,0,0,.35)!important;color:#fff!important}
+html[data-theme="light"] body #app .hv .dtop .bk.ic svg{stroke:#fff!important;color:#fff}
