@@ -73,3 +73,12 @@ html[data-theme="light"] .mlist+.mlist>.mrow:first-child:before{background:rgba(
 :root[data-theme="light"] .ginv .kx{color:rgba(14,16,24,.45)!important}
 :root[data-theme="light"] .shn .qbtn{color:rgba(14,16,24,.55)!important;background:none!important}
 :root[data-theme="light"] .ginv small{color:rgba(14,16,24,.6)!important}
+:root[data-theme="light"] .sheet:has(.cpl) .ghost{color:rgba(14,16,24,.55)!important;background:none!important;box-shadow:none!important}
+/* tło czatu + tryb jasny */
+:root[data-theme="light"][data-cbg] .scr.chs.sk .cbar{background:rgba(255,255,255,.82)!important;border-bottom:1px solid rgba(20,30,60,.08)!important}
+:root[data-theme="light"][data-cbg] .sk .mfp{background:rgba(226,229,237,.92)!important}
+:root[data-theme="light"][data-cbg] .sk #mf #mpl,:root[data-theme="light"][data-cbg] .sk .mpl,:root[data-theme="light"][data-cbg] .scr.chs.sk .cbar button{background:#fff!important}
+:root[data-theme="light"][data-cbg] .sk #mf textarea{color:#0e1016!important}
+:root[data-theme="light"][data-cbg] .sk #mf textarea::placeholder{color:rgba(14,16,24,.5)!important}
+:root[data-theme="light"][data-cbg] .sk .m:not(.me) .bub:not(.ebub){background:rgba(255,255,255,.88)!important;color:#0e1016!important}
+:root[data-theme="light"][data-cbg] .sk .m:not(.me) .bub time{color:rgba(14,16,24,.5)!important}
