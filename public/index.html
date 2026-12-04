@@ -6908,11 +6908,11 @@ function fitCardMount(code,ref,d0,owner){
   const need=vc=>vc.length<2?1:Math.max(2,Math.ceil(vc.length/2));
   const draw=()=>{const f=D.fit,u0=auth.currentUser?.uid,mine=P.find(p=>p.id===u0);
     if(!f||!mine||mine.status==="out"){if(el.innerHTML){el.innerHTML="";el.dataset.h=""}return}
-    const act=P.filter(p=>p.status!=="out"),vc=act.filter(p=>(V[p.id]||[]).length).map(p=>p.id),r0=vc.length?tally(vc):null,cons=!!r0&&r0.n>=need(vc);
+    const act=P.filter(p=>p.status!=="out"),okd=v=>v>=f.from&&v<=f.to&&new Date(v+"T"+pad(f.h)+":"+pad(f.m)).getTime()>Date.now()+6e4,vc=act.filter(p=>(V[p.id]||[]).some(okd)).map(p=>p.id),r0=vc.length?tally(vc):null,cons=!!r0&&r0.n>=need(vc);
     if(vc.length&&(Date.now()>=f.until||(act.length>=2&&vc.length===act.length))){
       if(cons){if(!window["__ff"+code]){window["__ff"+code]=1;const dt=new Date(r0.best+"T"+pad(f.h)+":"+pad(f.m));updateDoc(ref,{startsAt:Timestamp.fromDate(dt),expiresAt:Timestamp.fromMillis(dt.getTime()+864e5),fit:deleteField(),fitDone:{n:r0.n,of:vc.length,tot:act.length,day:r0.best}}).catch(()=>{window["__ff"+code]=0})}}
       else if(!f.r2&&!window["__fx"+code]){window["__fx"+code]=1;updateDoc(ref,{fit:{...f,until:Math.max(f.until,Date.now())+864e5,r2:true}}).catch(()=>{window["__fx"+code]=0})}}
-    const my=(V[u0]||[]).slice().sort(),exp=Date.now()>=f.until,none=exp&&(!vc.length||(!!f.r2&&!cons)),lf=exp?"":left(Math.max(0,f.until-Date.now())),r2=!!f.r2&&!cons;
+    const my=(V[u0]||[]).filter(okd).sort(),exp=Date.now()>=f.until,none=exp&&(!vc.length||(!!f.r2&&!cons)),lf=exp?"":left(Math.max(0,f.until-Date.now())),r2=!!f.r2&&!cons;
     const tt=none?(vc.length?t("fitR2T"):t("fitNoneT")):r2?t("fitR2T"):my.length?t("fitMine",my.slice(0,3).map(dl).join(", ")+(my.length>3?" +"+(my.length-3):"")):t("fitCardT");
     const ss=none?(owner===u0?(r0?t("fitBest",dl(r0.best),r0.n,vc.length):t("fitNoneH")):t("fitNoneG")):r2?t("fitR2S",lf):my.length?t("fitWait",Math.max(0,act.length-vc.length),lf):t("fitCardH");
     const bt=none?(owner===u0?t("fitSet"):""):exp?"":my.length?t("fitChange"):t("fitPick");
@@ -7105,11 +7105,11 @@ async function chatView(code,g){
       try{await updateDoc(ref,{startsAt:Timestamp.fromDate(dt),expiresAt:Timestamp.fromMillis(dt.getTime()+864e5),fit:deleteField(),fitDone:{n:r.n,of:vc.length,tot:P.filter(p=>p.status!=="out").length,day:r.best}})}catch{window["__ff"+code]=0}};
     const fitExtend=async()=>{const f=D.fit;if(!f||f.r2||window["__fx"+code])return;window["__fx"+code]=1;try{await updateDoc(ref,{fit:{...f,until:Math.max(f.until,Date.now())+864e5,r2:true}})}catch{window["__fx"+code]=0}};
     const fitDraw=()=>{const el=$("#fit");if(!el||!D)return;const f=D.fit,u0=me();
-      const act=P.filter(p=>p.status!=="out"),vc=act.filter(p=>(V[p.id]||[]).length).map(p=>p.id);
+      const act=P.filter(p=>p.status!=="out"),okd=v=>f&&v>=f.from&&v<=f.to&&new Date(v+"T"+pad(f.h)+":"+pad(f.m)).getTime()>Date.now()+6e4,vc=act.filter(p=>(V[p.id]||[]).some(okd)).map(p=>p.id);
       const r0=f&&vc.length?tally(vc):null,cons=!!r0&&r0.n>=need(vc);
       if(f&&mine&&P.length&&vc.length&&(Date.now()>=f.until||(act.length>=2&&vc.length===act.length))){if(cons)fitFinal(vc);else if(!f.r2)fitExtend()}
       let h="",my=[],exp=false,none=false;
-      if(f&&mine){my=(V[u0]||[]).slice().sort();exp=Date.now()>=f.until;none=exp&&(!vc.length||(!!f.r2&&!cons));const lf=exp?"":left(Math.max(0,f.until-Date.now()));
+      if(f&&mine){my=(V[u0]||[]).filter(okd).sort();exp=Date.now()>=f.until;none=exp&&(!vc.length||(!!f.r2&&!cons));const lf=exp?"":left(Math.max(0,f.until-Date.now()));
         const tt=none?(vc.length?t("fitR2T"):t("fitNoneT")):(f.r2&&!cons)?t("fitR2T"):my.length?t("fitMine",my.slice(0,3).map(dl).join(", ")+(my.length>3?" +"+(my.length-3):"")):t("fitBarT"),ss=none?(owner===u0?(r0?t("fitBest",dl(r0.best),r0.n,vc.length):t("fitNoneH")):t("fitNoneG")):(f.r2&&!cons)?t("fitR2S",lf):t("fitWait",Math.max(0,act.length-vc.length),lf),bt=none?(owner===u0?t("fitSet"):""):exp?"":my.length?t("fitChange"):t("fitPick");
         h=`<div class="fbar"><span class="fic">${CALI}</span><div class="fbt"><b>${esc(tt)}</b><small>${esc(ss)}</small></div>${bt?`<button type="button" class="fbb" id="fgo">${esc(bt)}</button>`:""}</div>`;
         if(my.length&&!none&&!(f.r2&&!cons))h=""}
