@@ -35,10 +35,10 @@ self.addEventListener("fetch", (e) => {
       /* start natychmiast z zapamiętanej wersji; nowszą pobieramy w tle (pojawi się przy następnym uruchomieniu albo od razu, jeśli appka dopiero się otwiera) */
       e.respondWith(caches.open(SHELL).then((c) => c.match("/")).then((hit) => {
         if (!hit) return fetch(r).then(toCache).catch(offline);
-        const tag = (x) => x.headers.get("etag") || x.headers.get("last-modified") || x.headers.get("content-length") || "";
+        const sig = async (x) => { const t = await x.clone().text(); let h = t.length; for (let i = 0; i < t.length; i += 61) h = (h * 31 + t.charCodeAt(i)) | 0; return h; };
         e.waitUntil(fetch("/", { cache: "no-store" }).then(async (res) => {
           if (!res.ok) return;
-          const changed = tag(res) !== tag(hit);
+          const changed = (await sig(res)) !== (await sig(hit));
           await caches.open(SHELL).then((c) => c.put("/", res.clone()));
           if (changed && e.resultingClientId) { await new Promise((ok) => setTimeout(ok, 800)); const cl = await self.clients.get(e.resultingClientId); if (cl) cl.postMessage({ type: "shellnew" }); }
         }).catch(() => {}));
