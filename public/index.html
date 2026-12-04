@@ -2439,6 +2439,15 @@ html:root[data-theme="light"] .qrbox{background:#fff!important;border:1px solid 
 html:root[data-theme="light"] .qrn{color:#0e1016!important}
 html:root[data-theme="light"] .shn .shmi{background:#34343a!important;color:#fff!important}
 html:root[data-theme="light"] .shn .shmi svg,html:root[data-theme="light"] .shn .shmi svg *{color:#fff!important;fill:#fff!important;stroke:none!important}
+html:root[data-theme="light"] input,html:root[data-theme="light"] textarea{color-scheme:light}
+html:root[data-theme="light"] #nf #gn{background:#eceef3!important;border:0!important;border-radius:16px!important;color:#0e1016!important;box-shadow:none!important}
+html:root[data-theme="light"] #nf #gn::placeholder{color:rgba(14,16,24,.45)}
+html:root[data-theme="light"] #nf #gk{background:#0e1016!important;color:#fff!important}
+html:root[data-theme="light"] #nf #gk.dim{opacity:.4}
+html:root[data-theme="light"] #nf .gcx{color:rgba(14,16,24,.6)!important}
+html:root[data-theme="light"] .zb .htl,html:root[data-theme="light"] .zb .htl *{color:#fff!important}
+html:root[data-theme="light"] .zb,html:root[data-theme="light"] .zb *{color:#fff!important}
+html:root[data-theme="light"] .sheet .dsx.g{background:#fff!important;border:1px solid rgba(20,30,60,.1)!important;box-shadow:0 1px 2px rgba(20,30,60,.05)}
 </style>
 
 </head>
@@ -6118,7 +6127,7 @@ try{cbgApply()}catch{}
 const thCur=()=>"blue";
 const setTheme=()=>{try{const r=document.documentElement,v=thCur(),st=r.style;r.classList.toggle("acw",v==="white");["--acc","--accr","--acc2","--g1","--g2","--g3"].forEach(k=>st.removeProperty(k));if(NT[v]){r.classList.remove("boy");const o=nVars(v);for(const k in o)st.setProperty(k,o[k])}else if(v[0]==="h"||v[0]==="x"||v[0]==="c"){r.classList.remove("boy");const o=v[0]==="c"?cVars(v):v[0]==="x"?xVars(+v.slice(2)):thVars(+v.slice(2));for(const k in o)st.setProperty(k,o[k])}else r.classList.toggle("boy",v==="blue");{const hx6=(getComputedStyle(r).getPropertyValue("--acc")||"#FF4F86").trim(),rgb=hx6.length===7?[1,3,5].map(i=>parseInt(hx6.slice(i,i+2),16)/255):[1,.3,.5],L=.2126*rgb[0]**2.2+.7152*rgb[1]**2.2+.0722*rgb[2]**2.2;try{localStorage.accE=hx6}catch{};const wp=v==="pink";st.setProperty("--onacc",wp||1.05/(L+.05)>(L+.05)/.054?"#fff":"#0b0b12");st.setProperty("--onic",wp||1.05/(L+.05)>=2.9?"#fff":"#0b0b12")}}catch{}};
 const thMode=()=>{try{return localStorage.getItem("thm")||"dark"}catch{return"dark"}};
-const thApply=()=>{try{const m=thMode(),l=m==="light"||(m==="system"&&matchMedia("(prefers-color-scheme: light)").matches);document.documentElement.setAttribute("data-theme",l?"light":"dark");const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=l?"#f2f3f7":"#000000";window.__thLight=l;try{window.Capacitor?.Plugins?.StatusBar?.setStyle?.({style:l?"LIGHT":"DARK"})}catch{}}catch{}};
+const thApply=()=>{try{const m=thMode(),l=m==="light"||(m==="system"&&matchMedia("(prefers-color-scheme: light)").matches);document.documentElement.setAttribute("data-theme",l?"light":"dark");const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=l?"#f2f3f7":"#000000";window.__thLight=l;try{window.Capacitor?.Plugins?.StatusBar?.setStyle?.({style:l?"LIGHT":"DARK"})}catch{}try{window.Capacitor?.Plugins?.Keyboard?.setStyle?.({style:l?"LIGHT":"DARK"})}catch{}}catch{}};
 try{matchMedia("(prefers-color-scheme: light)").addEventListener("change",()=>{if(thMode()==="system")thApply()})}catch{}
 thApply();
 const thBg=v=>{if(v==="pink")return"#FF4F86";if(v==="blue")return"#4DA3FF";const o=NT[v]?nVars(v):v[0]==="c"?cVars(v):v[0]==="x"?xVars(+v.slice(2)):thVars(+v.slice(2));return o["--acc"]};
