@@ -52,3 +52,8 @@ html[data-theme="light"] body #app .scr.dv .hv .hs{color:#5b6070!important}
 html[data-theme="light"] body #app .scr.dv .hv .hpill{background:rgba(20,30,60,.07)!important;color:#0e1016!important}
 html[data-theme="light"] body #app .scr.dv .hv .hring.hring.hring{background:linear-gradient(160deg,#3f74f7,#2748c9)!important;color:#fff!important}
 html[data-theme="light"] body #app .scr.dv .hv.hasbp .hring.hring.hring{background:var(--bp) center/cover no-repeat!important;color:transparent!important}
+html[data-theme="light"] .dsh .dsb:not(:has(.dsx:not(.g))) .dsx.g{color:#0e1016}
+html[data-theme="light"] .dsh .dsb:not(:has(.dsx:not(.g))) .dsx.g+.dsx.g:before{background:rgba(20,30,60,.08)}
+html[data-theme="light"] .dsh .dsb:not(:has(.dsx:not(.g))) .dsx.g:after{border-color:rgba(20,30,60,.3)}
+html[data-theme="light"] .dsh .dsb .dsx.g.cmd,html[data-theme="light"] .dsh .dsb .dsx.g[style*="ff6b7a"]{color:#e5384d}
+html[data-theme="light"] .mrow .rv{color:rgba(20,30,60,.5)!important}
