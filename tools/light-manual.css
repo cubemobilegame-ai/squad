@@ -69,3 +69,7 @@ html[data-theme="light"] .mlist+.mlist>.mrow:first-child:before{background:rgba(
 :root[data-theme="light"] .scr.prf.kn2 .kshb{border-bottom:1px solid rgba(20,30,60,.1)!important}
 :root[data-theme="light"] .scr.prf.kn2 .kshb i{color:#0e1016!important}
 :root[data-theme="light"] .scr.prf.kn2 .kshb::after{border-color:rgba(20,30,60,.3)}
+:root[data-theme="light"] .ginv b{color:#0e1016!important}
+:root[data-theme="light"] .ginv .kx{color:rgba(14,16,24,.45)!important}
+:root[data-theme="light"] .shn .qbtn{color:rgba(14,16,24,.55)!important;background:none!important}
+:root[data-theme="light"] .ginv small{color:rgba(14,16,24,.6)!important}
