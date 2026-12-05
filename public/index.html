@@ -2995,6 +2995,20 @@ html[data-theme="light"] body .sheetbg.popbg .sheet:has(.qrpop){background:rgb(2
 html body .sheetbg.popbg .sheet:has(.qrpop){width:196px!important;height:196px!important;padding:0!important;display:grid!important;place-items:center!important;overflow:hidden!important}
 html body .sheetbg.popbg .sheet:has(.qrpop) .qrpop{width:164px;height:164px;padding:0!important;margin:0!important;display:grid;place-items:center}
 html body .sheetbg.popbg .sheet:has(.qrpop) .qrpop .dqr{margin:0!important}
+
+html body .sheetbg.popbg .sheet:has(.conpop){padding-top:18px!important;animation-fill-mode:backwards!important}
+html body .sheetbg.popbg .sheet:has(.conpop)>.grab{display:block!important;position:absolute;top:8px;left:50%;width:40px;height:5px;margin:0 0 0 -20px;border-radius:3px;background:rgba(255,255,255,.3)}
+html[data-theme="light"] body .sheetbg.popbg .sheet:has(.conpop)>.grab{background:rgba(0,0,0,.22)}
+
+html body #app .scr.dv.n2>#rpl .rsp .rb.sel.in{background:rgba(52,199,89,.38)!important}
+html body #app .scr.dv.n2>#rpl .rsp .rb.sel.late{background:rgba(245,165,36,.34)!important}
+html body #app .scr.dv.n2>#rpl .rsp .rb.sel.out{background:rgba(142,142,147,.34)!important}
+
+html body #app .scr.dv.n2>#rpl .rsp .rb.sel.in{background:#34c759!important;color:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
+html body #app .scr.dv.n2>#rpl .rsp .rb.sel.late{background:#f5a524!important;color:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
+html body #app .scr.dv.n2>#rpl .rsp .rb.sel.out{background:#8e8e93!important;color:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
+html body #app .scr.dv.n2>#rpl .rsp .rb.sel b{color:#fff!important}
+html body #app .scr.dv.n2>#rpl .rsp .rb.sel.in .rbi,html body #app .scr.dv.n2>#rpl .rsp .rb.sel.late .rbi,html body #app .scr.dv.n2>#rpl .rsp .rb.sel.out .rbi{background:rgba(255,255,255,.28)!important}
 </style>
 </head>
 <body style="background:#000;margin:0">
@@ -8507,7 +8521,8 @@ const loadImg=src=>new Promise((ok,no)=>{const i=new Image();if(/^https?:/.test(
 function sheet(h){try{const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&!(a.id==="mi"&&/popm/.test(h)))a.blur()}catch{}const bg=document.createElement("div");bg.className="sheetbg";bg.innerHTML=`<div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${h}</div>`;
   bg.close=()=>bg.remove();bg.onclick=e=>{if(e.target===bg)bg.close()};document.body.append(bg);
   if(bg.querySelector(".popm")){bg.classList.add("popbg");const sh=bg.firstChild,an=window.__lastBtn&&Date.now()-window.__lastBtn.t<1500?window.__lastBtn.el:null;if(an&&an.isConnected){const r=an.getBoundingClientRect(),w=Math.min(280,innerWidth-24),right=Math.max(12,innerWidth-r.right);sh.style.cssText+=`;width:${w}px;right:${right}px;top:${Math.round(r.bottom+8)}px`;if(r.bottom>innerHeight*.6){sh.style.top="auto";sh.style.bottom=Math.round(innerHeight-r.top+8)+"px";sh.classList.add("up")}}}
-  else swipeClose(bg.firstChild,()=>bg.close(),bg);return bg}
+  else swipeClose(bg.firstChild,()=>bg.close(),bg);
+  if(bg.querySelector(".conpop"))swipeClose(bg.firstChild,()=>bg.close(),bg);return bg}
 try{document.addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest("button");if(b)window.__lastBtn={el:b,t:Date.now()}},true)}catch{}
 /* gdy otwarte jest menu/okno rozwijane pod przyciskiem (trzy kropki, QR): tlo za nim nie przewija sie */
 try{const lk=e=>{if(!document.querySelector(".sheetbg.popbg"))return;const sh=e.target.closest&&e.target.closest(".sheet");if(sh&&sh.scrollHeight>sh.clientHeight+1)return;if(e.cancelable)e.preventDefault()};document.addEventListener("touchmove",lk,{passive:false});document.addEventListener("wheel",lk,{passive:false})}catch{}
