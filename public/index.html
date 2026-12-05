@@ -2949,6 +2949,11 @@ html body .sheetbg.popbg .qrpop h2,html body .sheetbg.popbg .qrpop .dsub{display
 html body .sheetbg.popbg .sheet:has(.qrpop){height:236px!important;display:grid!important;place-items:center}
 html body .sheetbg.popbg .qrpop{width:100%;display:grid;place-items:center}
 html body .sheetbg.popbg .qrpop .dqr{width:164px!important;max-width:164px!important;height:164px!important;aspect-ratio:auto!important;margin:0!important;padding:10px!important;border-radius:24px!important}
+
+/* okna QR (glowna, kontakty, grupa): kod na cala szerokosc panelu, rowne odstepy, wyspodkowane opisy */
+html body .sheetbg:not(.popbg) .sheet .dsh:has(.dqr) .dsub{text-align:center!important;padding:0 6px}
+html body .sheetbg:not(.popbg) .sheet .dqr{width:100%!important;max-width:none!important;aspect-ratio:1/1;height:auto!important;margin:14px 0 14px!important;padding:14px!important;box-sizing:border-box;display:grid;place-items:center;border-radius:28px!important;background:#fff!important}
+html body .sheetbg:not(.popbg) .sheet .dqr svg{width:100%!important;height:100%!important;display:block}
 </style>
 </head>
 <body style="background:#000;margin:0">
