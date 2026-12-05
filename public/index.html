@@ -2885,6 +2885,10 @@ html body #app .scr.chl .chf button.on .cfb{background:none!important;color:#fff
 @keyframes popin3{from{opacity:0;transform:translate3d(0,8px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
 html body .sheetbg.popbg .sheet,html body #app .scr.hm .hdm{-webkit-backdrop-filter:blur(20px)!important;backdrop-filter:blur(20px)!important;box-shadow:inset 0 .5px 0 rgba(255,255,255,.18),0 6px 18px rgba(0,0,0,.4)!important}
 html body .sheetbg.popbg .sheet{animation:popin3 .16s ease-out both!important}
+
+/* tryb bialy w czacie: tlo calej strony (takze pod klawiatura i w jej zaokraglonych rogach) tez jasne */
+html:root[data-cwh]:has(#msgs){background:#f6f6f8!important}
+html:root[data-cwh]:has(#msgs)::before{content:"";position:fixed;left:0;right:0;bottom:-400px;height:400px;background:#f6f6f8;z-index:-1;pointer-events:none}
 </style>
 </head>
 <body style="background:#000;margin:0">
