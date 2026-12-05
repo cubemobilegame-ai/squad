@@ -23,6 +23,16 @@ const SDKU = ["app", "auth", "firestore", "storage"].map((n) => "https://www.gst
 self.addEventListener("install", (e) => { self.skipWaiting(); e.waitUntil(Promise.all([caches.open(SHELL).then((c) => c.addAll(["/", "/config.js"]).catch(() => {})), caches.open(RUN).then((c) => Promise.all(SDKU.map((u) => c.match(u).then((h) => h || fetch(u).then((r) => (r.ok || r.type === "opaque") && c.put(u, r)).catch(() => {}))))).catch(() => {})]).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => e.waitUntil(Promise.all([self.clients.claim(), caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith("squad-") && k !== SHELL && k !== RUN).map((k) => caches.delete(k))))])));
 const OFFLINE = () => new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><body style="background:#0b0b12;color:#fff;font-family:system-ui;display:grid;place-items:center;height:100vh;margin:0;text-align:center"><div><h1>📡</h1><p>Brak internetu – Squad wróci, gdy złapiesz zasięg.</p></div>', { status: 503, headers: { "Content-Type": "text/html; charset=utf-8" } });
+const sigOf = async (x) => { const t = await x.clone().text(); let h = t.length; for (let i = 0; i < t.length; i += 61) h = (h * 31 + t.charCodeAt(i)) | 0; return h; };
+/* sprawdza, czy na serwerze jest nowsza wersja; jeśli tak – zapisuje ją i powiadamia WSZYSTKIE otwarte okna */
+const chkNew = async (hit0) => { try {
+  const c = await caches.open(SHELL), hit = hit0 || await c.match("/"), res = await fetch("/", { cache: "no-store" });
+  if (!res.ok) return;
+  const changed = !hit || (await sigOf(res)) !== (await sigOf(hit));
+  await c.put("/", res.clone());
+  if (changed && hit) { const cl = await self.clients.matchAll({ type: "window", includeUncontrolled: true }); cl.forEach((w) => w.postMessage({ type: "shellnew" })); }
+} catch (x) {} };
+self.addEventListener("message", (e) => { if (e.data && e.data.type === "chk") e.waitUntil(chkNew()); });
 self.addEventListener("fetch", (e) => {
   const r = e.request;
   if (r.method !== "GET") return;
@@ -35,13 +45,7 @@ self.addEventListener("fetch", (e) => {
       /* start natychmiast z zapamiętanej wersji; nowszą pobieramy w tle (pojawi się przy następnym uruchomieniu albo od razu, jeśli appka dopiero się otwiera) */
       e.respondWith(caches.open(SHELL).then((c) => c.match("/")).then((hit) => {
         if (!hit) return fetch(r).then(toCache).catch(offline);
-        const sig = async (x) => { const t = await x.clone().text(); let h = t.length; for (let i = 0; i < t.length; i += 61) h = (h * 31 + t.charCodeAt(i)) | 0; return h; };
-        e.waitUntil(fetch("/", { cache: "no-store" }).then(async (res) => {
-          if (!res.ok) return;
-          const changed = (await sig(res)) !== (await sig(hit));
-          await caches.open(SHELL).then((c) => c.put("/", res.clone()));
-          if (changed && e.resultingClientId) { await new Promise((ok) => setTimeout(ok, 800)); const cl = await self.clients.get(e.resultingClientId); if (cl) cl.postMessage({ type: "shellnew" }); }
-        }).catch(() => {}));
+        e.waitUntil(chkNew(hit));
         return hit;
       }));
       return;
