@@ -6683,7 +6683,7 @@ const freeNum=n=>t("wdN",n);
 function freeDraw(){
   const hm=document.getElementById("fre"),ch=document.getElementById("fch"),L=FREE.list;
   if(hm){try{sessionStorage.removeItem("freeInv")}catch{}
-    const show=freeCan()&&(DEMO||S.con.size||L.length||freeOn());hm.hidden=!show;
+    const show=freeCan()&&(DEMO||S.con.size||L.length||freeOn())&&!(freeOn()&&!L.length);hm.hidden=!show;
     if(show){const mc=myCard();
       hm.innerHTML=`<div class="hd"><h3><i class="lv"></i>${t("wdT")}</h3>${L.length?`<button class="mk" id="fmk" type="button">${t("wdDrop")}</button>`:""}</div><div class="row"><button class="pp" id="fme" type="button">${freeOn()?`<span class="a">${avc("fx",avIdx({id:me(),av:mc.av,ph:mc.ph}))}</span>`:`<span class="mine">+</span>`}<b>${t("wdYou")}</b></button>${L.map(p=>`<button class="pp" data-f="${esc(p.id)}" type="button"><span class="a" data-pu="${esc(p.id)}">${avc("fx",avIdx(p))}</span><b>${esc(p.nickname||"?")}</b></button>`).join("")}</div>`;onlineDots(hm,".pp[data-f] .a");
       hm.querySelector("#fme").onclick=()=>freeSheet(null);
