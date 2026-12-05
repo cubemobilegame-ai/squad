@@ -2452,10 +2452,11 @@ html body #app .scr.dv .av{border:0!important;box-shadow:none!important;outline:
 /* Android: większy odstęp menu od dołu (pasek gestów) */
 html.droid body nav.nv5{bottom:max(49px,calc(env(safe-area-inset-bottom,0px) + 33px))!important}
 /* karta "Zrób drop" w karuzeli */
-html body #app .scr.hm .cx.cxn .cxb{bottom:30px}
+html body #app .scr.hm .cx.cxn .cxb{top:0;bottom:0;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:30px}
 html body #app .scr.hm .cx.cxn h2{font-size:30px}
 html body #app .scr.hm .cx.cxn p{max-width:270px;margin:10px auto 0}
-html body #app .scr.hm .cx.cxn .cxbtn{margin:24px auto 0;height:54px;padding:0 20px;border-radius:27px;background:#fff!important;color:#000!important;font:700 17px/1 Rbt,Roboto,system-ui,sans-serif;display:inline-flex;align-items:center;gap:8px}
+html body #app .scr.hm .cx.cxn .cxbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;height:46px;padding:0 17px;border-radius:23px;background:#fff!important;color:#000!important;font:700 14.5px/1 Rbt,Roboto,system-ui,sans-serif;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+html body #app .scr.hm .cx.cxn .cxbtn svg{width:17px;height:17px}
 html body #app .scr.hm .cx.cxn .cxg{background:linear-gradient(180deg,rgba(0,0,0,0) 28%,color-mix(in srgb,var(--cx) 25%,transparent) 42%,color-mix(in srgb,var(--cx) 60%,transparent) 58%,color-mix(in srgb,var(--cx) 85%,transparent) 76%,var(--cx) 100%);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(180deg,transparent 30%,#000 62%);mask-image:linear-gradient(180deg,transparent 30%,#000 62%)}
 /* karuzela: ekran nieruchomy w pionie */
 html:has(.scr.hm #list .cx),body:has(.scr.hm #list .cx){overflow:hidden!important;overscroll-behavior:none!important;height:100%!important}
