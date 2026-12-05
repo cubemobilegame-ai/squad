@@ -2491,6 +2491,10 @@ html:root[data-theme="light"] .dz.f:not(.nzlive) .dzr.h,html:root[data-theme="li
 html:root[data-theme="light"] .dz.f:not(.nzlive) .dzd,html:root[data-theme="light"] .dz.f:not(.nzlive) .dzp{background:rgba(255,255,255,.55)!important;color:#3a4256!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)}
 html:root[data-theme="light"] .dz.f:not(.nzlive) .dzd.lv{background:rgba(79,134,255,.2)!important}
 html:root[data-theme="light"] .mmeta .hh{color:rgba(14,16,24,0.735)!important}
+/* halo pod wiadomościami: wrapper .mb (dymek + godzina) nie może dostawać cienia karty z reguły .m>div */
+html:root[data-theme="light"] .m>div.mb,html:root[data-theme="light"] .m.me>div.mb{background:none!important;box-shadow:none!important}
+/* jasny motyw + ciemne tło czatu (cbl=0): godzina i ptaszki pod wiadomościami jasne, żeby były czytelne */
+html:root[data-theme="light"][data-cbl="0"] .mmeta,html:root[data-theme="light"][data-cbl="0"] .mmeta b,html:root[data-theme="light"][data-cbl="0"] .mmeta .hh{color:rgba(255,255,255,.72)!important}
 </style>
 
 </head>
