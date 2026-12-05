@@ -2864,6 +2864,9 @@ html:root:not([data-cwh]) #mi,html:root[data-cwh]:not(:has(#msgs)) input,html:ro
 /* plynniejsza animacja paneli (menu trzech kropek, kontakt): sam ruch bez zmiany przezroczystosci, lzejszy cien, GPU */
 @keyframes popin2{from{transform:scale(.95) translate3d(0,6px,0)}to{transform:translate3d(0,0,0)}}
 html body .sheetbg.popbg .sheet{animation:popin2 .2s cubic-bezier(.2,.9,.3,1) both!important;box-shadow:inset 0 .5px 0 rgba(255,255,255,.18),0 10px 28px rgba(0,0,0,.45)!important}
+
+/* lista czatow: zachowany pionowy odstep jak przed usunieciem informacji o prywatnych wiadomosciach */
+html body #app .scr.chl .chtop{margin-bottom:calc(var(--chgap,0px) + 42px)!important}
 </style>
 </head>
 <body style="background:#000;margin:0">
