@@ -2393,6 +2393,7 @@ html body #app .scr.dv.n2>#ddsc p{margin:0;font:500 15px/1.45 Rbt,Roboto,'Segoe 
 html body #app .scr.dv.n2:not(.gv)>#n2t{display:none!important}
 html body #app .scr.dv.n2:not(.gv)>#rpl{order:2}
 html body #app .scr.dv.n2:not(.gv)>#ddsc{order:3}
+html body #app .scr.dv.n2.gv>#ddsc{order:1!important}
 html body #app .scr.dv.n2:not(.gv)>#crew{order:4}
 html body #app .scr.dv.n2:not(.gv)>.n2a{order:5}
 html body #app .scr.dv.n2:not(.gv)>#seatl{order:6}
@@ -7373,7 +7374,7 @@ async function groupView(code){
   const ref=sn.ref,g=sn.data(),me0=auth.currentUser,logged=me0&&!me0.isAnonymous,owner=me0?.uid===g.ownerId,url=base()+"/g/"+code,fromChat=window.__from==="/gc/"+code&&Date.now()-(window.__nb||0)>=3000,gph=/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(g.ph||"")?g.ph:"";let mine=null,M=[];(window.__gown=window.__gown||{})[code]=g.ownerId;
   const gn=esc(clean(g.name)),gb=(i,l,id,v)=>`<button class="gic" id="${id}"><span>${i}</span><b>${l}</b>${v?`<em class="rv">${v}</em>`:""}</button>`;
   const bkb=fromChat?"/gc/"+code:"/chats",IC3='<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>';
-  view(`<div class="scr dv n2 gv"><div class="hv gcm${gph?" hasbp":""}${owner&&logged?" own":""}" style="--c1:${gth(g,code)[0]};--c2:${gth(g,code)[1]};--hc:#fff${gph?";--bp:url('"+gph+"')":""}"><div class="dtop">${logged?bk(bkb,"",1):"<span></span>"}<span class="hsp"></span><div class="dpl"><button class="bk ic" id="gqr" aria-label="QR" hidden>${QRI.replace('width="15" height="15"','width="21" height="21"')}</button><i class="dsep"></i>${logged?`<button class="bk ic" id="gmo" aria-label="${t("n2more")}">${DSI(IC3)}</button>`:""}</div></div>${owner&&logged?`<button class="gpen" id="gpen" aria-label="${t("gphT")}">${sv('<path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17z"/><path d="M14.5 7.5l3 3"/>')}</button>`:""}<div class="hring" id="hring">${hIni(g.name)}</div><h1>${gn}</h1><div class="hs">${t("grpTag")} · <span id="gcn"></span></div>${g.desc?`<p class="hdsc">${esc(g.desc)}</p>`:""}</div>
+  view(`<div class="scr dv n2 gv"><div class="hv gcm${gph?" hasbp":""}${owner&&logged?" own":""}" style="--c1:${gth(g,code)[0]};--c2:${gth(g,code)[1]};--hc:#fff${gph?";--bp:url('"+gph+"')":""}"><div class="dtop">${logged?bk(bkb,"",1):"<span></span>"}<span class="hsp"></span><div class="dpl"><button class="bk ic" id="gqr" aria-label="QR" hidden>${QRI.replace('width="15" height="15"','width="21" height="21"')}</button><i class="dsep"></i>${logged?`<button class="bk ic" id="gmo" aria-label="${t("n2more")}">${DSI(IC3)}</button>`:""}</div></div>${owner&&logged?`<button class="gpen" id="gpen" aria-label="${t("gphT")}">${sv('<path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17z"/><path d="M14.5 7.5l3 3"/>')}</button>`:""}<div class="hring" id="hring">${hIni(g.name)}</div><h1>${gn}</h1><div class="hs">${t("grpTag")} · <span id="gcn"></span></div></div><div id="ddsc" class="ddsc"${g.desc?"":" hidden"}>${g.desc?`<p>${esc(g.desc)}</p>`:""}</div>
   ${owner?"":`<div class="inv" id="gib"><span>${t("grInv",esc(g.ownerNick||"?"),gn)}</span></div>`}
   <div id="mem" hidden></div>
   <div id="gcw" hidden></div>
@@ -9111,7 +9112,7 @@ function descSheet(cur,title,save){vib(8);const s=sheet(`<div class="dsh dscs"><
   const ta=s.querySelector("#dsv"),n=s.querySelector("#dsn"),upd=()=>{n.textContent=ta.value.length+" / 200"};ta.oninput=upd;upd();
   s.querySelector("#dsq").onclick=s.close;
   s.querySelector("#dsk").onclick=async()=>{const v=ta.value.trim().slice(0,200);if(v&&isBad(v)){vib([50,30,50]);return toast(t("noBad"))}try{await save(v);vib([20,30]);toast(t("dscOk"));s.close()}catch{toast(t("phErr"))}}}
-const setHdsc=(sel,v)=>{const h=document.querySelector(sel);if(!h)return;let p=h.querySelector(".hdsc");if(!v){p&&p.remove();return}if(!p){p=document.createElement("p");p.className="hdsc";const a=h.querySelector(".hs");a?a.after(p):h.append(p)}p.textContent=v};
+const setHdsc=(sel,v)=>{const dd=document.getElementById("ddsc");if(!dd)return;const x=String(v||"").trim();dd.hidden=!x;dd.innerHTML="";if(x){const p=document.createElement("p");p.textContent=x;dd.append(p)}};
 function dropPhoto(code,d){vib(8);const s5=sheet(`<div class="dsh"><h2>${t("mPhD")}</h2><div class="dsb lst"><button class="dsx g" id="gpk">${lic("img")}<span>${t("gphPick")}</span></button>${d.ph?`<button class="dsx g cmd" id="gpd">${lic("trash")}<span>${t("gphDel")}</span></button>`:""}</div></div>`);
   const paint=v=>{const h=document.querySelector(".scr.dv .hv");if(!h)return;h.classList.toggle("hasbp",!!v);if(v)h.style.setProperty("--bp","url('"+v+"')");else h.style.removeProperty("--bp")};
   const setD=async v=>{try{if(!DEMO)await updateDoc(doc(db,"drops",code),{ph:v||deleteField()});if(v)d.ph=v;else delete d.ph;paint(v);vib([20,30]);toast(t(v?"gphOk":"gphRm"))}catch{toast(t("phErr"))}};
