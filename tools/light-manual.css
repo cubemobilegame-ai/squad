@@ -117,3 +117,7 @@ html:root[data-theme="light"] .nzlive h3 input{color:#0e1016!important;caret-col
 html:root[data-theme="light"] .nzlive h3 input::placeholder{color:#a7abb8}
 html:root[data-theme="light"] .nzlive .dzr.h,html:root[data-theme="light"] .nzlive .dzg{background:#0e1016!important;color:#fff!important}
 html:root[data-theme="light"] .dz.f.nzlive .dzg{background:#0e1016!important;color:#fff!important}
+html:root[data-theme="light"] .dz.f:not(.nzlive){background:linear-gradient(135deg,rgba(79,134,255,.16),rgba(79,134,255,.06)),#fff!important;color:#0e1016!important;box-shadow:0 0 0 1px rgba(79,134,255,.32),0 8px 22px rgba(20,30,60,.06)!important}
+html:root[data-theme="light"] .dz.f:not(.nzlive) .dzr.h,html:root[data-theme="light"] .dz.f:not(.nzlive) .dzg{background:#0e1016!important;color:#fff!important}
+html:root[data-theme="light"] .dz.f:not(.nzlive) .dzd,html:root[data-theme="light"] .dz.f:not(.nzlive) .dzp{background:#eceef3!important;color:#4a5062!important}
+html:root[data-theme="light"] .dz.f:not(.nzlive) .dzd.lv{background:rgba(79,134,255,.2)!important}
