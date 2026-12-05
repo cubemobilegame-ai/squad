@@ -165,3 +165,7 @@ html:root[data-theme="light"][data-cbl="0"] .mmeta,html:root[data-theme="light"]
 :root[data-theme="light"] body nav.nv5 button{color:rgba(14,16,24,.5)!important}
 :root[data-theme="light"] body nav.nv5 button.on{color:#0e1016!important}
 :root[data-theme="light"] body nav.nv5 .gl{background:rgba(14,16,24,.08)!important}
+
+:root[data-theme="light"] body #app .scr.hm #amb{background:#f2f3f7}
+:root[data-theme="light"] body #app .scr.hm #amb .ap{filter:blur(16px) saturate(1.5) brightness(1.08)}
+:root[data-theme="light"] body #app .scr.hm #amb::after{background:linear-gradient(180deg,rgba(242,243,247,.35) 0,rgba(242,243,247,.72) 45%,#f2f3f7 90%)}
