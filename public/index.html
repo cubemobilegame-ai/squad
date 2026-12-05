@@ -2862,7 +2862,7 @@ window.frostAdd=function(A){try{if(window.xmasOn()&&A&&A.querySelector("#msgs")&
 
 /* efekt świąteczny: sezon + przełącznik w profilu (localStorage "xmas"=0 wyłącza). Zmień XMAS_FROM na 1.12.2026 gdy ustalimy datę */
 window.XMAS_FROM=new Date(2026,11,1).getTime();window.XMAS_TO=new Date(2027,0,3).getTime();
-window.xmasSeason=function(){var n=Date.now();return(n>=window.XMAS_FROM&&n<window.XMAS_TO)||/[?&]xmas=1\b/.test(location.search)};
+window.xmasSeason=function(){return false}; /* efekt świąteczny wyłączony na życzenie (2026-12-05); przywrócenie: git revert tego commita */
 window.xmasOn=function(){try{if(localStorage.getItem("xmas")==="0")return false}catch(e){}return window.xmasSeason()};
 window.xmasApply=function(){try{document.documentElement.classList.toggle("noxmas",!window.xmasOn())}catch(e){}};window.xmasApply();
 window.snowFx=function(cv,force){
