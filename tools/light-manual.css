@@ -85,7 +85,7 @@ html[data-theme="light"] .mlist+.mlist>.mrow:first-child:before{background:rgba(
 
 :root[data-theme="light"] .scr.prf.kn2 .ksb{background:rgba(14,16,24,.07)!important;border:0!important;box-shadow:none!important}
 :root[data-theme="light"] .scr.prf.kn2 .ksb input{background:none!important;box-shadow:none!important;border:0!important}
-:root[data-theme="light"] .rxbg{background:rgba(236,238,243,.76)!important;-webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important}
+:root[data-theme="light"] .rxbg{background:rgba(90,96,114,.26)!important;-webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important}
 :root[data-theme="light"] .sheetbg{background:rgba(236,238,243,.74)!important;-webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important}
 :root[data-theme="light"] .cta.wdw{background:#0e1016!important;color:#fff!important}
 html:root[data-theme="light"] body nav.nv5.nv5{-webkit-backdrop-filter:blur(22px) saturate(1.8)!important;backdrop-filter:blur(22px) saturate(1.8)!important;background:rgba(255,255,255,.82)!important}
