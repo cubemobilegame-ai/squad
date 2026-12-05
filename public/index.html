@@ -2953,7 +2953,7 @@ html body .sheet .shn .shap .app i{width:62px!important;height:62px!important}
 html body .sheet .shn .shap .app i.bi{background:none!important;box-shadow:none!important;overflow:hidden;padding:0}
 html body .sheet .shn .shap .app i.bi img{width:100%;height:100%;display:block;border-radius:50%;-webkit-user-drag:none}
 html body .sheet .shn .shap .app i[style*="--bc"]{background:var(--bc)!important}
-html body .sheet .shn .shap .app i[style*="--bc:#25d366"],html body .sheet .shn .shap .app i[style*="--bc:#4f7cff"],html body .sheet .shn .shap .app i[style*="--bc:#ff9f0a"]{box-shadow:none!important}
+html body .sheet .shn .shap .app i[style*="--bc:#25d366"],html body .sheet .shn .shap .app i[style*="--bc:#fff"],html body .sheet .shn .shap .app i[style*="--bc:#ff9f0a"]{box-shadow:none!important}
 html body .sheet .shn .shap .app i[style*="--bc"] svg{color:#fff;stroke:#fff}
 
 /* czaty: wybor Wszystkie/Grupy/Czaty dropow jako lista rozwijana pod tytulem (jak Nadchodzace na glownej) */
@@ -2966,6 +2966,11 @@ html body #app .scr.chl .chf button{display:flex!important;align-items:center;ju
 html body #app .scr.chl .chf button.on{background:rgba(255,255,255,.12)!important}
 html body #app .scr.chl .chf button .cfb{margin-left:auto;background:none!important;color:#fff!important;opacity:.55;min-width:0!important;height:auto!important;padding:0!important;font:500 14px Rbt,Roboto,system-ui,sans-serif!important}
 body.hdo .scr.chl #gl,body.hdo .scr.chl #cl,body.hdo .scr.chl .gbadge{filter:brightness(.55);pointer-events:none}
+
+/* SMS: ikona Wiadomosci mniejsza (zaokraglony kwadrat w kole), Kopiuj link: czarna ikona na bialym tle */
+html body .sheet .shn .shap .app i.bi img[src$="sms.png"]{width:84%;height:84%;border-radius:50%;margin:auto}
+html body .sheet .shn .shap .app i.bi:has(img[src$="sms.png"]){display:grid;place-items:center}
+html body .sheet .shn .shap .app i[style*="--bc:#fff"] svg{color:#000;stroke:#000}
 </style>
 </head>
 <body style="background:#000;margin:0">
@@ -8714,7 +8719,7 @@ function shareSheet({title,url,txt,fname,make,opts,kon,kc,kgrp,noImg,head,invL,q
   ${opts.map(o=>`<div class="chips" data-k="${o.k}">${o.ch().map(([v,l])=>`<button class="chip ${st[o.k]===v?"on":""}" data-v="${v}">${l}</button>`).join("")}</div>`).join("")}
   ${(()=>{const C=kc?conList().filter(p=>!kc.inSet.has(p.id)):[];if(!kc)return"";return C.length?`<div class="shg" id="shg">${C.map((p,i)=>`<button class="sht${C.length>8&&i>=7?" xt":""}"${C.length>8&&i>=7?" hidden":""} data-u="${esc(p.id)}"><span class="shav">${avc("mini",avIdx(p))}<i class="shck">✓</i></span><span class="shn1">${esc(p.nickname||"?")}</span></button>`).join("")}${C.length>8?`<button class="shm" id="shm" type="button"><span class="shav"><i class="shmi">${sv('<circle cx="5" cy="12" r="1.600"/><circle cx="12" cy="12" r="1.600"/><circle cx="19" cy="12" r="1.600"/>')}</i></span><span class="shn1">${t("shMore")}</span></button>`:""}</div><button class="cta shsb" id="shsb" hidden disabled>${t("kSend",0)}</button>`:`<p class="mut shem">${t("kEmpty")}</p>`})()}
   <div class="shap" id="sha">${["ms","ig","sms"].map(id=>{const x=SH.find(y=>y[0]===id);return`<button class="app" data-a="${id}"><i class="bi"><img src="/share/${id}.png" alt="" draggable="false"></i>${x[1]}</button>`}).join("")}<button class="app" data-a="mre"><i style="background:#1b1b1b">${sv('<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>')}</i>${t("shMore")}</button></div>
-  <div class="shap shx" id="shx" hidden>${(()=>{const R=[];if(kgrp)R.push(["grp",t("aGrp"),I.grp.replace(/^<svg[^>]*>|<\/svg>$/g,"")]);R.unshift(["wa","WhatsApp",SH.find(y=>y[0]==="wa")[3]]);R.splice(1,0,["fb","Facebook",""]);if(url)R.push(["copy",t("shCopy"),'<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>']);if(!noImg)R.push(["save",t("shSave"),SI.dl]);R.push(["more",t("shSys"),SI.share.replace(/^<svg[^>]*>|<\/svg>$/g,"")]);const CL={wa:"#25d366",copy:"#4f7cff",save:"#ff9f0a"};return R.map(([id,n,pa])=>id==="fb"?`<button class="app" data-a="fb"><i class="bi"><img src="/share/fb.png" alt="" draggable="false"></i>${n}</button>`:`<button class="app" data-a="${id}"><i style="--bc:${CL[id]||"#202020"}">${sv(pa)}</i>${n}</button>`).join("")})()}</div>
+  <div class="shap shx" id="shx" hidden>${(()=>{const R=[];if(kgrp)R.push(["grp",t("aGrp"),I.grp.replace(/^<svg[^>]*>|<\/svg>$/g,"")]);R.unshift(["wa","WhatsApp",SH.find(y=>y[0]==="wa")[3]]);R.splice(1,0,["fb","Facebook",""]);if(url)R.push(["copy",t("shCopy"),'<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>']);if(!noImg)R.push(["save",t("shSave"),SI.dl]);R.push(["more",t("shSys"),SI.share.replace(/^<svg[^>]*>|<\/svg>$/g,"")]);const CL={wa:"#25d366",copy:"#fff",save:"#ff9f0a"};return R.map(([id,n,pa])=>id==="fb"?`<button class="app" data-a="fb"><i class="bi"><img src="/share/fb.png" alt="" draggable="false"></i>${n}</button>`:`<button class="app" data-a="${id}"><i style="--bc:${CL[id]||"#202020"}">${sv(pa)}</i>${n}</button>`).join("")})()}</div>
   ${later?`<button class="qbtn" id="shl" style="margin-top:12px">${t("shLater")}</button>`:""}</div>`);
   if(qr&&url)loadQR().then(Q=>{const q=Q(0,"M");q.addData(url);q.make();const e=s.querySelector("#shq");if(e)e.innerHTML=q.createSvgTag({cellSize:8,margin:0,scalable:true})}).catch(()=>{});if(later)s.querySelector("#shl").onclick=()=>s.close();
   let blob=null,ready=Promise.resolve(),gen=0;const W=s.querySelector("#shw");
