@@ -2855,6 +2855,11 @@ html:root[data-cwh] #mi{color-scheme:light}
 /* lista czatow: plus jak na glownej (szklane kolko, bez kolorowej ikony) */
 html body #app .scr #newd .ndp{display:none!important}
 html body #app .scr #newd .ndv{display:block!important;color:#fff}
+
+/* klawiatura iOS: jasna tylko przy pisaniu w czacie w trybie bialym; wszedzie indziej ciemna */
+html:root[data-cwh]:has(#msgs){color-scheme:light}
+html:root[data-cwh]:has(#msgs) #mi{color-scheme:light}
+html:root:not([data-cwh]) #mi,html:root[data-cwh]:not(:has(#msgs)) input,html:root[data-cwh]:not(:has(#msgs)) textarea{color-scheme:dark}
 </style>
 </head>
 <body style="background:#000;margin:0">
@@ -8361,7 +8366,7 @@ const blockedL=()=>{try{return JSON.parse(sget("blocked")||"[]")}catch{return[]}
 const loadImg=src=>new Promise((ok,no)=>{const i=new Image();if(/^https?:/.test(src))i.crossOrigin="anonymous";i.onload=()=>ok(i);i.onerror=no;i.src=src});
 
 /* ---------- ARKUSZ OD DOŁU ---------- */
-function sheet(h){try{const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName))a.blur()}catch{}const bg=document.createElement("div");bg.className="sheetbg";bg.innerHTML=`<div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${h}</div>`;
+function sheet(h){try{const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&!(a.id==="mi"&&/popm/.test(h)))a.blur()}catch{}const bg=document.createElement("div");bg.className="sheetbg";bg.innerHTML=`<div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${h}</div>`;
   bg.close=()=>bg.remove();bg.onclick=e=>{if(e.target===bg)bg.close()};document.body.append(bg);
   if(bg.querySelector(".popm")){bg.classList.add("popbg");const sh=bg.firstChild,an=window.__lastBtn&&Date.now()-window.__lastBtn.t<1500?window.__lastBtn.el:null;if(an&&an.isConnected){const r=an.getBoundingClientRect(),w=Math.min(280,innerWidth-24),right=Math.max(12,innerWidth-r.right);sh.style.cssText+=`;width:${w}px;right:${right}px;top:${Math.round(r.bottom+8)}px`;if(r.bottom>innerHeight*.6){sh.style.top="auto";sh.style.bottom=Math.round(innerHeight-r.top+8)+"px";sh.classList.add("up")}}}
   else swipeClose(bg.firstChild,()=>bg.close(),bg);return bg}
