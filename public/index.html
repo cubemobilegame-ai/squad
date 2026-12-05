@@ -2906,7 +2906,7 @@ html:root[data-cwh]:has(#msgs) body .sheetbg.popbg .mrow.red,html:root[data-cwh]
 
 
 /* okno Udostepnij / zapros: ten sam styl co menu trzech kropek (plywajacy szklany panel, jednolite ikony), bez nowych elementow */
-html body .sheetbg:not(.popbg) .sheet:has(.shn){width:calc(100% - 16px)!important;max-width:464px!important;margin:0 auto 8px!important;border-radius:38px!important;background:rgba(27,27,31,.72)!important;-webkit-backdrop-filter:blur(20px)!important;backdrop-filter:blur(20px)!important;border:.5px solid rgba(255,255,255,.14)!important;box-shadow:inset 0 .5px 0 rgba(255,255,255,.18),0 10px 28px rgba(0,0,0,.45)!important;padding:14px 18px calc(14px + env(safe-area-inset-bottom,0px)*.4)!important}
+html body .sheetbg:not(.popbg) .sheet:has(.shn){width:calc(100% - 16px)!important;max-width:464px!important;margin:0 auto 8px!important;border-radius:38px!important;background:rgba(27,27,31,.42)!important;-webkit-backdrop-filter:blur(28px) saturate(1.5)!important;backdrop-filter:blur(28px) saturate(1.5)!important;border:.5px solid rgba(255,255,255,.14)!important;box-shadow:inset 0 .5px 0 rgba(255,255,255,.18),0 10px 28px rgba(0,0,0,.35)!important;padding:14px 18px calc(14px + env(safe-area-inset-bottom,0px)*.4)!important}
 html body .sheet .shn .shap{border-top:.5px solid rgba(255,255,255,.16)!important;padding-top:14px!important}
 html body .sheet .shn .shap .app i{background:#202020!important;box-shadow:inset 0 .5px 0 rgba(255,255,255,.28),inset 0 0 0 .5px rgba(255,255,255,.1)}
 html body .sheet .shn .shq{border-radius:24px!important}
@@ -2914,7 +2914,7 @@ html body .sheet .shn .shsb{border-radius:28px!important}
 html body .sheet .shn .shs{border-radius:28px!important;background:#202020!important;box-shadow:inset 0 .5px 0 rgba(255,255,255,.28),inset 0 0 0 .5px rgba(255,255,255,.1)}
 
 /* okna QR / mapa / kalendarz / ludzie / kolor itp. w stylu menu trzech kropek */
-html body .sheetbg:not(.popbg) .sheet:has(>.dsh),html body .sheetbg:not(.popbg) .sheet:has(>.hlp),html body .sheetbg:not(.popbg) .sheet:has(>.xps),html body .sheetbg:not(.popbg) .sheet:has(>.bbig){width:calc(100% - 16px)!important;max-width:464px!important;margin:0 auto 8px!important;border-radius:38px!important;background:rgba(27,27,31,.72)!important;-webkit-backdrop-filter:blur(20px)!important;backdrop-filter:blur(20px)!important;border:.5px solid rgba(255,255,255,.14)!important;box-shadow:inset 0 .5px 0 rgba(255,255,255,.18),0 10px 28px rgba(0,0,0,.45)!important;padding:14px 18px calc(14px + env(safe-area-inset-bottom,0px)*.4)!important}
+html body .sheetbg:not(.popbg) .sheet:has(>.dsh),html body .sheetbg:not(.popbg) .sheet:has(>.hlp),html body .sheetbg:not(.popbg) .sheet:has(>.xps),html body .sheetbg:not(.popbg) .sheet:has(>.bbig){width:calc(100% - 16px)!important;max-width:464px!important;margin:0 auto 8px!important;border-radius:38px!important;background:rgba(27,27,31,.42)!important;-webkit-backdrop-filter:blur(28px) saturate(1.5)!important;backdrop-filter:blur(28px) saturate(1.5)!important;border:.5px solid rgba(255,255,255,.14)!important;box-shadow:inset 0 .5px 0 rgba(255,255,255,.18),0 10px 28px rgba(0,0,0,.35)!important;padding:14px 18px calc(14px + env(safe-area-inset-bottom,0px)*.4)!important}
 html body .sheetbg:not(.popbg) .sheet .dsx,html body .sheetbg:not(.popbg) .sheet .dsb.lst .dsx.dsx.dsx{display:flex;align-items:center;justify-content:flex-start;gap:14px;width:100%;height:54px;padding:0 18px;border:0!important;border-radius:28px!important;background:none!important;color:#fff!important;box-shadow:none!important;font:400 17px/1 -apple-system,Rbt,Roboto,system-ui,sans-serif;letter-spacing:-.2px;text-align:left}
 html body .sheetbg:not(.popbg) .sheet .dsb.lst{background:none!important;border:0!important;padding:0!important;gap:0!important;margin:6px 0 0!important}
 html body .sheetbg:not(.popbg) .sheet .dsb.lst .dsx+.dsx{border-top:.5px solid rgba(255,255,255,.12)!important;border-radius:0 0 28px 28px!important}
@@ -2980,6 +2980,8 @@ html body .sheetbg.popbg{touch-action:none;overscroll-behavior:none}
 html body .sheetbg.popbg .sheet{touch-action:pan-y;overscroll-behavior:contain}
 
 html body #app .scr.dv.n2:not(.gv) #cb .hv .dtop>.bk.ic.ic.ic.ic.ic.ic.ic,html body #app .scr.dv.n2:not(.gv) #cb .hv .dtop .dpl .bk.ic.ic.ic.ic.ic.ic.ic{background:rgba(58,58,62,.4)!important;-webkit-backdrop-filter:blur(22px) saturate(1.6)!important;backdrop-filter:blur(22px) saturate(1.6)!important;border:0!important;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.2),inset 0 1px 0 rgba(255,255,255,.14)!important}
+
+html body .dsh .dsg{color:rgba(255,255,255,.5)!important}
 </style>
 </head>
 <body style="background:#000;margin:0">
@@ -9559,7 +9561,7 @@ function moreSheet(d,code,isHost,logged){vib(8);const cl=Date.now()>=d.startsAt.
   const dx=s.querySelector("#n2dx");if(dx){const sp=dx.querySelector("span");let arm=0;dx.onclick=()=>{if(!arm){arm=1;sp.textContent=t("delSure");setTimeout(()=>{arm=0;sp.textContent=t("del")},4000);return}s.close();const b=$("#dx");if(b){b.click();b.click()}}}}
 window.dropSheet=code=>{const d=S.items.get(code);if(!d)return go("/d/"+code);vib(8);const st=d.startsAt.toMillis(),ps=window.__cP||[],ins=ps.filter(p=>p.status==="in"),lat=ps.filter(p=>p.status==="late"),where=surHid(d)&&d.hostId!==me()?t("surP"):(d.place||""),host=d.hostId===me(),url=base()+"/d/"+code;
   const row=(id,ic,l,v)=>`<button class="dsr" id="${id}"><span class="dsi">${DSI(DSP[ic])}</span><div><small>${l}</small><b>${v}</b></div><em>›</em></button>`;
-  const s=sheet(`<div class="dsh"><h2>${esc(clean(d.title))}</h2>${row("dsc","clock",t("dsWhen"),esc(when(st)))}${where&&!hidden(d)?row("dsm","pin",t("dsWhere"),esc(where)):""}${row("dsp","ppl",t("dsWho"),`${ins.length} IN${lat.length?` · ${lat.length} LATE`:""}`)}${!dStarted(d)&&(host||(d.public&&ps.some(p=>p.id===me()&&(p.status==="in"||p.status==="late"))))?row("dsi","inv","Squad",t("aInv")):""}${d.note?`<p class="dsn">${esc(d.note)}</p>`:""}<div class="dsb"><button class="dsx g" id="dsf">${t("dsFull")}</button></div></div>`);
+  const s=sheet(`<div class="dsh"><h2>${esc(clean(d.title))}</h2>${row("dsc","clock",t("dsWhen"),(()=>{const w=when(st);return w===t("liveNow")?`<span class="dsg">${esc(w)}</span>`:esc(w)})())}${where&&!hidden(d)?row("dsm","pin",t("dsWhere"),esc(where)):""}${row("dsp","ppl",t("dsWho"),`${ins.length} IN${lat.length?` · ${lat.length} LATE`:""}`)}${!dStarted(d)&&(host||(d.public&&ps.some(p=>p.id===me()&&(p.status==="in"||p.status==="late"))))?row("dsi","inv","Squad",t("aInv")):""}${d.note?`<p class="dsn">${esc(d.note)}</p>`:""}<div class="dsb"><button class="dsx g" id="dsf">${t("dsFull")}</button></div></div>`);
   {const sh=s.querySelector(".sheet");sh.style.background="#0b0b0b"}
   const nx=f=>()=>{s.close();setTimeout(f,260)};
   s.querySelector("#dsc").onclick=nx(()=>calSheet(d,url));const m=s.querySelector("#dsm");if(m)m.onclick=nx(()=>mapSheet(d));
