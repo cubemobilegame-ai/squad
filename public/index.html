@@ -2810,6 +2810,15 @@ html:root[data-theme="light"][data-cbg] #vrb{background:#fff}
 html:root[data-theme="light"] #vrb .vmid{color:#0e1016}
 html:root[data-theme="light"] .sk #mf #mic{background:#eceef3!important;box-shadow:inset 0 0 0 .5px rgba(20,30,60,.1),inset 0 1px 0 rgba(20,30,60,.07)!important;color:#0e1016!important}
 html:root[data-theme="light"][data-cbg] .sk #mf #mic{background:#fff!important}
+
+/* czat: pastylki z cienka obwodka (jasniejsza u gory), naglowek bez kreski, dymki bez ogonka */
+:root:not([data-theme="light"]) .scr.chs .cbar{border-bottom:0!important;box-shadow:none!important}
+:root:not([data-theme="light"]) .scr.chs .cbar .hbk,:root:not([data-theme="light"]) .scr.chs .cbar .hmo{background:#202020!important;border:0!important;box-shadow:inset 0 .5px 0 rgba(255,255,255,.28),inset 0 0 0 .5px rgba(255,255,255,.1)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.scr.chs .cbar .cbt small{text-transform:lowercase!important;letter-spacing:0!important;font-size:13px!important}.scr.chs .cbar .cbt small::first-letter{text-transform:uppercase}
+:root:not([data-theme="light"]) .sk #mf .mpl{width:42px!important;min-width:42px!important;height:42px!important;border-radius:50%!important;background:#202020!important;color:#fff!important;box-shadow:inset 0 .5px 0 rgba(255,255,255,.28),inset 0 0 0 .5px rgba(255,255,255,.1)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+:root:not([data-theme="light"]) .sk #mf .mfp{background:#202020!important;border:0!important;box-shadow:inset 0 .5px 0 rgba(255,255,255,.28),inset 0 0 0 .5px rgba(255,255,255,.1)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.scr.chs .m .bub{border-radius:20px!important;padding:10px 15px}
+.scr.chs .m:not(.me)+.m:not(.me),.scr.chs .m.me+.m.me{margin-top:-2px}
 </style>
 </head>
 <body style="background:#000;margin:0">
