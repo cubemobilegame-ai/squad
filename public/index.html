@@ -2880,6 +2880,11 @@ html body #app .scr.chl .chf button{height:42px!important;border-radius:22px!imp
 html body #app .scr.chl .chf button.on{background:rgba(255,255,255,.16)!important;color:#fff!important;box-shadow:inset 0 .5px 0 rgba(255,255,255,.3),0 4px 14px rgba(0,0,0,.35)!important}
 html body #app .scr.chl .chf button .cfb{background:none!important;color:inherit!important;opacity:.7;min-width:0!important;height:auto!important;padding:0!important;font:500 12px Rbt,Roboto,system-ui,sans-serif!important}
 html body #app .scr.chl .chf button.on .cfb{background:none!important;color:#fff!important}
+
+/* plynniejsza animacja paneli: mniejszy blur, lekki cien, tylko opacity+transform (bez skalowania warstwy z blurem) */
+@keyframes popin3{from{opacity:0;transform:translate3d(0,8px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+html body .sheetbg.popbg .sheet,html body #app .scr.hm .hdm{-webkit-backdrop-filter:blur(20px)!important;backdrop-filter:blur(20px)!important;box-shadow:inset 0 .5px 0 rgba(255,255,255,.18),0 6px 18px rgba(0,0,0,.4)!important}
+html body .sheetbg.popbg .sheet{animation:popin3 .16s ease-out both!important}
 </style>
 </head>
 <body style="background:#000;margin:0">
@@ -3073,6 +3078,7 @@ window.__splP&&__splP(.62);
 const CAPN=(()=>{try{const c=window.Capacitor;return c&&c.isNativePlatform&&c.isNativePlatform()?c:null}catch{return null}})(),IOSAPP=!!CAPN&&CAPN.getPlatform&&CAPN.getPlatform()==="ios",ANDAPP=!!CAPN&&CAPN.getPlatform&&CAPN.getPlatform()==="android",NATAPP=!!CAPN&&(IOSAPP||ANDAPP),NP=n=>{try{return CAPN&&CAPN.Plugins&&CAPN.Plugins[n]||null}catch{return null}};
 /* iOS: bez paska ze strzałkami i ptaszkiem nad klawiaturą (wymaga wtyczki Keyboard w buildzie; bez niej nic nie robi) */
 const hideKbBar=()=>{try{const K=NP("Keyboard");if(K&&K.setAccessoryBarVisible)Promise.resolve(K.setAccessoryBarVisible({isVisible:false})).catch(()=>{})}catch{}};if(IOSAPP){hideKbBar();document.addEventListener("visibilitychange",()=>{if(!document.hidden)hideKbBar()})}
+window.kbSync=()=>{try{const K=NP("Keyboard");if(!K||!K.setStyle)return;const l=document.documentElement.hasAttribute("data-cwh")&&!!document.getElementById("msgs");Promise.resolve(K.setStyle({style:l?"LIGHT":"DARK"})).catch(()=>{})}catch{}};document.addEventListener("focusin",()=>window.kbSync(),true);document.addEventListener("visibilitychange",()=>{if(!document.hidden)window.kbSync()});
 const {updateDoc,deleteField,initializeApp,getAuth,GoogleAuthProvider,signInWithPopup,signInAnonymously,signOut,onAuthStateChanged,getFirestore,collection:_collection,doc:_doc,getDoc:_getDoc,setDoc,addDoc,deleteDoc,getDocs:_getDocs,query:_query,where:_where,limit:_limit,orderBy:_orderBy,onSnapshot:_onSnapshot,serverTimestamp,Timestamp}=FB;
 /* kopia offline: ostatnie odpowiedzi Firestore zapisujemy w telefonie i podajemy je, gdy nie ma internetu (na iPhonie Firestore trzyma cache tylko w pamięci) */
 const OFFC=(()=>{try{return JSON.parse(localStorage.getItem("sq_offc")||"{}")}catch{return{}}})();let offT=0;
@@ -8313,7 +8319,7 @@ async function chatView(code,g){
         xc=()=>{xpn.hidden=true;$("#mf").classList.remove("xo");pl.classList.remove("on")};
         pl.onclick=()=>{vib(8);if(xpn.hidden){try{document.activeElement&&document.activeElement.blur&&document.activeElement.blur()}catch{}xpn.hidden=false;$("#mf").classList.add("xo");pl.classList.add("on");setT(0);setTimeout(()=>{try{window.__chatEnd&&window.__chatEnd()}catch{}},60)}else xc()}}
       /* dotknięcie plusa/menu nie zabiera fokusu polu pisania – klawiatura i pole zostają na miejscu (iOS) */
-      [pl,fab,emp,epa].forEach(x=>x&&x.addEventListener("mousedown",e=>{if(e.target.closest("button"))e.preventDefault()}));
+      [pl,fab,emp,epa,document.querySelector(".hmo")].forEach(x=>x&&x.addEventListener("mousedown",e=>{if(e.target.closest("button"))e.preventDefault()}));
       $("#fbp").onclick=()=>{close();pollSheet()};
       $("#fbe").onclick=()=>{vib(8);epa.hidden=true;$("#fba").classList.remove("on");emp.hidden=!emp.hidden;$("#fbe").classList.toggle("on",!emp.hidden)};
       const mi0=$("#mi");let kb=false;const kfocus=()=>{if(!kb)return;window.__kf=1;try{mi0.focus({preventScroll:true})}catch{}setTimeout(()=>{window.__kf=0},120)};
@@ -8322,9 +8328,9 @@ async function chatView(code,g){
         x.addEventListener("touchend",e=>{if(!tb)return;const t0=e.changedTouches[0],b=tb;tb=null;if(e.cancelable)e.preventDefault();if(Math.abs(t0.clientX-sx)<12&&Math.abs(t0.clientY-sy)<12)b.click()},{passive:false});x.addEventListener("touchcancel",()=>{tb=null})});
       ["#fab","#emp","#epa"].forEach(q=>{const el=$(q);el.addEventListener("mousedown",e=>e.preventDefault());el.addEventListener("pointerdown",()=>{kb=document.activeElement===mi0});el.addEventListener("touchstart",()=>{kb=document.activeElement===mi0},{passive:true});el.addEventListener("click",()=>setTimeout(kfocus,0))});
       emp.onclick=e=>{const b=e.target.closest("button[data-s]");if(b)sendS("sx"+b.dataset.s)};
-      document.addEventListener("pointerdown",e=>{if(!fab.isConnected||fab.hidden)return;if(e.target.closest(".fab,.epn,#mpl"))return;close()},true);
+      document.addEventListener("pointerdown",e=>{if(!fab.isConnected||fab.hidden)return;if(e.target.closest(".fab,.epn,#mpl,.hmo"))return;close()},true);
       {const mi1=$("#mi"),shut=()=>{if(window.__kf)return;if(!fab.hidden||!xpn.hidden)close()};["pointerdown","touchstart","focus","input"].forEach(ev=>mi1.addEventListener(ev,shut,{passive:true}))}
-      $("#mi").addEventListener("focus",()=>{if(window.__kf)return;if(!xpn.hidden)close()});{const od=e=>{if(!xpn.isConnected){document.removeEventListener("pointerdown",od,true);return}if(xpn.hidden)return;if(e.target.closest&&e.target.closest("#xpn,#mpl,.sheetbg,.rxbg,.toast"))return;close()};document.addEventListener("pointerdown",od,true)}}
+      $("#mi").addEventListener("focus",()=>{if(window.__kf)return;if(!xpn.hidden)close()});{const od=e=>{if(!xpn.isConnected){document.removeEventListener("pointerdown",od,true);return}if(xpn.hidden)return;if(e.target.closest&&e.target.closest("#xpn,#mpl,.hmo,.sheetbg,.rxbg,.toast"))return;close()};document.addEventListener("pointerdown",od,true)}}
     {const EM=[[/^(:-?\)|=\))$/,"🙂"],[/^;-?\)$/,"😉"],[/^:-?D$/,"😀"],[/^:-?\($/,"🙁"],[/^:-?[Pp]$/,"😛"],[/^:-?[Oo]$/,"😮"],[/^<3$/,"❤️"],[/^:\*$/,"😘"],[/^[xX]D$/,"😆"],[/^:'\($/,"😢"],[/^B\)$/,"😎"],[/^:-?\/$/,"😕"]],mi=$("#mi");
       mi.addEventListener("input",e=>{if(e.isComposing||(e.inputType||"").startsWith("delete"))return;const c=mi.selectionStart;if(c!==mi.selectionEnd)return;const b=mi.value.slice(0,c),m=b.match(/(^|\s)(\S{2,3})$/);if(!m)return;const hit=EM.find(x=>x[0].test(m[2]));if(!hit)return;
         const st=c-m[2].length;mi.value=mi.value.slice(0,st)+hit[1]+mi.value.slice(c);const q=st+hit[1].length;mi.setSelectionRange(q,q);try{window.__miFit()}catch{}})}
@@ -9140,7 +9146,7 @@ window.chatMenu=(g,id)=>{vib(10);
   s
   const arm=(b,lb,fn)=>{let a=0;const h0=b.innerHTML;b.onclick=async()=>{if(!a){a=1;(b.querySelector("span")||b).textContent=t("delSure");setTimeout(()=>{a=0;b.innerHTML=h0},4000);return}b.disabled=true;try{await fn()}catch{b.disabled=false;toast(t("err")||"Error")}}};
   s.querySelector("#cmM").onclick=()=>{const on=!isMuted(k);sset("mut_"+k,on?"1":"");sync({muted:{[k]:on?true:deleteField()}});{const cb=document.getElementById("cbm");if(cb)cb.hidden=!on}s.close();vib(on?[20,30,20]:10);toast(t(on?"cmMuted":"cmUnm"));changed()};
-  s.querySelector("#cmW").onclick=()=>{const on=!document.documentElement.hasAttribute("data-cwh");try{on?localStorage.setItem("cwh","1"):localStorage.removeItem("cwh")}catch{}document.documentElement.toggleAttribute("data-cwh",on);s.close();vib(10)};
+  s.querySelector("#cmW").onclick=()=>{const on=!document.documentElement.hasAttribute("data-cwh");try{on?localStorage.setItem("cwh","1"):localStorage.removeItem("cwh")}catch{}document.documentElement.toggleAttribute("data-cwh",on);window.kbSync&&window.kbSync();s.close();vib(10)};
   if(s.querySelector("#cmCo"))s.querySelector("#cmCo").onclick=()=>{s.close();setTimeout(()=>colorSheet(id,()=>route()),260)};
   if(s.querySelector("#cmR"))s.querySelector("#cmR").onclick=()=>{s.close();report({target:g?"group":"drop",code:id})};
   if(s.querySelector("#cmI"))s.querySelector("#cmI").onclick=()=>{s.close();if(g)openShare("g",{id,...G,M:S.gm?.[id]||[]});else setTimeout(()=>inviteSheet(G,id,S.ppl[id]||[],true),260)};
