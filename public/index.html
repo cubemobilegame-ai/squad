@@ -2866,7 +2866,7 @@ html:root:not([data-cwh]) #mi,html:root[data-cwh]:not(:has(#msgs)) input,html:ro
 html body .sheetbg.popbg .sheet{animation:popin2 .2s cubic-bezier(.2,.9,.3,1) both!important;box-shadow:inset 0 .5px 0 rgba(255,255,255,.18),0 10px 28px rgba(0,0,0,.45)!important}
 
 /* lista czatow: zachowany pionowy odstep jak przed usunieciem informacji o prywatnych wiadomosciach */
-html body #app .scr.chl .chtop{margin-bottom:calc(var(--chgap,0px) + 42px)!important}
+html body #app .scr.chl .chtop{margin-bottom:calc(var(--chgap,0px) + 6px)!important}
 
 /* zaokraglenia: panele nowego stylu odrobine wieksze (wspolsrodkowe: panel 38, wiersze 28) */
 html body #app .scr.hm .hdm{border-radius:38px!important}
@@ -2874,12 +2874,6 @@ html body #app .scr.hm .hdm button{border-radius:28px!important}
 html body .sheetbg.popbg .sheet{border-radius:38px!important}
 html body .sheetbg.popbg .dsx,html body .sheetbg.popbg .dsb.lst .dsx.dsx.dsx,html body .sheetbg.popbg .mrow{border-radius:28px!important}
 
-/* chat: przelacznik Wszystkie/Grupy/Czaty dropow - szklany pasek (wariant A) */
-html body #app .scr.chl .chf{padding:4px!important;border-radius:26px!important;background:rgba(27,27,31,.7)!important;box-shadow:inset 0 .5px 0 rgba(255,255,255,.14),inset 0 0 0 .5px rgba(255,255,255,.07)!important;gap:0!important}
-html body #app .scr.chl .chf button{height:42px!important;border-radius:22px!important;background:none!important;color:rgba(255,255,255,.6)!important;font:500 14.5px Rbt,Roboto,system-ui,sans-serif!important;gap:5px!important}
-html body #app .scr.chl .chf button.on{background:rgba(255,255,255,.16)!important;color:#fff!important;box-shadow:inset 0 .5px 0 rgba(255,255,255,.3),0 4px 14px rgba(0,0,0,.35)!important}
-html body #app .scr.chl .chf button .cfb{background:none!important;color:inherit!important;opacity:.7;min-width:0!important;height:auto!important;padding:0!important;font:500 12px Rbt,Roboto,system-ui,sans-serif!important}
-html body #app .scr.chl .chf button.on .cfb{background:none!important;color:#fff!important}
 
 /* plynniejsza animacja paneli: mniejszy blur, lekki cien, tylko opacity+transform (bez skalowania warstwy z blurem) */
 @keyframes popin3{from{opacity:0;transform:translate3d(0,8px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
@@ -2910,11 +2904,6 @@ html:root[data-cwh]:has(#msgs) body .sheetbg.popbg .mrow em,html:root[data-cwh]:
 html:root[data-cwh]:has(#msgs) body .sheetbg.popbg .mlist+.mlist,html:root[data-cwh]:has(#msgs) body .sheetbg.popbg .mrow.red,html:root[data-cwh]:has(#msgs) body .sheetbg.popbg .dsh .mlist{border-color:rgba(0,0,0,.1)!important}
 html:root[data-cwh]:has(#msgs) body .sheetbg.popbg .mrow.red,html:root[data-cwh]:has(#msgs) body .sheetbg.popbg .mrow.red svg{color:#e5384f!important}
 
-/* przelacznik czatow: plynnie przesuwajace sie zaznaczenie */
-html body #app .scr.chl .chf{position:relative!important}
-html body #app .scr.chl .chf .chi{position:absolute;left:0;top:4px;bottom:4px;border-radius:22px;background:rgba(255,255,255,.16);box-shadow:inset 0 .5px 0 rgba(255,255,255,.3),0 4px 14px rgba(0,0,0,.35);transition:transform .32s cubic-bezier(.3,.9,.3,1),width .32s cubic-bezier(.3,.9,.3,1);pointer-events:none;z-index:0}
-html body #app .scr.chl .chf button{position:relative;z-index:1;transition:color .25s ease!important}
-html body #app .scr.chl .chf button.on{background:none!important;box-shadow:none!important}
 
 /* okno Udostepnij / zapros: ten sam styl co menu trzech kropek (plywajacy szklany panel, jednolite ikony), bez nowych elementow */
 html body .sheetbg:not(.popbg) .sheet:has(.shn){width:calc(100% - 16px)!important;max-width:464px!important;margin:0 auto 8px!important;border-radius:38px!important;background:rgba(27,27,31,.72)!important;-webkit-backdrop-filter:blur(20px)!important;backdrop-filter:blur(20px)!important;border:.5px solid rgba(255,255,255,.14)!important;box-shadow:inset 0 .5px 0 rgba(255,255,255,.18),0 10px 28px rgba(0,0,0,.45)!important;padding:14px 18px calc(14px + env(safe-area-inset-bottom,0px)*.4)!important}
@@ -2966,6 +2955,17 @@ html body .sheet .shn .shap .app i.bi img{width:100%;height:100%;display:block;b
 html body .sheet .shn .shap .app i[style*="--bc"]{background:var(--bc)!important}
 html body .sheet .shn .shap .app i[style*="--bc:#25d366"],html body .sheet .shn .shap .app i[style*="--bc:#4f7cff"],html body .sheet .shn .shap .app i[style*="--bc:#ff9f0a"]{box-shadow:none!important}
 html body .sheet .shn .shap .app i[style*="--bc"] svg{color:#fff;stroke:#fff}
+
+/* czaty: wybor Wszystkie/Grupy/Czaty dropow jako lista rozwijana pod tytulem (jak Nadchodzace na glownej) */
+html body #app .scr.chl .chtop{position:relative}
+html body #app .scr.chl .chdt{display:flex;align-items:center;gap:8px;flex:1;min-width:0;background:none;border:0;padding:0;color:#fff;font:700 34px/1.05 Rbt,Roboto,system-ui,sans-serif;letter-spacing:-.5px;text-align:left;cursor:pointer}
+html body #app .scr.chl .chdt svg{opacity:.5;flex:none;margin-top:3px}
+html body #app .scr.chl .chf{position:absolute!important;top:54px;left:0;width:250px;margin:0!important;padding:8px!important;display:block!important;border-radius:38px!important;background:rgba(27,27,31,.55)!important;-webkit-backdrop-filter:blur(20px)!important;backdrop-filter:blur(20px)!important;border:.5px solid rgba(255,255,255,.14)!important;box-shadow:inset 0 .5px 0 rgba(255,255,255,.18),0 6px 18px rgba(0,0,0,.4)!important;z-index:30}
+html body #app .scr.chl .chf[hidden]{display:none!important}
+html body #app .scr.chl .chf button{display:flex!important;align-items:center;justify-content:flex-start!important;gap:12px;width:100%;height:50px!important;padding:0 14px!important;border:0!important;border-radius:28px!important;background:none!important;color:#fff!important;box-shadow:none!important;font:600 17px/1 Rbt,Roboto,system-ui,sans-serif!important;text-align:left}
+html body #app .scr.chl .chf button.on{background:rgba(255,255,255,.12)!important}
+html body #app .scr.chl .chf button .cfb{margin-left:auto;background:none!important;color:#fff!important;opacity:.55;min-width:0!important;height:auto!important;padding:0!important;font:500 14px Rbt,Roboto,system-ui,sans-serif!important}
+body.hdo .scr.chl #gl,body.hdo .scr.chl #cl,body.hdo .scr.chl .gbadge{filter:brightness(.55);pointer-events:none}
 </style>
 </head>
 <body style="background:#000;margin:0">
@@ -7699,12 +7699,14 @@ function wlView(){const u=authed();if(!u)return;sset("wlR","1");try{badges()}cat
   <p class="wln">${t("wlNo")}</p></div></div>`)}
 function chatsView(){
   const u=authed();if(!u)return;
-  view(`<div class="scr chl"><div class="chtop"><h1 class="logo" style="font-size:34px;margin:0">${t("nCh")}</h1><div class="ngr"><button class="bell" id="newd" aria-label="${t("nNew")}"><img class="ndp" src="/plus-icon.png" alt=""><svg class="ndv" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><button class="ngb" id="newg"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>${t("grNewS")}</span></button></div></div>
+  view(`<div class="scr chl"><div class="chtop"><button type="button" class="hdt chdt" id="chdt" aria-haspopup="true" aria-expanded="false"><span id="chdtt">${t("nCh")}</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 9 4-4 4 4M8 15l4 4 4-4"/></svg></button><div class="ngr"><button class="bell" id="newd" aria-label="${t("nNew")}"><img class="ndp" src="/plus-icon.png" alt=""><svg class="ndv" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><button class="ngb" id="newg"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>${t("grNewS")}</span></button></div><div class="chf" id="chf" hidden><button data-f="all" class="on">${t("chAll")}</button><button data-f="g">${t("grT")}</button><button data-f="d">${t("dcT")}</button></div></div>
   <div class="glass" id="nf" hidden style="margin:12px 0"><p class="hint s" style="margin-top:0">${t("grHint")}</p><input id="gn" placeholder="${t("grName")}" maxlength="30"><button class="cta dim" id="gk" style="margin-top:8px">${t("grCreate")}</button><button type="button" class="gcx" id="gx">${t("cancel")}</button></div>
-  <button class="fch" id="fch" type="button" hidden></button><div class="chf" id="chf"><button data-f="all" class="on">${t("chAll")}</button><button data-f="g">${t("grT")}</button><button data-f="d">${t("dcT")}</button></div>
+  <button class="fch" id="fch" type="button" hidden></button>
   <div id="gl"></div><div id="cl" hidden></div></div>${nav("c")}`);
   $("#gn").oninput=()=>$("#gk").classList.toggle("dim",!$("#gn").value.trim());
   $("#fch").onclick=()=>{vib(8);go("/")};try{freeDraw()}catch{}
+  $("#chdt").onclick=e=>{e.stopPropagation();vib(8);const m=$("#chf");m.hidden=!m.hidden;$("#chdt").setAttribute("aria-expanded",String(!m.hidden));document.body.classList.toggle("hdo",!m.hidden)};
+  document.addEventListener("click",function cc(){const m=document.getElementById("chf");if(!m){document.removeEventListener("click",cc);return}if(!m.hidden){m.hidden=true;document.body.classList.remove("hdo");document.getElementById("chdt")?.setAttribute("aria-expanded","false")}});
   $("#gx").onclick=()=>{vib(8);$("#gn").value="";$("#gn").blur();$("#gk").classList.add("dim");$("#nf").hidden=true};
   const openNf=()=>{$("#nf").hidden=!$("#nf").hidden;if(!$("#nf").hidden)$("#gn").focus()};
   
@@ -7736,7 +7738,7 @@ function chatsView(){
     $("#gl").innerHTML=A.map(row).join("")||(wl?wlRow():ld?skel():F==="d"?`<p class="mut emp">${EMPI}${t("emptyDc")}</p>`:`<p class="mut emp">${EMPI}${t("emptyG")}</p>`);
     /* czerwona kropka z liczbą nieprzeczytanych także na zakładkach Wszystkie / Grupy / Czaty dropów */
     const sum=L=>L.reduce((x,y)=>x+(y.n||0),0),NB={all:sum(G)+sum(D),g:sum(G),d:sum(D)},LB={all:t("chAll"),g:t("grT"),d:t("dcT")};
-    document.querySelectorAll("#chf button").forEach(b=>{const k=b.dataset.f,n=NB[k];b.innerHTML=esc(LB[k])+(n?`<b class="cfb">${n>99?"99+":n}</b>`:"");b.classList.toggle("on",b.dataset.f===F);b.onclick=()=>{F=b.dataset.f;sset("chf",F);vib(6);draw()}});{const c=document.getElementById("chf"),o=c&&c.querySelector("button.on");if(c&&o&&o.offsetWidth){let i=c.querySelector(".chi"),fr=!i;if(!i){i=document.createElement("i");i.className="chi";i.style.transition="none";c.prepend(i)}i.style.width=o.offsetWidth+"px";i.style.transform="translateX("+o.offsetLeft+"px)";if(fr)requestAnimationFrame(()=>requestAnimationFrame(()=>{i.style.transition=""}))}}};
+    document.querySelectorAll("#chf button").forEach(b=>{const k=b.dataset.f,n=NB[k];b.innerHTML=esc(LB[k])+(n?`<b class="cfb">${n>99?"99+":n}</b>`:"");b.classList.toggle("on",b.dataset.f===F);b.onclick=()=>{F=b.dataset.f;sset("chf",F);vib(6);{const m=document.getElementById("chf");if(m)m.hidden=true;document.body.classList.remove("hdo");const dt=document.getElementById("chdt");if(dt)dt.setAttribute("aria-expanded","false")}draw()}});{const tt=document.getElementById("chdtt");if(tt)tt.textContent=F==="g"?t("grT"):F==="d"?t("dcT"):t("nCh")}};
   const wlRow=()=>{const un=sget("wlR")!=="1";return`<div class="chrow${un?" un":""}" id="wlr" onclick="wlOpen()"><div class="cav th wlav"><img src="/icon-192.png" alt=""></div><div class="crm"><div class="cr1"><b><span class="cnm">Squad</span><span class="gtg">${t("wlTag")}</span></b></div><div class="cr2"><small>${t("wlPrev")}</small>${un?'<b class="bd bdi">1</b>':""}</div></div></div>`};
   const EMPI=sv('<path d="M20.500 11.500a7.500 7.500 0 0 1-10.900 6.700L4 19.500l1.200-4.400A7.500 7.500 0 1 1 20.500 11.500z"/>');
   const skel=()=>[[.62,.86],[.48,.7],[.7,.55],[.55,.8]].map(([a,b])=>`<div class="chrow cskl" aria-hidden="true"><div class="cav"></div><div class="crm"><div class="cr1"><i style="width:${a*100}%"></i></div><div class="cr2"><i style="width:${b*100}%"></i></div></div></div>`).join("");
