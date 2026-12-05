@@ -2917,7 +2917,7 @@ html body #app .scr.chl .chf button{position:relative;z-index:1;transition:color
 html body #app .scr.chl .chf button.on{background:none!important;box-shadow:none!important}
 
 /* okno Udostepnij / zapros: ten sam styl co menu trzech kropek (plywajacy szklany panel, jednolite ikony), bez nowych elementow */
-html body .sheetbg:not(.popbg) .sheet:has(.shn){width:calc(100% - 16px)!important;max-width:464px!important;margin:0 auto calc(8px + env(safe-area-inset-bottom,0px)*.4)!important;border-radius:38px!important;background:rgba(27,27,31,.72)!important;-webkit-backdrop-filter:blur(20px)!important;backdrop-filter:blur(20px)!important;border:.5px solid rgba(255,255,255,.14)!important;box-shadow:inset 0 .5px 0 rgba(255,255,255,.18),0 10px 28px rgba(0,0,0,.45)!important;padding:14px 18px 14px!important}
+html body .sheetbg:not(.popbg) .sheet:has(.shn){width:calc(100% - 16px)!important;max-width:464px!important;margin:0 auto 8px!important;border-radius:38px!important;background:rgba(27,27,31,.72)!important;-webkit-backdrop-filter:blur(20px)!important;backdrop-filter:blur(20px)!important;border:.5px solid rgba(255,255,255,.14)!important;box-shadow:inset 0 .5px 0 rgba(255,255,255,.18),0 10px 28px rgba(0,0,0,.45)!important;padding:14px 18px calc(14px + env(safe-area-inset-bottom,0px)*.4)!important}
 html body .sheet .shn .shap{border-top:.5px solid rgba(255,255,255,.16)!important;padding-top:14px!important}
 html body .sheet .shn .shap .app i{background:#202020!important;box-shadow:inset 0 .5px 0 rgba(255,255,255,.28),inset 0 0 0 .5px rgba(255,255,255,.1)}
 html body .sheet .shn .shq{border-radius:24px!important}
@@ -2925,7 +2925,7 @@ html body .sheet .shn .shsb{border-radius:28px!important}
 html body .sheet .shn .shs{border-radius:28px!important;background:#202020!important;box-shadow:inset 0 .5px 0 rgba(255,255,255,.28),inset 0 0 0 .5px rgba(255,255,255,.1)}
 
 /* okna QR / mapa / kalendarz / ludzie / kolor itp. w stylu menu trzech kropek */
-html body .sheetbg:not(.popbg) .sheet:has(>.dsh),html body .sheetbg:not(.popbg) .sheet:has(>.hlp),html body .sheetbg:not(.popbg) .sheet:has(>.xps),html body .sheetbg:not(.popbg) .sheet:has(>.bbig){width:calc(100% - 16px)!important;max-width:464px!important;margin:0 auto calc(8px + env(safe-area-inset-bottom,0px)*.4)!important;border-radius:38px!important;background:rgba(27,27,31,.72)!important;-webkit-backdrop-filter:blur(20px)!important;backdrop-filter:blur(20px)!important;border:.5px solid rgba(255,255,255,.14)!important;box-shadow:inset 0 .5px 0 rgba(255,255,255,.18),0 10px 28px rgba(0,0,0,.45)!important;padding:14px 18px 14px!important}
+html body .sheetbg:not(.popbg) .sheet:has(>.dsh),html body .sheetbg:not(.popbg) .sheet:has(>.hlp),html body .sheetbg:not(.popbg) .sheet:has(>.xps),html body .sheetbg:not(.popbg) .sheet:has(>.bbig){width:calc(100% - 16px)!important;max-width:464px!important;margin:0 auto 8px!important;border-radius:38px!important;background:rgba(27,27,31,.72)!important;-webkit-backdrop-filter:blur(20px)!important;backdrop-filter:blur(20px)!important;border:.5px solid rgba(255,255,255,.14)!important;box-shadow:inset 0 .5px 0 rgba(255,255,255,.18),0 10px 28px rgba(0,0,0,.45)!important;padding:14px 18px calc(14px + env(safe-area-inset-bottom,0px)*.4)!important}
 html body .sheetbg:not(.popbg) .sheet .dsx,html body .sheetbg:not(.popbg) .sheet .dsb.lst .dsx.dsx.dsx{display:flex;align-items:center;justify-content:flex-start;gap:14px;width:100%;height:54px;padding:0 18px;border:0!important;border-radius:28px!important;background:none!important;color:#fff!important;box-shadow:none!important;font:400 17px/1 -apple-system,Rbt,Roboto,system-ui,sans-serif;letter-spacing:-.2px;text-align:left}
 html body .sheetbg:not(.popbg) .sheet .dsb.lst{background:none!important;border:0!important;padding:0!important;gap:0!important;margin:6px 0 0!important}
 html body .sheetbg:not(.popbg) .sheet .dsb.lst .dsx+.dsx{border-top:.5px solid rgba(255,255,255,.12)!important;border-radius:0 0 28px 28px!important}
@@ -2954,6 +2954,11 @@ html body .sheetbg.popbg .qrpop .dqr{width:164px!important;max-width:164px!impor
 html body .sheetbg:not(.popbg) .sheet .dsh:has(.dqr) .dsub{text-align:center!important;padding:0 6px}
 html body .sheetbg:not(.popbg) .sheet .dqr{width:100%!important;max-width:none!important;aspect-ratio:1/1;height:auto!important;margin:14px 0 14px!important;padding:14px!important;box-sizing:border-box;display:grid;place-items:center;border-radius:28px!important;background:#fff!important}
 html body .sheetbg:not(.popbg) .sheet .dqr svg{width:100%!important;height:100%!important;display:block}
+
+/* Zapros kontakty / udostepnij: rowne odstepy 8 px po bokach i od dolu; pole szukania bez podwojnej ramki; wyzsza sekcja aplikacji */
+html body .sheet .shn .shs input{border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important}
+html body .sheet .shn .shap{padding-top:20px!important;padding-bottom:10px!important;gap:8px!important}
+html body .sheet .shn .shap .app i{width:62px!important;height:62px!important}
 </style>
 </head>
 <body style="background:#000;margin:0">
