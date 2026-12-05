@@ -2841,7 +2841,9 @@ html:root[data-cwh] .scr.chs #msb{background:#2f7bff!important;color:#fff!import
 html:root[data-cwh] .scr.chs .m .nm{color:#555!important}
 
 /* okno kontaktu: panel w stylu menu trzech kropek, nisko na ekranie */
-html body .sheetbg.popbg .sheet:has(.conpop){left:14px!important;right:14px!important;top:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 16px)!important;width:auto!important;transform-origin:bottom center}
+html body .sheetbg.popbg .sheet:has(.conpop){left:8px!important;right:8px!important;top:auto!important;bottom:calc(env(safe-area-inset-bottom,0px)*.35 + 8px)!important;width:auto!important;transform-origin:bottom center;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px)*.25)!important}
+html body .sheetbg.popbg .conpop .kwho>:first-child{width:76px!important;height:76px!important;min-width:0!important}
+html body .sheetbg.popbg .conpop .kwho{padding:10px 0 10px;gap:6px}
 html body .sheetbg.popbg .conpop .kwho{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 0 12px;border-bottom:.5px solid rgba(255,255,255,.16);margin:0 8px 6px}
 html body .sheetbg.popbg .conpop .kwho b{font:500 18px/1.2 -apple-system,Rbt,Roboto,system-ui,sans-serif;color:#fff}
 html body .sheetbg.popbg .conpop .kwho .khn{font:400 13px/1 -apple-system,Rbt,Roboto,system-ui,sans-serif;color:rgba(255,255,255,.55)}
