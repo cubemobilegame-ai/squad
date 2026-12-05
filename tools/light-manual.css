@@ -121,3 +121,4 @@ html:root[data-theme="light"] .dz.f:not(.nzlive){background:linear-gradient(135d
 html:root[data-theme="light"] .dz.f:not(.nzlive) .dzr.h,html:root[data-theme="light"] .dz.f:not(.nzlive) .dzg{background:#0e1016!important;color:#fff!important}
 html:root[data-theme="light"] .dz.f:not(.nzlive) .dzd,html:root[data-theme="light"] .dz.f:not(.nzlive) .dzp{background:rgba(255,255,255,.55)!important;color:#3a4256!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)}
 html:root[data-theme="light"] .dz.f:not(.nzlive) .dzd.lv{background:rgba(79,134,255,.2)!important}
+html:root[data-theme="light"] .mmeta .hh{color:rgba(14,16,24,0.735)!important}
