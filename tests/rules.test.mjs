@@ -42,6 +42,12 @@ console.log("— enforce = false (faza 1: tylko liczniki, nic nie blokuje)");
   await check("licznik z cudzym uid: ODMOWA", assertFails(setDoc(doc(db, "users", "u2", "lim", "m"), { at: serverTimestamp() })));
   await check("licznik z cofniętym n: ODMOWA", (async () => { await seed(t, async (d) => setDoc(doc(d, "users", "u1", "lim", "d"), { at: old(), day: day(), n: 5, pub: 1 })); await assertFails(setDoc(doc(db, "users", "u1", "lim", "d"), { at: serverTimestamp(), day: day(), n: 1, pub: 0 })); })());
   // --- bezpieczeństwo: kształt wiadomości, identyfikatory, uid członka, blokada ponownego dołączenia
+  await seed(t, async (d) => { await setDoc(doc(d, "drops", "d1", "participants", "u2"), { uid: "u2", status: "in", nickname: "B" }); await setDoc(doc(d, "drops", "d1", "messages", "vz"), { authorId: "u1", nickname: "A", text: "🎤 0:05", au: "data:audio/mp4;base64,AAAA", ad: 5, createdAt: Timestamp.now() }); await setDoc(doc(d, "drops", "d1", "messages", "tx"), { authorId: "u1", nickname: "A", text: "hej", createdAt: Timestamp.now() }); });
+  const dbL = t.authenticatedContext("u2", G).firestore();
+  await check("odsłuchanie głosówki (lp.<własne uid>): OK", assertSucceeds(updateDoc(doc(dbL, "drops", "d1", "messages", "vz"), { "lp.u2": true })));
+  await check("odsłuchanie za kogoś innego: ODMOWA", assertFails(updateDoc(doc(dbL, "drops", "d1", "messages", "vz"), { "lp.u1": true })));
+  await check("lp na zwykłej wiadomości: ODMOWA", assertFails(updateDoc(doc(dbL, "drops", "d1", "messages", "tx"), { "lp.u2": true })));
+  await check("lp z wartością inną niż true: ODMOWA", assertFails(updateDoc(doc(dbL, "drops", "d1", "messages", "vz"), { "lp.u2": "x" })));
   await check("wiadomość z obcym polem r (XSS): ODMOWA", assertFails(setDoc(doc(db, "drops", "d1", "messages", "x1"), { authorId: "u1", nickname: "x", text: "hej", r: { u9: "<img src=x onerror=alert(1)>" }, createdAt: serverTimestamp() })));
   await check("wiadomość z datą klienta zamiast serwera: ODMOWA", assertFails(setDoc(doc(db, "drops", "d1", "messages", "x2"), { authorId: "u1", nickname: "x", text: "hej", createdAt: Timestamp.fromMillis(1) })));
   await check("karta dropa z kodem ze znakami specjalnymi: ODMOWA", assertFails(setDoc(doc(db, "drops", "d1", "messages", "x3"), { authorId: "u1", nickname: "x", text: "🔥 x", drop: { code: "');alert(1);//", title: "t" }, createdAt: serverTimestamp() })));

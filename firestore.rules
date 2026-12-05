@@ -84,11 +84,19 @@ service cloud.firestore {
             || request.resource.data.r[request.auth.uid] in ['🔥', '😂', '👀', '❤️', '👍', '😮']);
     }
 
+    // odsłuchanie głosówki: tylko wiadomość z nagraniem, zmienia się wyłącznie własny wpis lp.<uid> = true
+    function okListen() {
+      return 'au' in resource.data
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lp'])
+        && request.resource.data.get('lp', {}).diff(resource.data.get('lp', {})).affectedKeys().hasOnly([request.auth.uid])
+        && request.resource.data.lp[request.auth.uid] == true;
+    }
+
     // kształt nowej wiadomości: tylko znane pola, kod dropa w karcie to zwykły identyfikator, emoji/odpowiedź krótkie (brak obcego HTML-a w polach renderowanych)
     // usunięcie własnej wiadomości dla wszystkich: tylko autor, treść czyszczona, znacznik del
     function okDel() {
       return resource.data.authorId == request.auth.uid
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['del', 'text', 'r', 're', 'poll', 'drop', 'em', 'v', 'au', 'ad'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['del', 'text', 'r', 're', 'poll', 'drop', 'em', 'v', 'au', 'ad', 'lp'])
         && request.resource.data.del == true
         && request.resource.data.get('text', '') == '';
     }
@@ -363,7 +371,7 @@ service cloud.firestore {
           && msgLimOk();
         allow update: if signedIn() && drop(code).expiresAt > request.time
           && exists(/databases/$(db)/documents/drops/$(code)/participants/$(request.auth.uid))
-          && (okReact() || okVote() || okDel() || okEdit());
+          && (okReact() || okVote() || okDel() || okEdit() || okListen());
       }
 
       // ALBUM WYPADU: po starcie, każdy uczestnik max 3 zdjęcia (id = uid_1..3, zdjęcie zapisane w dokumencie), znika z dropem
@@ -464,7 +472,7 @@ service cloud.firestore {
           && msgLimOk();
         allow update: if signedIn()
           && exists(/databases/$(db)/documents/groups/$(g)/members/$(request.auth.uid))
-          && (okReact() || okVote() || okDel() || okEdit());
+          && (okReact() || okVote() || okDel() || okEdit() || okListen());
       }
     }
   }
