@@ -2975,6 +2975,9 @@ html body .sheet .shn .shap .app i[style*="--bc:#fff"] svg{color:#000;stroke:#00
 html body .sheetbg.popbg .qrpop .qrcap{margin:10px 0 0;display:grid;gap:2px;text-align:center;justify-items:center}
 html body .sheetbg.popbg .qrpop .qrcap b{font:600 14px/1.25 -apple-system,Rbt,Roboto,system-ui,sans-serif;color:#fff;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 html body .sheetbg.popbg .qrpop .qrcap span{font:400 12px/1.2 -apple-system,Rbt,Roboto,system-ui,sans-serif;color:rgba(255,255,255,.55)}
+
+html body .sheetbg.popbg{touch-action:none;overscroll-behavior:none}
+html body .sheetbg.popbg .sheet{touch-action:pan-y;overscroll-behavior:contain}
 </style>
 </head>
 <body style="background:#000;margin:0">
@@ -8489,6 +8492,8 @@ function sheet(h){try{const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.
   if(bg.querySelector(".popm")){bg.classList.add("popbg");const sh=bg.firstChild,an=window.__lastBtn&&Date.now()-window.__lastBtn.t<1500?window.__lastBtn.el:null;if(an&&an.isConnected){const r=an.getBoundingClientRect(),w=Math.min(280,innerWidth-24),right=Math.max(12,innerWidth-r.right);sh.style.cssText+=`;width:${w}px;right:${right}px;top:${Math.round(r.bottom+8)}px`;if(r.bottom>innerHeight*.6){sh.style.top="auto";sh.style.bottom=Math.round(innerHeight-r.top+8)+"px";sh.classList.add("up")}}}
   else swipeClose(bg.firstChild,()=>bg.close(),bg);return bg}
 try{document.addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest("button");if(b)window.__lastBtn={el:b,t:Date.now()}},true)}catch{}
+/* gdy otwarte jest menu/okno rozwijane pod przyciskiem (trzy kropki, QR): tlo za nim nie przewija sie */
+try{const lk=e=>{if(!document.querySelector(".sheetbg.popbg"))return;const sh=e.target.closest&&e.target.closest(".sheet");if(sh&&sh.scrollHeight>sh.clientHeight+1)return;if(e.cancelable)e.preventDefault()};document.addEventListener("touchmove",lk,{passive:false});document.addEventListener("wheel",lk,{passive:false})}catch{}
 /* tło czatu: lista kart -> podgląd na żywo -> Zastosuj / Anuluj */
 function cbgPick(done){const cur=cbgCur()[0],s=sheet(`<h2>${t("cbT")}</h2><div class="cbg">${CBG.map(c=>`<button type="button" class="cbc${c[0]===cur?" on":""}" data-i="${c[0]}" data-l="${c[3]}" style="background:${c[2]} center/cover"><i class="b1"></i><i class="b2"></i><i class="b1 s"></i><small>${t(c[1])}</small>${c[0]===cur?"<em>✓</em>":""}</button>`).join("")}</div>`);
   s.querySelectorAll(".cbc").forEach(b=>b.onclick=()=>{vib(8);s.close();cbgPreview(b.dataset.i,done)})}
