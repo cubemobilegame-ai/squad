@@ -169,3 +169,5 @@ html:root[data-theme="light"][data-cbl="0"] .mmeta,html:root[data-theme="light"]
 :root[data-theme="light"] body #app .scr.hm #amb{background:#f2f3f7}
 :root[data-theme="light"] body #app .scr.hm #amb .ap{filter:blur(16px) saturate(1.5) brightness(1.08)}
 :root[data-theme="light"] body #app .scr.hm #amb::after{background:linear-gradient(180deg,rgba(242,243,247,.35) 0,rgba(242,243,247,.72) 45%,#f2f3f7 90%)}
+
+:root[data-theme="light"] body #app .scr.hm .cx .cxq{background:rgba(30,30,34,.5);color:#fff}
