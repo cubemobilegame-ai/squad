@@ -145,3 +145,12 @@ html:root[data-theme="light"][data-cbl="0"] .mmeta,html:root[data-theme="light"]
 :root[data-theme="light"] body #app .scr.dv.n2>#rpl .rsp .rb.sel.late b{color:#a65f00!important}
 :root[data-theme="light"] body #app .scr.dv.n2>#rpl .rsp .rb.sel.out b{color:#c22a43!important}
 :root[data-theme="light"] body #app .scr.dv.n2 .hv .hdt{color:#0e1016!important}
+
+:root[data-theme="light"] body #app .scr.hm .crd i{background:rgba(14,16,24,.2)}
+:root[data-theme="light"] body #app .scr.hm .crd i.a{background:#0e1016}
+:root[data-theme="light"] body #app .scr.hm .cx h2{color:#fff}
+:root[data-theme="light"] body #app .scr.hm .cx p{color:rgba(255,255,255,.84)}
+:root[data-theme="light"] body #app .scr.hm .cx .cxs{background:rgba(255,255,255,.18);color:#fff}
+:root[data-theme="light"] body #app .scr.hm .cx .cxs.w{background:#fff;color:#000}
+:root[data-theme="light"] body #app .scr.hm .cx .cxs.y{background:#ffd23f;color:#000}
+:root[data-theme="light"] body #app .scr.hm .cx{border-color:rgba(0,0,0,.06);box-shadow:0 14px 34px rgba(14,16,24,.22)}
