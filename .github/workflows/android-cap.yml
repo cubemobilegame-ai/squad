@@ -19,7 +19,7 @@ jobs:
       run:
         shell: bash -eo pipefail {0}
     env:
-      VERSION_NAME: "2.2.0"
+      VERSION_NAME: "2.3.0"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

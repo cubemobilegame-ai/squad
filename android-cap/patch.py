@@ -7,7 +7,7 @@ g = os.path.join(A, "build.gradle"); s = open(g).read()
 s = re.sub(r"versionCode \d+", "versionCode " + vc, s); s = re.sub(r'versionName "[^"]*"', 'versionName "' + vn + '"', s)
 open(g, "w").write(s)
 m = os.path.join(A, "src/main/AndroidManifest.xml"); x = open(m).read()
-perms = ["android.permission.POST_NOTIFICATIONS", "android.permission.VIBRATE", "android.permission.ACCESS_FINE_LOCATION", "android.permission.ACCESS_COARSE_LOCATION"]
+perms = ["android.permission.POST_NOTIFICATIONS", "android.permission.VIBRATE", "android.permission.ACCESS_FINE_LOCATION", "android.permission.ACCESS_COARSE_LOCATION", "android.permission.RECORD_AUDIO", "android.permission.MODIFY_AUDIO_SETTINGS"]
 for p in perms:
     if p not in x: x = x.replace("</manifest>", '    <uses-permission android:name="%s" />\n</manifest>' % p)
 host = json.load(open(os.path.join(root, "android/app.json")))["host"]

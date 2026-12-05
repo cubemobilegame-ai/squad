@@ -88,7 +88,7 @@ service cloud.firestore {
     // usunięcie własnej wiadomości dla wszystkich: tylko autor, treść czyszczona, znacznik del
     function okDel() {
       return resource.data.authorId == request.auth.uid
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['del', 'text', 'r', 're', 'poll', 'drop', 'em', 'v'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['del', 'text', 'r', 're', 'poll', 'drop', 'em', 'v', 'au', 'ad'])
         && request.resource.data.del == true
         && request.resource.data.get('text', '') == '';
     }
@@ -103,7 +103,7 @@ service cloud.firestore {
         && !('poll' in resource.data) && !('drop' in resource.data) && !('em' in resource.data);
     }
     function okMsgShape() {
-      return request.resource.data.keys().hasOnly(['authorId', 'nickname', 'text', 'poll', 'v', 'em', 're', 'drop', 'createdAt', 'h'])
+      return request.resource.data.keys().hasOnly(['authorId', 'nickname', 'text', 'poll', 'v', 'em', 're', 'drop', 'createdAt', 'h', 'au', 'ad'])
         && (!('h' in request.resource.data) || (okHandle(request.resource.data.h) && hOwner(request.resource.data.h)))
         && request.resource.data.get('createdAt', null) == request.time
         && okNick(request.resource.data.get('nickname', ''))
@@ -113,7 +113,15 @@ service cloud.firestore {
             && request.resource.data.drop.get('code', '').matches('^[A-Za-z0-9_]{3,40}$')))
         && (!('poll' in request.resource.data) || (request.resource.data.poll is map
             && request.resource.data.poll.get('o', []) is list && request.resource.data.poll.get('o', []).size() <= 6))
-        && (!('re' in request.resource.data) || request.resource.data.re is map);
+        && (!('re' in request.resource.data) || request.resource.data.re is map)
+        && okAu();
+    }
+    // wiadomość głosowa: au = nagranie jako data URL audio (do ~900 KB), ad = czas w sekundach 1–60; razem albo wcale
+    function okAu() {
+      return ('au' in request.resource.data) == ('ad' in request.resource.data)
+        && (!('au' in request.resource.data) || (request.resource.data.au is string && request.resource.data.au.size() < 900000
+            && request.resource.data.au[0:11] == 'data:audio/'
+            && (request.resource.data.ad is int || request.resource.data.ad is float) && request.resource.data.ad >= 1 && request.resource.data.ad <= 61));
     }
     // identyfikator dropa / grupy: tylko litery, cyfry i _ (bez cudzysłowów i znaków specjalnych)
     function okId(i) { return i is string && i.matches('^[A-Za-z0-9_]{1,40}$'); }
@@ -350,6 +358,7 @@ service cloud.firestore {
           && request.resource.data.authorId == request.auth.uid
           && !('r' in request.resource.data) && request.resource.data.get('v', {}).size() == 0
           && okText(request.resource.data.text)
+          && (!('au' in request.resource.data) || drop(code).get('public', false) != true)
           && okMsgShape()
           && msgLimOk();
         allow update: if signedIn() && drop(code).expiresAt > request.time
