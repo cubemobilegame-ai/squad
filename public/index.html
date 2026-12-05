@@ -2978,6 +2978,8 @@ html body .sheetbg.popbg .qrpop .qrcap span{font:400 12px/1.2 -apple-system,Rbt,
 
 html body .sheetbg.popbg{touch-action:none;overscroll-behavior:none}
 html body .sheetbg.popbg .sheet{touch-action:pan-y;overscroll-behavior:contain}
+
+html body #app .scr.dv.n2:not(.gv) #cb .hv .dtop>.bk.ic.ic.ic.ic.ic.ic.ic,html body #app .scr.dv.n2:not(.gv) #cb .hv .dtop .dpl .bk.ic.ic.ic.ic.ic.ic.ic{background:rgba(58,58,62,.4)!important;-webkit-backdrop-filter:blur(22px) saturate(1.6)!important;backdrop-filter:blur(22px) saturate(1.6)!important;border:0!important;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.2),inset 0 1px 0 rgba(255,255,255,.14)!important}
 </style>
 </head>
 <body style="background:#000;margin:0">
@@ -7159,7 +7161,7 @@ function conShare(){const u=auth.currentUser;if(!u)return;pubSync();const nick=s
   shareSheet({title:t("kLink"),url,txt:t("kLinkTxt",url,nick),fname:"squad-kontakt.jpg",make:st=>makeContactCard(nick,url,st),opts:[],ar:"1200/630"})}
 window.qrContact=async()=>{const u=auth.currentUser;if(!u)return;pubSync();if(u.isAnonymous)return guestUp("/k");vib(10);const url=base()+"/k/"+u.uid+"?n="+encodeURIComponent(sget("nick")||"")+"&a="+myAv();let svg="";
   try{const Q=await loadQR(),q=Q(0,"M");q.addData(url);q.make();svg=q.createSvgTag({cellSize:8,margin:2,scalable:true})}catch{return toast(t("err"))}
-  const pop=!!(window.__lastBtn&&Date.now()-window.__lastBtn.t<1500&&window.__lastBtn.el&&["pqr","kqr","qrh"].includes(window.__lastBtn.el.id)),s=pop?sheet(`<div class="dsh popm qrpop"><div class="dqr">${svg}</div><p class="qrcap"><b>${esc(clean(sget("nick")||""))}</b>${HN()?`<span>@${esc(HN())}</span>`:""}</p></div>`):sheet(`<div class="dsh qcs"><h2>${t("qcT")}</h2><p class="dsub">${t("qcD")}</p><div class="dqr">${svg}</div><p class="dsub" style="text-align:center;color:#fff;font-weight:700${HN()?";margin-bottom:0":""}">${esc(clean(sget("nick")||""))}</p>${HN()?`<p class="dsub" style="text-align:center;color:#6f6f6f;font-weight:500;margin-top:2px">@${esc(HN())}</p>`:""}<div class="mlist">${mrow("qsh","link",t("kLink"))}${mrow("qcl","exit",t("close"))}</div></div>`);s
+  const pop=!!(window.__lastBtn&&Date.now()-window.__lastBtn.t<1500&&window.__lastBtn.el&&["pqr","kqr","qrh"].includes(window.__lastBtn.el.id)),s=pop?sheet(`<div class="dsh popm qrpop"><div class="dqr">${svg}</div></div>`):sheet(`<div class="dsh qcs"><h2>${t("qcT")}</h2><p class="dsub">${t("qcD")}</p><div class="dqr">${svg}</div><p class="dsub" style="text-align:center;color:#fff;font-weight:700${HN()?";margin-bottom:0":""}">${esc(clean(sget("nick")||""))}</p>${HN()?`<p class="dsub" style="text-align:center;color:#6f6f6f;font-weight:500;margin-top:2px">@${esc(HN())}</p>`:""}<div class="mlist">${mrow("qsh","link",t("kLink"))}${mrow("qcl","exit",t("close"))}</div></div>`);s
   {const a=s.querySelector("[data-k=qsh]"),c=s.querySelector("[data-k=qcl]");if(a)a.onclick=()=>{s.close();setTimeout(conShare,260)};if(c)c.onclick=s.close}};
 /* kropka „online" w kontaktach: aplikacja co 4 min (gdy jest na wierzchu) zapisuje presence/<uid>.at; kontakt widzi ją, jeśli jest w jego kontaktach (reguły) */
 const presBeat=()=>{try{const u=auth.currentUser;if(DEMO||!u||u.isAnonymous||document.hidden)return;if(Date.now()-(+sget("presT")||0)<2.5*6e4)return;sset("presT",String(Date.now()));setDoc(doc(db,"presence",u.uid),{at:serverTimestamp()}).catch(()=>{})}catch{}};
