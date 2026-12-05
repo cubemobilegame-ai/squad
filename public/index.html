@@ -2935,7 +2935,7 @@ html body .sheetbg.popbg .qrpop .dsx{justify-content:center!important}
 /* QR w dropie: sam kod QR w panelu jak menu trzech kropek - zaczyna sie pod ikona QR, wycentrowany w poziomie wzgledem telefonu; zamyka dotkniecie tla */
 html body .sheetbg.popbg .sheet:has(.qrpop){left:0!important;right:0!important;margin:0 auto!important;width:236px!important;height:fit-content!important;transform-origin:top center;padding:10px!important}
 html body .sheetbg.popbg .qrpop h2,html body .sheetbg.popbg .qrpop .dsub{display:none!important}
-html body .sheetbg.popbg .sheet:has(.qrpop){height:236px!important;display:grid!important;place-items:center}
+html body .sheetbg.popbg .sheet:has(.qrpop){height:fit-content!important;padding:14px 14px 16px!important}
 html body .sheetbg.popbg .qrpop{width:100%;display:grid;place-items:center}
 html body .sheetbg.popbg .qrpop .dqr{width:164px!important;max-width:164px!important;height:164px!important;aspect-ratio:auto!important;margin:0!important;padding:10px!important;border-radius:24px!important}
 
@@ -2971,6 +2971,10 @@ body.hdo .scr.chl #gl,body.hdo .scr.chl #cl,body.hdo .scr.chl .gbadge{filter:bri
 html body .sheet .shn .shap .app i.bi img[src$="sms.png"]{width:84%;height:84%;border-radius:50%;margin:auto}
 html body .sheet .shn .shap .app i.bi:has(img[src$="sms.png"]){display:grid;place-items:center}
 html body .sheet .shn .shap .app i[style*="--bc:#fff"] svg{color:#000;stroke:#000}
+
+html body .sheetbg.popbg .qrpop .qrcap{margin:10px 0 0;display:grid;gap:2px;text-align:center;justify-items:center}
+html body .sheetbg.popbg .qrpop .qrcap b{font:600 14px/1.25 -apple-system,Rbt,Roboto,system-ui,sans-serif;color:#fff;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body .sheetbg.popbg .qrpop .qrcap span{font:400 12px/1.2 -apple-system,Rbt,Roboto,system-ui,sans-serif;color:rgba(255,255,255,.55)}
 </style>
 </head>
 <body style="background:#000;margin:0">
@@ -7152,8 +7156,8 @@ function conShare(){const u=auth.currentUser;if(!u)return;pubSync();const nick=s
   shareSheet({title:t("kLink"),url,txt:t("kLinkTxt",url,nick),fname:"squad-kontakt.jpg",make:st=>makeContactCard(nick,url,st),opts:[],ar:"1200/630"})}
 window.qrContact=async()=>{const u=auth.currentUser;if(!u)return;pubSync();if(u.isAnonymous)return guestUp("/k");vib(10);const url=base()+"/k/"+u.uid+"?n="+encodeURIComponent(sget("nick")||"")+"&a="+myAv();let svg="";
   try{const Q=await loadQR(),q=Q(0,"M");q.addData(url);q.make();svg=q.createSvgTag({cellSize:8,margin:2,scalable:true})}catch{return toast(t("err"))}
-  const s=sheet(`<div class="dsh qcs"><h2>${t("qcT")}</h2><p class="dsub">${t("qcD")}</p><div class="dqr">${svg}</div><p class="dsub" style="text-align:center;color:#fff;font-weight:700${HN()?";margin-bottom:0":""}">${esc(clean(sget("nick")||""))}</p>${HN()?`<p class="dsub" style="text-align:center;color:#6f6f6f;font-weight:500;margin-top:2px">@${esc(HN())}</p>`:""}<div class="mlist">${mrow("qsh","link",t("kLink"))}${mrow("qcl","exit",t("close"))}</div></div>`);s
-  s.querySelector("[data-k=qsh]").onclick=()=>{s.close();setTimeout(conShare,260)};s.querySelector("[data-k=qcl]").onclick=s.close};
+  const pop=!!(window.__lastBtn&&Date.now()-window.__lastBtn.t<1500&&window.__lastBtn.el&&["pqr","kqr","qrh"].includes(window.__lastBtn.el.id)),s=pop?sheet(`<div class="dsh popm qrpop"><div class="dqr">${svg}</div><p class="qrcap"><b>${esc(clean(sget("nick")||""))}</b>${HN()?`<span>@${esc(HN())}</span>`:""}</p></div>`):sheet(`<div class="dsh qcs"><h2>${t("qcT")}</h2><p class="dsub">${t("qcD")}</p><div class="dqr">${svg}</div><p class="dsub" style="text-align:center;color:#fff;font-weight:700${HN()?";margin-bottom:0":""}">${esc(clean(sget("nick")||""))}</p>${HN()?`<p class="dsub" style="text-align:center;color:#6f6f6f;font-weight:500;margin-top:2px">@${esc(HN())}</p>`:""}<div class="mlist">${mrow("qsh","link",t("kLink"))}${mrow("qcl","exit",t("close"))}</div></div>`);s
+  {const a=s.querySelector("[data-k=qsh]"),c=s.querySelector("[data-k=qcl]");if(a)a.onclick=()=>{s.close();setTimeout(conShare,260)};if(c)c.onclick=s.close}};
 /* kropka „online" w kontaktach: aplikacja co 4 min (gdy jest na wierzchu) zapisuje presence/<uid>.at; kontakt widzi ją, jeśli jest w jego kontaktach (reguły) */
 const presBeat=()=>{try{const u=auth.currentUser;if(DEMO||!u||u.isAnonymous||document.hidden)return;if(Date.now()-(+sget("presT")||0)<2.5*6e4)return;sset("presT",String(Date.now()));setDoc(doc(db,"presence",u.uid),{at:serverTimestamp()}).catch(()=>{})}catch{}};
 setInterval(presBeat,4*6e4);document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(presBeat,800)});
@@ -8659,7 +8663,7 @@ const QRI='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="c
 let qrLib=null;const loadQR=()=>qrLib||(qrLib=new Promise((ok,no)=>{if(window.qrcode)return ok(window.qrcode);const sc=document.createElement("script");sc.src="/js/qrcode.js";sc.onload=()=>ok(window.qrcode);sc.onerror=no;document.head.append(sc)}));
 window.qrDrop=async(c,title)=>{vib(10);const d=S.items.get(c)||(typeof PUB!=="undefined"&&((PUB.items&&PUB.items.get&&PUB.items.get(c))||(PUB.list||[]).find(x=>x.id===c)))||{},url=base()+"/d/"+c;if(dStarted(d)){vib([30,30]);return toast(t("invClosed"))}let svg="";
   try{const Q=await loadQR(),q=Q(0,"M");q.addData(url);q.make();svg=q.createSvgTag({cellSize:8,margin:2,scalable:true})}catch{return toast(t("err"))}
-  const pop=!!(window.__lastBtn&&Date.now()-window.__lastBtn.t<1500&&window.__lastBtn.el&&window.__lastBtn.el.closest&&window.__lastBtn.el.closest(".dtop")),s=sheet(`<div class="dsh${pop?" popm qrpop":""}"><h2>${t("qrT")}</h2><p class="dsub">${t("qrD")}</p><div class="dqr">${svg}</div><p class="dsub" style="text-align:center;color:#fff;font-weight:700">${esc(clean(d.title||title||""))}</p>${pop?"":`<div class="dsb"><button class="dsx g" id="qcl">${t("close")}</button></div>`}</div>`);s
+  const pop=!!(window.__lastBtn&&Date.now()-window.__lastBtn.t<1500&&window.__lastBtn.el&&window.__lastBtn.el.closest&&window.__lastBtn.el.closest(".dtop")),s=sheet(`${pop?`<div class="dsh popm qrpop"><div class="dqr">${svg}</div><p class="qrcap"><b>${esc(clean(d.title||title||""))}</b></p></div>`:`<div class="dsh"><h2>${t("qrT")}</h2><p class="dsub">${t("qrD")}</p><div class="dqr">${svg}</div><p class="dsub" style="text-align:center;color:#fff;font-weight:700">${esc(clean(d.title||title||""))}</p><div class="dsb"><button class="dsx g" id="qcl">${t("close")}</button></div></div>`}`);s
   {const q=s.querySelector("#qcl");if(q)q.onclick=s.close}};
 window.qrGroup=async(c,name)=>{vib(10);const url=base()+"/g/"+c;let svg="";
   try{const Q=await loadQR(),q=Q(0,"M");q.addData(url);q.make();svg=q.createSvgTag({cellSize:8,margin:2,scalable:true})}catch{return toast(t("err"))}
