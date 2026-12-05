@@ -2915,6 +2915,14 @@ html body #app .scr.chl .chf{position:relative!important}
 html body #app .scr.chl .chf .chi{position:absolute;left:0;top:4px;bottom:4px;border-radius:22px;background:rgba(255,255,255,.16);box-shadow:inset 0 .5px 0 rgba(255,255,255,.3),0 4px 14px rgba(0,0,0,.35);transition:transform .32s cubic-bezier(.3,.9,.3,1),width .32s cubic-bezier(.3,.9,.3,1);pointer-events:none;z-index:0}
 html body #app .scr.chl .chf button{position:relative;z-index:1;transition:color .25s ease!important}
 html body #app .scr.chl .chf button.on{background:none!important;box-shadow:none!important}
+
+/* okno Udostepnij / zapros: ten sam styl co menu trzech kropek (plywajacy szklany panel, jednolite ikony), bez nowych elementow */
+html body .sheetbg:not(.popbg) .sheet:has(.shn){width:calc(100% - 16px)!important;max-width:464px!important;margin:0 auto calc(8px + env(safe-area-inset-bottom,0px)*.4)!important;border-radius:38px!important;background:rgba(27,27,31,.72)!important;-webkit-backdrop-filter:blur(20px)!important;backdrop-filter:blur(20px)!important;border:.5px solid rgba(255,255,255,.14)!important;box-shadow:inset 0 .5px 0 rgba(255,255,255,.18),0 10px 28px rgba(0,0,0,.45)!important;padding:14px 18px 14px!important}
+html body .sheet .shn .shap{border-top:.5px solid rgba(255,255,255,.16)!important;padding-top:14px!important}
+html body .sheet .shn .shap .app i{background:#202020!important;box-shadow:inset 0 .5px 0 rgba(255,255,255,.28),inset 0 0 0 .5px rgba(255,255,255,.1)}
+html body .sheet .shn .shq{border-radius:24px!important}
+html body .sheet .shn .shsb{border-radius:28px!important}
+html body .sheet .shn .shs{border-radius:28px!important;background:#202020!important;box-shadow:inset 0 .5px 0 rgba(255,255,255,.28),inset 0 0 0 .5px rgba(255,255,255,.1)}
 </style>
 </head>
 <body style="background:#000;margin:0">
