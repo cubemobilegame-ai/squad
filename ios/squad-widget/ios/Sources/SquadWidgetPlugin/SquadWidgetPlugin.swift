@@ -75,7 +75,8 @@ public class SquadWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "liveLog", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "liveToken", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "haptic", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "banner", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "banner", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "bg", returnType: CAPPluginReturnPromise)
     ]
     private let group = "group.com.cubemobilegames.squad"
 
@@ -273,6 +274,20 @@ public class SquadWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
             DispatchQueue.main.asyncAfter(deadline: .now() + hold) { dismiss() }
             call.resolve()
         }
+    }
+
+    /// Kolor natywnego tła okna/webview (widać go w zaokrąglonych rogach nad klawiaturą): jasny w białym czacie, ciemny poza nim.
+    @objc func bg(_ call: CAPPluginCall) {
+        let light = call.getBool("light") ?? false
+        let c = light ? UIColor.white : UIColor(red: 11.0/255, green: 11.0/255, blue: 18.0/255, alpha: 1)
+        DispatchQueue.main.async {
+            self.bridge?.viewController?.view.backgroundColor = c
+            self.bridge?.viewController?.view.window?.backgroundColor = c
+            self.bridge?.webView?.backgroundColor = c
+            self.bridge?.webView?.scrollView.backgroundColor = c
+            if #available(iOS 15.0, *) { self.bridge?.webView?.underPageBackgroundColor = c }
+        }
+        call.resolve()
     }
 
     /// Delikatna natywna wibracja (iOS nie pozwala na nią z przeglądarki bez dotyku).
