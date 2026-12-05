@@ -153,7 +153,7 @@ html:root[data-theme="light"][data-cbl="0"] .mmeta,html:root[data-theme="light"]
 :root[data-theme="light"] body #app .scr.hm .cx .cxs{background:rgba(30,30,34,.5);color:#fff}
 :root[data-theme="light"] body #app .scr.hm .cx .cxs.w{background:#fff;color:#000}
 :root[data-theme="light"] body #app .scr.hm .cx .cxs.y{background:#ffd23f;color:#000}
-:root[data-theme="light"] body #app .scr.hm .cx{border-color:rgba(0,0,0,.06);box-shadow:0 14px 34px rgba(14,16,24,.22)}
+:root[data-theme="light"] body #app .scr.hm .cx{border-color:rgba(0,0,0,.06)}
 
 :root[data-theme="light"] body:has(.scr.hm){background:#f2f3f7!important}
 :root[data-theme="light"] body #app .scr.hm .hdt{color:#0e1016}
