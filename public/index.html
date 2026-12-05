@@ -2841,7 +2841,7 @@ html:root[data-cwh] .scr.chs:has(#msgs) #msb{background:#2f7bff!important;color:
 html:root[data-cwh] .scr.chs:has(#msgs) .m .nm{color:#555!important}
 
 /* okno kontaktu: panel w stylu menu trzech kropek, nisko na ekranie */
-html body .sheetbg.popbg .sheet:has(.conpop){left:8px!important;right:8px!important;top:auto!important;bottom:calc(env(safe-area-inset-bottom,0px)*.35 + 8px)!important;width:auto!important;transform-origin:bottom center;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px)*.25)!important}
+html body .sheetbg.popbg .sheet:has(.conpop){left:8px!important;right:8px!important;top:auto!important;bottom:8px!important;width:auto!important;transform-origin:bottom center;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px)*.4)!important}
 html body .sheetbg.popbg .conpop .kwho>:first-child{width:76px!important;height:76px!important;min-width:0!important}
 html body .sheetbg.popbg .conpop .kwho{padding:10px 0 10px;gap:6px}
 html body .sheetbg.popbg .conpop .kwho{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 0 12px;border-bottom:.5px solid rgba(255,255,255,.16);margin:0 8px 6px}
@@ -2860,6 +2860,10 @@ html body #app .scr #newd .ndv{display:block!important;color:#fff}
 html:root[data-cwh]:has(#msgs){color-scheme:light}
 html:root[data-cwh]:has(#msgs) #mi{color-scheme:light}
 html:root:not([data-cwh]) #mi,html:root[data-cwh]:not(:has(#msgs)) input,html:root[data-cwh]:not(:has(#msgs)) textarea{color-scheme:dark}
+
+/* plynniejsza animacja paneli (menu trzech kropek, kontakt): sam ruch bez zmiany przezroczystosci, lzejszy cien, GPU */
+@keyframes popin2{from{transform:scale(.95) translate3d(0,6px,0)}to{transform:translate3d(0,0,0)}}
+html body .sheetbg.popbg .sheet{animation:popin2 .2s cubic-bezier(.2,.9,.3,1) both!important;box-shadow:inset 0 .5px 0 rgba(255,255,255,.18),0 10px 28px rgba(0,0,0,.45)!important}
 </style>
 </head>
 <body style="background:#000;margin:0">
@@ -7592,7 +7596,7 @@ function wlView(){const u=authed();if(!u)return;sset("wlR","1");try{badges()}cat
   <p class="wln">${t("wlNo")}</p></div></div>`)}
 function chatsView(){
   const u=authed();if(!u)return;
-  view(`<div class="scr chl"><div class="chtop"><h1 class="logo" style="font-size:34px;margin:0">${t("nCh")}</h1><div class="ngr"><button class="xq" id="qrc" aria-label="QR"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h3v3M20 14v.01M14 20h3M20 17v3"/></svg></button><button class="bell" id="newd" aria-label="${t("nNew")}"><img class="ndp" src="/plus-icon.png" alt=""><svg class="ndv" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><button class="ngb" id="newg"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>${t("grNewS")}</span></button></div></div><span class="gbadge">${t("gOnly")}</span>
+  view(`<div class="scr chl"><div class="chtop"><h1 class="logo" style="font-size:34px;margin:0">${t("nCh")}</h1><div class="ngr"><button class="bell" id="newd" aria-label="${t("nNew")}"><img class="ndp" src="/plus-icon.png" alt=""><svg class="ndv" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><button class="ngb" id="newg"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>${t("grNewS")}</span></button></div></div>
   <div class="glass" id="nf" hidden style="margin:12px 0"><p class="hint s" style="margin-top:0">${t("grHint")}</p><input id="gn" placeholder="${t("grName")}" maxlength="30"><button class="cta dim" id="gk" style="margin-top:8px">${t("grCreate")}</button><button type="button" class="gcx" id="gx">${t("cancel")}</button></div>
   <button class="fch" id="fch" type="button" hidden></button><div class="chf" id="chf"><button data-f="all" class="on">${t("chAll")}</button><button data-f="g">${t("grT")}</button><button data-f="d">${t("dcT")}</button></div>
   <div id="gl"></div><div id="cl" hidden></div></div>${nav("c")}`);
@@ -7600,7 +7604,7 @@ function chatsView(){
   $("#fch").onclick=()=>{vib(8);go("/")};try{freeDraw()}catch{}
   $("#gx").onclick=()=>{vib(8);$("#gn").value="";$("#gn").blur();$("#gk").classList.add("dim");$("#nf").hidden=true};
   const openNf=()=>{$("#nf").hidden=!$("#nf").hidden;if(!$("#nf").hidden)$("#gn").focus()};
-  $("#qrc").onclick=()=>{vib(8);qrContact()};
+  
   $("#newd").onclick=()=>{vib(15);if(auth.currentUser?.isAnonymous)return guestUp("/new");go("/new")};
   $("#newg").onclick=()=>{vib(8);if(auth.currentUser?.isAnonymous)return guestUp("/chats");
     if(sget("grIntro")!=="1"&&$("#nf").hidden){const s2=sheet(`<div class="dsh gi2"><h2>${t("giT")}</h2>
