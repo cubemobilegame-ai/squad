@@ -2473,7 +2473,7 @@ html body #app .scr.hm .top.hd2 #nd,html body #app .scr.hm .top.hd2 #mav{width:4
 html body #app .scr.hm .top.hd2 #nd .ndp{display:none}
 html body #app .scr.hm .top.hd2 #mav{overflow:hidden;border-color:rgba(255,255,255,.2)}
 html body #app .scr.hm .top.hd2 #mav .av{width:100%;height:100%;border-radius:50%}
-html body #app .scr.hm .hdm{position:absolute;top:56px;left:0;width:250px;border-radius:26px;padding:8px;background:rgba(44,44,48,.5);-webkit-backdrop-filter:blur(30px) saturate(1.5);backdrop-filter:blur(30px) saturate(1.5);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 20px 50px rgba(0,0,0,.6);z-index:30}
+html body #app .scr.hm .hdm{position:absolute;top:56px;left:0;width:250px;border-radius:26px;padding:8px;background:rgba(44,44,48,.44);-webkit-backdrop-filter:blur(30px) saturate(1.5);backdrop-filter:blur(30px) saturate(1.5);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 20px 50px rgba(0,0,0,.6);z-index:30}
 html body #app .scr.hm .hdm[hidden]{display:none}
 html body #app .scr.hm .hdm button{display:flex;align-items:center;gap:12px;width:100%;height:50px;padding:0 14px;border:0;border-radius:18px;background:none;color:#fff;font:600 17px/1 Rbt,Roboto,system-ui,sans-serif;text-align:left}
 html body #app .scr.hm .hdm button.s{background:rgba(255,255,255,.12)}
@@ -2509,7 +2509,7 @@ html body #app .scr.hm .cx .cxs.w,html body #app .scr.hm .cx .cxs.y{box-shadow:i
 html body #app .scr.hm .top.hd2 #nd{box-shadow:inset 0 0 0 .5px rgba(255,255,255,.2),inset 0 1px 0 rgba(255,255,255,.14)!important}
 /* menu trzech kropek: 1:1 jak lista „Nadchodzące" na głównej (.hdm): szklany panel pod przyciskiem */
 html body .sheetbg.popbg{background:rgba(0,0,0,.3)!important;-webkit-backdrop-filter:blur(6px)!important;backdrop-filter:blur(6px)!important}
-html body .sheetbg.popbg .sheet{position:fixed!important;left:auto!important;right:15px;top:calc(env(safe-area-inset-top,0px) + 74px);bottom:auto;width:min(270px,calc(100% - 24px));max-width:none!important;max-height:70dvh;overflow:auto;margin:0!important;padding:8px!important;border-radius:26px!important;background:rgba(44,44,48,.5)!important;-webkit-backdrop-filter:blur(30px) saturate(1.5)!important;backdrop-filter:blur(30px) saturate(1.5)!important;border:1px solid rgba(255,255,255,.14)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 20px 50px rgba(0,0,0,.6)!important;transform-origin:top right;animation:popin .18s cubic-bezier(.2,.9,.3,1) both}
+html body .sheetbg.popbg .sheet{position:fixed!important;left:auto!important;right:15px;top:calc(env(safe-area-inset-top,0px) + 74px);bottom:auto;width:min(270px,calc(100% - 24px));max-width:none!important;max-height:70dvh;overflow:auto;margin:0!important;padding:8px!important;border-radius:26px!important;background:rgba(44,44,48,.44)!important;-webkit-backdrop-filter:blur(30px) saturate(1.5)!important;backdrop-filter:blur(30px) saturate(1.5)!important;border:1px solid rgba(255,255,255,.14)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 20px 50px rgba(0,0,0,.6)!important;transform-origin:top right;animation:popin .18s cubic-bezier(.2,.9,.3,1) both}
 html body .sheetbg.popbg .sheet.up{transform-origin:bottom right}
 @keyframes popin{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
 html body .sheetbg.popbg .grab,html body .sheetbg.popbg .dsh>h2{display:none!important}
@@ -2518,7 +2518,7 @@ html body .sheetbg.popbg .mlist{background:none!important;border-radius:0!import
 html body .sheetbg.popbg .mlist+.mlist{margin-top:6px!important;padding-top:6px!important;border-top:1px solid rgba(255,255,255,.1)!important}
 html body .sheetbg.popbg .mrow{display:flex;align-items:center;gap:12px!important;width:100%;height:50px!important;padding:0 14px!important;border-radius:18px;color:#fff!important;font:600 17px/1 Rbt,Roboto,system-ui,sans-serif!important;background:none}
 html body .sheetbg.popbg .mrow+.mrow:before,html body .sheetbg.popbg .mlist+.mlist>.mrow:first-child:before{display:none!important}
-html body .sheetbg.popbg .mrow svg{width:24px;height:24px;flex:none}
+html body .sheetbg.popbg .mrow svg{width:22px;height:22px;flex:none;stroke-width:1.9}
 html body .sheetbg.popbg .mrow i{display:none!important}
 html body .sheetbg.popbg .mrow.red{color:#ff6b7a!important}
 html body .sheetbg.popbg .mrow:active{background:rgba(255,255,255,.12);transform:none}
@@ -8295,7 +8295,7 @@ const loadImg=src=>new Promise((ok,no)=>{const i=new Image();if(/^https?:/.test(
 /* ---------- ARKUSZ OD DOŁU ---------- */
 function sheet(h){try{const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName))a.blur()}catch{}const bg=document.createElement("div");bg.className="sheetbg";bg.innerHTML=`<div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${h}</div>`;
   bg.close=()=>bg.remove();bg.onclick=e=>{if(e.target===bg)bg.close()};document.body.append(bg);
-  if(bg.querySelector(".popm")){bg.classList.add("popbg");const sh=bg.firstChild,an=window.__lastBtn&&Date.now()-window.__lastBtn.t<1500?window.__lastBtn.el:null;if(an&&an.isConnected){const r=an.getBoundingClientRect(),w=Math.min(300,innerWidth-24),right=Math.max(12,innerWidth-r.right);sh.style.cssText+=`;width:${w}px;right:${right}px;top:${Math.round(r.bottom+8)}px`;if(r.bottom>innerHeight*.6){sh.style.top="auto";sh.style.bottom=Math.round(innerHeight-r.top+8)+"px";sh.classList.add("up")}}}
+  if(bg.querySelector(".popm")){bg.classList.add("popbg");const sh=bg.firstChild,an=window.__lastBtn&&Date.now()-window.__lastBtn.t<1500?window.__lastBtn.el:null;if(an&&an.isConnected){const r=an.getBoundingClientRect(),w=Math.min(250,innerWidth-24),right=Math.max(12,innerWidth-r.right);sh.style.cssText+=`;width:${w}px;right:${right}px;top:${Math.round(r.bottom+8)}px`;if(r.bottom>innerHeight*.6){sh.style.top="auto";sh.style.bottom=Math.round(innerHeight-r.top+8)+"px";sh.classList.add("up")}}}
   else swipeClose(bg.firstChild,()=>bg.close(),bg);return bg}
 try{document.addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest("button");if(b)window.__lastBtn={el:b,t:Date.now()}},true)}catch{}
 /* tło czatu: lista kart -> podgląd na żywo -> Zastosuj / Anuluj */
