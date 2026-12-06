@@ -3093,9 +3093,9 @@ html:root[data-cwh] body #app .scr.chs:has(#msgs) .cbar :is(.hbk,.hmo) :is(svg,p
 html:root[data-theme="light"] body .sheetbg.popbg .conpop .kwho b{color:#0e1016!important}
 html:root[data-theme="light"] body .sheetbg.popbg .conpop .kwho .khn{color:rgba(14,16,24,.55)!important}
 html body .cbar .cbi.dpi{overflow:hidden}html body .cbar .cbi.dpi img{display:block;width:100%;height:100%;object-fit:cover;object-position:62% 22%;border-radius:inherit}
-@keyframes mrin{0%{opacity:0;transform:scale(.18);filter:blur(10px)}45%{opacity:1;filter:blur(3px)}78%{transform:scale(1.02);filter:blur(0)}100%{opacity:1;transform:none;filter:none}}
-@keyframes mrout{0%{opacity:1;transform:none;filter:none}100%{opacity:0;transform:scale(.18);filter:blur(10px)}}
-html body .sheetbg.popbg .sheet{animation:mrin .4s cubic-bezier(.2,.85,.25,1) both!important}
+@keyframes mrin{0%{opacity:0;transform:scale(var(--sx,.18),var(--sy,.18));filter:blur(8px)}25%{opacity:1}60%{filter:blur(2px)}100%{opacity:1;transform:none;filter:none}}
+@keyframes mrout{0%{opacity:1;transform:none;filter:none}100%{opacity:0;transform:scale(var(--sx,.18),var(--sy,.18));filter:blur(8px)}}
+html body .sheetbg.popbg .sheet{animation:mrin .46s cubic-bezier(.2,.9,.25,1.04) both!important}
 html body .sheetbg.popbg.out .sheet{animation:mrout .22s cubic-bezier(.4,0,.8,.4) both!important}
 html body .sheetbg.popbg.out{opacity:0;transition:opacity .22s ease}
 html body #app .scr.chl #chf:not([hidden]){transform-origin:30px 0;animation:mrin .4s cubic-bezier(.2,.85,.25,1) both}
@@ -3114,8 +3114,7 @@ html:root[data-cwh] body .scr.chs:has(#msgs) .m.pollm .poll .pf{color:rgba(14,16
 html:root[data-cwh] body .scr.chs:has(#msgs) .m.pollm .poll .po{background:transparent!important;border:0!important;box-shadow:none!important}
 html:root[data-cwh] body .scr.chs:has(#msgs) .m.pollm .poll .po .pr .av{border-color:#fff!important}
 html:root[data-cwh] body .scr.chs:has(#msgs) .m.pollm .poll .po .pb{background:rgba(14,16,24,.07)!important}
-@keyframes bpop{0%{scale:1;animation-timing-function:cubic-bezier(.2,.8,.3,1)}38%{scale:1.2;animation-timing-function:cubic-bezier(.7,0,.9,.5)}100%{scale:1}}
-html body button.bpop{animation:bpop .36s both!important}
+html body button.bhid{opacity:0!important;transition:opacity .12s linear!important;pointer-events:none}
 </style>
 </head>
 <body style="background:#000;margin:0">
@@ -8630,10 +8629,10 @@ const loadImg=src=>new Promise((ok,no)=>{const i=new Image();if(/^https?:/.test(
 /* ---------- ARKUSZ OD DOŁU ---------- */
 function sheet(h){try{const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&!(a.id==="mi"&&/popm/.test(h)))a.blur()}catch{}const bg=document.createElement("div");bg.className="sheetbg";bg.innerHTML=`<div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${h}</div>`;
   bg.close=()=>bg.remove();bg.onclick=e=>{if(e.target===bg)bg.close()};document.body.append(bg);
-  if(bg.querySelector(".popm")){bg.classList.add("popbg");const sh=bg.firstChild,an=window.__lastBtn&&Date.now()-window.__lastBtn.t<1500?window.__lastBtn.el:null;if(an&&an.isConnected){const r=an.getBoundingClientRect(),w=Math.min(280,innerWidth-24),right=Math.max(12,innerWidth-r.right);sh.style.cssText+=`;width:${w}px;right:${right}px;top:${Math.round(r.bottom+8)}px`;if(r.bottom>innerHeight*.6){sh.style.top="auto";sh.style.bottom=Math.round(innerHeight-r.top+8)+"px";sh.classList.add("up")}{const L=innerWidth-right-w,cx=Math.round(r.left+r.width/2-L),cy=Math.round(r.height/2+8);sh.style.transformOrigin=cx+"px "+(sh.classList.contains("up")?"calc(100% + "+cy+"px)":(-cy)+"px")}}bg.close=()=>{if(bg.__c)return;bg.__c=1;bg.classList.add("out");setTimeout(()=>bg.remove(),230)}}
+  if(bg.querySelector(".popm")){bg.classList.add("popbg");const sh=bg.firstChild,an=window.__lastBtn&&Date.now()-window.__lastBtn.t<1500?window.__lastBtn.el:null;if(an&&an.isConnected){const r=an.getBoundingClientRect(),w=Math.min(280,innerWidth-24),right=Math.max(12,innerWidth-r.right);sh.style.cssText+=`;width:${w}px;right:${right}px;top:${Math.round(r.bottom+8)}px`;if(r.bottom>innerHeight*.6){sh.style.top="auto";sh.style.bottom=Math.round(innerHeight-r.top+8)+"px";sh.classList.add("up")}{const L=innerWidth-right-w,cx=Math.round(r.left+r.width/2-L),cy=Math.round(r.height/2+8);sh.style.transformOrigin=cx+"px "+(sh.classList.contains("up")?"calc(100% + "+cy+"px)":(-cy)+"px")}const H=sh.offsetHeight||190;sh.style.setProperty("--sx",Math.max(.1,r.width/w).toFixed(3));sh.style.setProperty("--sy",Math.max(.1,r.height/H).toFixed(3));an.classList.add("bhid");const ck=setInterval(()=>{if(!bg.isConnected||bg.classList.contains("out")){an.classList.remove("bhid");clearInterval(ck)}},50)}bg.close=()=>{if(bg.__c)return;bg.__c=1;bg.classList.add("out");setTimeout(()=>bg.remove(),230)}}
   else swipeClose(bg.firstChild,()=>bg.close(),bg);
   if(bg.querySelector(".conpop"))swipeClose(bg.firstChild,()=>bg.close(),bg);return bg}
-try{document.addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest("button");if(b){window.__lastBtn={el:b,t:Date.now()};if(!b.textContent.trim()&&!b.closest("nav,#mf")){b.classList.remove("bpop");void b.offsetWidth;b.classList.add("bpop")}}},true)}catch{}
+try{document.addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest("button");if(b)window.__lastBtn={el:b,t:Date.now()}},true)}catch{}
 /* gdy otwarte jest menu/okno rozwijane pod przyciskiem (trzy kropki, QR): tlo za nim nie przewija sie */
 try{const lk=e=>{if(!document.querySelector(".sheetbg.popbg"))return;const sh=e.target.closest&&e.target.closest(".sheet");if(sh&&sh.scrollHeight>sh.clientHeight+1)return;if(e.cancelable)e.preventDefault()};document.addEventListener("touchmove",lk,{passive:false});document.addEventListener("wheel",lk,{passive:false})}catch{}
 /* tło czatu: lista kart -> podgląd na żywo -> Zastosuj / Anuluj */
