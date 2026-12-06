@@ -3165,6 +3165,9 @@ html body .qst .qsb button:active{background:rgba(255,255,255,.24)}
 html body #n2qr.qon{background:rgba(255,255,255,.22)!important}
 html body #app .scr.dv.n2:not(.gv) #cb .hv{transition:margin-top .38s cubic-bezier(.4,0,.2,1)}
 html body #app .scr.dv.n2:not(.gv) #cb .hv.qo{margin-top:0!important;transition:margin-top .55s linear(0,0.031,0.108,0.209,0.321,0.433,0.54,0.635,0.719,0.79,0.848,0.895,0.931,0.959,0.98,0.994,1.004,1.01,1.014,1.015,1.015,1.014,1.013,1.011,1.01,1.008,1.006,1.005,1)}
+
+html body #app .scr.hm .cx>*{filter:blur(var(--bl,0px));-webkit-filter:blur(var(--bl,0px))}
+html body #app .scr.hm .cx>.cxp,html body #app .scr.hm .cx>.cxg{transform:scale(var(--bs,1))}
 </style>
 </head>
 <body style="background:#000;margin:0">
@@ -10180,8 +10183,8 @@ Object.assign(L.uk,{"n2st": "Старт через", "n2st2": "Старт", "n2t
       const r=c.getBoundingClientRect();if(!r.width)return;
       const vis=Math.max(0,Math.min(r.right,vw)-Math.max(r.left,0))/r.width;
       const b=vis>=.97?0:Math.min(10,(1-vis)*11);
-      const v=b<.25?"":"blur("+b.toFixed(2)+"px)";
-      if(c.__bl!==v){c.__bl=v;c.style.filter=v;c.style.webkitFilter=v}
+      const v=b<.25?0:+b.toFixed(2);
+      if(c.__bl!==v){c.__bl=v;c.style.setProperty("--bl",v+"px");c.style.setProperty("--bs",(1+v*.014).toFixed(3))}
     });
   }
   function q(){if(!raf)raf=requestAnimationFrame(run)}
