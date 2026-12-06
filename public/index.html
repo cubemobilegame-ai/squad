@@ -3176,6 +3176,23 @@ html body #app .scr.hm .cx>.cxb,html body #app .scr.hm .cx>.cxs{z-index:2}
 @keyframes cxz{0%{--z:1}100%{--z:1.09}}
 html body #app .scr.hm .cx.cxn>.cxp{transform-origin:50% 58%;transform:scale(calc(var(--bs,1)*var(--z)));animation:cxz 7s ease-in-out infinite alternate}
 @media (prefers-reduced-motion:reduce){html body #app .scr.hm .cx.cxn>.cxp{animation:none}}
+
+/* karta dodawania (ostatnia): iOS-owa animacja sceny */
+@property --fy{syntax:"<length>";inherits:false;initial-value:0px}
+@keyframes cxf{0%{--fy:5px}100%{--fy:-7px}}
+@keyframes cxg1{0%{opacity:.35;transform:scale(.92)}100%{opacity:1;transform:scale(1.08)}}
+@keyframes cxo{0%{opacity:.25}100%{opacity:.85}}
+@keyframes cxsw{0%,62%{transform:translateX(-130%) skewX(-18deg)}100%{transform:translateX(230%) skewX(-18deg)}}
+@keyframes cxin{0%{opacity:0;transform:translateY(16px) scale(.97);filter:blur(8px)}100%{opacity:1;transform:none;filter:blur(0)}}
+html body #app .scr.hm .cx.cxn>.cxp{transform:translateY(var(--fy)) scale(calc(var(--bs,1)*var(--z)));animation:cxz 7s ease-in-out infinite alternate,cxf 5.2s ease-in-out infinite alternate}
+html body #app .scr.hm .cx.cxn::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;mix-blend-mode:screen;
+ background:radial-gradient(circle at 55% 54%,rgba(120,240,255,.75) 0,rgba(120,240,255,0) 9%) no-repeat;animation:cxg1 2.6s ease-in-out infinite alternate;transform-origin:55% 54%}
+html body #app .scr.hm .cx.cxn .cxbtn{position:relative;overflow:hidden}
+html body #app .scr.hm .cx.cxn .cxbtn::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(90deg,transparent,rgba(120,130,255,.28),transparent);animation:cxsw 5.5s ease-in-out infinite;pointer-events:none}
+html body #app .scr.hm .cx.cxn.cxon h2{animation:cxin .6s cubic-bezier(.2,.8,.2,1) .05s both}
+html body #app .scr.hm .cx.cxn.cxon p{animation:cxin .6s cubic-bezier(.2,.8,.2,1) .17s both}
+html body #app .scr.hm .cx.cxn.cxon .cxbtn{animation:cxin .6s cubic-bezier(.2,.8,.2,1) .3s both}
+@media (prefers-reduced-motion:reduce){html body #app .scr.hm .cx.cxn::before,html body #app .scr.hm .cx.cxn .cxbtn::after,html body #app .scr.hm .cx.cxn.cxon h2,html body #app .scr.hm .cx.cxn.cxon p,html body #app .scr.hm .cx.cxn.cxon .cxbtn{animation:none}}
 </style>
 </head>
 <body style="background:#000;margin:0">
@@ -10191,6 +10208,7 @@ Object.assign(L.uk,{"n2st": "Старт через", "n2st2": "Старт", "n2t
       const r=c.getBoundingClientRect();if(!r.width)return;
       const vis=Math.max(0,Math.min(r.right,vw)-Math.max(r.left,0))/r.width;
       const b=vis>=.97?0:Math.min(10,(1-vis)*11);
+      c.classList.toggle("cxon",vis>.72);
       const v=b<.25?0:+b.toFixed(2);
       if(c.__bl!==v){c.__bl=v;c.style.setProperty("--bl",v+"px");c.style.setProperty("--bs",(1+v*.014).toFixed(3))}
     });
