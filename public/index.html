@@ -3118,6 +3118,23 @@ html body #app .scr .tr #nd{scale:1.07}
 html body button.bhid{color:transparent!important;-webkit-text-fill-color:transparent!important;transition:color .1s linear;pointer-events:none}
 html body button.bhid svg,html body button.bhid img{opacity:0!important;transition:opacity .1s linear!important}
 html body button.bhb,html body button.bhb svg,html body button.bhb img{transition:color .24s ease,opacity .24s ease!important}
+html body .sheetbg.popbg .sheet:has(.qtk){left:calc((100vw - min(300px,100vw - 56px))/2)!important;right:auto!important;top:calc(env(safe-area-inset-top,0px) + 84px)!important;bottom:auto!important;width:min(300px,calc(100vw - 56px))!important;height:auto!important;max-height:none!important;overflow:hidden!important;padding:0!important;border-radius:30px!important;background:rgba(38,40,48,.66)!important;-webkit-backdrop-filter:blur(28px) saturate(1.6)!important;backdrop-filter:blur(28px) saturate(1.6)!important;box-shadow:none!important;-webkit-mask:radial-gradient(circle 11px at 0 72px,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 72px,#0000 97%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 11px at 0 72px,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 72px,#0000 97%,#000) right/51% 100% no-repeat}
+html body .sheetbg.popbg .sheet:has(.qtk) .qtk{display:block;position:static;padding:0;margin:0;font-family:-apple-system,BlinkMacSystemFont,Rbt,Roboto,system-ui,sans-serif}
+html body .qtk .qth{height:72px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 14px 0 22px}
+html body .qtk .qtt{min-width:0;display:grid;gap:2px}
+html body .qtk .qtt b{font:600 17px/1.2 -apple-system,Rbt,Roboto,system-ui,sans-serif;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body .qtk .qtt span{font:400 12.5px/1.2 -apple-system,Rbt,Roboto,system-ui,sans-serif;color:rgba(255,255,255,.58);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body .qtk .qts{flex:none;width:38px;height:38px;border-radius:50%;border:0;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.12);box-shadow:inset 0 .5px 0 rgba(255,255,255,.25)}
+html body .qtk .qtp{position:absolute;left:20px;right:20px;top:72px;border-top:1.5px dashed rgba(255,255,255,.24);display:block}
+html body .qtk .dqr{width:auto!important;max-width:none!important;height:auto!important;aspect-ratio:1/1;margin:20px 20px 4px!important;padding:12px!important;border-radius:22px!important;background:#fff!important;box-sizing:border-box;display:block}
+html body .qtk .dqr svg{width:100%!important;height:100%!important;display:block}
+html body .qtk .qtc{margin:0;padding:10px 24px 20px;text-align:center;font:400 12.5px/1.35 -apple-system,Rbt,Roboto,system-ui,sans-serif;color:rgba(255,255,255,.58)}
+html:root[data-theme="light"] body .sheetbg.popbg .sheet:has(.qtk){background:rgba(250,250,253,.78)!important}
+html:root[data-theme="light"] body .qtk .qtt b{color:#0e1016}
+html:root[data-theme="light"] body .qtk .qtt span,html:root[data-theme="light"] body .qtk .qtc{color:rgba(14,16,24,.55)}
+html:root[data-theme="light"] body .qtk .qts{color:#0e1016;background:rgba(14,16,24,.07);box-shadow:none}
+html:root[data-theme="light"] body .qtk .qtp{border-top-color:rgba(14,16,24,.2)}
+html:root[data-theme="light"] body .qtk .dqr{box-shadow:inset 0 0 0 .5px rgba(14,16,24,.1)}
 </style>
 </head>
 <body style="background:#000;margin:0">
@@ -7301,8 +7318,8 @@ function conShare(){const u=auth.currentUser;if(!u)return;pubSync();const nick=s
   shareSheet({title:t("kLink"),url,txt:t("kLinkTxt",url,nick),fname:"squad-kontakt.jpg",make:st=>makeContactCard(nick,url,st),opts:[],ar:"1200/630"})}
 window.qrContact=async()=>{const u=auth.currentUser;if(!u)return;pubSync();if(u.isAnonymous)return guestUp("/k");vib(10);const url=base()+"/k/"+u.uid+"?n="+encodeURIComponent(sget("nick")||"")+"&a="+myAv();let svg="";
   try{const Q=await loadQR(),q=Q(0,"M");q.addData(url);q.make();svg=q.createSvgTag({cellSize:8,margin:2,scalable:true})}catch{return toast(t("err"))}
-  const pop=!!(window.__lastBtn&&Date.now()-window.__lastBtn.t<1500&&window.__lastBtn.el&&["pqr","kqr","qrh"].includes(window.__lastBtn.el.id)),s=pop?sheet(`<div class="dsh popm qrpop"><div class="dqr">${svg}</div></div>`):sheet(`<div class="dsh qcs"><h2>${t("qcT")}</h2><p class="dsub">${t("qcD")}</p><div class="dqr">${svg}</div><p class="dsub" style="text-align:center;color:#fff;font-weight:700${HN()?";margin-bottom:0":""}">${esc(clean(sget("nick")||""))}</p>${HN()?`<p class="dsub" style="text-align:center;color:#6f6f6f;font-weight:500;margin-top:2px">@${esc(HN())}</p>`:""}<div class="mlist">${mrow("qsh","link",t("kLink"))}${mrow("qcl","exit",t("close"))}</div></div>`);s
-  {const a=s.querySelector("[data-k=qsh]"),c=s.querySelector("[data-k=qcl]");if(a)a.onclick=()=>{s.close();setTimeout(conShare,260)};if(c)c.onclick=s.close}};
+  const hn=HN(),s=sheet(qtk(svg,sget("nick")||"",hn?"@"+hn:t("qcT"),esc(t("qcD"))));
+  {const a=s.querySelector("#qsh");if(a)a.onclick=()=>{s.close();setTimeout(conShare,260)}}};
 /* kropka „online" w kontaktach: aplikacja co 4 min (gdy jest na wierzchu) zapisuje presence/<uid>.at; kontakt widzi ją, jeśli jest w jego kontaktach (reguły) */
 const presBeat=()=>{try{const u=auth.currentUser;if(DEMO||!u||u.isAnonymous||document.hidden)return;if(Date.now()-(+sget("presT")||0)<2.5*6e4)return;sset("presT",String(Date.now()));setDoc(doc(db,"presence",u.uid),{at:serverTimestamp()}).catch(()=>{})}catch{}};
 setInterval(presBeat,4*6e4);document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(presBeat,800)});
@@ -8810,14 +8827,17 @@ const CATE={grill:"🍖",pizza:"🍕",bike:"🚲",basket:"🏀",cinema:"🍿",ga
 const OPT_STY={k:"sty",def:"neon",ch:()=>STY.map(v=>[v,t("sty_"+v)])},OPT_PK={k:"pack",def:"hype",ch:()=>Object.keys(PACKS).map(v=>[v,t("pk_"+v)])};
 const QRI='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>';
 let qrLib=null;const loadQR=()=>qrLib||(qrLib=new Promise((ok,no)=>{if(window.qrcode)return ok(window.qrcode);const sc=document.createElement("script");sc.src="/js/qrcode.js";sc.onload=()=>ok(window.qrcode);sc.onerror=no;document.head.append(sc)}));
+const SHI='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 8l4-4 4 4M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>';
+const qtk=(svg,title,sub,cap)=>`<div class="dsh popm qtk"><div class="qth"><div class="qtt"><b>${esc(clean(title||""))}</b>${sub?`<span>${esc(sub)}</span>`:""}</div><button type="button" class="qts" id="qsh" aria-label="${esc(t("kLink"))}">${SHI}</button></div><i class="qtp"></i><div class="dqr">${svg}</div><p class="qtc">${cap}</p></div>`;
 window.qrDrop=async(c,title)=>{vib(10);const d=S.items.get(c)||(typeof PUB!=="undefined"&&((PUB.items&&PUB.items.get&&PUB.items.get(c))||(PUB.list||[]).find(x=>x.id===c)))||{},url=base()+"/d/"+c;if(dStarted(d)){vib([30,30]);return toast(t("invClosed"))}let svg="";
   try{const Q=await loadQR(),q=Q(0,"M");q.addData(url);q.make();svg=q.createSvgTag({cellSize:8,margin:2,scalable:true})}catch{return toast(t("err"))}
-  const pop=!!(window.__lastBtn&&Date.now()-window.__lastBtn.t<1500&&window.__lastBtn.el&&window.__lastBtn.el.closest&&window.__lastBtn.el.closest(".dtop,.cxq,.cx")),s=sheet(`${pop?`<div class="dsh popm qrpop"><div class="dqr">${svg}</div></div>`:`<div class="dsh"><h2>${t("qrT")}</h2><p class="dsub">${t("qrD")}</p><div class="dqr">${svg}</div><p class="dsub" style="text-align:center;color:#fff;font-weight:700">${esc(clean(d.title||title||""))}</p><div class="dsb"><button class="dsx g" id="qcl">${t("close")}</button></div></div>`}`);s
-  {const q=s.querySelector("#qcl");if(q)q.onclick=s.close}};
+  let when="";try{when=window.dtxt(d.startsAt.toMillis())}catch{}
+  const s=sheet(qtk(svg,d.title||title||"",when,esc(t("qrD"))));
+  {const q=s.querySelector("#qsh");if(q)q.onclick=()=>{s.close();setTimeout(()=>shareDrop(c),260)}}};
 window.qrGroup=async(c,name)=>{vib(10);const url=base()+"/g/"+c;let svg="";
   try{const Q=await loadQR(),q=Q(0,"M");q.addData(url);q.make();svg=q.createSvgTag({cellSize:8,margin:2,scalable:true})}catch{return toast(t("err"))}
-  const s=sheet(`<div class="dsh"><h2>${t("qrT")}</h2><p class="dsub">${t("qrD")}</p><div class="dqr">${svg}</div><p class="dsub" style="text-align:center;color:#fff;font-weight:700">${esc(clean(name||""))}</p><div class="dsb"><button class="dsx g" id="qcl">${t("close")}</button></div></div>`);s
-  s.querySelector("#qcl").onclick=s.close};
+  const s=sheet(qtk(svg,name||"","",esc(t("qrD"))));
+  {const q=s.querySelector("#qsh");if(q)q.onclick=()=>{s.close();setTimeout(()=>{try{openShare("g",{id:c,...(S.groups.get(c)||{}),M:S.gm?.[c]||[]})}catch{}},260)}}};
 function dropBanner(code,d,P){try{
   document.getElementById("dnb")?.remove();
   const W=IOSAPP&&NP("SquadWidget");
