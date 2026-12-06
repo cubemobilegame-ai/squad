@@ -3634,6 +3634,27 @@ html:not([data-theme="light"]) body #app .scr.stn .lgc>button{padding-left:30px!
 .stn .stw{position:absolute;left:50%;top:max(120px,calc((100% - 470px)/2));width:170px;height:auto;transform:translate(-50%,-50%);opacity:0;pointer-events:none;transition:opacity .25s;z-index:3}
 .stn.open .stw{opacity:1}
 .stn .sthero{transition:opacity .25s}.stn.open .sthero{opacity:0}
+
+/* zaproszenie: osoba z linku (niezalogowana) */
+.scr.dv.n2.ivt{position:relative}
+.scr.dv.n2.ivt #cb{margin-top:58px}
+.scr.dv.n2 .ivw{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 12px);width:84px;height:auto;transform:translateX(-50%);z-index:4;pointer-events:none;opacity:1}
+@keyframes ivUp{from{opacity:0;transform:translateY(24px) scale(.975)}to{opacity:1;transform:none}}
+.scr.dv.n2.ivt .hv{animation:ivUp .8s cubic-bezier(.22,1,.36,1) .1s backwards}
+.scr.dv.n2.ivt #rpl{animation:ivUp .7s cubic-bezier(.22,1,.36,1) .55s backwards}
+.scr.dv.n2.ivt #crew{animation:ivUp .7s cubic-bezier(.22,1,.36,1) .75s backwards}
+.scr.dv.n2.ivt .ddsc{animation:ivUp .7s cubic-bezier(.22,1,.36,1) .95s backwards}
+@media (prefers-reduced-motion:reduce){.scr.dv.n2.ivt .hv,.scr.dv.n2.ivt #rpl,.scr.dv.n2.ivt #crew,.scr.dv.n2.ivt .ddsc{animation:none}}
+/* arkusz: imie + awatar + zaloguj sie */
+.sheet .gcn{display:block;width:100%;height:56px;border-radius:999px;padding:0 22px;margin:4px 0 14px;font:500 16px Rbt,Roboto,system-ui,sans-serif;color:#fff;background:rgba(255,255,255,.08);border:.5px solid rgba(255,255,255,.16);box-shadow:inset 0 .5px 0 rgba(255,255,255,.14);outline:0;box-sizing:border-box}
+.sheet .gcn::placeholder{color:rgba(255,255,255,.4)}
+.sheet .gcv{display:flex;align-items:center;gap:14px;margin:0 0 18px}
+.sheet .gca{display:flex;gap:10px}
+.sheet .gcb{all:unset;box-sizing:border-box;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;cursor:pointer;opacity:.55;transition:transform .2s,opacity .2s,box-shadow .2s}
+.sheet .gcb .av{width:46px;height:46px}
+.sheet .gcb.on{opacity:1;transform:scale(1.08);box-shadow:0 0 0 2px #fff}
+.sheet .gcv small{color:rgba(255,255,255,.5);font-size:13px;line-height:1.2}
+.sheet .acts .orl{margin:6px 0}
 </style>
 </head>
 <body style="background:#000;margin:0">
@@ -8431,10 +8452,11 @@ function chatsView(){
 
 /* ---------- GRUPA: link, udostępnianie, ekipa, dołączanie, wyjście ---------- */
 const oldUids=()=>{try{return JSON.parse(sget("oldUids")||"[]")}catch{return[]}},isMe=id=>!!id&&(id===auth.currentUser?.uid||oldUids().includes(id));
-function gChoice(cont){vib(10);const s=sheet(`<h2>${t("gcT")}</h2><p class="hint">${t("gcD")}</p><div class="acts"><button class="cta" id="gcl" style="margin:0">${t("accBtn")}</button><button class="ghost" id="gcg">${t("gcG")}</button><button id="gcx">${t("cancel")}</button></div>`);
+function gChoice(cont){vib(10);const N=Math.max(1,AVN|0),b0=Math.floor(Math.random()*N),AV=[0,1,2,3,4].map(k=>(b0+k*7)%N);let sel=AV[0];sset("avatar",String(sel));
+  const s=sheet(`<h2>${t("gcN")}</h2><p class="hint">${t("gcNd")}</p><input id="gcn" class="gcn" maxlength="20" autocomplete="off" placeholder="${t("nick")}…" value="${esc(sget("nick"))}"><div class="gcv"><div class="gca">${AV.map((i,k)=>`<button type="button" class="gcb${k?"":" on"}" data-i="${i}" aria-label="${t("gcAv")}">${avc("mini",i)}</button>`).join("")}</div><small>${t("gcAv")}</small></div><div class="acts"><button class="cta" id="gcg" style="margin:0">${t("gcOk")}</button><div class="orl"><span>${t("orW")}</span></div><button class="ghost" id="gcl">${t("accBtn")}</button></div>`);
+  s.querySelectorAll(".gcb").forEach(b=>b.onclick=()=>{vib(8);sel=+b.dataset.i;sset("avatar",String(sel));s.querySelectorAll(".gcb").forEach(x=>x.classList.toggle("on",x===b))});
   s.querySelector("#gcl").onclick=()=>{s.close();guestUp(location.pathname)};
-  s.querySelector("#gcg").onclick=()=>{sset("gchoice","1");s.close();cont()};
-  s.querySelector("#gcx").onclick=()=>s.close()}
+  s.querySelector("#gcg").onclick=()=>{const v=s.querySelector("#gcn").value.trim();if(!v){vib([50,30,50]);s.querySelector("#gcn").focus();return toast(t("needNick"))}const ni=document.querySelector("#nick");if(ni){ni.value=v;ni.hidden=false}sset("gchoice","1");s.close();cont()}}
 const accBox=()=>`<div class="getapp"><b>${t("accT")}</b><small>${t("accD")}</small><button class="cta" id="acc">${t("accBtn")}</button></div>`;
 const accGo=()=>{const u=auth.currentUser;if(u&&u.isAnonymous)guestUp(location.pathname);else login()};
 const inAppNow=()=>IOSAPP||CAPN||(typeof inApp==="function"&&inApp());
@@ -8574,6 +8596,17 @@ Object.assign(L.uk,{"nzAskT":"Компанію не вибрано","nzAskD":"З
 Object.assign(L.pt,{"nzAskT":"Nenhuma equipa escolhida","nzAskD":"Podes convidar mais tarde. Criar o drop agora?","nzAskY":"Criar drop","nzAskN":"Escolher equipa"});
 Object.assign(L.ru,{"nzAskT":"Компания не выбрана","nzAskD":"Пригласить можно позже. Создать дроп сейчас?","nzAskY":"Создать дроп","nzAskN":"Выбрать компанию"});
 Object.assign(L.hu,{"nzAskT":"Nincs kiválasztott csapat","nzAskD":"Később is meghívhatod őket. Létrehozod most a dropot?","nzAskY":"Drop létrehozása","nzAskN":"Csapat kiválasztása"});
+Object.assign(L.pl,{"gcN": "Jak masz na imię?", "gcNd": "Ekipa zobaczy Cię jako gościa. Konto możesz założyć później.", "gcAv": "Wybierz awatar", "gcOk": "Potwierdź i wchodzę"});
+Object.assign(L.en,{"gcN": "What's your name?", "gcNd": "The crew will see you as a guest. You can create an account later.", "gcAv": "Pick an avatar", "gcOk": "Confirm and join"});
+Object.assign(L.es,{"gcN": "¿Cómo te llamas?", "gcNd": "El grupo te verá como invitado. Puedes crear una cuenta más tarde.", "gcAv": "Elige un avatar", "gcOk": "Confirmar y entrar"});
+Object.assign(L.de,{"gcN": "Wie heißt du?", "gcNd": "Die Crew sieht dich als Gast. Ein Konto kannst du später anlegen.", "gcAv": "Wähle einen Avatar", "gcOk": "Bestätigen und beitreten"});
+Object.assign(L.fr,{"gcN": "Comment tu t'appelles ?", "gcNd": "Le groupe te verra comme invité. Tu pourras créer un compte plus tard.", "gcAv": "Choisis un avatar", "gcOk": "Confirmer et entrer"});
+Object.assign(L.it,{"gcN": "Come ti chiami?", "gcNd": "Il gruppo ti vedrà come ospite. Potrai creare un account più tardi.", "gcAv": "Scegli un avatar", "gcOk": "Conferma ed entra"});
+Object.assign(L.cs,{"gcN": "Jak se jmenuješ?", "gcNd": "Parta tě uvidí jako hosta. Účet si můžeš vytvořit později.", "gcAv": "Vyber si avatar", "gcOk": "Potvrdit a vstoupit"});
+Object.assign(L.uk,{"gcN": "Як тебе звати?", "gcNd": "Компанія побачить тебе як гостя. Акаунт можна створити пізніше.", "gcAv": "Обери аватар", "gcOk": "Підтвердити й увійти"});
+Object.assign(L.pt,{"gcN": "Como te chamas?", "gcNd": "O grupo vai ver-te como convidado. Podes criar conta mais tarde.", "gcAv": "Escolhe um avatar", "gcOk": "Confirmar e entrar"});
+Object.assign(L.ru,{"gcN": "Как тебя зовут?", "gcNd": "Компания увидит тебя как гостя. Аккаунт можно создать позже.", "gcAv": "Выбери аватар", "gcOk": "Подтвердить и войти"});
+Object.assign(L.hu,{"gcN": "Hogy hívnak?", "gcNd": "A csapat vendégként lát majd. Fiókot később is létrehozhatsz.", "gcAv": "Válassz avatart", "gcOk": "Megerősítés és belépés"});
 function newView(){
   const u=authed();if(!u)return;if(u.isAnonymous){go("/");setTimeout(()=>guestUp("/new"),200);return}
   let fit=false,cat="other",occK=null,day=0,sur=false,rep="no",dsel=null,pub=false,seats=8;const t0=new Date(Date.now()+36e5);
@@ -8759,7 +8792,7 @@ async function dropView(code){window.__askOn=0;
   const {ref,d}=R,start=d.startsAt.toMillis(),url=base()+"/d/"+code,me0=auth.currentUser,logged=me0&&!me0.isAnonymous,isHost=me0?.uid===d.hostId;let mine=null,P=[],PH=[];(window.__gown=window.__gown||{})[code]=d.hostId;
   if(code==="DEMO1"&&!logged)sset("fopen","1");remember(code);if(logged&&!isHost&&!S.items.has(code))S.addItem?.(code,d);
   const closed=()=>Date.now()>=start,hAv=d.hostPh||(d.hostAv!=null?+d.hostAv:avIdx({id:d.hostId}));let wasC=closed();
-  view(`<div class="scr dv n2"><div id="cb"></div>
+  view(`<div class="scr dv n2${logged?"":" ivt"}">${logged?"":'<canvas class="stw ivw" id="stw" width="480" height="262" aria-hidden="true"></canvas>'}<div id="cb"></div>
   ${isHost?"":`<div class="inv" id="invb">${avc("l",hAv)}<span>${t("inv",esc(d.hostNick||"?"))}</span></div>`}
   <div id="crew" class="crew"></div>
   <div id="fitc"></div>
@@ -8779,6 +8812,7 @@ async function dropView(code){window.__askOn=0;
   ${isHost?`<button class="ghost danger" id="dx">${t("del")}</button>`:""}
   ${logged?"":getAppBox()}
   ${isHost?"":`<button class="lnk rep" id="rp">${sv(SI.flag)} ${t("repDrop")}</button>`}${logged&&!closed()?`<div id="dpo"></div><div id="dpw"${isHost?"":" hidden"}><h3>${t("poll")}</h3>${pqCard("dpl",t("dpPollHint"))}</div>`:""}<div class="bugw"><button class="lnk bugl" id="bug">${sv('<path d="M9 9h6v6a3 3 0 01-6 0zM9 6l1.500 2M15 6l-1.500 2M5 13h4M15 13h4M6 19l3-2M18 19l-3-2'+'"/>')}${t("bugL")}</button></div></div>`);
+  if(!logged){const c=document.getElementById("stw");if(c)setTimeout(()=>{try{stWrite(c)}catch{}},300)}
   /* układ jak w profilu: wiersze zgrupowane w kartach z separatorami (elementy tylko przenoszone, funkcje bez zmian) */
   (()=>{const sc=document.querySelector(".scr.dv");if(!sc)return;const g=id=>document.getElementById(id),mk=(els,lb)=>{els=els.filter(Boolean);if(!els.length)return;const w=document.createElement("div");w.className="dvl";els[0].before(w);els.forEach(e=>w.appendChild(e));if(lb){const h=document.createElement("h3");h.className="dvh";h.textContent=lb;w.before(h)}};
    mk([g("chp"),g("mpr"),g("dmw"),...sc.querySelectorAll(".acts4 button")],"");
