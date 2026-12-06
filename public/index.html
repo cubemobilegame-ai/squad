@@ -3601,6 +3601,11 @@ html:not([data-theme="light"]) body #app .scr.nwz .nzsbw .sug{background:rgba(19
 .scr.nwz .nzb2{height:104px;border-radius:26px;margin:0 0 14px;background:#16161b center/cover no-repeat;display:flex;align-items:flex-end;padding:0 18px 14px;overflow:hidden;box-shadow:inset 0 .5px 0 rgba(255,255,255,.18)}
 .scr.nwz .nzb2 b{font:700 24px/1.1 Roboto,system-ui,sans-serif;color:#fff;letter-spacing:-.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .scr.nwz .nzb2[hidden]{display:none}
+
+.scr.nwz .nzro.nrep{flex-wrap:wrap;height:auto;min-height:60px;padding-top:10px;padding-bottom:10px;row-gap:12px}
+.scr.nwz .nzro.nrep #rp{flex:0 0 100%;display:none;gap:8px;padding:0 0 4px;margin:0}
+.scr.nwz .nzro.nrep #rp:not([hidden]){display:flex}
+.scr.nwz .nzro.nrep #rp .chip{flex:1;justify-content:center;height:40px;border-radius:999px;font-size:13px;padding:0 6px;white-space:nowrap}
 </style>
 </head>
 <body style="background:#000;margin:0">
@@ -8551,8 +8556,7 @@ function newView(){
   <div class="nzs" data-s="4"><div class="nzh"><h1>${t("nzQ4")}</h1><p>${t("nzS4")}</p></div><div id="nzwho"></div></div>
   <div class="nzs" data-s="5"><div class="nzh"><h1>${t("nzQ5")}</h1><p>${t("nzS5")}</p></div><div id="nzcard"></div>
     <div class="nzl nzhub">${[["2","cal","red","nzRW"],["3","pin","org","nzRP"],["4","who","grn","nzRC"]].map(([n,ic,c,k])=>`<button type="button" class="nzhr" data-go="${n}"><span class="nzht ${c}">${NZI[ic]}</span><b>${t(k)}</b><em id="nzhv${n}"></em><i class="nzhc">›</i></button>`).join("")}<button type="button" class="nzhr" id="nzds"><span class="nzht gry">${NZI.lines}</span><b>${t("nzDsR")}</b><em id="nzhv5"></em><i class="nzhc" id="nzdc">›</i></button><div class="nzdsx" id="nzdx"><div class="nzdsi"><label class="nzf nzfd"><textarea id="dsc" rows="3" maxlength="200" placeholder="${t("nzDsP")}"></textarea><em id="dsn">0 / 200</em></label></div></div></div>
-    <div class="nzl"><div class="nzro" id="pubw"><span class="nzic">${NZI.glob}</span><b>${t("pubMk")}</b><div class="tg" id="pbs"></div></div><div class="nzro nrep" id="rptw"><span class="nzic">${NZI.rep}</span><b>${t("rep")}</b><div class="tg" id="rpt"></div></div></div>
-    <div class="chips nzch" id="rp" hidden>${REP.slice(1).map((k,i)=>`<button type="button" class="chip ${i?"":"on"}" data-r="${k}">${t("rep_"+k)}</button>`).join("")}</div>
+    <div class="nzl"><div class="nzro" id="pubw"><span class="nzic">${NZI.glob}</span><b>${t("pubMk")}</b><div class="tg" id="pbs"></div></div><div class="nzro nrep" id="rptw"><span class="nzic">${NZI.rep}</span><b>${t("rep")}</b><div class="tg" id="rpt"></div><div class="chips nzch" id="rp" hidden>${REP.slice(1).map((k,i)=>`<button type="button" class="chip ${i?"":"on"}" data-r="${k}">${t("rep_"+k)}</button>`).join("")}</div></div></div>
     <div id="pubh" hidden><p class="hint s" id="pubx">${t("pubMkD")}</p><p class="hint s">${t("pubRl")}</p></div>
     <div id="seatw" hidden><div class="chips nzch" id="seats">${[4,6,8,10,15,20,30].map(n=>`<button type="button" class="chip ${n===8?"on":""}" data-n="${n}">${n}</button>`).join("")}</div></div><p class="nzend"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>${t("nzEnd")}</span></p></div>
   <div class="nzfoot"><button class="nzlt" id="nzl" type="button" hidden>${t("nzLater")}</button><button class="cta" id="nzn" type="button">${t("nzNext")}</button></div></div>`);
@@ -8592,7 +8596,7 @@ function newView(){
   let nzPT=0;$("#ti").addEventListener("input",()=>{$("#tic").textContent=$("#ti").value.length+" / 40";});$("#dsc").addEventListener("input",()=>{$("#dsn").textContent=$("#dsc").value.length+" / 200"});
   $("#ti").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();nzNext()}});
   document.querySelectorAll(".nzf").forEach(f=>f.addEventListener("focusin",()=>{document.querySelectorAll(".nzf").forEach(x=>x.classList.toggle("on",x===f))}));
-  $("#rpt").onclick=()=>{vib(10);const on=$("#rp").hidden;$("#rpt").classList.toggle("on",on);$("#rp").hidden=!on;if(on){const c=document.querySelector("#rp .chip.on")||document.querySelector("#rp .chip");rep=c.dataset.r;document.querySelectorAll("#rp .chip").forEach(x=>x.classList.toggle("on",x===c))}else rep="no"};
+  $("#rptw").onclick=e=>{if(!e.target.closest("#rp"))$("#rpt").onclick()};$("#rpt").onclick=(e)=>{if(e&&e.stopPropagation)e.stopPropagation();vib(10);const on=$("#rp").hidden;$("#rpt").classList.toggle("on",on);$("#rp").hidden=!on;if(on){const c=document.querySelector("#rp .chip.on")||document.querySelector("#rp .chip");rep=c.dataset.r;document.querySelectorAll("#rp .chip").forEach(x=>x.classList.toggle("on",x===c))}else rep="no"};
   const fitUi=()=>{document.querySelectorAll("#fseg button").forEach(b=>b.classList.toggle("on",(b.dataset.f==="1")===fit));$("#fith").hidden=!fit;const dy=document.querySelector(".dayb"),nr=document.querySelector(".nrep");if(dy)dy.hidden=fit;if(nr)nr.hidden=fit;if($("#pubw"))$("#pubw").hidden=fit;if(fit&&!window.__fitH){window.__fitH=1;try{$("#hh").scrollTop=18*40;$("#mm").scrollTop=0}catch{}}};
   document.querySelectorAll("#fseg button").forEach(b=>b.onclick=()=>{const on=b.dataset.f==="1";if(on&&pub){vib([50,30,50]);return toast(t("fitPubX"))}vib(8);fit=on;fitUi()});
   const wheel=(el,i)=>{const mark=()=>{if(!el.offsetParent)return;const k=Math.round(el.scrollTop/40);el.dataset.v=k;[...el.children].forEach((c,j)=>c.classList.toggle("on",j===k))};el.dataset.v=i;el.scrollTop=i*40;mark();el.onscroll=mark};const wv=el=>+(el.dataset.v??Math.round(el.scrollTop/40));
