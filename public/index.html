@@ -10169,6 +10169,27 @@ Object.assign(L.cs,{"n2st": "Start za", "n2st2": "Start", "n2tom": "Zítra", "n2
 Object.assign(L.uk,{"n2st": "Старт через", "n2st2": "Старт", "n2tom": "Завтра", "n2live": "Триває", "n2mine": "Твій дроп", "n2stat": "Твій статус", "n2cht": "Відкрити чат", "n2map": "Мапа", "n2cal": "Календар", "n2more": "Більше", "dsInvT": "Запроси компанію", "dsInvD": "Вони скануватимуть код або відкриють посилання", "dsCopy": "Копіювати",n2ends:x=>`Зникне через ${x}`,n2by:x=>`Запрошує ${x}`});
 
 
+
+/* karuzela dropow: karta wystajaca z prawej jest rozmazana i wyostrza sie wraz z przeciaganiem do pozycji 1:1 */
+(function(){try{
+  let raf=0;
+  function run(){raf=0;
+    const L=document.querySelector("#list.crl");if(!L)return;
+    const vw=window.innerWidth;
+    L.querySelectorAll(".cx").forEach(c=>{
+      const r=c.getBoundingClientRect();if(!r.width)return;
+      const vis=Math.max(0,Math.min(r.right,vw)-Math.max(r.left,0))/r.width;
+      const b=vis>=.97?0:Math.min(10,(1-vis)*11);
+      const v=b<.25?"":"blur("+b.toFixed(2)+"px)";
+      if(c.__bl!==v){c.__bl=v;c.style.filter=v;c.style.webkitFilter=v}
+    });
+  }
+  function q(){if(!raf)raf=requestAnimationFrame(run)}
+  document.addEventListener("scroll",e=>{if(e.target&&e.target.id==="list")q()},{capture:true,passive:true});
+  window.addEventListener("resize",q);
+  new MutationObserver(q).observe(document.documentElement,{childList:true,subtree:true});
+  q();window.addEventListener("load",q);
+}catch(e){}})();
 </script>
 </body>
 </html>
