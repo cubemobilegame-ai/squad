@@ -3492,6 +3492,18 @@ html:not([data-theme="light"]) body #app .pollm .poll .po .pb{grid-row:2;grid-co
 html:not([data-theme="light"]) body #app .pollm .poll .po .pb i{height:100%!important;border-radius:3px!important;background:linear-gradient(90deg,#8a90ff,#4d8dff)!important;animation:none!important;box-shadow:0 0 10px rgba(77,141,255,.55)}
 html:not([data-theme="light"]) body #app .pollm .poll .po.my .pb i{background:linear-gradient(90deg,#9ab0ff,#5ad0ff)!important}
 html:not([data-theme="light"]) body #app .pollm .poll .pf{color:rgba(255,255,255,.45)!important}
+
+/* mapa: zwykly plus zamiast logo; karta przypiecia z ta sama ramka co pola; kolorowe ikony akcji w grupie i na stronie dropa */
+html:not([data-theme="light"]) body #app .scr.dv #gpin #gpe.pqd{background:#131313!important;border:1px solid rgba(255,255,255,.07)!important;box-shadow:none!important}
+html:not([data-theme="light"]) body #app .scr.dv #gpin #gpe.pqd .pqt{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html:not([data-theme="light"]) body #app .scr.dv .n2a .gic>span,html:not([data-theme="light"]) body #app .scr.dv .n2a button[data-k]>i{width:38px!important;height:38px!important;border-radius:13px!important;color:#fff!important;display:grid!important;place-items:center;flex:none;box-shadow:inset 0 .5px 0 rgba(255,255,255,.35),0 2px 6px rgba(0,0,0,.25)}
+html:not([data-theme="light"]) body #app .scr.dv .n2a .gic>span svg,html:not([data-theme="light"]) body #app .scr.dv .n2a button[data-k]>i svg{width:20px!important;height:20px!important;stroke-width:1.8}
+html:not([data-theme="light"]) body #app .scr.dv .n2a .gic#gch>span,html:not([data-theme="light"]) body #app .scr.dv .n2a button[data-k="h"]>i{background:linear-gradient(160deg,#4da3ff,#2a6df0)!important}
+html:not([data-theme="light"]) body #app .scr.dv .n2a .gic#gsh>span,html:not([data-theme="light"]) body #app .scr.dv .n2a button[data-k="i"]>i{background:linear-gradient(160deg,#4cd964,#1fae48)!important}
+html:not([data-theme="light"]) body #app .scr.dv .n2a .gic#gmu>span,html:not([data-theme="light"]) body #app .scr.dv .n2a button[data-k="u"]>i{background:linear-gradient(160deg,#b07cff,#7a45e6)!important}
+html:not([data-theme="light"]) body #app .scr.dv .n2a .gic#cl>span,html:not([data-theme="light"]) body #app .scr.dv .n2a button[data-k="l"]>i{background:linear-gradient(160deg,#38c6f4,#1a8fd6)!important}
+html:not([data-theme="light"]) body #app .scr.dv .n2a button[data-k="m"]>i{background:linear-gradient(160deg,#ffb340,#ff8a00)!important}
+html:not([data-theme="light"]) body #app .scr.dv .n2a button[data-k="c"]>i{background:linear-gradient(160deg,#ff6a5f,#e5342b)!important}
 </style>
 </head>
 <body style="background:#000;margin:0">
@@ -7973,7 +7985,7 @@ const cellsBox=(s,w,n,e)=>{const dla=180/1024,dlo=360/1024,S=new Set(),cl=(v,m)=
 function pubMap(el,safe){
   const P=PUB.M||(PUB.M={items:new Map(),mk:new Map(),loaded:new Map(),map:null,wrap:null,cl:null,tm:0});
   if(!P.wrap){const w=P.wrap=document.createElement("div");w.className="pmw";
-    w.innerHTML=`<div class="pmm" id="pmap"></div><button class="pmfs" id="pmfs" aria-label="Fullscreen">${PVI.fs}</button><button class="pmme" id="pmme" aria-label="${t("pmMy")}">${PVI.loc}</button><button class="pmbk" id="pmbk" aria-label="${t("back")}" hidden>${PVI.bk}</button><button class="pmadd" id="pmadd" aria-label="${esc(t("newDrop").replace(/^\+\s*/,""))}"><img src="/plus-icon.png" alt=""></button><div class="pmh" id="pmh" hidden></div><div class="pmcard" id="pmcard" hidden></div>`;
+    w.innerHTML=`<div class="pmm" id="pmap"></div><button class="pmfs" id="pmfs" aria-label="Fullscreen">${PVI.fs}</button><button class="pmme" id="pmme" aria-label="${t("pmMy")}">${PVI.loc}</button><button class="pmbk" id="pmbk" aria-label="${t("back")}" hidden>${PVI.bk}</button><button class="pmadd" id="pmadd" aria-label="${esc(t("newDrop").replace(/^\+\s*/,""))}"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><div class="pmh" id="pmh" hidden></div><div class="pmcard" id="pmcard" hidden></div>`;
     const fs=(on,keep)=>{P.isFs=on;{const cd=w.querySelector("#pmcard");if(cd&&!keep)cd.hidden=true}w.classList.toggle("fs",on);document.documentElement.classList.toggle("pmlock",on);w.querySelector("#pmbk").hidden=!on;w.querySelector("#pmfs").hidden=on;if(!on)w.style.top="";setTimeout(()=>{try{P.map&&P.map.invalidateSize()}catch{}},60);vib(8)};P.fs=fs;
     w.querySelector("#pmadd").onclick=()=>{vib(15);if(auth.currentUser?.isAnonymous)return guestUp("/new");go("/new")};
     w.querySelector("#pmfs").onclick=()=>{fs(true);setTimeout(()=>{try{if(PUB.pos)pmFit(P,PUB.pos)}catch{}pmScanAgain(P)},380)};w.querySelector("#pmbk").onclick=()=>{fs(false);setTimeout(()=>{try{if(PUB.pos)pmFit(P,PUB.pos)}catch{}pmScanAgain(P)},380)};
