@@ -3277,6 +3277,25 @@ html[data-theme="light"] body .sheetbg .sheet .hlp.pls .dsb #gpc{background:tran
 html body #app .scr.hm .cx.cxn{background:linear-gradient(90deg,#c5e0fd,#a6aefd 50%,#6c74fe)!important}
 html body #app .scr.hm .cx.cxn{container-type:inline-size}
 html body #app .scr.hm .cx.cxn>.cxp{inset:0 -6cqw 0 0!important;background-size:108cqw auto!important;background-position:center -35.2cqw!important;background-repeat:no-repeat!important}
+
+/* okno Dodaj do kalendarza: szklane, kafelek daty, dwa wiersze z ikonami */
+html body .sheetbg .sheet.cqs{background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.04)),rgba(24,24,30,.82)!important;-webkit-backdrop-filter:blur(30px) saturate(1.6);backdrop-filter:blur(30px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 -20px 60px rgba(0,0,0,.5)!important;padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))!important}
+html body .sheet .dsh.cq h2{text-align:center;font-size:23px;margin:4px 0 16px}
+html body .sheet .cq .cqe{display:flex;gap:14px;align-items:center;padding:14px;border-radius:26px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+html body .sheet .cq .cqd{flex:none;width:62px;height:66px;border-radius:17px;background:#fff;color:#111;overflow:hidden;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+html body .sheet .cq .cqd b{display:block;background:linear-gradient(180deg,#ff5a5f,#ff3b4e);color:#fff;font-size:11px;letter-spacing:.08em;padding:4px 0 3px;text-transform:uppercase;font-weight:700}
+html body .sheet .cq .cqd span{display:block;font-size:30px;font-weight:800;line-height:1.12;letter-spacing:-.03em;color:#111}
+html body .sheet .cq .cqt{min-width:0}
+html body .sheet .cq .cqt strong{display:block;font-size:17px;line-height:1.2;color:#fff;overflow-wrap:anywhere}
+html body .sheet .cq .cqt small{display:block;margin-top:4px;font-size:13px;line-height:1.35;color:rgba(255,255,255,.58);font-weight:600}
+html body .sheet .cq .cql{margin-top:12px;border-radius:26px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);overflow:hidden}
+html body .sheet .cq .cqr{display:flex;align-items:center;gap:14px;height:68px;padding:0 14px 0 12px;font:700 16.5px Rbt,Roboto,system-ui,sans-serif;color:#fff!important;text-decoration:none;position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;margin:0!important;width:auto!important}
+html body .sheet .cq .cqr+.cqr:before{content:"";position:absolute;top:0;left:70px;right:0;height:1px;background:rgba(255,255,255,.08)}
+html body .sheet .cq .cqr:active{background:rgba(255,255,255,.08)!important}
+html body .sheet .cq .cqi{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 6px 14px rgba(0,0,0,.3)}
+html body .sheet .cq .cqg{background:#fff}
+html body .sheet .cq .cqa{background:linear-gradient(180deg,#fff,#dfe2ea)}
+html body .sheet .cq .cqr em{margin-left:auto;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;font:500 20px/1 Rbt,Roboto,sans-serif;font-style:normal}
 </style>
 </head>
 <body style="background:#000;margin:0">
@@ -9914,8 +9933,9 @@ function calSheet(d,url){vib(10);const st=d.startsAt.toMillis(),en=st+2*36e5,z=x
   const g="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(title)+"&dates="+z(st)+"/"+z(en)+"&location="+encodeURIComponent(where)+"&details="+encodeURIComponent(det);
   const esc2=x=>String(x).replace(/[\;,]/g,m=>"\\"+m).replace(/\n/g,"\\n");
   const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Squad//PL","BEGIN:VEVENT","UID:"+(d.code||Date.now())+"@squad","DTSTAMP:"+z(Date.now()),"DTSTART:"+z(st),"DTEND:"+z(en),"SUMMARY:"+esc2(title),"LOCATION:"+esc2(where),"DESCRIPTION:"+esc2(det),"URL:"+url,"BEGIN:VALARM","TRIGGER:-PT30M","ACTION:DISPLAY","DESCRIPTION:"+esc2(title),"END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
-  const s=sheet(`<div class="dsh"><h2>${t("calBtn")}</h2><div class="dce"><i>${DSI(DSP.cal)}</i><div><b>${esc(title)}</b><small>${esc(when(st))}${where?" · "+esc(where):""}</small></div></div><div class="dsb lst"><a class="dsx" id="cg" href="${g}" target="_blank" rel="noopener">${lic("cal")}<span>${t("calG")}</span></a><button class="dsx g" id="ci">${lic("cal")}<span>${t("calI")}</span></button></div></div>`);
-  {const sh=s.querySelector(".sheet");sh.style.paddingBottom="24px";sh.style.background="#0b0b0b";const bb=s.querySelector(".bbig");if(bb)bb.style.margin="19px 0 6px"}
+  const D=new Date(st),lg=(typeof LANG==="string"&&LANG)||"pl",fm=(o)=>{try{return D.toLocaleDateString(lg,o)}catch{return D.toLocaleDateString(undefined,o)}},mon=fm({month:"short"}).replace(/\./g,"").slice(0,4),wd=fm({weekday:"long"}),hm=String(D.getHours()).padStart(2,"0")+":"+String(D.getMinutes()).padStart(2,"0");
+  const s=sheet(`<div class="dsh cq"><h2>${t("calBtn")}</h2><div class="cqe"><div class="cqd"><b>${esc(mon)}</b><span>${D.getDate()}</span></div><div class="cqt"><strong>${esc(title)}</strong><small>${esc(wd.charAt(0).toUpperCase()+wd.slice(1))}, ${hm}${where?"<br>"+esc(where):""}</small></div></div><div class="cql"><a class="cqr" id="cg" href="${g}" target="_blank" rel="noopener"><i class="cqi cqg"><svg width="26" height="26" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3" fill="#fff" stroke="#dadce0"/><path d="M3 9V7a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v2z" fill="#4285f4"/><text x="12" y="18.4" text-anchor="middle" font-size="9.5" font-weight="800" fill="#4285f4" font-family="Roboto,sans-serif">${D.getDate()}</text></svg></i><span>${t("calG")}</span><em>+</em></a><div class="cqr" id="ci" role="button" tabindex="0"><i class="cqi cqa"><svg width="26" height="26" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3.5" fill="#fff" stroke="#d6d9e0"/><path d="M3 8a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v.5H3z" fill="#ff3b4e"/><text x="12" y="18.2" text-anchor="middle" font-size="9.5" font-weight="800" fill="#111" font-family="Roboto,sans-serif">${D.getDate()}</text></svg></i><span>${t("calI")}</span><em>+</em></div></div></div>`);
+  {const sh=s.querySelector(".sheet");sh.classList.add("cqs")}
   s.querySelector("#cg").onclick=e=>{if(NATAPP){const B=NP("Browser");if(B){e.preventDefault();B.open({url:g}).catch(()=>{location.href=g})}}setTimeout(()=>s.close(),300)};
   s.querySelector("#ci").onclick=()=>{const b=new Blob([ics],{type:"text/calendar;charset=utf-8"}),f=new File([b],"squad-drop.ics",{type:"text/calendar"});
     if(NATAPP&&NP("CapacitorCalendar")){const CC=NP("CapacitorCalendar");CC.createEventWithPrompt({title,location:where,startDate:st,endDate:en,description:det}).catch(e=>{const m=String(e?.message||e||"");if(/cancel|dismiss/i.test(m))return;toast(t("oops")+m.slice(0,80))})}
