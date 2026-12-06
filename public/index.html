@@ -3573,6 +3573,18 @@ html:not([data-theme="light"]) body #app .scr.nwz .nzsbw .sug{background:rgba(19
 .scr.nwz .nzfd{margin:2px 14px 14px;padding:12px 14px 10px;border-radius:18px;background:rgba(255,255,255,.06)!important;box-shadow:none!important;gap:4px}
 .scr.nwz .nzfd textarea{font:400 16px/1.35 Rbt,Roboto,system-ui,sans-serif!important;letter-spacing:0!important;min-height:66px}
 .scr.nwz .nzhr .nzhc{transition:transform .3s}.scr.nwz .nzhr .nzhc.op{transform:rotate(90deg)}
+
+/* pole nazwy dropa: wieksza karta, zdjecie wchodzi plynnie */
+.scr.nwz .nzlive{min-height:236px;border-radius:32px!important;display:flex!important;flex-direction:column;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(160deg,#f6f7fb,#dde0ea)!important;box-shadow:inset 0 .5px 0 rgba(255,255,255,.9),0 10px 30px rgba(0,0,0,.35)!important}
+.scr.nwz .nzlive::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,8,10,.82),rgba(8,8,10,.5) 55%,rgba(8,8,10,.1)),var(--nzp,none) center/cover;opacity:0;transition:opacity .55s ease}
+.scr.nwz .nzlive.nzph::before{opacity:1}
+.scr.nwz .nzlive.nzph{background:#101014!important}
+.scr.nwz .nzlive h3{margin:auto 0 12px!important}
+.scr.nwz .nzlive h3 input{font:700 34px/1.1 Rbt,Roboto,system-ui,sans-serif!important;letter-spacing:-.6px!important}
+.scr.nwz .nzlive h3 input::placeholder{color:#9096a6;font-weight:600}
+.scr.nwz .nzlive.nzph h3 input::placeholder{color:rgba(255,255,255,.5)!important}
+.scr.nwz .nzlive .nzcnt{position:absolute;top:16px;right:18px;margin:0;padding:5px 11px;border-radius:99px;background:rgba(0,0,0,.07);color:#6b7080;font:600 12px Rbt,Roboto,system-ui,sans-serif;align-self:auto}
+.scr.nwz .nzlive.nzph .nzcnt{background:rgba(255,255,255,.18);color:#fff;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 </style>
 </head>
 <body style="background:#000;margin:0">
@@ -8494,13 +8506,24 @@ Object.assign(L.uk,{"nzDsR":"Опис"});
 Object.assign(L.pt,{"nzDsR":"Descrição"});
 Object.assign(L.ru,{"nzDsR":"Описание"});
 Object.assign(L.hu,{"nzDsR":"Leírás"});
+Object.assign(L.pl,{"nzAskT":"Nie wybrano ekipy","nzAskD":"Możesz zaprosić ją później. Utworzyć drop teraz?","nzAskY":"Utwórz drop","nzAskN":"Wybierz ekipę"});
+Object.assign(L.en,{"nzAskT":"No crew selected","nzAskD":"You can invite them later. Create the drop now?","nzAskY":"Create drop","nzAskN":"Choose crew"});
+Object.assign(L.es,{"nzAskT":"No has elegido grupo","nzAskD":"Puedes invitarlos más tarde. ¿Crear el drop ahora?","nzAskY":"Crear drop","nzAskN":"Elegir grupo"});
+Object.assign(L.de,{"nzAskT":"Keine Crew ausgewählt","nzAskD":"Du kannst sie später einladen. Drop jetzt erstellen?","nzAskY":"Drop erstellen","nzAskN":"Crew wählen"});
+Object.assign(L.fr,{"nzAskT":"Aucune équipe choisie","nzAskD":"Tu peux l'inviter plus tard. Créer le drop maintenant ?","nzAskY":"Créer le drop","nzAskN":"Choisir l'équipe"});
+Object.assign(L.it,{"nzAskT":"Nessun gruppo scelto","nzAskD":"Puoi invitarli più tardi. Creare il drop ora?","nzAskY":"Crea drop","nzAskN":"Scegli il gruppo"});
+Object.assign(L.cs,{"nzAskT":"Není vybraná parta","nzAskD":"Pozvat ji můžeš později. Vytvořit drop teď?","nzAskY":"Vytvořit drop","nzAskN":"Vybrat partu"});
+Object.assign(L.uk,{"nzAskT":"Компанію не вибрано","nzAskD":"Запросити можна пізніше. Створити дроп зараз?","nzAskY":"Створити дроп","nzAskN":"Обрати компанію"});
+Object.assign(L.pt,{"nzAskT":"Nenhuma equipa escolhida","nzAskD":"Podes convidar mais tarde. Criar o drop agora?","nzAskY":"Criar drop","nzAskN":"Escolher equipa"});
+Object.assign(L.ru,{"nzAskT":"Компания не выбрана","nzAskD":"Пригласить можно позже. Создать дроп сейчас?","nzAskY":"Создать дроп","nzAskN":"Выбрать компанию"});
+Object.assign(L.hu,{"nzAskT":"Nincs kiválasztott csapat","nzAskD":"Később is meghívhatod őket. Létrehozod most a dropot?","nzAskY":"Drop létrehozása","nzAskN":"Csapat kiválasztása"});
 function newView(){
   const u=authed();if(!u)return;if(u.isAnonymous){go("/");setTimeout(()=>guestUp("/new"),200);return}
   let fit=false,cat="other",occK=null,day=0,sur=false,rep="no",dsel=null,pub=false,seats=8;const t0=new Date(Date.now()+36e5);
   const NZI={gift:sv('<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8h14v-8M12 8C10 3 6 4 7.5 6.5 9 8 12 8 12 8zM12 8c2-5 6-4 4.5-1.5C15 8 12 8 12 8z"/>'),glob:sv('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>'),rep:sv('<path d="M4 12a8 8 0 0113.5-5.8L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 01-13.5 5.8L4 15.5M4 20v-4.5h4.5"/>'),srch:sv('<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>'),cal:sv('<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>'),arr:sv('<path d="M7 17L17 7M8 7h9v9"/>'),lines:sv('<path d="M4 7h16M4 12h16M4 17h10"/>'),pin:sv('<path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/>'),who:sv('<circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M19 8v6M16 11h6"/>')};
   view(`<div class="scr nwz"><div class="nzt"><button class="bk ic bkb" id="nzb" type="button" aria-label="${t("back")}">${sv('<path d="M15 5l-7 7 7 7"/>')}</button><div class="nzp" id="nzp"><i></i><i></i><i></i><i></i><i></i></div><button class="bk ic bkb nzx" id="nzx" type="button" aria-label="${t("cancel")}">${sv('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div>
   <div class="nzs on" data-s="1"><div class="nzh"><h1>${t("nzQ1")}</h1><p>${t("nzS1")}</p></div>
-    <label class="dz f nzdz nzlive" id="nzc1"><div class="dzt"><span class="dzd" id="nzc1d"></span></div><h3><input id="ti" maxlength="40" placeholder="${t("nzNP")}" aria-label="${t("nzNm")}" autocomplete="off" enterkeyhint="next"></h3><div class="dzb"><span class="dzp">1 IN</span><span class="dzr h">★ ${(x=>x.charAt(0).toUpperCase()+x.slice(1))(t("pcOrg"))}</span><span class="dzv">${avc("mini",meAv())}</span><span class="dzg" aria-hidden="true">${DZAR}</span></div></label><em id="tic" class="nzcnt">0 / 40</em>
+    <label class="dz f nzdz nzlive" id="nzc1"><div class="dzt"><span class="dzd" id="nzc1d"></span></div><h3><input id="ti" maxlength="40" placeholder="${t("nzNP")}" aria-label="${t("nzNm")}" autocomplete="off" enterkeyhint="next"></h3><div class="dzb"><span class="dzp">1 IN</span><span class="dzr h">★ ${(x=>x.charAt(0).toUpperCase()+x.slice(1))(t("pcOrg"))}</span><span class="dzv">${avc("mini",meAv())}</span><span class="dzg" aria-hidden="true">${DZAR}</span><em id="tic" class="nzcnt">0 / 40</em></label>
     <input id="cu" hidden></div>
   <div class="nzs" data-s="2"><div class="nzh"><h1>${t("nzQ2")}</h1><p id="nzsub"></p></div>
     <div class="fseg" id="fseg"><button type="button" class="on" data-f="0">${t("fitS1")}</button><button type="button" data-f="1">${t("fitS2")}</button></div><p class="hint s" id="fith" hidden>${t("fitHint")}</p>
@@ -8518,7 +8541,7 @@ function newView(){
     <div id="seatw" hidden><div class="chips nzch" id="seats">${[4,6,8,10,15,20,30].map(n=>`<button type="button" class="chip ${n===8?"on":""}" data-n="${n}">${n}</button>`).join("")}</div></div><p class="nzend"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>${t("nzEnd")}</span></p></div>
   <div class="nzfoot"><button class="nzlt" id="nzl" type="button" hidden>${t("nzLater")}</button><button class="cta" id="nzn" type="button">${t("nzNext")}</button></div></div>`);
   /* ===== kreator: kroki ===== */
-  let nzStep=1,nzEdit=false;const selC=new Set(),selG=new Set(),nzFree=(()=>{try{const f=JSON.parse(sessionStorage.getItem("freeInv")||"null");return f&&Date.now()-f.t<20*6e4?f.ids||[]:[]}catch{return[]}})();nzFree.forEach(id=>selC.add(id));
+  let nzStep=1,nzEdit=false,nzLtr=false;const selC=new Set(),selG=new Set(),nzFree=(()=>{try{const f=JSON.parse(sessionStorage.getItem("freeInv")||"null");return f&&Date.now()-f.t<20*6e4?f.ids||[]:[]}catch{return[]}})();nzFree.forEach(id=>selC.add(id));
   let nzWheel=false;
   const calcTm=()=>{const tm=dsel&&!fit?new Date(dsel+"T00:00"):new Date();tm.setHours(wv($("#hh")),wv($("#mm"))*5,0,0);if(dsel&&!fit){}else if(fit)tm.setDate(tm.getDate()+20);else if(day)tm.setDate(tm.getDate()+1);else if(tm<=Date.now())tm.setDate(tm.getDate()+1);return tm};
   const nzWhen=()=>{if(fit)return t("fitS2");const tm=calcTm(),d0=new Date();d0.setHours(0,0,0,0);const dd=Math.round((new Date(tm).setHours(0,0,0,0)-d0.getTime())/864e5),hm=pad(tm.getHours())+":"+pad(tm.getMinutes());const w=dd<=0?t("today"):dd===1?t("tomorrow"):tm.toLocaleDateString(LANG,{weekday:"short",day:"numeric",month:"short"});return w+" · "+hm};
@@ -8541,12 +8564,12 @@ function newView(){
     if(n===1){nzC1();setTimeout(()=>{try{$("#ti").focus()}catch{}},250)}else{try{document.activeElement&&document.activeElement.blur()}catch{}}};
   const nzNext=()=>{if(nzStep===1){if(!$("#ti").value.trim()){vib([50,30,50]);return toast(t("nzNeed"))}if(isBad($("#ti").value)||isBad($("#dsc").value)){vib([50,30,50]);return toast(t("noBad"))}}
     if(nzStep===3&&!$("#pl").value.trim()&&!cmPt){vib([50,30,50]);return toast(t("nzNeedP"))}
-    vib(8);if(nzStep===1)return nzShow(5);if(nzEdit&&nzStep>=2&&nzStep<=4){nzEdit=false;return nzShow(5)}if(nzStep===5){if(isBad($("#dsc").value)){vib([50,30,50]);return toast(t("noBad"))}if(!$("#pl").value.trim()&&!cmPt){vib([50,30,50]);toast(t("nzNeedP"));nzEdit=true;return nzShow(3)}return nzRun()}nzShow(nzStep+1)};
+    vib(8);if(nzStep===1)return nzShow(5);if(nzEdit&&nzStep>=2&&nzStep<=4){nzEdit=false;return nzShow(5)}if(nzStep===5){if(isBad($("#dsc").value)){vib([50,30,50]);return toast(t("noBad"))}if(!$("#pl").value.trim()&&!cmPt){vib([50,30,50]);toast(t("nzNeedP"));nzEdit=true;return nzShow(3)}if(!selC.size&&!selG.size&&!nzLtr){const sh=sheet("");const box=sh.firstChild;box.innerHTML=`<div class="grab"></div><h2 class="arh">${t("nzAskT")}</h2><p class="arp">${t("nzAskD")}</p><div class="arr two nzds"><button class="arb" id="nzak">${t("nzAskN")}</button><button class="arb on" id="nzay">${t("nzAskY")}</button></div>`;box.querySelector("#nzak").onclick=()=>{vib(8);sh.close();nzEdit=true;nzShow(4)};box.querySelector("#nzay").onclick=()=>{vib(10);sh.close();nzLtr=true;nzRun()};return}return nzRun()}nzShow(nzStep+1)};
   {const xb0=$("#nzx");xb0.style.visibility="hidden";xb0.style.pointerEvents="none"}
   $("#nzx").onclick=()=>{vib(8);const leave=()=>{const f=window.__from||"";go(/^\/(chats|k|me|w|n)$/.test(f)&&f!==gp()?f:"/")};const sh=sheet("");const box=sh.firstChild;box.innerHTML=`<div class="grab"></div><h2 class="arh">${t("nzDiscT")}</h2><p class="arp">${t("nzDiscD")}</p><div class="arr two nzds"><button class="arb" id="nzdk">${t("nzDiscK")}</button><button class="arb red" id="nzdy">${t("nzDiscY")}</button></div>`;box.querySelector("#nzdk").onclick=()=>{vib(8);sh.close()};box.querySelector("#nzdy").onclick=()=>{vib(14);sh.close();leave()}};
   $("#nzb").onclick=()=>{vib(8);if(nzEdit){nzEdit=false;return nzShow(5)}if(nzStep===5)return nzShow(1);if(nzStep>1)return nzShow(nzStep-1);const f=window.__from||"";go(/^\/(chats|k|me|w|n)$/.test(f)&&f!==gp()?f:"/")};
   document.querySelectorAll("#nzp i").forEach((x,i)=>x.onclick=()=>{if(i+1<nzStep){vib(8);nzShow(i+1)}});
-  $("#nzl").onclick=()=>{vib(8);selC.clear();selG.clear();nzEdit=false;nzShow(5)};
+  $("#nzl").onclick=()=>{vib(8);selC.clear();selG.clear();nzEdit=false;nzLtr=true;nzShow(5)};
   document.querySelectorAll(".nzhr[data-go]").forEach(b=>b.onclick=()=>{vib(8);nzEdit=true;nzShow(+b.dataset.go)});
   $("#nzds").onclick=()=>{vib(8);const x=$("#nzdx"),o=!x.classList.contains("open");x.classList.toggle("open",o);$("#nzdc").classList.toggle("op",o);if(o)setTimeout(()=>{try{$("#dsc").focus()}catch{}},340)};
   let nzPT=0;$("#ti").addEventListener("input",()=>{$("#tic").textContent=$("#ti").value.length+" / 40";clearTimeout(nzPT);nzPT=setTimeout(()=>nzPh($("#nzc1")),220)});$("#dsc").addEventListener("input",()=>{$("#dsn").textContent=$("#dsc").value.length+" / 200"});
