@@ -3655,6 +3655,16 @@ html:not([data-theme="light"]) body #app .scr.stn .lgc>button{padding-left:30px!
 .sheet .gcb.on{opacity:1;transform:scale(1.08);box-shadow:0 0 0 2px #fff}
 .sheet .gcv small{color:rgba(255,255,255,.5);font-size:13px;line-height:1.2}
 .sheet .acts .orl{margin:6px 0}
+
+/* arkusz po zapisaniu odpowiedzi (gosc z linku) */
+.sheet .rdh{display:flex;align-items:center;gap:12px;margin:2px 0 14px;text-align:left}
+.sheet .rdh b{display:block;font:700 22px Rbt,Roboto,system-ui,sans-serif;letter-spacing:-.3px;color:#fff}
+.sheet .rdh small{display:block;margin-top:2px;font:500 13px Rbt,Roboto,system-ui,sans-serif;color:rgba(255,255,255,.55)}
+.sheet .rdk{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.sheet .rdk.i{background:#1fae48}.sheet .rdk.l{background:#ffd84d;color:#0b0b0e}.sheet .rdk.o{background:rgba(255,255,255,.16)}
+.sheet .rdp{font:500 14px/1.4 Rbt,Roboto,system-ui,sans-serif;color:rgba(255,255,255,.7);margin:0 0 16px;text-align:left}
+.sheet .rds{display:flex;gap:10px}
+.sheet .rds .ghost{flex:1;margin:0!important;display:flex;align-items:center;justify-content:center;gap:9px;height:56px;border-radius:999px!important;font:600 15px Rbt,Roboto,system-ui,sans-serif}
 </style>
 </head>
 <body style="background:#000;margin:0">
@@ -8607,6 +8617,17 @@ Object.assign(L.uk,{"gcN": "Як тебе звати?", "gcNd": "Компані�
 Object.assign(L.pt,{"gcN": "Como te chamas?", "gcNd": "O grupo vai ver-te como convidado. Podes criar conta mais tarde.", "gcAv": "Escolhe um avatar", "gcOk": "Confirmar e entrar"});
 Object.assign(L.ru,{"gcN": "Как тебя зовут?", "gcNd": "Компания увидит тебя как гостя. Аккаунт можно создать позже.", "gcAv": "Выбери аватар", "gcOk": "Подтвердить и войти"});
 Object.assign(L.hu,{"gcN": "Hogy hívnak?", "gcNd": "A csapat vendégként lát majd. Fiókot később is létrehozhatsz.", "gcAv": "Válassz avatart", "gcOk": "Megerősítés és belépés"});
+Object.assign(L.pl,{"rdIn": "Jesteś IN!", "rdLate": "Jesteś LATE!", "rdOut": "Zapisane: OUT", "rdSub": "Zapisaliśmy Cię jako gościa.", "rdD": "Załóż konto, żeby mieć ten drop, czat i przypomnienia na każdym telefonie. Bez konta możesz je zgubić.", "rdApp": "Pobierz aplikację"});
+Object.assign(L.en,{"rdIn": "You're IN!", "rdLate": "You're LATE!", "rdOut": "Saved: OUT", "rdSub": "We saved you as a guest.", "rdD": "Create an account to keep this drop, the chat and reminders on every phone. Without one you may lose them.", "rdApp": "Get the app"});
+Object.assign(L.es,{"rdIn": "¡Estás IN!", "rdLate": "¡Vas LATE!", "rdOut": "Guardado: OUT", "rdSub": "Te guardamos como invitado.", "rdD": "Crea una cuenta para tener este drop, el chat y los avisos en todos tus móviles. Sin cuenta puedes perderlos.", "rdApp": "Descarga la app"});
+Object.assign(L.de,{"rdIn": "Du bist IN!", "rdLate": "Du bist LATE!", "rdOut": "Gespeichert: OUT", "rdSub": "Wir haben dich als Gast gespeichert.", "rdD": "Erstelle ein Konto, um diesen Drop, den Chat und Erinnerungen auf jedem Handy zu haben. Ohne Konto kannst du sie verlieren.", "rdApp": "App laden"});
+Object.assign(L.fr,{"rdIn": "Tu es IN !", "rdLate": "Tu es LATE !", "rdOut": "Enregistré : OUT", "rdSub": "On t'a enregistré comme invité.", "rdD": "Crée un compte pour garder ce drop, le chat et les rappels sur chaque téléphone. Sans compte, tu peux les perdre.", "rdApp": "Télécharger l'appli"});
+Object.assign(L.it,{"rdIn": "Sei IN!", "rdLate": "Sei LATE!", "rdOut": "Salvato: OUT", "rdSub": "Ti abbiamo salvato come ospite.", "rdD": "Crea un account per avere questo drop, la chat e i promemoria su ogni telefono. Senza account puoi perderli.", "rdApp": "Scarica l'app"});
+Object.assign(L.cs,{"rdIn": "Jsi IN!", "rdLate": "Jsi LATE!", "rdOut": "Uloženo: OUT", "rdSub": "Uložili jsme tě jako hosta.", "rdD": "Vytvoř si účet, ať máš tenhle drop, chat a připomínky na každém telefonu. Bez účtu o ně můžeš přijít.", "rdApp": "Stáhnout aplikaci"});
+Object.assign(L.uk,{"rdIn": "Ти IN!", "rdLate": "Ти LATE!", "rdOut": "Збережено: OUT", "rdSub": "Ми зберегли тебе як гостя.", "rdD": "Створи акаунт, щоб мати цей дроп, чат і нагадування на кожному телефоні. Без акаунта їх можна втратити.", "rdApp": "Завантажити застосунок"});
+Object.assign(L.pt,{"rdIn": "Estás IN!", "rdLate": "Estás LATE!", "rdOut": "Guardado: OUT", "rdSub": "Guardámos-te como convidado.", "rdD": "Cria uma conta para teres este drop, o chat e os lembretes em todos os telemóveis. Sem conta podes perdê-los.", "rdApp": "Descarregar a app"});
+Object.assign(L.ru,{"rdIn": "Ты IN!", "rdLate": "Ты LATE!", "rdOut": "Сохранено: OUT", "rdSub": "Мы сохранили тебя как гостя.", "rdD": "Создай аккаунт, чтобы дроп, чат и напоминания были на каждом телефоне. Без аккаунта их можно потерять.", "rdApp": "Скачать приложение"});
+Object.assign(L.hu,{"rdIn": "Benne vagy (IN)!", "rdLate": "Késni fogsz (LATE)!", "rdOut": "Elmentve: OUT", "rdSub": "Vendégként mentettünk.", "rdD": "Hozz létre fiókot, hogy a drop, a chat és az emlékeztetők minden telefonodon meglegyenek. Fiók nélkül elveszhetnek.", "rdApp": "Töltsd le az appot"});
 function newView(){
   const u=authed();if(!u)return;if(u.isAnonymous){go("/");setTimeout(()=>guestUp("/new"),200);return}
   let fit=false,cat="other",occK=null,day=0,sur=false,rep="no",dsel=null,pub=false,seats=8;const t0=new Date(Date.now()+36e5);
@@ -10574,10 +10595,13 @@ if(document.referrer.indexOf("android-app://")===0)sset("twa","1");
 function installSheet(auto,st){if(inApp()||inAppNow()||(auth.currentUser&&!auth.currentUser.isAnonymous))return;if(auto){const k="ins_"+auto;if(sget(k))return;sset(k,"1")}
   const ios=/iPhone|iPad|iPod/.test(navigator.userAgent),android=/Android/.test(navigator.userAgent);
   const btn=ios&&IOS_LIVE?`<button class="cta" id="ip">${sv(SI.dl)}${t("insApp")}</button>`:!ios&&PLAY_LIVE?`<button class="cta" id="ip">${sv(SI.dl)}${t("insPlay")}</button>`:deferredInstall?`<button class="cta" id="ia">${sv(SI.dl)}${t("insAdd")}</button>`:"";
-  const s=sheet(`<div class="bbig"><div class="hi5 xs" aria-hidden="true"><img class="hl" src="/e/hand-l.webp" alt=""><img class="hr" src="/e/hand-r.webp" alt=""><img class="bm" src="/e/boom.webp" alt=""></div></div><h2>${t(st==="out"?"insTo":"insT")}</h2><p class="hint">${t("insD")}</p>${ios&&!IOS_LIVE?`<p class="tldr" style="text-align:center">${t("insIos")}</p>`:""}${btn}${!ios&&!btn?`<p class="hint">${t("soon")}</p>`:""}<button class="ghost" id="il">${t("insLater")}</button>`);
-  const ip=s.querySelector("#ip");if(ip)ip.onclick=()=>{s.close();if(ios){location.href=IOS_URL;return}android?location.href=PLAY_URL:open(PLAY_URL,"_blank")};
-  const ia=s.querySelector("#ia");if(ia)ia.onclick=async()=>{s.close();try{deferredInstall.prompt();await deferredInstall.userChoice}catch{}deferredInstall=null};
-  s.querySelector("#il").onclick=s.close}
+  const tt=st==="late"?t("rdLate"):st==="out"?t("rdOut"):t("rdIn"),ck=st==="out"?'<path d="M7 7l10 10M17 7 7 17"/>':st==="late"?'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>':'<path d="M5 12.5l4.5 4.5L19 7.5"/>';
+  const s=sheet(`<div class="rdh"><span class="rdk ${st==="out"?"o":st==="late"?"l":"i"}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${ck}</svg></span><div><b>${tt}</b><small>${t("rdSub")}</small></div></div><p class="rdp">${t("rdD")}</p><button class="cta" id="rdl" style="margin:0">${t("accBtn")}</button><div class="orl"><span>${t("rdApp")}</span></div><div class="rds"><button class="ghost" id="rdi">${PI_A.replace('width="22" height="22"','width="19" height="19"')}App Store</button><button class="ghost" id="rdg"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="#34A853" d="M3.6 2.4l9.8 9.6-9.8 9.6c-.4-.3-.6-.8-.6-1.400V3.8c0-.6.2-1.100.6-1.400z"/><path fill="#FBBC05" d="M16.700 8.700l-3.300 3.300 3.300 3.300 3.900-2.200c1.100-.6 1.100-2.200 0-2.800z"/><path fill="#4285F4" d="M3.600 2.400c.4-.3 1-.4 1.600-.1l11.500 6.400-3.300 3.300z"/><path fill="#EA4335" d="M3.600 21.600l9.800-9.600 3.300 3.300-11.500 6.400c-.6.300-1.200.2-1.600-.1z"/></svg>Google Play</button></div>`);
+  s.querySelector("#rdl").onclick=()=>{s.close();guestUp(location.pathname)};
+  s.querySelector("#rdi").onclick=()=>{s.close();location.href=IOS_URL};
+  s.querySelector("#rdg").onclick=()=>{s.close();android?location.href=PLAY_URL:open(PLAY_URL,"_blank")};
+  const ip=null,ia=null;
+}
 
 /* ---------- ZGŁOSZENIA I BLOKOWANIE ---------- */
 const REASONS=["hate","sex","vio","danger","spam","other"];
