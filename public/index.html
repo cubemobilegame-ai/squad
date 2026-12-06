@@ -3722,6 +3722,10 @@ html body #app .scr.nwz .dz.f.nzdz.nzph:not(.nzlive):not(#_) h3,html body #app .
 /* zaokraglona czcionka tylko na tytule i godzinie dropa */
 html body #app .dz h3,html body #app .dz .dzd,html body #app .scr.dv .hv h1,html body #app .scr.dv .dhero .tm,html body #app .scr.dv .hv .tm,html body #app .scr.hm .cx h2{font-family:Nun,Rbt,Roboto,system-ui,sans-serif!important}
 .hv .hs:empty{display:none!important}
+/* ankiety: bialy pasek wyniku */
+html:not([data-theme="light"]) body #app .pollm .poll .po .pb i:not(#_),html:not([data-theme="light"]) body #app .pollm .poll .po.my .pb i:not(#_),html:not([data-theme="light"]) body #app .scr.dv #gpol .gpo .pb i:not(#_),html:not([data-theme="light"]) body #app .scr.dv #gpol .gpo.my .pb i:not(#_){background:#fff!important;box-shadow:0 0 8px rgba(255,255,255,.28)!important}
+html:not([data-theme="light"]) body #app .pollm .poll .po .pb:not(#_),html:not([data-theme="light"]) body #app .scr.dv #gpol .gpo .pb:not(#_){background:rgba(255,255,255,.16)!important}
+html:root[data-cwh] body .scr.chs:has(#msgs) .m.pollm .poll .po .pb i:not(#_){background:#0e1018!important;box-shadow:none!important}
 </style>
 </head>
 <body style="background:#000;margin:0">
