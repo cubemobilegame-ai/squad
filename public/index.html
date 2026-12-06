@@ -3529,6 +3529,32 @@ html:not([data-theme="light"]) body #app .scr.pmx .pmw .pmh{left:50%!important;r
 
 /* Wolny dzis: jedna krotka linia opisu */
 html:not([data-theme="light"]) body #app .scr.prf.pf #fmr .rl small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px!important;margin-top:2px}
+
+/* kreator dropa: uklad "jedna strona" (iOS 27) + dopracowany krok Gdzie */
+.scr.nwz .nzp{visibility:hidden;pointer-events:none}
+.scr.nwz .nzhub{border-radius:26px;background:#131313;border:1px solid rgba(255,255,255,.07);overflow:hidden;flex:none;margin-bottom:12px}
+.scr.nwz .nzhr{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:14px;width:100%;padding:12px 16px;cursor:pointer;position:relative;color:#fff}
+.scr.nwz .nzhr+.nzhr:before{content:"";position:absolute;top:0;left:68px;right:0;height:.5px;background:rgba(255,255,255,.12)}
+.scr.nwz .nzhr:active{background:rgba(255,255,255,.05)}
+.scr.nwz .nzht{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;flex:none;color:#fff;box-shadow:inset 0 .5px 0 rgba(255,255,255,.35),0 2px 6px rgba(0,0,0,.25)}.scr.nwz .nzht svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.scr.nwz .nzht.red{background:linear-gradient(160deg,#ff6a5f,#e5342b)}.scr.nwz .nzht.org{background:linear-gradient(160deg,#ffb340,#ff8a00)}.scr.nwz .nzht.grn{background:linear-gradient(160deg,#4cd964,#1fae48)}
+.scr.nwz .nzhr b{flex:none;font:500 16px Rbt,Roboto,system-ui,sans-serif;color:#fff}
+.scr.nwz .nzhr em{flex:1;min-width:0;text-align:right;font:400 15px Rbt,Roboto,system-ui,sans-serif;font-style:normal;color:#9a9aa5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.scr.nwz .nzhr em.mt{color:#6f6f78}
+.scr.nwz .nzhr .nzhc{font-style:normal;font-size:20px;color:#6a6a74;flex:none;margin-left:2px}
+html:not([data-theme="light"]) body #app .scr.nwz .nzsb{height:48px;border-radius:24px;background:rgba(27,27,31,.55);-webkit-backdrop-filter:blur(30px) saturate(1.5);backdrop-filter:blur(30px) saturate(1.5);box-shadow:inset 0 .5px 0 rgba(255,255,255,.18),0 0 0 .5px rgba(255,255,255,.1)}
+html:not([data-theme="light"]) body #app .scr.nwz .nzsbw .sug{top:56px;padding:0;gap:0;border-radius:26px;background:rgba(19,19,19,.94);border:1px solid rgba(255,255,255,.07);box-shadow:0 14px 40px rgba(0,0,0,.5);overflow-x:hidden}
+html:not([data-theme="light"]) body #app .scr.nwz .nzsbw .sug button{background:none;border:0;border-radius:0;padding:11px 14px;position:relative}
+html:not([data-theme="light"]) body #app .scr.nwz .nzsbw .sug button+button:after{content:"";position:absolute;top:0;left:66px;right:0;height:.5px;background:rgba(255,255,255,.12)}
+html:not([data-theme="light"]) body #app .scr.nwz .nzsbw .sug button:before{content:"";width:38px;height:38px;border-radius:13px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z'/%3E%3Ccircle cx='12' cy='10' r='2.6'/%3E%3C/svg%3E") center/20px no-repeat,linear-gradient(160deg,#ffb340,#ff8a00);box-shadow:inset 0 .5px 0 rgba(255,255,255,.35),0 2px 6px rgba(0,0,0,.25)}
+html:not([data-theme="light"]) body #app .scr.nwz .nzsbw .sug .dk{background:none;padding:0;color:#777;font-weight:400;font-size:13px}
+html:not([data-theme="light"]) body #app .scr.nwz .nzsbw .sug b{font-size:16px}
+.scr.nwz .nzbb{position:absolute;left:50%;top:calc(50% - 88px);transform:translateX(-50%);z-index:1003;max-width:78%;padding:9px 14px;border-radius:18px;font:600 14px Rbt,Roboto,system-ui,sans-serif;color:#fff;background:rgba(27,27,31,.9);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:inset 0 .5px 0 rgba(255,255,255,.18),0 6px 18px rgba(0,0,0,.35);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.scr.nwz .nzbb[hidden]{display:none}
+
+:root[data-theme="light"] .scr.nwz .nzhub{background:#fff;border:0;box-shadow:0 1px 2px rgba(20,30,60,.05),0 8px 22px rgba(20,30,60,.06)}
+:root[data-theme="light"] .scr.nwz .nzhr,:root[data-theme="light"] .scr.nwz .nzhr b{color:#0e1016}
+:root[data-theme="light"] .scr.nwz .nzhr+.nzhr:before{background:rgba(20,30,60,.1)}
+:root[data-theme="light"] .scr.nwz .nzbb{background:rgba(255,255,255,.92);color:#0e1016}
 </style>
 </head>
 <body style="background:#000;margin:0">
@@ -8428,10 +8454,21 @@ function notifView(){
 }
 
 /* ---------- NEW DROP ---------- */
+Object.assign(L.pl,{"nzRW":"Kiedy","nzRP":"Gdzie","nzRC":"Kto","nzDn":"Gotowe"});
+Object.assign(L.en,{"nzRW":"When","nzRP":"Where","nzRC":"Who","nzDn":"Done"});
+Object.assign(L.es,{"nzRW":"Cuándo","nzRP":"Dónde","nzRC":"Quién","nzDn":"Listo"});
+Object.assign(L.de,{"nzRW":"Wann","nzRP":"Wo","nzRC":"Wer","nzDn":"Fertig"});
+Object.assign(L.fr,{"nzRW":"Quand","nzRP":"Où","nzRC":"Qui","nzDn":"Terminé"});
+Object.assign(L.it,{"nzRW":"Quando","nzRP":"Dove","nzRC":"Chi","nzDn":"Fatto"});
+Object.assign(L.cs,{"nzRW":"Kdy","nzRP":"Kde","nzRC":"Kdo","nzDn":"Hotovo"});
+Object.assign(L.uk,{"nzRW":"Коли","nzRP":"Де","nzRC":"Хто","nzDn":"Готово"});
+Object.assign(L.pt,{"nzRW":"Quando","nzRP":"Onde","nzRC":"Quem","nzDn":"Concluído"});
+Object.assign(L.ru,{"nzRW":"Когда","nzRP":"Где","nzRC":"Кто","nzDn":"Готово"});
+Object.assign(L.hu,{"nzRW":"Mikor","nzRP":"Hol","nzRC":"Ki","nzDn":"Kész"});
 function newView(){
   const u=authed();if(!u)return;if(u.isAnonymous){go("/");setTimeout(()=>guestUp("/new"),200);return}
   let fit=false,cat="other",occK=null,day=0,sur=false,rep="no",dsel=null,pub=false,seats=8;const t0=new Date(Date.now()+36e5);
-  const NZI={gift:sv('<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8h14v-8M12 8C10 3 6 4 7.5 6.5 9 8 12 8 12 8zM12 8c2-5 6-4 4.5-1.5C15 8 12 8 12 8z"/>'),glob:sv('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>'),rep:sv('<path d="M4 12a8 8 0 0113.5-5.8L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 01-13.5 5.8L4 15.5M4 20v-4.5h4.5"/>'),srch:sv('<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>'),cal:sv('<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>'),arr:sv('<path d="M7 17L17 7M8 7h9v9"/>')};
+  const NZI={gift:sv('<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8h14v-8M12 8C10 3 6 4 7.5 6.5 9 8 12 8 12 8zM12 8c2-5 6-4 4.5-1.5C15 8 12 8 12 8z"/>'),glob:sv('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>'),rep:sv('<path d="M4 12a8 8 0 0113.5-5.8L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 01-13.5 5.8L4 15.5M4 20v-4.5h4.5"/>'),srch:sv('<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>'),cal:sv('<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>'),arr:sv('<path d="M7 17L17 7M8 7h9v9"/>'),pin:sv('<path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/>'),who:sv('<circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M19 8v6M16 11h6"/>')};
   view(`<div class="scr nwz"><div class="nzt"><button class="bk ic bkb" id="nzb" type="button" aria-label="${t("back")}">${sv('<path d="M15 5l-7 7 7 7"/>')}</button><div class="nzp" id="nzp"><i></i><i></i><i></i><i></i><i></i></div><button class="bk ic bkb nzx" id="nzx" type="button" aria-label="${t("cancel")}">${sv('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div>
   <div class="nzs on" data-s="1"><div class="nzh"><h1>${t("nzQ1")}</h1><p>${t("nzS1")}</p></div>
     <label class="dz f nzdz nzlive" id="nzc1"><div class="dzt"><span class="dzd" id="nzc1d"></span></div><h3><input id="ti" maxlength="40" placeholder="${t("nzNP")}" aria-label="${t("nzNm")}" autocomplete="off" enterkeyhint="next"></h3><div class="dzb"><span class="dzp">1 IN</span><span class="dzr h">★ ${(x=>x.charAt(0).toUpperCase()+x.slice(1))(t("pcOrg"))}</span><span class="dzv">${avc("mini",meAv())}</span><span class="dzg" aria-hidden="true">${DZAR}</span></div></label><em id="tic" class="nzcnt">0 / 40</em>
@@ -8441,40 +8478,44 @@ function newView(){
     <div class="when nzwhen"><div class="wheels"><div class="wh" id="hh">${[...Array(24)].map((_,i)=>`<div>${pad(i)}</div>`).join("")}</div><b style="font-size:26px">:</b><div class="wh" id="mm">${[...Array(12)].map((_,i)=>`<div>${pad(i*5)}</div>`).join("")}</div></div>
     <div class="dayb"><button class="sel" data-d="0">${t("today")}</button><button data-d="1">${t("tomorrow")}</button><button data-d="x" class="dpb"><span id="dlab">${t("pickD")}</span></button></div></div></div>
   <div class="nzs nzm" data-s="3"><div class="nzsbw"><label class="nzsb">${NZI.srch}<input id="pl" placeholder="${t("search")}" maxlength="80" autocomplete="off"></label><div class="sug" id="sug"></div></div>
-    <div class="map nzmap" id="cmw"><div class="pin">${PIN}</div><button type="button" class="mexp" id="cmx" aria-label="map">${PVI.fs}</button><div class="nzmh">${t("nzMapH")}</div><p class="nzst cmst" id="cmst"></p></div>
+    <div class="map nzmap" id="cmw"><div class="pin">${PIN}</div><div class="nzbb" id="cmb" hidden></div><button type="button" class="mexp" id="cmx" aria-label="map">${PVI.fs}</button><div class="nzmh">${t("nzMapH")}</div><p class="nzst cmst" id="cmst"></p></div>
     <div class="nzl"><div class="nzro" id="surw"><span class="nzic">${NZI.gift}</span><b>${t("sur")}</b><div class="tg" id="sw"></div></div></div></div>
   <div class="nzs" data-s="4"><div class="nzh"><h1>${t("nzQ4")}</h1><p>${t("nzS4")}</p></div><div id="nzwho"></div></div>
   <div class="nzs" data-s="5"><div class="nzh"><h1>${t("nzQ5")}</h1><p>${t("nzS5")}</p></div><div id="nzcard"></div>
+    <div class="nzl nzhub">${[["2","cal","red","nzRW"],["3","pin","org","nzRP"],["4","who","grn","nzRC"]].map(([n,ic,c,k])=>`<button type="button" class="nzhr" data-go="${n}"><span class="nzht ${c}">${NZI[ic]}</span><b>${t(k)}</b><em id="nzhv${n}"></em><i class="nzhc">›</i></button>`).join("")}</div>
     <div class="nzl"><div class="nzro" id="pubw"><span class="nzic">${NZI.glob}</span><b>${t("pubMk")}</b><div class="tg" id="pbs"></div></div><div class="nzro nrep" id="rptw"><span class="nzic">${NZI.rep}</span><b>${t("rep")}</b><div class="tg" id="rpt"></div></div></div>
     <div class="chips nzch" id="rp" hidden>${REP.slice(1).map((k,i)=>`<button type="button" class="chip ${i?"":"on"}" data-r="${k}">${t("rep_"+k)}</button>`).join("")}</div>
     <div id="pubh" hidden><p class="hint s" id="pubx">${t("pubMkD")}</p><p class="hint s">${t("pubRl")}</p></div>
     <div id="seatw" hidden><div class="chips nzch" id="seats">${[4,6,8,10,15,20,30].map(n=>`<button type="button" class="chip ${n===8?"on":""}" data-n="${n}">${n}</button>`).join("")}</div></div><p class="nzend"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>${t("nzEnd")}</span></p></div>
   <div class="nzfoot"><button class="nzlt" id="nzl" type="button" hidden>${t("nzLater")}</button><button class="cta" id="nzn" type="button">${t("nzNext")}</button></div></div>`);
   /* ===== kreator: kroki ===== */
-  let nzStep=1;const selC=new Set(),selG=new Set(),nzFree=(()=>{try{const f=JSON.parse(sessionStorage.getItem("freeInv")||"null");return f&&Date.now()-f.t<20*6e4?f.ids||[]:[]}catch{return[]}})();nzFree.forEach(id=>selC.add(id));
+  let nzStep=1,nzEdit=false;const selC=new Set(),selG=new Set(),nzFree=(()=>{try{const f=JSON.parse(sessionStorage.getItem("freeInv")||"null");return f&&Date.now()-f.t<20*6e4?f.ids||[]:[]}catch{return[]}})();nzFree.forEach(id=>selC.add(id));
   let nzWheel=false;
   const calcTm=()=>{const tm=dsel&&!fit?new Date(dsel+"T00:00"):new Date();tm.setHours(wv($("#hh")),wv($("#mm"))*5,0,0);if(dsel&&!fit){}else if(fit)tm.setDate(tm.getDate()+20);else if(day)tm.setDate(tm.getDate()+1);else if(tm<=Date.now())tm.setDate(tm.getDate()+1);return tm};
   const nzWhen=()=>{if(fit)return t("fitS2");const tm=calcTm(),d0=new Date();d0.setHours(0,0,0,0);const dd=Math.round((new Date(tm).setHours(0,0,0,0)-d0.getTime())/864e5),hm=pad(tm.getHours())+":"+pad(tm.getMinutes());const w=dd<=0?t("today"):dd===1?t("tomorrow"):tm.toLocaleDateString(LANG,{weekday:"short",day:"numeric",month:"short"});return w+" · "+hm};
-  const nzNextLab=()=>{const n=selC.size+selG.size;return nzStep===5?t("send"):nzStep===4&&n?t("nzNextN",n):t("nzNext")};
+  const nzNextLab=()=>{const n=selC.size+selG.size;if(nzEdit&&nzStep>=2&&nzStep<=4)return nzStep===4&&n?t("nzNextN",n):t("nzDn");return nzStep===5?t("send"):nzStep===4&&n?t("nzNextN",n):t("nzNext")};
   const nzWho=()=>{const C=conList(),G=[...S.groups.values()];const row=(k,id,nm,av)=>`<button type="button" class="nzpp" data-k="${k}" data-i="${esc(id)}">${av}<b>${esc(clean(nm)||"?")}</b><span class="nzck${(k==="g"?selG:selC).has(id)?" on":""}"></span></button>`;
     $("#nzwho").innerHTML=(G.length?`<div class="nzsec">${t("nzGr")}</div><div class="nzl">${G.map(g=>row("g",g.id,g.name,'<span class="nzgi"><img src="/e/grupa-o.webp" alt=""></span>')).join("")}</div>`:"")+(C.length?`<div class="nzsec">${t("nzCo")}</div><div class="nzl">${C.map(p=>row("c",p.id,p.nickname,avc("mini",avIdx(p)))).join("")}</div>`:"")+(!G.length&&!C.length?`<p class="mut nzem">${t("nzNoCon")}</p>`:"");
     document.querySelectorAll("#nzwho .nzpp").forEach(b=>b.onclick=()=>{vib(8);const S2=b.dataset.k==="g"?selG:selC,id=b.dataset.i;S2.has(id)?S2.delete(id):S2.add(id);b.querySelector(".nzck").classList.toggle("on",S2.has(id));$("#nzn").textContent=nzNextLab()})};
   const nzCard=()=>{const ti=($("#ti").value.trim()||"…"),pl=$("#pl").value.trim(),C=conList().filter(p=>selC.has(p.id)),av2=`<span class="dzv">${[avc("mini",meAv()),...C.slice(0,1).map(p=>avc("mini",avIdx(p)))].join("")}${C.length>1?`<em>+${C.length-1}</em>`:""}</span>`;
     $("#nzcard").innerHTML=`<div class="dz f nzdz"><div class="dzt"><span class="dzd">${DZCAL}${fit?esc(t("fitS2")):dzChip(calcTm().getTime())}</span></div><h3>${esc(ti)}</h3><p>${sur?"🎁 "+esc(t("sur")):esc(pl)}</p><div class="dzb"><span class="dzp">${1+C.length} IN</span><span class="dzr h">★ ${(x=>x.charAt(0).toUpperCase()+x.slice(1))(t("pcOrg"))}</span>${av2}<button type="button" class="dzg" tabindex="-1">${DZAR}</button></div></div>`};
+  const nzIW=()=>{if(!nzWheel){nzWheel=true;wheel($("#hh"),t0.getHours());wheel($("#mm"),Math.min(11,Math.round(t0.getMinutes()/5)))}};
+  const nzHub=()=>{const w=$("#nzhv2"),p=$("#nzhv3"),c=$("#nzhv4");if(w)w.textContent=nzWhen();if(p){const v=$("#pl").value.trim();p.textContent=v||t("nzNeedP");p.classList.toggle("mt",!v)}if(c){const n=selC.size+selG.size;c.textContent=n?String(n):t("nzLater");c.classList.toggle("mt",!n)}};
   const nzC1=()=>{const d=$("#nzc1d");if(d)d.innerHTML=DZCAL+(fit?esc(t("fitS2")):dzChip((nzWheel?calcTm():t0).getTime()))};
   const nzShow=n=>{const rt=document.querySelector(".scr.nwz");if(rt)rt.classList.toggle("nzbk",n<nzStep);nzStep=n;document.querySelectorAll(".nzs").forEach(x=>x.classList.toggle("on",+x.dataset.s===n));document.querySelectorAll("#nzp i").forEach((x,i)=>x.classList.toggle("on",i<n));
     $("#nzl").hidden=n!==4;$("#nzn").textContent=nzNextLab();
     if(n===2){$("#nzsub").textContent=$("#ti").value.trim();if(nzWheel){setTimeout(()=>{$("#hh").scrollTop=wv($("#hh"))*40;$("#mm").scrollTop=wv($("#mm"))*40},0)}if(!nzWheel){nzWheel=true;wheel($("#hh"),t0.getHours());wheel($("#mm"),Math.min(11,Math.round(t0.getMinutes()/5)))}}
     if(n===3){if(!cmM)cmShow(cmMe?[cmMe.la,cmMe.lo]:[52,19.4],cmMe?14:6);else setTimeout(()=>cmM&&cmM.invalidateSize(),30)}
-    if(n===4)nzWho();if(n===5){nzCard();if($("#rptw"))$("#rptw").hidden=fit}
+    if(n===4)nzWho();if(n===5){nzIW();nzCard();nzHub();if($("#rptw"))$("#rptw").hidden=fit}
     if(n===1){nzC1();setTimeout(()=>{try{$("#ti").focus()}catch{}},250)}else{try{document.activeElement&&document.activeElement.blur()}catch{}}};
   const nzNext=()=>{if(nzStep===1){if(!$("#ti").value.trim()){vib([50,30,50]);return toast(t("nzNeed"))}if(isBad($("#ti").value)||isBad($("#dsc").value)){vib([50,30,50]);return toast(t("noBad"))}}
     if(nzStep===3&&!$("#pl").value.trim()&&!cmPt){vib([50,30,50]);return toast(t("nzNeedP"))}
-    vib(8);if(nzStep<5)nzShow(nzStep+1);else nzRun()};
+    vib(8);if(nzStep===1)return nzShow(5);if(nzEdit&&nzStep>=2&&nzStep<=4){nzEdit=false;return nzShow(5)}if(nzStep===5){if(!$("#pl").value.trim()&&!cmPt){vib([50,30,50]);toast(t("nzNeedP"));nzEdit=true;return nzShow(3)}return nzRun()}nzShow(nzStep+1)};
   $("#nzx").onclick=()=>{vib(8);const leave=()=>{const f=window.__from||"";go(/^\/(chats|k|me|w|n)$/.test(f)&&f!==gp()?f:"/")};const sh=sheet("");const box=sh.firstChild;box.innerHTML=`<div class="grab"></div><h2 class="arh">${t("nzDiscT")}</h2><p class="arp">${t("nzDiscD")}</p><div class="arr two"><button class="arb" id="nzdk">${t("nzDiscK")}</button><button class="arb red" id="nzdy">${t("nzDiscY")}</button></div>`;box.querySelector("#nzdk").onclick=()=>{vib(8);sh.close()};box.querySelector("#nzdy").onclick=()=>{vib(14);sh.close();leave()}};
-  $("#nzb").onclick=()=>{vib(8);if(nzStep>1)return nzShow(nzStep-1);const f=window.__from||"";go(/^\/(chats|k|me|w|n)$/.test(f)&&f!==gp()?f:"/")};
+  $("#nzb").onclick=()=>{vib(8);if(nzEdit){nzEdit=false;return nzShow(5)}if(nzStep===5)return nzShow(1);if(nzStep>1)return nzShow(nzStep-1);const f=window.__from||"";go(/^\/(chats|k|me|w|n)$/.test(f)&&f!==gp()?f:"/")};
   document.querySelectorAll("#nzp i").forEach((x,i)=>x.onclick=()=>{if(i+1<nzStep){vib(8);nzShow(i+1)}});
-  $("#nzl").onclick=()=>{vib(8);selC.clear();selG.clear();nzShow(5)};
+  $("#nzl").onclick=()=>{vib(8);selC.clear();selG.clear();nzEdit=false;nzShow(5)};
+  document.querySelectorAll(".nzhr").forEach(b=>b.onclick=()=>{vib(8);nzEdit=true;nzShow(+b.dataset.go)});
   $("#ti").addEventListener("input",()=>{$("#tic").textContent=$("#ti").value.length+" / 40"});$("#dsc").addEventListener("input",()=>{$("#dsn").textContent=$("#dsc").value.length+" / 200"});
   $("#ti").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();nzNext()}});
   document.querySelectorAll(".nzf").forEach(f=>f.addEventListener("focusin",()=>{document.querySelectorAll(".nzf").forEach(x=>x.classList.toggle("on",x===f))}));
@@ -8509,6 +8550,7 @@ function newView(){
     cmPt={la:pt.la,lo:pt.lo,q,ap:pt.ap?1:0};try{await loadLeaflet()}catch{st.textContent="";return}if(my!==cmSeq||!$("#cmw"))return;const w=$("#cmw"),ll=[pt.la,pt.lo];
     cmShow(ll);st.textContent=""};
 
+  const cmBt=setInterval(()=>{const w=$("#cmw");if(!w){clearInterval(cmBt);return}const b=$("#cmb"),v=$("#pl").value.trim(),show=nzStep===3&&!!v&&!!cmPt&&document.activeElement!==$("#pl");if(b){b.hidden=!show;if(show&&b.textContent!==v)b.textContent=v}},300);
   let sgT=0,sgSeq=0,sgBusy=0;const sgBox=$("#sug");
   const sgFind=async q=>{const my=++sgSeq;if(DEMO||q.length<3){sgBox.innerHTML="";return}
     try{warmPos();let sp=typeof PUB!=="undefined"&&PUB.pos?PUB.pos:cmMe||lastPos();if(!sp&&!sgBusy){sgBusy=1;try{sp=await Promise.race([getPos(),new Promise((_,no)=>setTimeout(no,1500))]);cmMe=sp;if(typeof PUB!=="undefined")PUB.pos=PUB.pos||sp}catch{}sgBusy=0}if(my!==sgSeq||!sgBox.isConnected)return;let u="https://photon.komoot.io/api/?limit=15&q="+encodeURIComponent(q);const BB={pl:[14.1,49,24.2,54.9],cs:[12,48.5,18.9,51.1],de:[5.8,45.8,17.2,55.1],fr:[-5.2,41.3,9.6,51.1],it:[6.6,35.5,18.6,47.1],es:[-9.4,35.9,4.4,43.9],uk:[22.1,44.3,40.3,52.4]};
