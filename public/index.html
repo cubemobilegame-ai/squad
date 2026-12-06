@@ -3067,6 +3067,7 @@ html body #app .scr.prf.kn2 .pft span{display:none!important}
 html:root[data-theme="light"] body #app .scr.prf.kn2 .sgrp h3,html:root[data-theme="light"] body #app .scr.prf.kn2 .sgrp>h3{color:rgba(14,16,24,.5)!important}
 html:root[data-theme="light"] body #app .scr.prf.kn2 #kqr i,html:root[data-theme="light"] body #app .scr.prf.kn2 #ksh i{color:#111!important}
 html:root[data-cwh] .scr.chs:has(#msgs) .m:not(.me) .bub{background:#e6e6eb!important;box-shadow:none!important}
+html body .scr .pcd,html body .cbar .cbt .tm{text-transform:none!important;letter-spacing:0!important}
 </style>
 </head>
 <body style="background:#000;margin:0">
@@ -6763,7 +6764,8 @@ const inBanner=(ti,bd,url)=>{try{document.querySelectorAll(".inbn").forEach(e=>e
 window.inBanner=inBanner;window.surT=()=>toast(t("surShown"));window.toast=m=>{const e=document.createElement("div");e.className="toast";e.textContent=m;document.body.append(e);setTimeout(()=>e.remove(),2400)};
 addEventListener("unhandledrejection",e=>{const m=String(e.reason?.message||e.reason||"");if(/_map|layerPointToLatLng|leaflet/i.test(m))return;if(navigator.onLine===false&&m!=="offline")return;if(m==="offline"){if(!window.__offT||Date.now()-window.__offT>6000){window.__offT=Date.now();toast(t("offl"))}return}toast(t("oops")+m)});
 const dayD=s=>{const a=new Date(),b=new Date(s);a.setHours(0,0,0,0);b.setHours(0,0,0,0);return Math.round((b-a)/864e5)};
-const tick=()=>{document.querySelectorAll(".tm").forEach(e=>{const n=Date.now(),s=+e.dataset.t,x=+e.dataset.x;e.classList.toggle("live",n>=s&&n<x);e.textContent=e.dataset.f?t("fitLbl"):n<s?(dayD(s)<=0?t("tmL",left(s-n)):dayD(s)===1?t("tmTom"):t("tmD",(()=>{try{return new Date(s).toLocaleDateString(LANG,dayD(s)<7?{weekday:"long"}:{day:"numeric",month:"short"}).toUpperCase()}catch{return dayD(s)+""}})())):n<x?(e.closest(".cbt")?t("tmNow"):t("tmLive",left(x-n))):t("tmGone")});window.n2tk&&n2tk()};
+window.dtxt=ms=>{try{const d=new Date(ms),w=t("tmAt");return d.toLocaleDateString(LANG,{day:"numeric",month:"short"}).replace(/\.$/,"")+", "+(w?w+" ":"")+d.toLocaleTimeString(LANG,{hour:"2-digit",minute:"2-digit",hour12:false})}catch{return""}};
+const tick=()=>{document.querySelectorAll(".tm").forEach(e=>{const n=Date.now(),s=+e.dataset.t,x=+e.dataset.x;e.classList.toggle("live",n>=s&&n<x);e.textContent=e.dataset.f?t("fitLbl"):n<s?((e.classList.contains("pcd")||e.closest(".cbt"))?window.dtxt(s):dayD(s)<=0?t("tmL",left(s-n)):dayD(s)===1?t("tmTom"):t("tmD",(()=>{try{return new Date(s).toLocaleDateString(LANG,dayD(s)<7?{weekday:"long"}:{day:"numeric",month:"short"}).toUpperCase()}catch{return dayD(s)+""}})())):n<x?(e.closest(".cbt")?t("tmNow"):t("tmLive",left(x-n))):t("tmGone")});window.n2tk&&n2tk()};
 
 /* ---------- STAN GLOBALNY (czaty, odpowiedzi) + ODZNAKI ---------- */
 const S={items:new Map(),ppl:{},ms:{},groups:new Map(),gm:{},con:new Map(),creqIn:[],creqOut:[],ginv:[]};let W=[],wUid=null;
@@ -9774,6 +9776,17 @@ Object.assign(L.uk,{"cmLight":"Світлий режим","cmDark":"Темний
 Object.assign(L.pt,{"cmLight":"Modo claro","cmDark":"Modo escuro"});
 Object.assign(L.ru,{"cmLight":"Светлый режим","cmDark":"Тёмный режим"});
 Object.assign(L.hu,{"cmLight":"Világos mód","cmDark":"Sötét mód"});
+Object.assign(L.pl,{"tmAt":"godz."});
+Object.assign(L.en,{"tmAt":"at"});
+Object.assign(L.es,{"tmAt":"a las"});
+Object.assign(L.de,{"tmAt":"um"});
+Object.assign(L.fr,{"tmAt":"à"});
+Object.assign(L.it,{"tmAt":"ore"});
+Object.assign(L.cs,{"tmAt":"v"});
+Object.assign(L.uk,{"tmAt":"о"});
+Object.assign(L.pt,{"tmAt":"às"});
+Object.assign(L.ru,{"tmAt":"в"});
+Object.assign(L.hu,{"tmAt":""});
 Object.assign(L.pl,{"wmD":"Czaty, kontakty i ustawienia"});
 Object.assign(L.en,{"wmD":"Chats, contacts and settings"});
 Object.assign(L.es,{"wmD":"Chats, contactos y ajustes"});
