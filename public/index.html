@@ -3195,6 +3195,32 @@ html body #app .scr.hm .cx.cxn.cxon .cxbtn{animation:cxin .6s cubic-bezier(.2,.8
 @media (prefers-reduced-motion:reduce){html body #app .scr.hm .cx.cxn::before,html body #app .scr.hm .cx.cxn .cxbtn::after,html body #app .scr.hm .cx.cxn.cxon h2,html body #app .scr.hm .cx.cxn.cxon p,html body #app .scr.hm .cx.cxn.cxon .cxbtn{animation:none}}
 html body .sheetbg.popbg .mlist:empty{display:none!important}
 html body .sheetbg.popbg .sheet>.mlist:first-child,html body .sheetbg.popbg h2+.mlist{border-top:0!important;margin-top:0!important;padding-top:0!important}
+
+/* karta ankiety: wysoka, grafika 4/6 + napis 2/6 */
+@keyframes pqf{0%{transform:translate(0,0)}100%{transform:translate(10px,-12px)}}
+@keyframes pqg{0%{transform:perspective(600px) rotateX(10deg) translateY(2px)}100%{transform:perspective(600px) rotateX(10deg) translateY(-4px)}}
+html body #app .scr.dv #dpw #dpl.pqd{display:flex!important;flex-direction:column;align-items:stretch;gap:0!important;padding:0!important;height:330px;min-height:330px!important;border-radius:30px!important;overflow:hidden;background:#101015!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:.5px solid rgba(255,255,255,.14)!important;box-shadow:0 14px 34px rgba(0,0,0,.35)!important;text-align:left;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+html body #app .scr.dv #dpw #dpl.pqd:active{transform:scale(.982)}
+html body #app .scr.dv #dpw #dpl.pqd .pqa{position:relative;flex:2 1 0;min-height:0;display:block;background:linear-gradient(160deg,#4b4fe0 0%,#7a52e8 45%,#c25bd8 100%);overflow:hidden}
+html body #app .scr.dv #dpw #dpl.pqd .pqo1,#dpl.pqd .pqo2{position:absolute;border-radius:50%;pointer-events:none;animation:pqf 6s ease-in-out infinite alternate}
+html body #app .scr.dv #dpw #dpl.pqd .pqo1{left:-30px;top:-40px;width:170px;height:170px;background:radial-gradient(circle,rgba(255,255,255,.38),rgba(255,255,255,0) 70%)}
+html body #app .scr.dv #dpw #dpl.pqd .pqo2{right:-26px;bottom:-34px;width:160px;height:160px;background:radial-gradient(circle,rgba(120,240,255,.45),rgba(120,240,255,0) 70%);animation-duration:7.5s;animation-direction:alternate-reverse}
+html body #app .scr.dv #dpw #dpl.pqd .pqs{position:absolute;left:11%;right:11%;top:15%;display:flex;flex-direction:column;gap:12px;transform:perspective(600px) rotateX(10deg);animation:pqg 4.8s ease-in-out infinite alternate}
+html body #app .scr.dv #dpw #dpl.pqd .pqb{position:relative;display:block;height:40px;border-radius:20px;background:rgba(255,255,255,.2);border:.5px solid rgba(255,255,255,.45);overflow:hidden;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+html body #app .scr.dv #dpw #dpl.pqd .pqb::before{content:"";position:absolute;left:0;top:0;bottom:0;width:0;border-radius:20px;background:linear-gradient(90deg,rgba(255,255,255,.35),rgba(255,255,255,.62));transition:width 1s cubic-bezier(.2,.9,.25,1) var(--d,0s)}
+html body #app .scr.dv #dpw #dpl.pqd.pqv .pqb::before{width:var(--w)}
+html body #app .scr.dv #dpw #dpl.pqd .pqd1{position:absolute;left:9px;top:9px;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 0 0 1px rgba(255,255,255,.4)}
+html body #app .scr.dv #dpw #dpl.pqd .pqb em{position:absolute;right:15px;top:0;bottom:0;display:flex;align-items:center;font:600 14px Rbt,Roboto,system-ui,sans-serif;font-style:normal;color:#fff;opacity:0;transform:translateX(6px);transition:opacity .4s ease calc(var(--d,0s) + .55s),transform .4s ease calc(var(--d,0s) + .55s)}
+html body #app .scr.dv #dpw #dpl.pqd.pqv .pqb em{opacity:1;transform:none}
+html body #app .scr.dv #dpw #dpl.pqd .pqt{flex:1 1 0;min-height:0;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 20px 0 22px}
+html body #app .scr.dv #dpw #dpl.pqd .pqx{display:block;min-width:0}
+html body #app .scr.dv #dpw #dpl.pqd .pqx b{display:block;font:500 20px/1.2 Rbt,Roboto,system-ui,sans-serif;color:#fff}
+html body #app .scr.dv #dpw #dpl.pqd .pqx small{display:block;margin-top:4px;font:400 13px/1.35 Rbt,Roboto,system-ui,sans-serif;color:rgba(255,255,255,.6);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+html body #app .scr.dv #dpw #dpl.pqd .pqp{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#fff;color:#000}
+#dpw:has(#dpl.pqd) .dph{display:none!important}
+html[data-theme="light"] body #app .scr.dv #dpw #dpl.pqd{background:#fff!important;border-color:rgba(14,16,24,.08)!important;box-shadow:0 14px 34px rgba(14,16,24,.12)!important}
+html[data-theme="light"] body #app .scr.dv #dpw #dpl.pqd .pqx b{color:#0e1016}html[data-theme="light"] body #app .scr.dv #dpw #dpl.pqd .pqx small{color:#5b6070}html[data-theme="light"] body #app .scr.dv #dpw #dpl.pqd .pqp{background:#0e1016;color:#fff}
+@media (prefers-reduced-motion:reduce){html body #app .scr.dv #dpw #dpl.pqd .pqo1,#dpl.pqd .pqo2,#dpl.pqd .pqs{animation:none}#dpl.pqd .pqb::before,#dpl.pqd .pqb em{transition:none}}
 </style>
 </head>
 <body style="background:#000;margin:0">
@@ -8285,7 +8311,7 @@ async function dropView(code){window.__askOn=0;
   </div>
   ${isHost?`<button class="ghost danger" id="dx">${t("del")}</button>`:""}
   ${logged?"":getAppBox()}
-  ${isHost?"":`<button class="lnk rep" id="rp">${sv(SI.flag)} ${t("repDrop")}</button>`}${logged&&!closed()?`<div id="dpo"></div><div id="dpw"${isHost?"":" hidden"}><h3>${t("poll")}</h3><button class="gpn ed add" id="dpl"><i>＋</i><div><b>${t("gpPolAdd")}</b></div></button><p class="hint dph">${t("dpPollHint")}</p></div>`:""}<div class="bugw"><button class="lnk bugl" id="bug">${sv('<path d="M9 9h6v6a3 3 0 01-6 0zM9 6l1.500 2M15 6l-1.500 2M5 13h4M15 13h4M6 19l3-2M18 19l-3-2'+'"/>')}${t("bugL")}</button></div></div>`);
+  ${isHost?"":`<button class="lnk rep" id="rp">${sv(SI.flag)} ${t("repDrop")}</button>`}${logged&&!closed()?`<div id="dpo"></div><div id="dpw"${isHost?"":" hidden"}><h3>${t("poll")}</h3><button class="gpn ed add pqd" id="dpl"><span class="pqa" aria-hidden="true"><u class="pqo1"></u><u class="pqo2"></u><span class="pqs"><span class="pqb" style="--w:72%;--d:0s"><span class="pqd1"></span><em>72%</em></span><span class="pqb" style="--w:41%;--d:0.12s"><span class="pqd1"></span><em>41%</em></span><span class="pqb" style="--w:18%;--d:0.24s"><span class="pqd1"></span><em>18%</em></span></span></span><span class="pqt"><span class="pqx"><b>${t("gpPolAdd")}</b><small>${t("dpPollHint")}</small></span><span class="pqp"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i></span></button></div>`:""}<div class="bugw"><button class="lnk bugl" id="bug">${sv('<path d="M9 9h6v6a3 3 0 01-6 0zM9 6l1.500 2M15 6l-1.500 2M5 13h4M15 13h4M6 19l3-2M18 19l-3-2'+'"/>')}${t("bugL")}</button></div></div>`);
   /* układ jak w profilu: wiersze zgrupowane w kartach z separatorami (elementy tylko przenoszone, funkcje bez zmian) */
   (()=>{const sc=document.querySelector(".scr.dv");if(!sc)return;const g=id=>document.getElementById(id),mk=(els,lb)=>{els=els.filter(Boolean);if(!els.length)return;const w=document.createElement("div");w.className="dvl";els[0].before(w);els.forEach(e=>w.appendChild(e));if(lb){const h=document.createElement("h3");h.className="dvh";h.textContent=lb;w.before(h)}};
    mk([g("chp"),g("mpr"),g("dmw"),...sc.querySelectorAll(".acts4 button")],"");
@@ -8331,6 +8357,7 @@ async function dropView(code){window.__askOn=0;
   every(()=>{if(closed()!==wasC){wasC=closed();drawAlbum();try{rspNote()}catch{}}},1000);every(tick,1000);
   if($("#dl"))$("#dl").onclick=()=>installSheet();if($("#acc"))$("#acc").onclick=accGo;if($("#rp"))$("#rp").onclick=()=>report({target:"drop",code});if($("#bug"))$("#bug").onclick=()=>bugSheet("drop "+code);
   {const cw=$("#crew");if(cw)cw.addEventListener("click",e=>{if(e.target.closest("button"))return;const c=e.target.closest(".crr[data-u]");if(!c)return;const q=(P||[]).find(x=>x.id===c.dataset.u);if(q&&!isMe(q.id))userActions({...q,nickname:q.nickname},{target:"user",chat:"drop",code})})}
+  {const pb=$("#dpl");if(pb){if("IntersectionObserver" in window){new IntersectionObserver(es=>es.forEach(e=>pb.classList.toggle("pqv",e.isIntersecting)),{threshold:.4}).observe(pb)}else pb.classList.add("pqv")}}
   if($("#dpl"))$("#dpl").onclick=()=>{vib(8);const row=()=>`<input class="popt" maxlength="40" placeholder="${esc(t("dpOptPh"))}" autocomplete="off">`;
     const s2=sheet(`<div class="hlp pls"><h2>${t("poll")}</h2><label class="lbl">${t("pQ")}</label><input id="pq" maxlength="80" autocomplete="off" placeholder="${esc(t("dpQPh"))}"><label class="lbl">${t("pOpts")}</label><div id="pos">${row()+row()}</div><div class="dsb"><button class="dsx g" id="padd">＋ ${t("pAdd")}</button><button class="dsx" id="pgo">${t("pSend")}</button><button class="dsx g" id="pcn">${t("cancel")}</button></div><p class="hint">${t("dpPollHint")}</p></div>`);
     s2.querySelector("#pcn").onclick=s2.close;s2.querySelector("#padd").onclick=()=>{const n=s2.querySelectorAll(".popt").length;if(n>=6)return;s2.querySelector("#pos").insertAdjacentHTML("beforeend",row())};
