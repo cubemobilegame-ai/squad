@@ -3726,6 +3726,11 @@ html body #app .dz h3,html body #app .dz .dzd,html body #app .scr.dv .hv h1,html
 html:not([data-theme="light"]) body #app .pollm .poll .po .pb i:not(#_),html:not([data-theme="light"]) body #app .pollm .poll .po.my .pb i:not(#_),html:not([data-theme="light"]) body #app .scr.dv #gpol .gpo .pb i:not(#_),html:not([data-theme="light"]) body #app .scr.dv #gpol .gpo.my .pb i:not(#_){background:#fff!important;box-shadow:0 0 8px rgba(255,255,255,.28)!important}
 html:not([data-theme="light"]) body #app .pollm .poll .po .pb:not(#_),html:not([data-theme="light"]) body #app .scr.dv #gpol .gpo .pb:not(#_){background:rgba(255,255,255,.16)!important}
 html:root[data-cwh] body .scr.chs:has(#msgs) .m.pollm .poll .po .pb i:not(#_){background:#0e1018!important;box-shadow:none!important}
+/* ankieta na stronie grupy/dropa (#gpol): bialy pasek niezaleznie od klasy ekranu */
+html body #app #gpol .gpo .pb:not(#_){height:6px!important;background:rgba(255,255,255,.16)!important}
+html body #app #gpol .gpo .pb i:not(#_){height:100%!important;border-radius:99px!important;background:#fff!important;box-shadow:0 0 8px rgba(255,255,255,.28)!important;animation:none!important}
+html[data-theme="light"] body #app #gpol .gpo .pb:not(#_){background:#eceef3!important}
+html[data-theme="light"] body #app #gpol .gpo .pb i:not(#_){background:#0e1018!important;box-shadow:none!important}
 </style>
 </head>
 <body style="background:#000;margin:0">
