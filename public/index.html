@@ -3742,11 +3742,22 @@ html body #app .boot{position:fixed!important;inset:0!important;z-index:5;min-he
 .boot .bpl i:nth-child(1){background:#4f9bff}.boot .bpl i:nth-child(2){background:#34c759;animation-delay:.14s}.boot .bpl i:nth-child(3){background:#ffcc00;animation-delay:.28s}
 @keyframes bbn{0%,55%,100%{transform:translateY(0)}25%{transform:translateY(-15px)}}
 @media (prefers-reduced-motion:reduce){.boot .bpl i{animation:none}}
+/* splash = ten sam bialy ekran z szklana pigulka co .boot (bez czarnego Cube Mobile Apps) */
+html body .spl,html:root[data-theme="light"] body .spl{background:#fff!important;display:grid!important;place-items:center}
+.spl .bst{position:relative;width:260px;height:150px;display:grid;place-items:center}
+.spl .bb{position:absolute;border-radius:50%;filter:blur(22px);opacity:.55;display:block}
+.spl .b1{width:90px;height:90px;left:30px;top:18px;background:#bcd9ff}.spl .b2{width:80px;height:80px;right:30px;bottom:12px;background:#ffe3a3}.spl .b3{width:70px;height:70px;left:92px;top:60px;background:#c4f0d3}
+.spl .bpl{position:relative;width:188px;height:84px;border-radius:42px;display:flex;align-items:center;justify-content:center;gap:17px;background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.28));-webkit-backdrop-filter:blur(26px) saturate(1.8);backdrop-filter:blur(26px) saturate(1.8);box-shadow:0 14px 34px rgba(40,60,120,.14),0 2px 6px rgba(40,60,120,.06),inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.4),inset 0 0 0 .5px rgba(120,130,160,.22);overflow:hidden}
+.spl .bpl:before{content:"";position:absolute;left:14px;right:14px;top:3px;height:30px;border-radius:30px;background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,0));pointer-events:none}
+.spl .bpl i{position:relative;width:24px;height:24px;border-radius:50%;display:block;animation:bbn 1.2s cubic-bezier(.45,0,.35,1) infinite}
+.spl .bpl i:nth-child(1){background:#4f9bff}.spl .bpl i:nth-child(2){background:#34c759;animation-delay:.14s}.spl .bpl i:nth-child(3){background:#ffcc00;animation-delay:.28s}
+.spl .sslow{position:absolute;left:0;right:0;bottom:calc(60px + env(safe-area-inset-bottom,0px));text-align:center;color:#8a90a0!important;font:500 13px -apple-system,BlinkMacSystemFont,sans-serif}
+@media (prefers-reduced-motion:reduce){.spl .bpl i{animation:none}}
 </style>
 </head>
 <body style="background:#000;margin:0">
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="ng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4F86"/><stop offset="1" stop-color="#38BDF8"/></linearGradient></defs></svg>
-<div class="spl" id="spl"><div class="cma">Cube Mobile Apps</div><div class="spm" id="spm" aria-hidden="true"><img src="/e/splmark.webp" alt=""><div class="wvs"></div></div><script>(function(){var h="";for(var i=0;i<48;i++)h+="<i style=\"--i:"+i+"\"></i>";document.querySelector("#spm .wvs").innerHTML=h})()</script><div class="hi5" style="display:none"></div><div class="bootl" style="display:none">Squad</div><div class="spt" id="spt" style="display:none"></div><div class="sbar"><i></i></div></div><script>try{var E=localStorage.accE;if(/^#[0-9a-fA-F]{6}$/.test(E)){var R=document.documentElement.style;R.setProperty("--acc",E);R.setProperty("--accr",[1,3,5].map(function(i){return parseInt(E.slice(i,i+2),16)}).join(","))}}catch(e){}</script>
+<div class="spl" id="spl" role="status" aria-label="Squad"><div class="bst"><i class="bb b1"></i><i class="bb b2"></i><i class="bb b3"></i><div class="bpl"><i></i><i></i><i></i></div></div><div class="spt" id="spt" style="display:none"></div><div class="sbar" style="display:none"><i></i></div></div><script>try{var E=localStorage.accE;if(/^#[0-9a-fA-F]{6}$/.test(E)){var R=document.documentElement.style;R.setProperty("--acc",E);R.setProperty("--accr",[1,3,5].map(function(i){return parseInt(E.slice(i,i+2),16)}).join(","))}}catch(e){}</script>
 <script>try{var T={pl:"Spotkania w 15 minut",en:"Meetups in 15 minutes",es:"Quedadas en 15 minutos",de:"Treffen in 15 Minuten",fr:"Rendez-vous en 15 minutes",it:"Incontri in 15 minuti",cs:"Schůzky za 15 minut",uk:"Зустрічі за 15 хвилин"},l=localStorage.lang||"";if(!T[l]){var q=navigator.languages||[navigator.language||""];for(var i=0;i<q.length;i++){var c=String(q[i]).slice(0,2).toLowerCase();if(T[c]){l=c;break}}}document.getElementById("spt").textContent=T[l]||T.en}catch(e){}</script>
 <script>
 /* ---------- śnieg na ekranie startowym: 4 warstwy głębi (dalej = mniejsze, ciemniejsze, bardziej rozmyte; najbliżej = ostre), nieregularny ruch ---------- */
