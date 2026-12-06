@@ -3220,6 +3220,9 @@ html body #app .scr.dv #dpw #dpl.pqd .pqp{flex:none;display:grid;place-items:cen
 html[data-theme="light"] body #app .scr.dv #dpw #dpl.pqd{background:#fff!important;border-color:rgba(14,16,24,.08)!important;box-shadow:0 14px 34px rgba(14,16,24,.12)!important}
 html[data-theme="light"] body #app .scr.dv #dpw #dpl.pqd .pqx b{color:#0e1016}html[data-theme="light"] body #app .scr.dv #dpw #dpl.pqd .pqx small{color:#5b6070}html[data-theme="light"] body #app .scr.dv #dpw #dpl.pqd .pqp{background:#0e1016;color:#fff}
 @media (prefers-reduced-motion:reduce){html body #app .scr.dv #dpw #dpl.pqd .pqo1,html body #app .scr.dv #dpw #dpl.pqd .pqo2{animation:none}html body #app .scr.dv #dpw #dpl.pqd .pqc,html body #app .scr.dv #dpw #dpl.pqd .pqk{transition:none}}
+html body #app .scr.dv #dpw #dpl.pqd{position:relative}
+html body #app .scr.dv #dpw #dpl.pqd::after{content:"";position:absolute;inset:0;border-radius:30px;padding:1.5px;z-index:5;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.95) 0,rgba(140,150,245,.55) 6%,rgba(140,150,245,.4) 60%,rgba(255,255,255,.26) 67%,rgba(255,255,255,.1) 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+html[data-theme="light"] body #app .scr.dv #dpw #dpl.pqd::after{background:linear-gradient(180deg,rgba(255,255,255,.9) 0,rgba(14,16,24,.1) 40%,rgba(14,16,24,.08) 100%)}
 </style>
 </head>
 <body style="background:#000;margin:0">
