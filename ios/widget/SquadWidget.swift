@@ -387,12 +387,10 @@ struct MediumA: View {
 struct GlassBG: View {
     @Environment(\.colorScheme) var scheme
     var body: some View {
-        if scheme == .dark {
-            LinearGradient(gradient: Gradient(colors: [Color(red: 0.118, green: 0.125, blue: 0.157), Color(red: 0.055, green: 0.059, blue: 0.078)]),
-                           startPoint: .topLeading, endPoint: .bottomTrailing)
-        } else {
-            LinearGradient(gradient: Gradient(colors: [Color.white, Color(red: 0.941, green: 0.945, blue: 0.965)]),
-                           startPoint: .topLeading, endPoint: .bottomTrailing)
+        // półprzezroczysty „szklany” tint – tapeta/zawartość pod widżetem prześwituje
+        ZStack {
+            Rectangle().fill(.ultraThinMaterial)
+            (scheme == .dark ? Color.black.opacity(0.22) : Color.white.opacity(0.18))
         }
     }
 }
