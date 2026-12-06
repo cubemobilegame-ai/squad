@@ -3093,6 +3093,13 @@ html:root[data-cwh] body #app .scr.chs:has(#msgs) .cbar :is(.hbk,.hmo) :is(svg,p
 html:root[data-theme="light"] body .sheetbg.popbg .conpop .kwho b{color:#0e1016!important}
 html:root[data-theme="light"] body .sheetbg.popbg .conpop .kwho .khn{color:rgba(14,16,24,.55)!important}
 html body .cbar .cbi.dpi{overflow:hidden}html body .cbar .cbi.dpi img{display:block;width:100%;height:100%;object-fit:cover;object-position:62% 22%;border-radius:inherit}
+@keyframes mrin{0%{opacity:0;transform:scale(.18);filter:blur(10px)}45%{opacity:1;filter:blur(3px)}78%{transform:scale(1.02);filter:blur(0)}100%{opacity:1;transform:none;filter:none}}
+@keyframes mrout{0%{opacity:1;transform:none;filter:none}100%{opacity:0;transform:scale(.18);filter:blur(10px)}}
+html body .sheetbg.popbg .sheet{animation:mrin .4s cubic-bezier(.2,.85,.25,1) both!important}
+html body .sheetbg.popbg.out .sheet{animation:mrout .22s cubic-bezier(.4,0,.8,.4) both!important}
+html body .sheetbg.popbg.out{opacity:0;transition:opacity .22s ease}
+html body #app .scr.chl #chf:not([hidden]){transform-origin:30px 0;animation:mrin .4s cubic-bezier(.2,.85,.25,1) both}
+html body #app .scr.hm .hdm:not([hidden]){transform-origin:30px 0;animation:mrin .4s cubic-bezier(.2,.85,.25,1) both}
 </style>
 </head>
 <body style="background:#000;margin:0">
@@ -8607,7 +8614,7 @@ const loadImg=src=>new Promise((ok,no)=>{const i=new Image();if(/^https?:/.test(
 /* ---------- ARKUSZ OD DOŁU ---------- */
 function sheet(h){try{const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&!(a.id==="mi"&&/popm/.test(h)))a.blur()}catch{}const bg=document.createElement("div");bg.className="sheetbg";bg.innerHTML=`<div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${h}</div>`;
   bg.close=()=>bg.remove();bg.onclick=e=>{if(e.target===bg)bg.close()};document.body.append(bg);
-  if(bg.querySelector(".popm")){bg.classList.add("popbg");const sh=bg.firstChild,an=window.__lastBtn&&Date.now()-window.__lastBtn.t<1500?window.__lastBtn.el:null;if(an&&an.isConnected){const r=an.getBoundingClientRect(),w=Math.min(280,innerWidth-24),right=Math.max(12,innerWidth-r.right);sh.style.cssText+=`;width:${w}px;right:${right}px;top:${Math.round(r.bottom+8)}px`;if(r.bottom>innerHeight*.6){sh.style.top="auto";sh.style.bottom=Math.round(innerHeight-r.top+8)+"px";sh.classList.add("up")}}}
+  if(bg.querySelector(".popm")){bg.classList.add("popbg");const sh=bg.firstChild,an=window.__lastBtn&&Date.now()-window.__lastBtn.t<1500?window.__lastBtn.el:null;if(an&&an.isConnected){const r=an.getBoundingClientRect(),w=Math.min(280,innerWidth-24),right=Math.max(12,innerWidth-r.right);sh.style.cssText+=`;width:${w}px;right:${right}px;top:${Math.round(r.bottom+8)}px`;if(r.bottom>innerHeight*.6){sh.style.top="auto";sh.style.bottom=Math.round(innerHeight-r.top+8)+"px";sh.classList.add("up")}{const mo=()=>{const q=sh.getBoundingClientRect(),z=an.getBoundingClientRect();sh.style.transformOrigin=Math.round(z.left+z.width/2-q.left)+"px "+Math.round(z.top+z.height/2-q.top)+"px"};mo()}}bg.close=()=>{if(bg.__c)return;bg.__c=1;bg.classList.add("out");setTimeout(()=>bg.remove(),230)}}
   else swipeClose(bg.firstChild,()=>bg.close(),bg);
   if(bg.querySelector(".conpop"))swipeClose(bg.firstChild,()=>bg.close(),bg);return bg}
 try{document.addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest("button");if(b)window.__lastBtn={el:b,t:Date.now()}},true)}catch{}
