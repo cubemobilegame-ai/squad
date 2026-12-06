@@ -3731,6 +3731,17 @@ html body #app #gpol .gpo .pb:not(#_){height:6px!important;background:rgba(255,2
 html body #app #gpol .gpo .pb i:not(#_){height:100%!important;border-radius:99px!important;background:#fff!important;box-shadow:0 0 8px rgba(255,255,255,.28)!important;animation:none!important}
 html[data-theme="light"] body #app #gpol .gpo .pb:not(#_){background:#eceef3!important}
 html[data-theme="light"] body #app #gpol .gpo .pb i:not(#_){background:#0e1018!important;box-shadow:none!important}
+/* ekran ladowania: biale tlo, szklana pigulka z trzema skaczacymi kulkami */
+html body #app .boot{position:fixed!important;inset:0!important;z-index:5;min-height:0!important;display:grid!important;place-items:center;background:#fff!important}
+.boot .bst{position:relative;width:260px;height:150px;display:grid;place-items:center}
+.boot .bb{position:absolute;border-radius:50%;filter:blur(22px);opacity:.55;display:block}
+.boot .b1{width:90px;height:90px;left:30px;top:18px;background:#bcd9ff}.boot .b2{width:80px;height:80px;right:30px;bottom:12px;background:#ffe3a3}.boot .b3{width:70px;height:70px;left:92px;top:60px;background:#c4f0d3}
+.boot .bpl{position:relative;width:188px;height:84px;border-radius:42px;display:flex;align-items:center;justify-content:center;gap:17px;background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.28));-webkit-backdrop-filter:blur(26px) saturate(1.8);backdrop-filter:blur(26px) saturate(1.8);box-shadow:0 14px 34px rgba(40,60,120,.14),0 2px 6px rgba(40,60,120,.06),inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.4),inset 0 0 0 .5px rgba(120,130,160,.22);overflow:hidden}
+.boot .bpl:before{content:"";position:absolute;left:14px;right:14px;top:3px;height:30px;border-radius:30px;background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,0));pointer-events:none}
+.boot .bpl i{position:relative;width:24px;height:24px;border-radius:50%;display:block;animation:bbn 1.2s cubic-bezier(.45,0,.35,1) infinite}
+.boot .bpl i:nth-child(1){background:#4f9bff}.boot .bpl i:nth-child(2){background:#34c759;animation-delay:.14s}.boot .bpl i:nth-child(3){background:#ffcc00;animation-delay:.28s}
+@keyframes bbn{0%,55%,100%{transform:translateY(0)}25%{transform:translateY(-15px)}}
+@media (prefers-reduced-motion:reduce){.boot .bpl i{animation:none}}
 </style>
 </head>
 <body style="background:#000;margin:0">
@@ -3836,7 +3847,7 @@ window.snowFx=function(cv,force){
   if(RM)draw(0,0);else requestAnimationFrame(loop)};
 
 </script>
-<div id="app"><div class="boot"><div class="hi5" aria-hidden="true"><img class="hl" src="/e/hand-l.webp" alt=""><img class="hr" src="/e/hand-r.webp" alt=""><img class="bm" src="/e/boom.webp" alt=""></div><div class="bootl">Squad</div></div></div>
+<div id="app"><div class="boot" role="status" aria-label="Squad"><div class="bst"><i class="bb b1"></i><i class="bb b2"></i><i class="bb b3"></i><div class="bpl"><i></i><i></i><i></i></div></div></div></div>
 <script src="/config.js"></script>
 <script>
 /* zaproszenie /d/KOD: dane dropa pobieramy od razu (REST Firestore), równolegle z ładowaniem aplikacji i Firebase */
