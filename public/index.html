@@ -3335,6 +3335,15 @@ html body .sheetbg:not(.popbg) .sheet:not(.cqs):not(:has(.pls)):not(#q) .hlp inp
 html body .sheetbg:not(.popbg) .sheet:not(.cqs):not(:has(.pls)):not(#q) .hlp .hint,html body .sheetbg:not(.popbg) .sheet:not(.cqs):not(:has(.pls)):not(#q) .hlp p.hint{margin:0 4px 14px!important}
 html body .sheetbg:not(.popbg) .sheet:not(.cqs):not(:has(.pls)):not(#q) .hlp .mail,html body .sheetbg:not(.popbg) .sheet:not(.cqs):not(:has(.pls)):not(#q) .hlp .hmail{text-align:center}
 html body .sheetbg:not(.popbg):has(.sheet:not(.cqs):not(:has(.pls))){background:rgba(0,0,0,.32)!important}
+
+/* okna dolne: biale przyciski glowne i jedna czcionka jak w menu trzech kropek */
+html body .sheetbg:not(.popbg) .sheet:not(.cqs):not(:has(.pls)):not(#q) .cta:not(.dng),html body .sheetbg:not(.popbg) .sheet:not(.cqs):not(:has(.pls)):not(#q) .hlp .dsb .dsx:not(.g){background:#fff!important;color:#0b0b12!important;font:500 17px/1 -apple-system,Rbt,Roboto,system-ui,sans-serif!important;letter-spacing:-.2px!important}
+html body .sheetbg:not(.popbg) .sheet:not(.cqs):not(:has(.pls)):not(#q) .hlp .dsb .dsx:not(.g)::after{border-color:rgba(11,11,18,.4)!important}
+html body .sheetbg:not(.popbg) .sheet:not(.cqs):not(:has(.pls)):not(#q) .ghost,html body .sheetbg:not(.popbg) .sheet:not(.cqs):not(:has(.pls)):not(#q) .hlp .dsb .dsx.g,html body .sheetbg:not(.popbg) .sheet:not(.cqs):not(:has(.pls)):not(#q) .gux,html body .sheetbg:not(.popbg) .sheet:not(.cqs):not(:has(.pls)):not(#q) .hlp .dsb .dsx span{font:500 17px/1 -apple-system,Rbt,Roboto,system-ui,sans-serif!important;letter-spacing:-.2px!important}
+html body .sheetbg:not(.popbg) .sheet:not(.cqs):not(:has(.pls)):not(#q) h2{font-family:-apple-system,Rbt,Roboto,system-ui,sans-serif!important;font-weight:600!important}
+html body .sheetbg:not(.popbg) .sheet:not(.cqs):not(:has(.pls)):not(#q) .hint,html body .sheetbg:not(.popbg) .sheet:not(.cqs):not(:has(.pls)):not(#q) .hlp .hint{font-family:-apple-system,Rbt,Roboto,system-ui,sans-serif!important;font-weight:400!important}
+html body .sheetbg:not(.popbg) .sheet:not(.cqs):not(:has(.pls)):not(#q) input,html body .sheetbg:not(.popbg) .sheet:not(.cqs):not(:has(.pls)):not(#q) textarea,html body .sheetbg:not(.popbg) .sheet:not(.cqs):not(:has(.pls)):not(#q) .chip{font-family:-apple-system,Rbt,Roboto,system-ui,sans-serif!important;font-weight:400!important;font-size:17px!important}
+html body .sheetbg:not(.popbg) .sheet:not(.cqs):not(:has(.pls)):not(#q) input::placeholder,html body .sheetbg:not(.popbg) .sheet:not(.cqs):not(:has(.pls)):not(#q) textarea::placeholder{color:rgba(255,255,255,.45)}
 </style>
 </head>
 <body style="background:#000;margin:0">
@@ -10159,7 +10168,8 @@ async function wipeGroup(id){try{for(const sub of ["messages","members"]){const 
 Object.assign(L.pl,{hlT:"Pomoc i kontakt",hlD:"Coś nie działa albo masz pomysł? Napisz do nas – odpisujemy najszybciej, jak się da.",hlMail:"Napisz maila",hlGm:"Napisz przez Gmail",hlCp:"Kopiuj adres",hlCpd:"Skopiowano adres ✓"});
 Object.assign(L.en,{hlT:"Help & contact",hlD:"Something broken or got an idea? Write to us – we reply as fast as we can.",hlMail:"Send an email",hlGm:"Write via Gmail",hlCp:"Copy address",hlCpd:"Address copied ✓"});
 const bugCss=0;
-function bugSheet(ctx){const s=sheet(`<div class="hlp"><h2>${t("bugT")}</h2><p class="hint">${t("bugD")}</p><textarea id="bgm" maxlength="1000" rows="5" placeholder="${esc(t("bugPh"))}"></textarea><input id="bge" type="email" maxlength="120" autocomplete="email" placeholder="${esc(t("bugMail"))}"><input id="bgh" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><div class="dsb"><button class="dsx" id="bgs">${t("bugSend")}</button><button class="dsx g" id="bgc">${t("cancel")}</button></div></div>`);s
+Object.assign(L.pl,{bugPh:"Opisz problem",bugMail:"Twój adres e-mail"});Object.assign(L.en,{bugPh:"Describe the problem",bugMail:"Your e-mail address"});Object.assign(L.es,{bugPh:"Describe el problema",bugMail:"Tu correo electrónico"});Object.assign(L.de,{bugPh:"Beschreibe das Problem",bugMail:"Deine E-Mail-Adresse"});Object.assign(L.fr,{bugPh:"Décris le problème",bugMail:"Ton adresse e-mail"});Object.assign(L.it,{bugPh:"Descrivi il problema",bugMail:"Il tuo indirizzo e-mail"});Object.assign(L.cs,{bugPh:"Popiš problém",bugMail:"Tvoje e-mailová adresa"});Object.assign(L.uk,{bugPh:"Опиши проблему",bugMail:"Твоя e-mail адреса"});Object.assign(L.pt,{bugPh:"Descreve o problema",bugMail:"O teu e-mail"});Object.assign(L.ru,{bugPh:"Опиши проблему",bugMail:"Твой e-mail"});Object.assign(L.hu,{bugPh:"Írd le a problémát",bugMail:"Az e-mail-címed"});
+function bugSheet(ctx){const s=sheet(`<div class="hlp"><h2>${t("bugT")}</h2><textarea id="bgm" maxlength="1000" rows="5" placeholder="${esc(t("bugPh"))}"></textarea><input id="bge" type="email" maxlength="120" autocomplete="email" placeholder="${esc(t("bugMail"))}"><input id="bgh" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><div class="dsb"><button class="dsx" id="bgs">${t("bugSend")}</button><button class="dsx g" id="bgc">${t("cancel")}</button></div></div>`);s
   s.querySelector("#bgc").onclick=s.close;
   s.querySelector("#bgs").onclick=async()=>{const m=s.querySelector("#bgm").value.trim(),em=s.querySelector("#bge").value.trim(),b=s.querySelector("#bgs");
     if(s.querySelector("#bgh").value)return s.close();
@@ -10173,7 +10183,7 @@ window.bugSheet=bugSheet;
 const contactRows=(subj,body)=>`<p class="dsub" style="text-align:center;color:#fff;font-weight:700">${esc(MAIL_TO)}</p><div class="dsb lst"><a class="dsx" href="mailto:${MAIL_TO}?subject=${subj}${body?"&body="+body:""}">${lic("mail")}<span>${t("hlMail")}</span></a><a class="dsx g" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=${MAIL_TO}&su=${subj}">${lic("mail")}<span>${t("hlGm")}</span></a><button class="dsx g" id="hcp">${lic("link")}<span>${t("hlCp")}</span></button></div>`,
 copyMail=async()=>{try{await navigator.clipboard.writeText(MAIL_TO)}catch{const i=document.createElement("input");i.value=MAIL_TO;document.body.append(i);i.select();try{document.execCommand("copy")}catch{}i.remove()}vib(12);toast(t("hlCpd"))};
 function helpSheet(){const subj=encodeURIComponent("Squad "+APP_VER),body=encodeURIComponent("\n\n—\n"+navigator.userAgent);
-  const s=sheet(`<div class="hlp"><h2>${t("hlT")}</h2><p class="hint">${t("hlD")}</p>${contactRows(subj,body)}</div>`);s
+  const s=sheet(`<div class="hlp"><h2>${t("hlT")}</h2>${contactRows(subj,body)}</div>`);s
   s.querySelector("#hcp").onclick=copyMail}
 /* ---------- INSTALACJA: Android (Sklep Play / instalacja z Chrome), iPhone (ekran początkowy) ---------- */
 const FLOAT=`<img class="fl f1" src="/e/fire.webp" alt=""><img class="fl f2" src="/e/crown.webp" alt=""><img class="fl f3" src="/e/pizza.webp" alt=""><img class="fl f4" src="/e/cloud.webp" alt="">`;
