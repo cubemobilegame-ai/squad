@@ -19,3 +19,7 @@ Kolejność zrzutów (czarne tło, ramki iPhone): 1+2 jedna ciągła grafika (cz
 
 ## Notatki dla recenzenta (App Review → Notes)
 > Squad lets friends plan hangouts ("drops") and chat in groups. You can use the app without an account: on the first screen tap "Continue as guest". To test full features, sign in with Apple or Google. Public drops (Public tab) require confirming age 16+ in the app. Users can report and block content/users (long-press a message), and delete their account in Profile → More account options → Delete account. Contact: cubemobilegame@gmail.com
+
+
+## Aktualizacja 2026-12-07
+Zrzuty 1–6 zastąpione nowym zestawem prawdziwych ekranów aplikacji (1206×2622): 1 Wkrótce (karta imprezy), 2 czat z głosówką i naklejką, 3 kod QR, 4 „Zbierz ekipę”, 5 kontakty, 6 drop z rowerem. Te same imiona i awatary (Gosia_S, Bartek, Aga, Tymek, Kacper, Ola) w każdym języku.
