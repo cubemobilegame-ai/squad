@@ -3555,6 +3555,24 @@ html:not([data-theme="light"]) body #app .scr.nwz .nzsbw .sug b{font-size:16px}
 :root[data-theme="light"] .scr.nwz .nzhr,:root[data-theme="light"] .scr.nwz .nzhr b{color:#0e1016}
 :root[data-theme="light"] .scr.nwz .nzhr+.nzhr:before{background:rgba(20,30,60,.1)}
 :root[data-theme="light"] .scr.nwz .nzbb{background:rgba(255,255,255,.92);color:#0e1016}
+
+/* kreator: tlo karty ze zdjeciem wg slow kluczowych, szklany przycisk "pozniej", opis w kroku 2, zaokraglone przyciski */
+.scr.nwz .nzdz.nzph{background:linear-gradient(90deg,rgba(8,8,10,.8) 0%,rgba(8,8,10,.5) 55%,rgba(8,8,10,.12) 100%),var(--nzp) center/cover!important;color:#fff!important}
+.scr.nwz .nzdz.nzph h3,.scr.nwz .nzdz.nzph h3 input,.scr.nwz .nzdz.nzph p{color:#fff!important}
+.scr.nwz .nzdz.nzph input::placeholder{color:rgba(255,255,255,.55)!important}
+.scr.nwz .nzdz.nzph .dzd,.scr.nwz .nzdz.nzph .dzp,.scr.nwz .nzdz.nzph .dzr,.scr.nwz .nzdz.nzph .dzc{background:rgba(255,255,255,.18)!important;color:#fff!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.scr.nwz .nzfoot .cta,.scr.nwz .nzlt{border-radius:999px!important}
+html:not([data-theme="light"]) body #app .scr.nwz .nzlt{background:rgba(255,255,255,.07)!important;-webkit-backdrop-filter:blur(30px) saturate(1.5);backdrop-filter:blur(30px) saturate(1.5);border:1px solid rgba(255,255,255,.14)!important;color:#fff!important;box-shadow:inset 0 .5px 0 rgba(255,255,255,.18)!important}
+html:not([data-theme="light"]) body #app .scr.nwz .nzlt:active{background:rgba(255,255,255,.12)!important}
+html body .sheetbg .sheet .arr.nzds .arb{border-radius:999px!important}
+html:not([data-theme="light"]) body #app .scr.nwz .nzsbw .sug{background:rgba(19,19,19,.5)!important;-webkit-backdrop-filter:blur(30px) saturate(1.5)!important;backdrop-filter:blur(30px) saturate(1.5)!important}
+.scr.nwz .nzht.gry{background:linear-gradient(160deg,#9aa3b5,#6b7388)}
+.scr.nwz .nzdsx{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .42s cubic-bezier(.22,1,.36,1),opacity .3s ease}
+.scr.nwz .nzdsx.open{grid-template-rows:1fr;opacity:1}
+.scr.nwz .nzdsi{overflow:hidden;min-height:0}
+.scr.nwz .nzfd{margin:2px 14px 14px;padding:12px 14px 10px;border-radius:18px;background:rgba(255,255,255,.06)!important;box-shadow:none!important;gap:4px}
+.scr.nwz .nzfd textarea{font:400 16px/1.35 Rbt,Roboto,system-ui,sans-serif!important;letter-spacing:0!important;min-height:66px}
+.scr.nwz .nzhr .nzhc{transition:transform .3s}.scr.nwz .nzhr .nzhc.op{transform:rotate(90deg)}
 </style>
 </head>
 <body style="background:#000;margin:0">
@@ -8465,14 +8483,25 @@ Object.assign(L.uk,{"nzRW":"Коли","nzRP":"Де","nzRC":"Хто","nzDn":"Го
 Object.assign(L.pt,{"nzRW":"Quando","nzRP":"Onde","nzRC":"Quem","nzDn":"Concluído"});
 Object.assign(L.ru,{"nzRW":"Когда","nzRP":"Где","nzRC":"Кто","nzDn":"Готово"});
 Object.assign(L.hu,{"nzRW":"Mikor","nzRP":"Hol","nzRC":"Ki","nzDn":"Kész"});
+Object.assign(L.pl,{"nzDsR":"Opis"});
+Object.assign(L.en,{"nzDsR":"Description"});
+Object.assign(L.es,{"nzDsR":"Descripción"});
+Object.assign(L.de,{"nzDsR":"Beschreibung"});
+Object.assign(L.fr,{"nzDsR":"Description"});
+Object.assign(L.it,{"nzDsR":"Descrizione"});
+Object.assign(L.cs,{"nzDsR":"Popis"});
+Object.assign(L.uk,{"nzDsR":"Опис"});
+Object.assign(L.pt,{"nzDsR":"Descrição"});
+Object.assign(L.ru,{"nzDsR":"Описание"});
+Object.assign(L.hu,{"nzDsR":"Leírás"});
 function newView(){
   const u=authed();if(!u)return;if(u.isAnonymous){go("/");setTimeout(()=>guestUp("/new"),200);return}
   let fit=false,cat="other",occK=null,day=0,sur=false,rep="no",dsel=null,pub=false,seats=8;const t0=new Date(Date.now()+36e5);
-  const NZI={gift:sv('<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8h14v-8M12 8C10 3 6 4 7.5 6.5 9 8 12 8 12 8zM12 8c2-5 6-4 4.5-1.5C15 8 12 8 12 8z"/>'),glob:sv('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>'),rep:sv('<path d="M4 12a8 8 0 0113.5-5.8L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 01-13.5 5.8L4 15.5M4 20v-4.5h4.5"/>'),srch:sv('<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>'),cal:sv('<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>'),arr:sv('<path d="M7 17L17 7M8 7h9v9"/>'),pin:sv('<path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/>'),who:sv('<circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M19 8v6M16 11h6"/>')};
+  const NZI={gift:sv('<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8h14v-8M12 8C10 3 6 4 7.5 6.5 9 8 12 8 12 8zM12 8c2-5 6-4 4.5-1.5C15 8 12 8 12 8z"/>'),glob:sv('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>'),rep:sv('<path d="M4 12a8 8 0 0113.5-5.8L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 01-13.5 5.8L4 15.5M4 20v-4.5h4.5"/>'),srch:sv('<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>'),cal:sv('<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>'),arr:sv('<path d="M7 17L17 7M8 7h9v9"/>'),lines:sv('<path d="M4 7h16M4 12h16M4 17h10"/>'),pin:sv('<path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/>'),who:sv('<circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M19 8v6M16 11h6"/>')};
   view(`<div class="scr nwz"><div class="nzt"><button class="bk ic bkb" id="nzb" type="button" aria-label="${t("back")}">${sv('<path d="M15 5l-7 7 7 7"/>')}</button><div class="nzp" id="nzp"><i></i><i></i><i></i><i></i><i></i></div><button class="bk ic bkb nzx" id="nzx" type="button" aria-label="${t("cancel")}">${sv('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div>
   <div class="nzs on" data-s="1"><div class="nzh"><h1>${t("nzQ1")}</h1><p>${t("nzS1")}</p></div>
     <label class="dz f nzdz nzlive" id="nzc1"><div class="dzt"><span class="dzd" id="nzc1d"></span></div><h3><input id="ti" maxlength="40" placeholder="${t("nzNP")}" aria-label="${t("nzNm")}" autocomplete="off" enterkeyhint="next"></h3><div class="dzb"><span class="dzp">1 IN</span><span class="dzr h">★ ${(x=>x.charAt(0).toUpperCase()+x.slice(1))(t("pcOrg"))}</span><span class="dzv">${avc("mini",meAv())}</span><span class="dzg" aria-hidden="true">${DZAR}</span></div></label><em id="tic" class="nzcnt">0 / 40</em>
-    <label class="nzf"><small>${t("nzDs")}</small><textarea id="dsc" rows="2" maxlength="200" placeholder="${t("nzDsP")}"></textarea><em id="dsn">0 / 200</em></label><input id="cu" hidden></div>
+    <input id="cu" hidden></div>
   <div class="nzs" data-s="2"><div class="nzh"><h1>${t("nzQ2")}</h1><p id="nzsub"></p></div>
     <div class="fseg" id="fseg"><button type="button" class="on" data-f="0">${t("fitS1")}</button><button type="button" data-f="1">${t("fitS2")}</button></div><p class="hint s" id="fith" hidden>${t("fitHint")}</p>
     <div class="when nzwhen"><div class="wheels"><div class="wh" id="hh">${[...Array(24)].map((_,i)=>`<div>${pad(i)}</div>`).join("")}</div><b style="font-size:26px">:</b><div class="wh" id="mm">${[...Array(12)].map((_,i)=>`<div>${pad(i*5)}</div>`).join("")}</div></div>
@@ -8482,7 +8511,7 @@ function newView(){
     <div class="nzl"><div class="nzro" id="surw"><span class="nzic">${NZI.gift}</span><b>${t("sur")}</b><div class="tg" id="sw"></div></div></div></div>
   <div class="nzs" data-s="4"><div class="nzh"><h1>${t("nzQ4")}</h1><p>${t("nzS4")}</p></div><div id="nzwho"></div></div>
   <div class="nzs" data-s="5"><div class="nzh"><h1>${t("nzQ5")}</h1><p>${t("nzS5")}</p></div><div id="nzcard"></div>
-    <div class="nzl nzhub">${[["2","cal","red","nzRW"],["3","pin","org","nzRP"],["4","who","grn","nzRC"]].map(([n,ic,c,k])=>`<button type="button" class="nzhr" data-go="${n}"><span class="nzht ${c}">${NZI[ic]}</span><b>${t(k)}</b><em id="nzhv${n}"></em><i class="nzhc">›</i></button>`).join("")}</div>
+    <div class="nzl nzhub">${[["2","cal","red","nzRW"],["3","pin","org","nzRP"],["4","who","grn","nzRC"]].map(([n,ic,c,k])=>`<button type="button" class="nzhr" data-go="${n}"><span class="nzht ${c}">${NZI[ic]}</span><b>${t(k)}</b><em id="nzhv${n}"></em><i class="nzhc">›</i></button>`).join("")}<button type="button" class="nzhr" id="nzds"><span class="nzht gry">${NZI.lines}</span><b>${t("nzDsR")}</b><em id="nzhv5"></em><i class="nzhc" id="nzdc">›</i></button><div class="nzdsx" id="nzdx"><div class="nzdsi"><label class="nzf nzfd"><textarea id="dsc" rows="3" maxlength="200" placeholder="${t("nzDsP")}"></textarea><em id="dsn">0 / 200</em></label></div></div></div>
     <div class="nzl"><div class="nzro" id="pubw"><span class="nzic">${NZI.glob}</span><b>${t("pubMk")}</b><div class="tg" id="pbs"></div></div><div class="nzro nrep" id="rptw"><span class="nzic">${NZI.rep}</span><b>${t("rep")}</b><div class="tg" id="rpt"></div></div></div>
     <div class="chips nzch" id="rp" hidden>${REP.slice(1).map((k,i)=>`<button type="button" class="chip ${i?"":"on"}" data-r="${k}">${t("rep_"+k)}</button>`).join("")}</div>
     <div id="pubh" hidden><p class="hint s" id="pubx">${t("pubMkD")}</p><p class="hint s">${t("pubRl")}</p></div>
@@ -8497,26 +8526,30 @@ function newView(){
   const nzWho=()=>{const C=conList(),G=[...S.groups.values()];const row=(k,id,nm,av)=>`<button type="button" class="nzpp" data-k="${k}" data-i="${esc(id)}">${av}<b>${esc(clean(nm)||"?")}</b><span class="nzck${(k==="g"?selG:selC).has(id)?" on":""}"></span></button>`;
     $("#nzwho").innerHTML=(G.length?`<div class="nzsec">${t("nzGr")}</div><div class="nzl">${G.map(g=>row("g",g.id,g.name,'<span class="nzgi"><img src="/e/grupa-o.webp" alt=""></span>')).join("")}</div>`:"")+(C.length?`<div class="nzsec">${t("nzCo")}</div><div class="nzl">${C.map(p=>row("c",p.id,p.nickname,avc("mini",avIdx(p)))).join("")}</div>`:"")+(!G.length&&!C.length?`<p class="mut nzem">${t("nzNoCon")}</p>`:"");
     document.querySelectorAll("#nzwho .nzpp").forEach(b=>b.onclick=()=>{vib(8);const S2=b.dataset.k==="g"?selG:selC,id=b.dataset.i;S2.has(id)?S2.delete(id):S2.add(id);b.querySelector(".nzck").classList.toggle("on",S2.has(id));$("#nzn").textContent=nzNextLab()})};
-  const nzCard=()=>{const ti=($("#ti").value.trim()||"…"),pl=$("#pl").value.trim(),C=conList().filter(p=>selC.has(p.id)),av2=`<span class="dzv">${[avc("mini",meAv()),...C.slice(0,1).map(p=>avc("mini",avIdx(p)))].join("")}${C.length>1?`<em>+${C.length-1}</em>`:""}</span>`;
+  const nzCard=()=>{setTimeout(()=>nzPh(document.querySelector("#nzcard .nzdz")),0);const ti=($("#ti").value.trim()||"…"),pl=$("#pl").value.trim(),C=conList().filter(p=>selC.has(p.id)),av2=`<span class="dzv">${[avc("mini",meAv()),...C.slice(0,1).map(p=>avc("mini",avIdx(p)))].join("")}${C.length>1?`<em>+${C.length-1}</em>`:""}</span>`;
     $("#nzcard").innerHTML=`<div class="dz f nzdz"><div class="dzt"><span class="dzd">${DZCAL}${fit?esc(t("fitS2")):dzChip(calcTm().getTime())}</span></div><h3>${esc(ti)}</h3><p>${sur?"🎁 "+esc(t("sur")):esc(pl)}</p><div class="dzb"><span class="dzp">${1+C.length} IN</span><span class="dzr h">★ ${(x=>x.charAt(0).toUpperCase()+x.slice(1))(t("pcOrg"))}</span>${av2}<button type="button" class="dzg" tabindex="-1">${DZAR}</button></div></div>`};
   const nzIW=()=>{if(!nzWheel){nzWheel=true;wheel($("#hh"),t0.getHours());wheel($("#mm"),Math.min(11,Math.round(t0.getMinutes()/5)))}};
-  const nzHub=()=>{const w=$("#nzhv2"),p=$("#nzhv3"),c=$("#nzhv4");if(w)w.textContent=nzWhen();if(p){const v=$("#pl").value.trim();p.textContent=v||t("nzNeedP");p.classList.toggle("mt",!v)}if(c){const n=selC.size+selG.size;c.textContent=n?String(n):t("nzLater");c.classList.toggle("mt",!n)}};
-  const nzC1=()=>{const d=$("#nzc1d");if(d)d.innerHTML=DZCAL+(fit?esc(t("fitS2")):dzChip((nzWheel?calcTm():t0).getTime()))};
+  const nzHub=()=>{const w=$("#nzhv2"),p=$("#nzhv3"),c=$("#nzhv4");if(w)w.textContent=nzWhen();if(p){const v=$("#pl").value.trim();p.textContent=v||t("nzNeedP");p.classList.toggle("mt",!v)}if(c){const n=selC.size+selG.size;c.textContent=n?String(n):t("nzLater");c.classList.toggle("mt",!n)}const d5=$("#nzhv5");if(d5){const dv=$("#dsc").value.trim().replace(/\s+/g," ");d5.textContent=dv||"+";d5.classList.toggle("mt",!dv)}};
+  const nzPhU=()=>{const v=$("#ti").value.trim();if(!v)return"";try{const u=cardPhoto({title:v,id:"nzpv",category:cat});CPU.delete(u.slice(4,-5));return u}catch{return""}};
+  const nzPh=el=>{if(!el)return;const u=nzPhU();el.classList.toggle("nzph",!!u);if(u)el.style.setProperty("--nzp",'url("'+u+'")');else el.style.removeProperty("--nzp")};
+  const nzC1=()=>{nzPh($("#nzc1"));const d=$("#nzc1d");if(d)d.innerHTML=DZCAL+(fit?esc(t("fitS2")):dzChip((nzWheel?calcTm():t0).getTime()))};
   const nzShow=n=>{const rt=document.querySelector(".scr.nwz");if(rt)rt.classList.toggle("nzbk",n<nzStep);nzStep=n;document.querySelectorAll(".nzs").forEach(x=>x.classList.toggle("on",+x.dataset.s===n));document.querySelectorAll("#nzp i").forEach((x,i)=>x.classList.toggle("on",i<n));
-    $("#nzl").hidden=n!==4;$("#nzn").textContent=nzNextLab();
+    $("#nzl").hidden=n!==4;$("#nzn").textContent=nzNextLab();{const xb=$("#nzx");if(xb){xb.style.visibility=n===1?"hidden":"";xb.style.pointerEvents=n===1?"none":""}}
     if(n===2){$("#nzsub").textContent=$("#ti").value.trim();if(nzWheel){setTimeout(()=>{$("#hh").scrollTop=wv($("#hh"))*40;$("#mm").scrollTop=wv($("#mm"))*40},0)}if(!nzWheel){nzWheel=true;wheel($("#hh"),t0.getHours());wheel($("#mm"),Math.min(11,Math.round(t0.getMinutes()/5)))}}
     if(n===3){if(!cmM)cmShow(cmMe?[cmMe.la,cmMe.lo]:[52,19.4],cmMe?14:6);else setTimeout(()=>cmM&&cmM.invalidateSize(),30)}
     if(n===4)nzWho();if(n===5){nzIW();nzCard();nzHub();if($("#rptw"))$("#rptw").hidden=fit}
     if(n===1){nzC1();setTimeout(()=>{try{$("#ti").focus()}catch{}},250)}else{try{document.activeElement&&document.activeElement.blur()}catch{}}};
   const nzNext=()=>{if(nzStep===1){if(!$("#ti").value.trim()){vib([50,30,50]);return toast(t("nzNeed"))}if(isBad($("#ti").value)||isBad($("#dsc").value)){vib([50,30,50]);return toast(t("noBad"))}}
     if(nzStep===3&&!$("#pl").value.trim()&&!cmPt){vib([50,30,50]);return toast(t("nzNeedP"))}
-    vib(8);if(nzStep===1)return nzShow(5);if(nzEdit&&nzStep>=2&&nzStep<=4){nzEdit=false;return nzShow(5)}if(nzStep===5){if(!$("#pl").value.trim()&&!cmPt){vib([50,30,50]);toast(t("nzNeedP"));nzEdit=true;return nzShow(3)}return nzRun()}nzShow(nzStep+1)};
-  $("#nzx").onclick=()=>{vib(8);const leave=()=>{const f=window.__from||"";go(/^\/(chats|k|me|w|n)$/.test(f)&&f!==gp()?f:"/")};const sh=sheet("");const box=sh.firstChild;box.innerHTML=`<div class="grab"></div><h2 class="arh">${t("nzDiscT")}</h2><p class="arp">${t("nzDiscD")}</p><div class="arr two"><button class="arb" id="nzdk">${t("nzDiscK")}</button><button class="arb red" id="nzdy">${t("nzDiscY")}</button></div>`;box.querySelector("#nzdk").onclick=()=>{vib(8);sh.close()};box.querySelector("#nzdy").onclick=()=>{vib(14);sh.close();leave()}};
+    vib(8);if(nzStep===1)return nzShow(5);if(nzEdit&&nzStep>=2&&nzStep<=4){nzEdit=false;return nzShow(5)}if(nzStep===5){if(isBad($("#dsc").value)){vib([50,30,50]);return toast(t("noBad"))}if(!$("#pl").value.trim()&&!cmPt){vib([50,30,50]);toast(t("nzNeedP"));nzEdit=true;return nzShow(3)}return nzRun()}nzShow(nzStep+1)};
+  {const xb0=$("#nzx");xb0.style.visibility="hidden";xb0.style.pointerEvents="none"}
+  $("#nzx").onclick=()=>{vib(8);const leave=()=>{const f=window.__from||"";go(/^\/(chats|k|me|w|n)$/.test(f)&&f!==gp()?f:"/")};const sh=sheet("");const box=sh.firstChild;box.innerHTML=`<div class="grab"></div><h2 class="arh">${t("nzDiscT")}</h2><p class="arp">${t("nzDiscD")}</p><div class="arr two nzds"><button class="arb" id="nzdk">${t("nzDiscK")}</button><button class="arb red" id="nzdy">${t("nzDiscY")}</button></div>`;box.querySelector("#nzdk").onclick=()=>{vib(8);sh.close()};box.querySelector("#nzdy").onclick=()=>{vib(14);sh.close();leave()}};
   $("#nzb").onclick=()=>{vib(8);if(nzEdit){nzEdit=false;return nzShow(5)}if(nzStep===5)return nzShow(1);if(nzStep>1)return nzShow(nzStep-1);const f=window.__from||"";go(/^\/(chats|k|me|w|n)$/.test(f)&&f!==gp()?f:"/")};
   document.querySelectorAll("#nzp i").forEach((x,i)=>x.onclick=()=>{if(i+1<nzStep){vib(8);nzShow(i+1)}});
   $("#nzl").onclick=()=>{vib(8);selC.clear();selG.clear();nzEdit=false;nzShow(5)};
-  document.querySelectorAll(".nzhr").forEach(b=>b.onclick=()=>{vib(8);nzEdit=true;nzShow(+b.dataset.go)});
-  $("#ti").addEventListener("input",()=>{$("#tic").textContent=$("#ti").value.length+" / 40"});$("#dsc").addEventListener("input",()=>{$("#dsn").textContent=$("#dsc").value.length+" / 200"});
+  document.querySelectorAll(".nzhr[data-go]").forEach(b=>b.onclick=()=>{vib(8);nzEdit=true;nzShow(+b.dataset.go)});
+  $("#nzds").onclick=()=>{vib(8);const x=$("#nzdx"),o=!x.classList.contains("open");x.classList.toggle("open",o);$("#nzdc").classList.toggle("op",o);if(o)setTimeout(()=>{try{$("#dsc").focus()}catch{}},340)};
+  let nzPT=0;$("#ti").addEventListener("input",()=>{$("#tic").textContent=$("#ti").value.length+" / 40";clearTimeout(nzPT);nzPT=setTimeout(()=>nzPh($("#nzc1")),220)});$("#dsc").addEventListener("input",()=>{$("#dsn").textContent=$("#dsc").value.length+" / 200"});
   $("#ti").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();nzNext()}});
   document.querySelectorAll(".nzf").forEach(f=>f.addEventListener("focusin",()=>{document.querySelectorAll(".nzf").forEach(x=>x.classList.toggle("on",x===f))}));
   $("#rpt").onclick=()=>{vib(10);const on=$("#rp").hidden;$("#rpt").classList.toggle("on",on);$("#rp").hidden=!on;if(on){const c=document.querySelector("#rp .chip.on")||document.querySelector("#rp .chip");rep=c.dataset.r;document.querySelectorAll("#rp .chip").forEach(x=>x.classList.toggle("on",x===c))}else rep="no"};
