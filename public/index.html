@@ -2464,7 +2464,7 @@ html body #app .scr.hm .cx.cxn .cxg{background:linear-gradient(180deg,rgba(0,0,0
 html:has(.scr.hm #list .cx),body:has(.scr.hm #list .cx){overflow:hidden!important;overscroll-behavior:none!important;height:100%!important}
 html body #app .scr.hm:has(#list .cx){padding-bottom:0!important;min-height:0!important;height:100dvh!important;overflow:hidden!important;touch-action:pan-x!important;overscroll-behavior:none}
 /* STRONA GŁÓWNA: czysty nagłówek (tytuł z listą, plus, avatar), tło z odcieniem karty, szklane menu z podpisami */
-html body #app .scr.hm .top.hd2 .logo,html body #app .scr.hm #qrh,html body #app .scr.hm #bel,html body #app .scr.hm #zb,html body #app .scr.hm #tb,html body #app .scr.hm #hint{display:none!important}
+html body #app .scr.hm .top.hd2 .logo,html body #app .scr.hm #qrh,html body #app .scr.hm #zb,html body #app .scr.hm #tb,html body #app .scr.hm #hint{display:none!important}
 html body #app .scr.hm .top.hd2{position:relative;display:flex;align-items:center;margin:6px 0 4px;min-height:48px}
 html body #app .scr.hm .hdt{display:flex;align-items:center;gap:8px;flex:1;min-width:0;background:none;border:0;padding:0;color:#fff;font:700 32px/1.1 -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Rbt,Roboto,sans-serif;letter-spacing:-.5px;text-align:left;cursor:pointer}
 html body #app .scr.hm .hdt svg{opacity:.5;flex:none;margin-top:3px}
@@ -3674,6 +3674,12 @@ html body .alc4 .aadd.wide i{width:48px;height:48px;border-radius:50%;background
 html body .alc4 .amos .aadd{border-radius:20px;border:1px dashed rgba(255,255,255,.3);background:rgba(255,255,255,.07)}html body .alc4 .amos .aph{border-radius:20px;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.18)}
 html body .alc4 #col,html body .alc4 #rnd{border-radius:99px!important}html body .alc4 #col{background:#fff!important;color:#000!important}
 html body .alpk .dsx{display:flex;align-items:center;gap:14px;width:100%;border-radius:99px;padding:8px 18px 8px 10px;height:56px;text-align:left;font-weight:700}html body .alpk .dsx i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;color:#fff;font-style:normal}html body .alpk .dsx i svg{width:21px;height:21px}html body .alpk .alp1 i{background:linear-gradient(135deg,#4da3ff,#2f6bff)}html body .alpk .alp2 i{background:linear-gradient(135deg,#ff9a4d,#ff5e62)}html body .alpk .dsx em{margin-left:auto;font-style:normal;color:rgba(255,255,255,.4);font-size:24px}html body .alpk h2{text-align:center}
+html body #app .scr.hm #bel{position:relative;display:grid!important}html body #app .scr.hm #bel .bd{position:absolute;top:-3px;right:-3px;left:auto;min-width:20px;height:20px;border:2px solid #0b0b0e}
+html body #nl .nlist{background:rgba(27,27,31,.55)!important;-webkit-backdrop-filter:blur(30px) saturate(1.5);backdrop-filter:blur(30px) saturate(1.5);border:.5px solid rgba(255,255,255,.16)!important;box-shadow:inset 0 .5px 0 rgba(255,255,255,.18);border-radius:26px!important;overflow:hidden!important;padding:0!important}
+html body #nl .nlist .chat{background:transparent!important;border:0!important;border-top:.5px solid rgba(255,255,255,.09)!important;border-radius:0!important;margin:0!important;padding:14px 16px 14px 20px!important;box-shadow:none!important}
+html body #nl .nlist>:first-child.chat,html body #nl .nlist>:first-child .chat{border-top:0!important}
+html body #nl .nlist .chat.u::before{content:"";position:absolute;left:7px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#4da3ff}
+html body #nl .nlist .chat .bd.bdi{display:none}
 </style>
 </head>
 <body style="background:#000;margin:0">
@@ -10007,17 +10013,17 @@ try{Object.assign(L.uk,{"cxNT":"Збери компанію","cxNS":"Обери 
 try{Object.assign(L.pt,{"cxNT":"Reúna a galera","cxNS":"Escolha local e hora, o resto a galera resolve."})}catch(e){}
 try{Object.assign(L.ru,{"cxNT":"Собери компанию","cxNS":"Выбери место и время, остальное сделает компания."})}catch(e){}
 try{Object.assign(L.hu,{"cxNT":"Hívd össze a csapatot","cxNS":"Válassz helyet és időt, a többit a csapat intézi."})}catch(e){}
-try{Object.assign(L.pl,{"nDrp":"Dropy","nUpS":"Nadchodzące","nLiveS":"Trwające"})}catch(e){}
-try{Object.assign(L.en,{"nDrp":"Drops","nUpS":"Upcoming","nLiveS":"Ongoing"})}catch(e){}
-try{Object.assign(L.es,{"nDrp":"Drops","nUpS":"Próximos","nLiveS":"En curso"})}catch(e){}
-try{Object.assign(L.de,{"nDrp":"Drops","nUpS":"Anstehend","nLiveS":"Laufend"})}catch(e){}
-try{Object.assign(L.fr,{"nDrp":"Drops","nUpS":"À venir","nLiveS":"En cours"})}catch(e){}
-try{Object.assign(L.it,{"nDrp":"Drop","nUpS":"In arrivo","nLiveS":"In corso"})}catch(e){}
-try{Object.assign(L.cs,{"nDrp":"Dropy","nUpS":"Nadcházející","nLiveS":"Probíhající"})}catch(e){}
-try{Object.assign(L.uk,{"nDrp":"Дропи","nUpS":"Найближчі","nLiveS":"Тривають"})}catch(e){}
-try{Object.assign(L.pt,{"nDrp":"Drops","nUpS":"Próximos","nLiveS":"Em andamento"})}catch(e){}
-try{Object.assign(L.ru,{"nDrp":"Дропы","nUpS":"Предстоящие","nLiveS":"Идут сейчас"})}catch(e){}
-try{Object.assign(L.hu,{"nDrp":"Dropok","nUpS":"Közelgő","nLiveS":"Folyamatban"})}catch(e){}
+try{Object.assign(L.pl,{"nDrp":"Dropy","nUpS":"Wkrótce","nLiveS":"Trwające"})}catch(e){}
+try{Object.assign(L.en,{"nDrp":"Drops","nUpS":"Soon","nLiveS":"Ongoing"})}catch(e){}
+try{Object.assign(L.es,{"nDrp":"Drops","nUpS":"Pronto","nLiveS":"En curso"})}catch(e){}
+try{Object.assign(L.de,{"nDrp":"Drops","nUpS":"Bald","nLiveS":"Laufend"})}catch(e){}
+try{Object.assign(L.fr,{"nDrp":"Drops","nUpS":"Bientôt","nLiveS":"En cours"})}catch(e){}
+try{Object.assign(L.it,{"nDrp":"Drop","nUpS":"Presto","nLiveS":"In corso"})}catch(e){}
+try{Object.assign(L.cs,{"nDrp":"Dropy","nUpS":"Brzy","nLiveS":"Probíhající"})}catch(e){}
+try{Object.assign(L.uk,{"nDrp":"Дропи","nUpS":"Скоро","nLiveS":"Тривають"})}catch(e){}
+try{Object.assign(L.pt,{"nDrp":"Drops","nUpS":"Em breve","nLiveS":"Em andamento"})}catch(e){}
+try{Object.assign(L.ru,{"nDrp":"Дропы","nUpS":"Скоро","nLiveS":"Идут сейчас"})}catch(e){}
+try{Object.assign(L.hu,{"nDrp":"Dropok","nUpS":"Hamarosan","nLiveS":"Folyamatban"})}catch(e){}
 Object.assign(L.pl,{kAddT0:"Dodać tę osobę do kontaktów?"});Object.assign(L.en,{kAddT0:"Add this person to contacts?"});Object.assign(L.es,{kAddT0:"¿Añadir a esta persona a contactos?"});Object.assign(L.de,{kAddT0:"Diese Person zu Kontakten hinzufügen?"});Object.assign(L.fr,{kAddT0:"Ajouter cette personne aux contacts ?"});Object.assign(L.it,{kAddT0:"Aggiungere questa persona ai contatti?"});Object.assign(L.cs,{kAddT0:"Přidat tohoto člověka do kontaktů?"});Object.assign(L.uk,{kAddT0:"Додати цю людину в контакти?"});
 Object.assign(L.pl,{aInv:"Zaproś",iCon:"Wybierz osoby ze swoich kontaktów",iGrp:"Wyślij dropa do jednej ze swoich grup",iShare:"Link, QR i obrazek do wysłania gdziekolwiek"});Object.assign(L.en,{aInv:"Invite",iCon:"Pick people from your contacts",iGrp:"Send this drop to one of your groups",iShare:"Link, QR and image to send anywhere"});Object.assign(L.es,{aInv:"Invitar",iCon:"Elige gente de tus contactos",iGrp:"Envía este drop a uno de tus grupos",iShare:"Enlace, QR e imagen para enviar donde quieras"});Object.assign(L.de,{aInv:"Einladen",iCon:"Wähle Leute aus deinen Kontakten",iGrp:"Schick den Drop an eine deiner Gruppen",iShare:"Link, QR und Bild zum Verschicken"});Object.assign(L.fr,{aInv:"Inviter",iCon:"Choisis des gens dans tes contacts",iGrp:"Envoie ce drop à l'un de tes groupes",iShare:"Lien, QR et image à envoyer où tu veux"});Object.assign(L.it,{aInv:"Invita",iCon:"Scegli persone dai tuoi contatti",iGrp:"Invia questo drop a uno dei tuoi gruppi",iShare:"Link, QR e immagine da inviare ovunque"});Object.assign(L.cs,{aInv:"Pozvat",iCon:"Vyber lidi ze svých kontaktů",iGrp:"Pošli drop do jedné ze svých skupin",iShare:"Odkaz, QR a obrázek k odeslání kamkoli"});Object.assign(L.uk,{aInv:"Запросити",iCon:"Вибери людей зі своїх контактів",iGrp:"Надішли дроп в одну зі своїх груп",iShare:"Посилання, QR і картинка, щоб надіслати будь-куди"});
 Object.assign(L.pl,{albRT:"Drop wystartował!",albRD:"Wrzuć zdjęcie do albumu wypadu",albRB:"Dodaj"});Object.assign(L.en,{albRT:"The drop has started!",albRD:"Add a photo to the hangout album",albRB:"Add"});Object.assign(L.es,{albRT:"¡El drop ha empezado!",albRD:"Sube una foto al álbum del plan",albRB:"Subir"});Object.assign(L.de,{albRT:"Der Drop läuft!",albRD:"Lade ein Foto ins Album hoch",albRB:"Hinzufügen"});Object.assign(L.fr,{albRT:"Le drop a commencé !",albRD:"Ajoute une photo à l'album",albRB:"Ajouter"});Object.assign(L.it,{albRT:"Il drop è iniziato!",albRD:"Aggiungi una foto all'album",albRB:"Aggiungi"});Object.assign(L.cs,{albRT:"Drop začal!",albRD:"Přidej fotku do alba akce",albRB:"Přidat"});Object.assign(L.uk,{albRT:"Дроп розпочався!",albRD:"Додай фото в альбом зустрічі",albRB:"Додати"});
