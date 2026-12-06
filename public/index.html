@@ -3193,6 +3193,8 @@ html body #app .scr.hm .cx.cxn.cxon h2{animation:cxin .6s cubic-bezier(.2,.8,.2,
 html body #app .scr.hm .cx.cxn.cxon p{animation:cxin .6s cubic-bezier(.2,.8,.2,1) .17s both}
 html body #app .scr.hm .cx.cxn.cxon .cxbtn{animation:cxin .6s cubic-bezier(.2,.8,.2,1) .3s both}
 @media (prefers-reduced-motion:reduce){html body #app .scr.hm .cx.cxn::before,html body #app .scr.hm .cx.cxn .cxbtn::after,html body #app .scr.hm .cx.cxn.cxon h2,html body #app .scr.hm .cx.cxn.cxon p,html body #app .scr.hm .cx.cxn.cxon .cxbtn{animation:none}}
+html body .sheetbg.popbg .mlist:empty{display:none!important}
+html body .sheetbg.popbg .sheet>.mlist:first-child,html body .sheetbg.popbg h2+.mlist{border-top:0!important;margin-top:0!important;padding-top:0!important}
 </style>
 </head>
 <body style="background:#000;margin:0">
@@ -9782,7 +9784,7 @@ function dropPhoto(code,d){vib(8);const s5=sheet(`<div class="dsh popm"><h2>${t(
 function moreSheet(d,code,isHost,logged){vib(8);const cl=Date.now()>=d.startsAt.toMillis(),B=[];
   if($("#inv")&&!dStarted(d))B.push(mrow("inv","user",t("cmInv")));if(isHost&&!cl&&$("#edb")){B.push(mrow("edb","pen",t("mEdN"),"et"));B.push(mrow("edb","cal",t("mEdD"),"edd"));B.push(mrow("edb","pin",t("mEdP"),"ep"))}if(isHost&&$("#hring")){B.push(mrow("hdsc","pen",t("dscD")))}if($("#mkp"))B.push(mrow("mkp","globe",t("mkPubB")));const RP=[];if(!isHost&&$("#rp"))RP.push(mrow("rp","flag",t("repDrop")));if($("#bug"))RP.push(mrow("bug","flag",t("bugL")));
   const R=isHost&&$("#dx")?mrow("dx","trash",t("del"),"","n2dx"):"";
-  const s=sheet(`<div class="dsh popm"><h2>${t("n2more")}</h2><div class="mlist">${B.join("")}</div>${RP.length?`<div class="mlist">${RP.join("")}</div>`:""}${R?`<div class="mlist">${R}</div>`:""}</div>`);
+  const s=sheet(`<div class="dsh popm"><h2>${t("n2more")}</h2>${B.length?`<div class="mlist">${B.join("")}</div>`:""}${RP.length?`<div class="mlist">${RP.join("")}</div>`:""}${R?`<div class="mlist">${R}</div>`:""}</div>`);
   s.querySelectorAll("[data-k]:not(#n2dx)").forEach(b=>b.onclick=()=>{s.close();if(b.dataset.k==="hdsc"){setTimeout(()=>descSheet(d.desc,t("dscD"),async v=>{if(!DEMO)await updateDoc(doc(db,"drops",code),{desc:v||deleteField()});if(v)d.desc=v;else delete d.desc;setHdsc(".scr.dv .hv",v)}),260);return}setTimeout(()=>{$("#"+b.dataset.k)?.click();const f=b.dataset.f;if(f)setTimeout(()=>{const e=document.getElementById(f);if(e){if(f==="edd")e.click();else e.focus()}},420)},260)});
   const dx=s.querySelector("#n2dx");if(dx){const sp=dx.querySelector("span");let arm=0;dx.onclick=()=>{if(!arm){arm=1;sp.textContent=t("delSure");setTimeout(()=>{arm=0;sp.textContent=t("del")},4000);return}s.close();const b=$("#dx");if(b){b.click();b.click()}}}}
 window.dropSheet=code=>{const d=S.items.get(code);if(!d)return go("/d/"+code);vib(8);const st=d.startsAt.toMillis(),ps=window.__cP||[],ins=ps.filter(p=>p.status==="in"),lat=ps.filter(p=>p.status==="late"),where=surHid(d)&&d.hostId!==me()?t("surP"):(d.place||""),host=d.hostId===me(),url=base()+"/d/"+code;
