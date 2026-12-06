@@ -3244,9 +3244,9 @@ html body #app .scr.dv #gpin #gpe.pqd::after{background:linear-gradient(180deg,r
 html[data-theme="light"] body #app .scr.dv #gpin #gpe.pqd::after{background:linear-gradient(180deg,rgba(255,255,255,.9) 0,rgba(14,16,24,.1) 40%,rgba(14,16,24,.08) 100%)}
 
 /* okno ankiety: pola i przyciski w stylu iOS (szklane pola, wyrazne przyciski) */
-html body .sheetbg .sheet .hlp.pls #pq,html body .sheetbg .sheet .hlp.pls #pos .popt{background:rgba(255,255,255,.1)!important;border:.5px solid rgba(255,255,255,.16)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)!important;border-radius:20px!important;min-height:54px;padding:15px 18px!important;font:500 17px Rbt,Roboto,system-ui,sans-serif!important;color:#fff!important;transition:background .2s,border-color .2s,box-shadow .2s}
+html body .sheetbg .sheet .hlp.pls #pq,html body .sheetbg .sheet .hlp.pls #pos .popt{background:rgba(255,255,255,.1)!important;border:0!important;box-shadow:none!important;border-radius:20px!important;min-height:54px;padding:15px 18px!important;font:500 17px Rbt,Roboto,system-ui,sans-serif!important;color:#fff!important;transition:background .2s,border-color .2s,box-shadow .2s}
 html body .sheetbg .sheet .hlp.pls #pq::placeholder,html body .sheetbg .sheet .hlp.pls #pos .popt::placeholder{color:rgba(255,255,255,.42)!important;font-weight:400}
-html body .sheetbg .sheet .hlp.pls #pq:focus,html body .sheetbg .sheet .hlp.pls #pos .popt:focus{background:rgba(255,255,255,.14)!important;border-color:rgba(255,255,255,.42)!important;box-shadow:0 0 0 3px rgba(255,255,255,.1),inset 0 1px 0 rgba(255,255,255,.1)!important}
+html body .sheetbg .sheet .hlp.pls #pq:focus,html body .sheetbg .sheet .hlp.pls #pos .popt:focus{background:rgba(255,255,255,.14)!important;box-shadow:none!important;outline:0!important}
 html body .sheetbg .sheet .hlp.pls .lbl{font:600 13px Rbt,Roboto,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.6)}
 html body .sheetbg .sheet .hlp.pls .dsb{display:flex!important;flex-direction:column;gap:10px;margin-top:10px}
 html body .sheetbg .sheet .hlp.pls .dsb .dsx{display:flex!important;align-items:center;justify-content:center;gap:8px;width:100%;height:54px;margin:0!important;border-radius:27px!important;border:.5px solid rgba(255,255,255,.18)!important;background:rgba(255,255,255,.12)!important;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)!important;color:#fff!important;font:600 17px Rbt,Roboto,system-ui,sans-serif!important;transition:transform .2s cubic-bezier(.2,.8,.2,1),background .2s}
@@ -3255,15 +3255,25 @@ html body .sheetbg .sheet .hlp.pls .dsb #pgo{background:#fff!important;color:#00
 html body .sheetbg .sheet .hlp.pls .dsb #pgo:active{background:#e6e6e6!important}
 html body .sheetbg .sheet .hlp.pls .dsb #pcn{background:transparent!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;height:46px;color:rgba(255,255,255,.72)!important;font-weight:500!important}
 html body .sheetbg .sheet .hlp.pls .hint{font:400 13px/1.4 Rbt,Roboto,system-ui,sans-serif;color:rgba(255,255,255,.5)}
-html[data-theme="light"] body .sheetbg .sheet .hlp.pls #pq,html[data-theme="light"] body .sheetbg .sheet .hlp.pls #pos .popt{background:rgba(14,16,24,.06)!important;border-color:rgba(14,16,24,.1)!important;color:#0e1016!important;box-shadow:none!important}
+html[data-theme="light"] body .sheetbg .sheet .hlp.pls #pq,html[data-theme="light"] body .sheetbg .sheet .hlp.pls #pos .popt{background:rgba(14,16,24,.06)!important;border:0!important;color:#0e1016!important;box-shadow:none!important}
 html[data-theme="light"] body .sheetbg .sheet .hlp.pls #pq::placeholder,html[data-theme="light"] body .sheetbg .sheet .hlp.pls #pos .popt::placeholder{color:rgba(14,16,24,.4)!important}
 html[data-theme="light"] body .sheetbg .sheet .hlp.pls .lbl,html[data-theme="light"] body .sheetbg .sheet .hlp.pls .hint{color:#5b6070}
-html[data-theme="light"] body .sheetbg .sheet .hlp.pls .dsb .dsx{background:rgba(14,16,24,.07)!important;border-color:rgba(14,16,24,.1)!important;color:#0e1016!important;box-shadow:none!important}
+html[data-theme="light"] body .sheetbg .sheet .hlp.pls .dsb .dsx{background:rgba(14,16,24,.07)!important;border:0!important;color:#0e1016!important;box-shadow:none!important}
 html[data-theme="light"] body .sheetbg .sheet .hlp.pls .dsb #pgo{background:#0e1016!important;color:#fff!important;border-color:#0e1016!important}
 html[data-theme="light"] body .sheetbg .sheet .hlp.pls .dsb #pcn{background:transparent!important;color:#5b6070!important;border-color:transparent!important}
 html body #app .scr.dv #gpin #gpe.pqd{background:#131313!important;border:1px solid rgba(255,255,255,.07)!important;border-radius:26px!important;box-shadow:none!important}
 html body #app .scr.dv #gpin #gpe.pqd::after{display:none!important}
 html[data-theme="light"] body #app .scr.dv #gpin #gpe.pqd{background:#fff!important;border-color:rgba(14,16,24,.08)!important}
+html body .sheetbg .sheet .hlp.pls #gpt{display:block;width:100%;box-sizing:border-box;min-height:128px;resize:none;margin:0;background:rgba(255,255,255,.1)!important;border:0!important;box-shadow:none!important;border-radius:20px!important;padding:15px 18px!important;font:500 17px/1.4 Rbt,Roboto,system-ui,sans-serif!important;color:#fff!important;outline:0}
+html body .sheetbg .sheet .hlp.pls #gpt::placeholder{color:rgba(255,255,255,.42)!important;font-weight:400}
+html body .sheetbg .sheet .hlp.pls #gpt:focus{background:rgba(255,255,255,.14)!important}
+html body .sheetbg .sheet .hlp.pls .dsb #gps{background:#fff!important;color:#000!important;border-color:#fff!important;box-shadow:0 6px 20px rgba(255,255,255,.14)!important}
+html body .sheetbg .sheet .hlp.pls .dsb #gps:active{background:#e6e6e6!important}
+html body .sheetbg .sheet .hlp.pls .dsb #gpc{background:transparent!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;height:46px;color:rgba(255,255,255,.72)!important;font-weight:500!important}
+html body .sheetbg .sheet .hlp.pls .dsb #gpd{color:#ff6b7a!important;background:rgba(255,107,122,.12)!important;border-color:rgba(255,107,122,.28)!important}
+html[data-theme="light"] body .sheetbg .sheet .hlp.pls #gpt{background:rgba(14,16,24,.06)!important;color:#0e1016!important}
+html[data-theme="light"] body .sheetbg .sheet .hlp.pls .dsb #gps{background:#0e1016!important;color:#fff!important;border-color:#0e1016!important}
+html[data-theme="light"] body .sheetbg .sheet .hlp.pls .dsb #gpc{background:transparent!important;color:#5b6070!important}
 </style>
 </head>
 <body style="background:#000;margin:0">
@@ -8104,7 +8114,7 @@ async function groupView(code){
   const isM=()=>!!mine||owner,nickN=()=>sget("nick")||g.ownerNick||"?";
   const drawPin=()=>{{const ib=$("#gib");if(ib)ib.style.display=isM()?"none":""}const el=$("#gpin");if(!el)return;if(!isM()){el.innerHTML="";return}const pn=g.pin&&g.pin.text;
     el.innerHTML=pn?`<h3>${t("gpPin")}</h3>${pqPin("",esc(clean(g.pin.text)),t("gpBy",esc(g.pin.by||g.ownerNick||"?"))+" · "+t("gpEdit"),1)}`:isM()?`<h3>${t("gpPin")}</h3>${pqPin("",t("gpPinAdd"),t("gpPinPh"),0)}`:"";pqObs($("#gpe"));
-    if($("#gpe")&&isM())$("#gpe").onclick=()=>{vib(8);const s2=sheet(`<div class="hlp"><h2>${t("gpPinT")}</h2><textarea id="gpt" class="gta" maxlength="200" rows="4" placeholder="${esc(t("gpPinPh"))}">${esc(g.pin?.text||"")}</textarea><div class="dsb"><button class="dsx" id="gps">${t("gpSave")}</button>${pn?`<button class="dsx g" id="gpd" style="color:#ff6b7a">${t("gpUnpin")}</button>`:""}<button class="dsx g" id="gpc">${t("cancel")}</button></div></div>`);s2
+    if($("#gpe")&&isM())$("#gpe").onclick=()=>{vib(8);const s2=sheet(`<div class="hlp pls"><h2>${t("gpPinT")}</h2><textarea id="gpt" class="gta" maxlength="200" rows="4" placeholder="${esc(t("gpPinPh"))}">${esc(g.pin?.text||"")}</textarea><div class="dsb"><button class="dsx" id="gps">${t("gpSave")}</button>${pn?`<button class="dsx g" id="gpd" style="color:#ff6b7a">${t("gpUnpin")}</button>`:""}<button class="dsx g" id="gpc">${t("cancel")}</button></div></div>`);s2
       s2.querySelector("#gpc").onclick=s2.close;
       s2.querySelector("#gps").onclick=async()=>{const v=s2.querySelector("#gpt").value.trim().slice(0,200);if(!v)return;if(isBad(v)){vib([50,30,50]);return toast(t("noBad"))}
         try{const pin={text:v,by:nickN(),at:serverTimestamp()};await updateDoc(ref,{pin});g.pin={text:v,by:nickN()};s2.close();vib([20,30,20]);drawPin()}catch{toast(t("err"))}};
