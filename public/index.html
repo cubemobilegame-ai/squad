@@ -3095,8 +3095,13 @@ html:root[data-theme="light"] body .sheetbg.popbg .conpop .kwho .khn{color:rgba(
 html body .cbar .cbi.dpi{overflow:hidden}html body .cbar .cbi.dpi img{display:block;width:100%;height:100%;object-fit:cover;object-position:62% 22%;border-radius:inherit}
 @keyframes mrin{0%{opacity:0;transform:scale(var(--sx,.15),var(--sy,.15));filter:blur(10px)}30%{opacity:1}65%{filter:blur(1.5px)}100%{opacity:1;transform:none;filter:none}}
 @keyframes mrout{0%{opacity:1;transform:none;filter:none}45%{opacity:1}100%{opacity:0;transform:scale(var(--sx,.15),var(--sy,.15));filter:blur(8px)}}
-html body .sheetbg.popbg .sheet{animation:mrin .42s cubic-bezier(.22,1.12,.36,1) both!important}
-html body .sheetbg.popbg.out .sheet{animation:mrout .32s cubic-bezier(.5,0,.7,.4) both!important}
+@keyframes mrs{0%{transform:scale(var(--sx,.15),var(--sy,.15))}100%{transform:none}}
+@keyframes mro{0%{opacity:0;filter:blur(10px)}100%{opacity:1;filter:none}}
+@keyframes mrcs{0%{transform:none}100%{transform:scale(var(--sx,.15),var(--sy,.15))}}
+@keyframes mrco{0%{opacity:1;filter:none}100%{opacity:0;filter:blur(8px)}}
+html body .sheetbg.popbg .sheet{animation:mrs .5s cubic-bezier(.2,1,.3,1) both,mro .24s ease-out both!important}
+html body .sheetbg.popbg .sheet{animation:mrs .5s linear(0,0.031,0.108,0.209,0.321,0.433,0.54,0.635,0.719,0.79,0.848,0.895,0.931,0.959,0.98,0.994,1.004,1.01,1.014,1.015,1.015,1.014,1.013,1.011,1.01,1.008,1.006,1.005,1) both,mro .24s ease-out both!important}
+html body .sheetbg.popbg.out .sheet{animation:mrcs .3s cubic-bezier(.45,0,.2,1) both,mrco .2s .1s ease-in both!important}
 html body .sheetbg.popbg.out{opacity:0;transition:opacity .22s ease}
 html body #app .scr.chl #chf:not([hidden]){transform-origin:30px 0;animation:mrin .4s cubic-bezier(.2,.85,.25,1) both}
 html body #app .scr.hm .hdm:not([hidden]){transform-origin:30px 0;animation:mrin .4s cubic-bezier(.2,.85,.25,1) both}
@@ -3135,6 +3140,20 @@ html:root[data-theme="light"] body .qtk .qtt span,html:root[data-theme="light"] 
 html:root[data-theme="light"] body .qtk .qts{color:#0e1016;background:rgba(14,16,24,.07);box-shadow:none}
 html:root[data-theme="light"] body .qtk .qtp{border-top-color:rgba(14,16,24,.2)}
 html:root[data-theme="light"] body .qtk .dqr{box-shadow:inset 0 0 0 .5px rgba(14,16,24,.1)}
+html body .qst{display:grid;grid-template-rows:0fr;margin:0;text-align:left;transition:grid-template-rows .52s cubic-bezier(.22,1.08,.36,1),margin .52s cubic-bezier(.22,1.08,.36,1)}
+html body .qst.on{grid-template-rows:1fr;margin:0 0 16px}
+html body .qst>.qsi{min-height:0;overflow:hidden}
+html body .qst .qsc{display:flex;align-items:center;gap:16px;padding:14px;border-radius:28px;background:rgba(18,19,24,.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border:.5px solid rgba(255,255,255,.14);opacity:0;transform:translateY(-10px) scale(.95);filter:blur(6px);transition:opacity .34s .08s linear,transform .5s .04s cubic-bezier(.22,1.08,.36,1),filter .4s .06s}
+html body .qst.on .qsc{opacity:1;transform:none;filter:none}
+html body .qst .dqr{flex:none;width:128px!important;max-width:128px!important;height:128px!important;aspect-ratio:1/1;margin:0!important;padding:9px!important;border-radius:20px!important;background:#fff!important;box-sizing:border-box;display:block}
+html body .qst .dqr svg{width:100%!important;height:100%!important;display:block}
+html body .qst .qsx{min-width:0;display:grid;gap:3px;font-family:-apple-system,BlinkMacSystemFont,Rbt,Roboto,system-ui,sans-serif}
+html body .qst .qsx b{font:600 16px/1.2 -apple-system,Rbt,Roboto,system-ui,sans-serif;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body .qst .qsx span{font:400 12px/1.3 -apple-system,Rbt,Roboto,system-ui,sans-serif;color:rgba(255,255,255,.62);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+html body .qst .qsb{display:flex;gap:8px;margin-top:8px}
+html body .qst .qsb button{flex:1;height:38px;border-radius:19px;border:0;color:#fff;display:grid;place-items:center;background:rgba(255,255,255,.14);box-shadow:inset 0 .5px 0 rgba(255,255,255,.25)}
+html body .qst .qsb button:active{background:rgba(255,255,255,.24)}
+html body #n2qr.qon{background:rgba(255,255,255,.22)!important}
 </style>
 </head>
 <body style="background:#000;margin:0">
@@ -8831,6 +8850,12 @@ const SHI='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="c
 const qtk=(svg,title,sub,cap)=>`<div class="dsh popm qtk"><div class="qth"><div class="qtt"><b>${esc(clean(title||""))}</b>${sub?`<span>${esc(sub)}</span>`:""}</div><button type="button" class="qts" id="qsh" aria-label="${esc(t("kLink"))}">${SHI}</button></div><i class="qtp"></i><div class="dqr">${svg}</div><p class="qtc">${cap}</p></div>`;
 window.qrDrop=async(c,title)=>{vib(10);const d=S.items.get(c)||(typeof PUB!=="undefined"&&((PUB.items&&PUB.items.get&&PUB.items.get(c))||(PUB.list||[]).find(x=>x.id===c)))||{},url=base()+"/d/"+c;if(dStarted(d)){vib([30,30]);return toast(t("invClosed"))}let svg="";
   try{const Q=await loadQR(),q=Q(0,"M");q.addData(url);q.make();svg=q.createSvgTag({cellSize:8,margin:2,scalable:true})}catch{return toast(t("err"))}
+  {const ba=window.__lastBtn&&Date.now()-window.__lastBtn.t<1500?window.__lastBtn.el:null,hv=ba&&ba.id==="n2qr"?document.querySelector(".scr.dv .hv"):null;
+  if(hv){const old=hv.querySelector(".qst");if(old){old.classList.remove("on");ba.classList.remove("qon");setTimeout(()=>old.remove(),560);return}
+    const el=document.createElement("div");el.className="qst";el.innerHTML=`<div class="qsi"><div class="qsc"><div class="dqr">${svg}</div><div class="qsx"><b>${esc(clean(d.title||title||""))}</b><span>${esc(t("qrD"))}</span><div class="qsb"><button type="button" class="qcp" aria-label="${esc(t("copied").replace(/\s*✓/,""))}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg></button><button type="button" class="qsh" aria-label="${esc(t("kLink"))}">${SHI}</button></div></div></div></div>`;
+    hv.querySelector(".dtop").after(el);ba.classList.add("qon");
+    el.querySelector(".qcp").onclick=()=>{vib(8);try{navigator.clipboard.writeText(url)}catch{}toast(t("copied"))};el.querySelector(".qsh").onclick=()=>{vib(8);shareDrop(c)};
+    requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add("on")));return}}
   let when="";try{when=window.dtxt(d.startsAt.toMillis())}catch{}
   const s=sheet(qtk(svg,d.title||title||"",when,esc(t("qrD"))));
   {const q=s.querySelector("#qsh");if(q)q.onclick=()=>{s.close();setTimeout(()=>shareDrop(c),260)}}};
