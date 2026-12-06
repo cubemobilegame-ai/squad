@@ -2546,9 +2546,9 @@ html body #app .scr.dv.n2:not(.gv){background:transparent!important}
 html body #app .scr.dv #dvamb{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:#000;margin:0!important;width:auto}
 html body #app .scr.dv.n2:not(.gv){isolation:isolate;position:relative}
 html:has(.scr.dv),body:has(.scr.dv){background:#000}
-html body #app .scr.dv #dvamb .ap{position:absolute;left:50%;top:0;width:44vw;height:560px;margin-left:-22vw;background-size:cover;background-position:center;filter:blur(16px) saturate(1.9) brightness(.9);transform:scale(2.6);transform-origin:50% 0}
-html body #app .scr.dv #dvamb .ap.apb{top:auto;bottom:0;transform-origin:50% 100%}
-html body #app .scr.dv #dvamb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.04) 0,rgba(0,0,0,.4) 220px,#000 560px,#000 calc(100% - 640px),rgba(0,0,0,.72) calc(100% - 300px),rgba(0,0,0,.5) 100%)}
+html body #app .scr.dv #dvamb .ap{position:absolute;left:-25%;right:-25%;top:-90px;bottom:-90px;width:auto;height:auto;margin:0;background-size:cover;background-position:center;border-radius:0!important;filter:blur(34px) saturate(1.9) brightness(.85);transform:none}
+html body #app .scr.dv #dvamb .ap.apb{display:none}
+html body #app .scr.dv #dvamb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.08) 0,rgba(0,0,0,.34) 520px,rgba(0,0,0,.5) 55%,rgba(0,0,0,.42) 100%)}
 html body #app .scr.dv.n2:not(.gv)>#cb{margin:0!important}
 html body #app .scr.dv.n2:not(.gv) #cb .hv{position:relative;display:flex;flex-direction:column;justify-content:flex-end;box-sizing:border-box;margin:calc(80px + env(safe-area-inset-top,0px)) 15px 2px!important;height:min(54dvh,470px);padding:0 16px 24px!important;border-radius:32px;overflow:visible;isolation:isolate}
 html body #app .scr.dv.n2:not(.gv) #cb .hv::before{content:""!important;display:block!important;position:absolute;inset:0;border-radius:32px;background:var(--phx) center 25%/cover no-repeat,#111;z-index:-2}
