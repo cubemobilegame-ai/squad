@@ -3171,6 +3171,11 @@ html body #app .scr.hm .cx>.cxp,html body #app .scr.hm .cx>.cxg{transform:scale(
 
 html body #app .scr.hm .cx::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;z-index:1;pointer-events:none;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);background:linear-gradient(180deg,transparent,rgba(0,0,0,.26));-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 75%);mask-image:linear-gradient(180deg,transparent 0,#000 75%)}
 html body #app .scr.hm .cx>.cxb,html body #app .scr.hm .cx>.cxs{z-index:2}
+
+@property --z{syntax:"<number>";inherits:false;initial-value:1}
+@keyframes cxz{0%{--z:1}100%{--z:1.09}}
+html body #app .scr.hm .cx.cxn>.cxp{transform-origin:50% 58%;transform:scale(calc(var(--bs,1)*var(--z)));animation:cxz 7s ease-in-out infinite alternate}
+@media (prefers-reduced-motion:reduce){html body #app .scr.hm .cx.cxn>.cxp{animation:none}}
 </style>
 </head>
 <body style="background:#000;margin:0">
