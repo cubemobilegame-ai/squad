@@ -3764,11 +3764,17 @@ html body .spl{display:flex!important;flex-direction:column;align-items:center;j
 .spl .bst,.boot .bst{height:64px!important}
 html body .spl .sbar{margin-top:22px!important}
 html body .spl .sbar i{background:#fff!important}
+/* splash: male, wycentrowane logo; kulki wchodza w luki liter q, a, d */
+html body .spl,html:root[data-theme="light"] body .spl{background:#000!important;display:flex!important;align-items:center;justify-content:center}
+#sps{width:176px;height:auto;display:block;overflow:visible}
+html body #app .boot .bst{display:none!important}
+html body #app .boot{background:#000!important}
+html body .spl .sbar{display:none!important}
 </style>
 </head>
 <body style="background:#000;margin:0">
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="ng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4F86"/><stop offset="1" stop-color="#38BDF8"/></linearGradient></defs></svg>
-<div class="spl" id="spl" role="status" aria-label="Squad"><div class="bst"><i class="bb b1"></i><i class="bb b2"></i><i class="bb b3"></i><div class="bpl"><i></i><i></i><i></i></div></div><div class="spt" id="spt" style="display:none"></div><div class="sbar"><i></i></div></div><script>try{var E=localStorage.accE;if(/^#[0-9a-fA-F]{6}$/.test(E)){var R=document.documentElement.style;R.setProperty("--acc",E);R.setProperty("--accr",[1,3,5].map(function(i){return parseInt(E.slice(i,i+2),16)}).join(","))}}catch(e){}</script>
+<div class="spl" id="spl" role="status" aria-label="Squad"><svg id="sps" viewBox="-60 -1600 5480 2200" aria-hidden="true"><circle class="fd" r="252" fill="#4f9bff" opacity="0"/><circle class="fd" r="252" fill="#34c759" opacity="0"/><circle class="fd" r="252" fill="#ffcc00" opacity="0"/><g id="spg" fill="#fff" opacity="0"><path d="M593 26Q498 26 395.0 -11.0Q292 -48 203.0 -111.5Q114 -175 60 -254L308 -424Q326 -398 371.5 -363.0Q417 -328 475.5 -302.0Q534 -276 591 -276Q635 -276 677.5 -292.0Q720 -308 748.0 -338.0Q776 -368 776 -410Q776 -472 720.0 -518.5Q664 -565 599 -576Q437 -605 327.0 -669.0Q217 -733 161.0 -822.0Q105 -911 105 -1014Q105 -1131 166.0 -1221.0Q227 -1311 327.5 -1362.0Q428 -1413 544 -1413Q647 -1413 735.0 -1376.0Q823 -1339 888.0 -1278.0Q953 -1217 986 -1144L713 -1016Q690 -1068 637.5 -1089.5Q585 -1111 543 -1111Q512 -1111 480.0 -1099.5Q448 -1088 426.5 -1066.0Q405 -1044 405 -1014Q405 -983 426.0 -957.5Q447 -932 478.5 -914.5Q510 -897 542 -889Q689 -852 810.0 -794.0Q931 -736 1003.0 -644.5Q1075 -553 1075 -412Q1075 -284 1008.5 -185.0Q942 -86 832.5 -30.0Q723 26 593 26Z"/><path d="M1591.0 28Q1446.0 28 1326.5 -43.0Q1207.0 -114 1136.0 -234.0Q1065.0 -354 1065.0 -500Q1065.0 -609 1106.0 -704.0Q1147.0 -799 1219.5 -871.5Q1292.0 -944 1387.0 -985.0Q1482.0 -1026 1591.0 -1026Q1672.0 -1026 1734.5 -992.5Q1797.0 -959 1843.0 -906V-1000H2143.0V500H1843.0V-92Q1797.0 -40 1734.5 -6.0Q1672.0 28 1591.0 28ZM1595.0 -738Q1533.0 -738 1482.5 -705.5Q1432.0 -673 1402.5 -619.0Q1373.0 -565 1373.0 -500Q1373.0 -434 1402.5 -380.0Q1432.0 -326 1482.5 -294.0Q1533.0 -262 1595.0 -262Q1657.0 -262 1707.5 -294.0Q1758.0 -326 1787.5 -380.0Q1817.0 -434 1817.0 -500Q1817.0 -565 1787.5 -619.0Q1758.0 -673 1707.5 -705.5Q1657.0 -738 1595.0 -738Z"/><path d="M2213.0 -363V-1000H2513.0V-447Q2513.0 -400 2536.0 -361.5Q2559.0 -323 2597.5 -300.5Q2636.0 -278 2682.0 -278Q2729.0 -278 2767.5 -300.5Q2806.0 -323 2828.5 -361.5Q2851.0 -400 2851.0 -447V-1000H3151.0L3152.0 0H2852.0L2851.0 -65Q2801.0 -22 2737.0 2.0Q2673.0 26 2602.0 26Q2495.0 26 2406.5 -26.5Q2318.0 -79 2265.5 -167.0Q2213.0 -255 2213.0 -363Z"/><path d="M3940.0 -1000H4240.0V0H3939.0L3925.0 -90Q3888.0 -38 3831.5 -6.0Q3775.0 26 3700.0 26Q3588.0 26 3490.5 -16.0Q3393.0 -58 3319.0 -132.5Q3245.0 -207 3203.5 -304.5Q3162.0 -402 3162.0 -514Q3162.0 -621 3201.0 -714.0Q3240.0 -807 3310.5 -877.5Q3381.0 -948 3473.5 -988.0Q3566.0 -1028 3672.0 -1028Q3758.0 -1028 3828.5 -992.5Q3899.0 -957 3954.0 -904ZM3692.0 -262Q3754.0 -262 3805.0 -294.0Q3856.0 -326 3886.0 -380.0Q3916.0 -434 3916.0 -500Q3916.0 -566 3886.0 -620.0Q3856.0 -674 3805.0 -706.0Q3754.0 -738 3692.0 -738Q3630.0 -738 3579.5 -706.0Q3529.0 -674 3499.5 -620.0Q3470.0 -566 3470.0 -500Q3470.0 -434 3500.0 -380.0Q3530.0 -326 3580.5 -294.0Q3631.0 -262 3692.0 -262Z"/><path d="M5070.0 -1500H5370.0V0H5070.0V-92Q5024.0 -40 4960.5 -7.0Q4897.0 26 4816.0 26Q4707.0 26 4612.0 -15.0Q4517.0 -56 4444.5 -128.5Q4372.0 -201 4331.0 -296.0Q4290.0 -391 4290.0 -500Q4290.0 -609 4331.0 -704.0Q4372.0 -799 4444.5 -871.5Q4517.0 -944 4612.0 -985.0Q4707.0 -1026 4816.0 -1026Q4897.0 -1026 4960.5 -993.5Q5024.0 -961 5070.0 -908ZM4820.0 -262Q4882.0 -262 4933.0 -294.0Q4984.0 -326 5014.0 -380.0Q5044.0 -434 5044.0 -500Q5044.0 -566 5014.0 -620.0Q4984.0 -674 4933.0 -706.0Q4882.0 -738 4820.0 -738Q4758.0 -738 4707.5 -706.0Q4657.0 -674 4627.5 -620.0Q4598.0 -566 4598.0 -500Q4598.0 -434 4628.0 -380.0Q4658.0 -326 4708.5 -294.0Q4759.0 -262 4820.0 -262Z"/></g><circle class="td" r="230" fill="#4f9bff"/><circle class="td" r="230" fill="#34c759"/><circle class="td" r="230" fill="#ffcc00"/></svg><div class="spt" id="spt" style="display:none"></div><div class="sbar" style="display:none"><i></i></div></div><script>try{var E=localStorage.accE;if(/^#[0-9a-fA-F]{6}$/.test(E)){var R=document.documentElement.style;R.setProperty("--acc",E);R.setProperty("--accr",[1,3,5].map(function(i){return parseInt(E.slice(i,i+2),16)}).join(","))}}catch(e){}</script>
 <script>try{var T={pl:"Spotkania w 15 minut",en:"Meetups in 15 minutes",es:"Quedadas en 15 minutos",de:"Treffen in 15 Minuten",fr:"Rendez-vous en 15 minutes",it:"Incontri in 15 minuti",cs:"Schůzky za 15 minut",uk:"Зустрічі за 15 хвилин"},l=localStorage.lang||"";if(!T[l]){var q=navigator.languages||[navigator.language||""];for(var i=0;i<q.length;i++){var c=String(q[i]).slice(0,2).toLowerCase();if(T[c]){l=c;break}}}document.getElementById("spt").textContent=T[l]||T.en}catch(e){}</script>
 <script>
 /* ---------- śnieg na ekranie startowym: 4 warstwy głębi (dalej = mniejsze, ciemniejsze, bardziej rozmyte; najbliżej = ostre), nieregularny ruch ---------- */
@@ -3900,6 +3906,25 @@ window.__splDone=function(){if(done)return;done=true;var w=deep?0:Math.max(0,(qu
 setTimeout(function(){if(done||!S.isConnected)return;var m=document.createElement("p");m.className="sslow";m.textContent=/^pl/i.test(navigator.language||"")?"Wolne połączenie – jeszcze chwila…":"Slow connection – almost there…";S.appendChild(m)},6000);
 setTimeout(function(){window.__splDone()},20000);})();
 </script>
+<script>(function(){var S=document.getElementById("spl"),svg=document.getElementById("sps");if(!S||!svg)return;
+var td=svg.querySelectorAll(".td"),fd=svg.querySelectorAll(".fd"),G=document.getElementById("spg");
+var C=[[1597,-500],[3690,-500],[4820,-500]],cx0=5360/2,R=[[cx0-640,-500],[cx0,-500],[cx0+640,-500]];
+var ez=function(t){t=t<0?0:t>1?1:t;return t*t*(3-2*t)},t0=performance.now(),tB=0,fin=false,raf;
+var red=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+function put(i,x,y,r){td[i].setAttribute("cx",x);td[i].setAttribute("cy",y);td[i].setAttribute("r",r);fd[i].setAttribute("cx",C[i][0]);fd[i].setAttribute("cy",C[i][1])}
+function tick(now){var t=(now-t0)/1000;
+ if(!tB){for(var i=0;i<3;i++){var k=red?1:1+.16*Math.sin(2*Math.PI*(t/1.4-i*.2));put(i,R[i][0],R[i][1],230*k)}}
+ else{var u=(now-tB)/1000,m=ez(u/.9);G.setAttribute("opacity",ez((u-.35)/.7));
+  for(var i=0;i<3;i++)put(i,R[i][0]+(C[i][0]-R[i][0])*m,R[i][1]+(C[i][1]-R[i][1])*m,230);
+  if(m>=1&&!fin){fin=true;for(var i=0;i<3;i++){td[i].setAttribute("opacity",0);fd[i].setAttribute("opacity",1)}}}
+ raf=requestAnimationFrame(tick)}
+raf=requestAnimationFrame(tick);
+var orig=window.__splDone,go=false,deep=(location.pathname!=="/"&&location.pathname!==""),quick=false;try{var a=+localStorage.actT||0;quick=a>0&&Date.now()-a<30*60e3}catch(e){}
+window.__splDone=function(){if(go)return;go=true;
+ if(deep||quick||red){orig();return}
+ var w=Math.max(0,900-(performance.now()-t0));setTimeout(function(){tB=performance.now();setTimeout(orig,1250)},w)};
+new MutationObserver(function(m,o){if(!S.isConnected){cancelAnimationFrame(raf);o.disconnect()}}).observe(document.body,{childList:true});
+})();</script>
 <script>
 /* wysokość widocznej części ekranu (iPhone z klawiaturą) – czat trzyma pole pisania tuż nad klawiaturą */
 (function(){var vv=window.visualViewport;if(!vv)return;var R=document.documentElement,raf=0,B=0,IPH=/iPhone|iPod/.test(navigator.userAgent),KK=function(){return window.innerWidth>window.innerHeight?"kbhL":"kbh"},KE=function(){var v=0;try{v=+localStorage[KK()]||0}catch(e){}return v>150&&v<450?v:(window.innerWidth>window.innerHeight?200:336)},
