@@ -2543,12 +2543,12 @@ html body .sheetbg.popbg .mrow .rv{margin-left:auto;font-style:normal;font-size:
 html body #app .scr.dv.n2:not(.gv) .poll,html body #app .scr.dv.n2:not(.gv) .gpl,html body #app .scr.dv.n2:not(.gv) #dpw .gpn,html body #app .scr.dv.n2:not(.gv) #dpl.gpn,html body #app .scr.dv.n2:not(.gv) .gpn.ed.add,html body #app .scr.dv.n2:not(.gv)>.dbxw,html body #app .scr.dv.n2:not(.gv) .dbxw,html body #app .scr.dv.n2:not(.gv) #n2t .n2b,html body #app .scr.dv.n2:not(.gv) .getapp,html body #app .scr.dv.n2:not(.gv) .inv,html body #app .scr.dv.n2:not(.gv) .asr{background:rgba(40,40,44,.38)!important;-webkit-backdrop-filter:blur(30px) saturate(1.5)!important;backdrop-filter:blur(30px) saturate(1.5)!important;border:.5px solid rgba(255,255,255,.1)!important;box-shadow:inset 0 .5px 0 rgba(255,255,255,.2)!important}
 /* ===== strona dropa w stylu strony głównej: zdjęcie na karcie, ambient, szkło ===== */
 html body #app .scr.dv.n2:not(.gv){background:transparent!important}
-html body #app .scr.dv #dvamb{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:#000;margin:0!important;width:auto}
-html body #app .scr.dv.n2:not(.gv){isolation:isolate}
+html body #app .scr.dv #dvamb{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:#000;margin:0!important;width:auto}
+html body #app .scr.dv.n2:not(.gv){isolation:isolate;position:relative}
 html:has(.scr.dv),body:has(.scr.dv){background:#000}
-html body #app .scr.dv #dvamb .ap{position:absolute;left:50%;top:0;width:44vw;height:48%;margin-left:-22vw;background-size:cover;background-position:center;filter:blur(16px) saturate(1.9) brightness(.9);transform:scale(2.6);transform-origin:50% 0}
+html body #app .scr.dv #dvamb .ap{position:absolute;left:50%;top:0;width:44vw;height:560px;margin-left:-22vw;background-size:cover;background-position:center;filter:blur(16px) saturate(1.9) brightness(.9);transform:scale(2.6);transform-origin:50% 0}
 html body #app .scr.dv #dvamb .ap.apb{top:auto;bottom:0;transform-origin:50% 100%}
-html body #app .scr.dv #dvamb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.04) 0,rgba(0,0,0,.4) 30%,#000 52%,rgba(0,0,0,.72) 70%,rgba(0,0,0,.5))}
+html body #app .scr.dv #dvamb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.04) 0,rgba(0,0,0,.4) 220px,#000 560px,#000 calc(100% - 640px),rgba(0,0,0,.72) calc(100% - 300px),rgba(0,0,0,.5) 100%)}
 html body #app .scr.dv.n2:not(.gv)>#cb{margin:0!important}
 html body #app .scr.dv.n2:not(.gv) #cb .hv{position:relative;display:flex;flex-direction:column;justify-content:flex-end;box-sizing:border-box;margin:calc(80px + env(safe-area-inset-top,0px)) 15px 2px!important;height:min(54dvh,470px);padding:0 16px 24px!important;border-radius:32px;overflow:visible;isolation:isolate}
 html body #app .scr.dv.n2:not(.gv) #cb .hv::before{content:""!important;display:block!important;position:absolute;inset:0;border-radius:32px;background:var(--phx) center 25%/cover no-repeat,#111;z-index:-2}
