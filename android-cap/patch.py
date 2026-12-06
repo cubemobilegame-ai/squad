@@ -125,7 +125,8 @@ STR = {
  "w_today_up": {"en": "TODAY", "pl": "DZISIAJ", "es": "HOY", "de": "HEUTE", "fr": "AUJ.", "it": "OGGI", "cs": "DNES", "uk": "СЬОГОДНІ"},
  "w_around": {"en": "nearby", "pl": "w okolicy", "es": "cerca", "de": "in der Nähe", "fr": "à proximité", "it": "nelle vicinanze", "cs": "v okolí", "uk": "поблизу"},
  "w_going": {"en": "going", "pl": "w drodze", "es": "van", "de": "dabei", "fr": "partants", "it": "in arrivo", "cs": "jde", "uk": "йдуть"},
- "w_next": {"en": "Next drop", "pl": "Najbliższy drop", "es": "Próximo drop", "de": "Nächster Drop", "fr": "Prochain drop", "it": "Prossimo drop", "cs": "Nejbližší drop", "uk": "Найближчий дроп"},
+ "w_next": {"en": "Next", "pl": "Następny", "es": "Siguiente", "de": "Nächster", "fr": "Suivant", "it": "Prossimo", "cs": "Další", "uk": "Наступний", "pt": "Próximo", "ru": "Следующий", "hu": "Következő"},
+ "w_post": {"en": "", "hu": "múlva"},
  "w_now":   {"en":"HAPPENING NOW","pl":"TRWA TERAZ","es":"EN CURSO","de":"LÄUFT JETZT","fr":"EN COURS","it":"IN CORSO","cs":"PROBÍHÁ","uk":"ТРИВАЄ ЗАРАЗ"},
  "w_none":  {"en":"No upcoming drops","pl":"Brak nadchodzących dropów","es":"No hay drops próximos","de":"Keine anstehenden Drops","fr":"Aucun drop à venir","it":"Nessun drop in arrivo","cs":"Žádné nadcházející dropy","uk":"Немає майбутніх дропів"},
  "w_none_hint": {"en":"Create a drop and get the crew ✨","pl":"Stwórz drop i zbierz ekipę ✨","es":"Crea un drop y reúne a la crew ✨","de":"Erstelle einen Drop und hol die Crew ✨","fr":"Crée un drop et rassemble la bande ✨","it":"Crea un drop e raduna la crew ✨","cs":"Vytvoř drop a seber partu ✨","uk":"Створи дроп і збери компанію ✨"},
@@ -143,10 +144,35 @@ STR = {
  "w_name_m": {"en":"Squad · medium","pl":"Squad · średni","es":"Squad · mediano","de":"Squad · mittel","fr":"Squad · moyen","it":"Squad · medio","cs":"Squad · střední","uk":"Squad · середній"},
  "w_name_l": {"en":"Squad · large","pl":"Squad · duży","es":"Squad · grande","de":"Squad · groß","fr":"Squad · grand","it":"Squad · grande","cs":"Squad · velký","uk":"Squad · великий"},
 }
+EXTRA = {
+ "w_pre": {"pt": "em", "ru": "через", "hu": ""},
+ "w_live": {"pt": "AGORA", "ru": "СЕЙЧАС", "hu": "MOST"},
+ "w_today_up": {"pt": "HOJE", "ru": "СЕГОДНЯ", "hu": "MA"},
+ "w_around": {"pt": "por perto", "ru": "рядом", "hu": "a közelben"},
+ "w_going": {"pt": "vão", "ru": "идут", "hu": "jön"},
+ "w_now": {"pt": "A DECORRER", "ru": "ИДЁТ СЕЙЧАС", "hu": "ZAJLIK"},
+ "w_none": {"pt": "Sem drops a seguir", "ru": "Нет предстоящих дропов", "hu": "Nincs közelgő drop"},
+ "w_none_hint": {"pt": "Cria um drop e junta a malta ✨", "ru": "Создай дроп и собери компанию ✨", "hu": "Hozz létre egy dropot és hívd a csapatot ✨"},
+ "w_host": {"pt": "O TEU DROP", "ru": "ТВОЙ ДРОП", "hu": "A TE DROPOD"},
+ "w_today": {"pt": "Hoje", "ru": "Сегодня", "hu": "Ma"},
+ "w_tomorrow": {"pt": "Amanhã", "ru": "Завтра", "hu": "Holnap"},
+ "w_more": {"pt": "Mais drops em breve", "ru": "Скоро больше дропов", "hu": "Hamarosan több drop"},
+ "w_desc": {"pt": "O teu próximo drop com contagem decrescente.", "ru": "Твой ближайший дроп с обратным отсчётом.", "hu": "A következő dropod visszaszámlálással."},
+ "w_desc_s": {"pt": "O teu próximo drop com contagem decrescente.", "ru": "Твой ближайший дроп с обратным отсчётом.", "hu": "A következő dropod visszaszámlálással."},
+ "w_desc_m": {"pt": "O teu próximo drop e mais um.", "ru": "Твой ближайший дроп и ещё один.", "hu": "A következő dropod és még egy."},
+ "w_desc_l": {"pt": "O teu próximo drop e mais três.", "ru": "Твой ближайший дроп и ещё три.", "hu": "A következő dropod és még három."},
+ "w_new": {"pt": "Novo drop", "ru": "Новый дроп", "hu": "Új drop"},
+ "w_chats": {"pt": "Chats", "ru": "Чаты", "hu": "Csevegések"},
+ "w_name_s": {"pt": "Squad · pequeno", "ru": "Squad · маленький", "hu": "Squad · kicsi"},
+ "w_name_m": {"pt": "Squad · médio", "ru": "Squad · средний", "hu": "Squad · közepes"},
+ "w_name_l": {"pt": "Squad · grande", "ru": "Squad · большой", "hu": "Squad · nagy"},
+}
+for _k, _v in EXTRA.items():
+    if _k in STR: STR[_k].update(_v)
 def esc(x): return x.replace("&","&amp;").replace("<","&lt;").replace("'","\\'")
-for lang in ["en","pl","es","de","fr","it","cs","uk"]:
+for lang in ["en","pl","es","de","fr","it","cs","uk","pt","ru","hu"]:
     d = os.path.join(A, "src/main/res", "values" if lang == "en" else "values-" + lang); os.makedirs(d, exist_ok=True)
-    open(os.path.join(d, "squad_widget_strings.xml"), "w", encoding="utf-8").write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n' + "".join('    <string name="%s">%s</string>\n' % (k, esc(v[lang])) for k, v in STR.items()) + '</resources>\n')
+    open(os.path.join(d, "squad_widget_strings.xml"), "w", encoding="utf-8").write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n' + "".join('    <string name="%s">%s</string>\n' % (k, esc(v.get(lang, v["en"]))) for k, v in STR.items()) + '</resources>\n')
 x = open(m).read()
 if True:
     x = re.sub(r'\s*<receiver android:name="\.SquadWidget[A-Za-z]*"[\s\S]*?</receiver>', "", x)

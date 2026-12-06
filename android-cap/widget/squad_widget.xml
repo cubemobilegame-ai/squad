@@ -1,13 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent">
 <ImageView android:id="@+id/bg" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" />
-<LinearLayout android:id="@+id/card" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="14dp">
-<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
-<TextView android:id="@+id/kind" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="DROP" android:maxLines="1" android:textColor="#8E8E93" android:textSize="12sp" android:textStyle="bold" android:letterSpacing="0.04" />
-<ImageView android:id="@+id/btnNew" android:layout_width="32dp" android:layout_height="32dp" android:padding="8dp" android:scaleType="fitCenter" android:src="@drawable/widget_plus" android:background="@drawable/squad_orb" android:contentDescription="@string/w_new" />
-</LinearLayout>
-<TextView android:id="@+id/when" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:maxLines="1" android:includeFontPadding="false" android:textColor="#5E9CFF" android:textSize="34sp" android:textStyle="bold" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="16sp" android:autoSizeMaxTextSize="40sp" />
-<TextView android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:maxLines="1" android:ellipsize="end" android:textColor="#FFFFFF" android:textSize="14sp" android:textStyle="bold" />
-<TextView android:id="@+id/rel" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:ellipsize="end" android:textColor="#8E8E93" android:textSize="12sp" android:textStyle="bold" />
-</LinearLayout>
+<ImageView android:id="@+id/btnNew" android:layout_width="48dp" android:layout_height="48dp" android:layout_gravity="top|end" android:layout_marginTop="5dp" android:layout_marginEnd="5dp" android:contentDescription="@string/w_new" />
 </FrameLayout>
