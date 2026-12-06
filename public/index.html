@@ -3296,6 +3296,32 @@ html body .sheet .cq .cqi{flex:none;width:44px;height:44px;border-radius:14px;di
 html body .sheet .cq .cqg{background:#fff}
 html body .sheet .cq .cqa{background:linear-gradient(180deg,#fff,#dfe2ea)}
 html body .sheet .cq .cqr em{margin-left:auto;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;font:500 20px/1 Rbt,Roboto,sans-serif;font-style:normal}
+
+/* ===== wszystkie okna dolne: szklany panel w stylu iOS (poza menu-popoverami, kalendarzem i ankieta) ===== */
+html body .sheetbg:not(.popbg) .sheet:not(.cqs):not(:has(.pls)){width:calc(100% - 16px)!important;max-width:464px!important;margin:0 auto calc(8px + env(safe-area-inset-bottom,0px))!important;border:0!important;border-radius:38px!important;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.04)),rgba(24,24,30,.84)!important;-webkit-backdrop-filter:blur(30px) saturate(1.6);backdrop-filter:blur(30px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 -20px 60px rgba(0,0,0,.5)!important;padding:10px 18px 22px!important}
+html body .sheetbg:not(.popbg) .sheet:not(.cqs):not(:has(.pls)) .grab{width:40px;height:5px;border-radius:9px;background:rgba(255,255,255,.28);margin:0 auto 16px}
+html body .sheetbg:not(.popbg) .sheet:not(.cqs):not(:has(.pls)) h2{text-align:center;font-size:23px;letter-spacing:-.02em;margin:4px 0 8px}
+html body .sheetbg:not(.popbg) .sheet:not(.cqs):not(:has(.pls)) .hint{text-align:center;font-size:15px;line-height:1.45;color:rgba(255,255,255,.62);margin:0 4px 16px}
+html body .sheetbg:not(.popbg) .sheet:not(.cqs):not(:has(.pls)) .cta{height:56px;min-height:56px;padding:0 20px!important;border-radius:28px!important;display:flex;align-items:center;justify-content:center;gap:9px;font:700 17px Rbt,Roboto,system-ui,-apple-system,sans-serif!important;text-transform:none!important;letter-spacing:-.1px;box-shadow:0 8px 22px rgba(0,0,0,.28)!important;border:0!important}
+html body .sheetbg:not(.popbg) .sheet:not(.cqs):not(:has(.pls)) .ghost{height:56px;min-height:56px;padding:0 20px!important;border-radius:28px!important;display:flex;align-items:center;justify-content:center;gap:9px;background:rgba(255,255,255,.08)!important;border:0!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)!important;color:#fff;font:600 17px Rbt,Roboto,system-ui,-apple-system,sans-serif!important;letter-spacing:-.1px;text-transform:none;margin-top:10px}
+html body .sheetbg:not(.popbg) .sheet:not(.cqs):not(:has(.pls)) .ghost.danger{color:#ff6b7a}
+html body .sheetbg:not(.popbg) .sheet:not(.cqs):not(:has(.pls)) .ghost:active,html body .sheetbg:not(.popbg) .sheet:not(.cqs):not(:has(.pls)) .cta:active{transform:scale(.97)}
+html body .sheetbg:not(.popbg) .sheet:not(.cqs):not(:has(.pls)) .lgc{background:rgba(255,255,255,.06)!important;border-radius:28px!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);padding:10px!important}
+html body .sheetbg:not(.popbg) .sheet:not(.cqs):not(:has(.pls)) .lgc .cta,html body .sheetbg:not(.popbg) .sheet:not(.cqs):not(:has(.pls)) .lgc .ghost{margin-top:0}
+html body .sheetbg:not(.popbg) .sheet:not(.cqs):not(:has(.pls)) .lgc .ghost{background:none!important;box-shadow:none!important}
+html body .sheetbg:not(.popbg) .sheet:not(.cqs):not(:has(.pls)) .gux{display:block;width:100%;height:50px;margin-top:6px;background:none;border:0;color:rgba(255,255,255,.7);font:600 16.5px Rbt,Roboto,system-ui,sans-serif}
+html body .sheetbg:not(.popbg) .sheet:not(.cqs):not(:has(.pls)) input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]),html body .sheetbg:not(.popbg) .sheet:not(.cqs):not(:has(.pls)) textarea{background:rgba(255,255,255,.07)!important;border:0!important;border-radius:20px!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)!important;color:#fff;font:500 16.5px Rbt,Roboto,system-ui,sans-serif}
+html body .sheetbg:not(.popbg) .sheet:not(.cqs):not(:has(.pls)) input:focus,html body .sheetbg:not(.popbg) .sheet:not(.cqs):not(:has(.pls)) textarea:focus{box-shadow:inset 0 0 0 1.5px rgba(var(--accr,255,79,134),.9)!important;outline:0}
+html body .sheetbg:not(.popbg) .sheet:not(.cqs):not(:has(.pls)) .bbig{display:grid;place-items:center;width:112px;height:112px;margin:6px auto 14px;border-radius:34px;background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.2),rgba(255,255,255,.05));box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 14px 34px rgba(0,0,0,.4)}
+html body .sheetbg:not(.popbg) .sheet:not(.cqs):not(:has(.pls)) .hlp .dsb{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+html body .sheetbg:not(.popbg) .sheet:not(.cqs):not(:has(.pls)) .hlp .dsb .dsx{height:56px;border-radius:28px!important;border:0!important;background:var(--acc)!important;color:#0b0b12!important;font:700 17px Rbt,Roboto,system-ui,sans-serif;justify-content:center;text-align:center;padding:0 20px;box-shadow:0 8px 22px rgba(0,0,0,.28)!important}
+html body .sheetbg:not(.popbg) .sheet:not(.cqs):not(:has(.pls)) .hlp .dsb .dsx.g{background:rgba(255,255,255,.08)!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)!important;font-weight:600}
+
+html body .sheetbg:not(.popbg) .sheet:not(.cqs):not(:has(.pls)) .chip{background:rgba(255,255,255,.08)!important;border:0!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)!important;border-radius:16px!important;color:#fff}
+html body .sheetbg:not(.popbg) .sheet:not(.cqs):not(:has(.pls)) .chip.on{background:var(--acc)!important;color:#0b0b12!important;box-shadow:none!important}
+html body .sheetbg:not(.popbg) .sheet:not(.cqs):not(:has(.pls)) .dsh:not(.popm) .dsr{display:flex;align-items:center;gap:14px;height:58px;margin-top:8px;padding:0 16px!important;border:0!important;border-radius:22px;background:rgba(255,255,255,.06)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);font:600 16.5px Rbt,Roboto,system-ui,sans-serif;color:#fff;position:relative}
+html body .sheetbg:not(.popbg) .sheet:not(.cqs):not(:has(.pls)) .dsh:not(.popm) .dsr:active{background:rgba(255,255,255,.12)!important}
+html body .sheetbg:not(.popbg) .sheet:not(.cqs):not(:has(.pls)) .dsh:not(.popm) .dsr svg{width:22px;height:22px;flex:none}
 </style>
 </head>
 <body style="background:#000;margin:0">
