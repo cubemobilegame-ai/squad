@@ -3394,6 +3394,17 @@ html:not([data-theme="light"]) body #app .scr.pmx .pmcard .pc .pwho{display:none
 html:not([data-theme="light"]) body #app .scr.pmx .pmcard .pc .pcm,html:not([data-theme="light"]) body #app .scr.pmx .pmcard .pc .pfr{display:flex!important;flex-direction:column;justify-content:flex-end;padding:36px 6px 2px 130px!important;min-height:116px!important}
 html:not([data-theme="light"]) body #app .scr.pmx .pmcard .pc .pch{top:14px!important}
 html:not([data-theme="light"]) body #app .scr.pmx .pmcard .pc .pcm .pmeta{margin:8px 0 0!important}
+
+/* karta na mapie: bez ikony kategorii na miniaturze, tekst wysrodkowany, nizsza karta */
+html:not([data-theme="light"]) body #app .scr.pmx .pmcard .pc .pcat{display:none!important}
+html:not([data-theme="light"]) body #app .scr.pmx .pmcard .pc .pcm,html:not([data-theme="light"]) body #app .scr.pmx .pmcard .pc .pfr{min-height:108px!important;padding:34px 6px 0 122px!important;text-align:center}
+html:not([data-theme="light"]) body #app .scr.pmx .pmcard .pc .pcm::before,html:not([data-theme="light"]) body #app .scr.pmx .pmcard .pc .pfr::before{width:108px!important;height:108px!important;border-radius:26px!important}
+html:not([data-theme="light"]) body #app .scr.pmx .pmcard .pc :is(.pphx,.pph,.pcut,.pem,.pfr>img){width:108px!important;height:108px!important;border-radius:26px!important}
+html:not([data-theme="light"]) body #app .scr.pmx .pmcard .pc .pch{left:122px!important;right:6px!important;top:12px!important;display:flex!important;justify-content:center}
+html:not([data-theme="light"]) body #app .scr.pmx .pmcard .pc .pcm h3{text-align:center!important}
+html:not([data-theme="light"]) body #app .scr.pmx .pmcard .pc .pcm .pmeta{text-align:center;margin:8px 0 0!important}
+html:not([data-theme="light"]) body #app .scr.pmx .pmcard .pc .pch{left:132px!important;right:16px!important;width:auto!important;margin:0!important;justify-content:center!important;text-align:center}
+html:not([data-theme="light"]) body #app .scr.pmx .pmcard .pc .pch .pcn{flex:none!important}
 </style>
 </head>
 <body style="background:#000;margin:0">
