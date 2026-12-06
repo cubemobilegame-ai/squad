@@ -3597,6 +3597,10 @@ html:not([data-theme="light"]) body #app .scr.nwz .nzsbw .sug{background:rgba(19
 .scr.nwz .nzlive .dzb .dzv{margin:0!important}
 .scr.nwz .nzlive .dzb .dzg{margin:0!important;background:#0b0b12!important;color:#fff!important}
 .scr.nwz .nzlive.nzph .dzb .dzg{background:rgba(255,255,255,.92)!important;color:#0b0b12!important}
+
+.scr.nwz .nzb2{height:104px;border-radius:26px;margin:0 0 14px;background:#16161b center/cover no-repeat;display:flex;align-items:flex-end;padding:0 18px 14px;overflow:hidden;box-shadow:inset 0 .5px 0 rgba(255,255,255,.18)}
+.scr.nwz .nzb2 b{font:700 24px/1.1 Roboto,system-ui,sans-serif;color:#fff;letter-spacing:-.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.scr.nwz .nzb2[hidden]{display:none}
 </style>
 </head>
 <body style="background:#000;margin:0">
@@ -8537,7 +8541,7 @@ function newView(){
   <div class="nzs on" data-s="1"><div class="nzh"><h1>${t("nzQ1")}</h1><p>${t("nzS1")}</p></div>
     <label class="dz f nzdz nzlive" id="nzc1"><h3><input id="ti" maxlength="40" placeholder="${t("nzNP")}" aria-label="${t("nzNm")}" autocomplete="off" enterkeyhint="next"></h3><div class="dzb"><span class="dzv">${avc("mini",meAv())}</span><button type="button" class="dzg" id="nzc1g" aria-label="${t("nzNext")}">${DZAR}</button></div><em id="tic" class="nzcnt">0 / 40</em></label>
     <input id="cu" hidden></div>
-  <div class="nzs" data-s="2"><div class="nzh"><h1>${t("nzQ2")}</h1><p id="nzsub"></p></div>
+  <div class="nzs" data-s="2"><div class="nzh"><h1>${t("nzQ2")}</h1><p id="nzsub"></p></div><div id="nzb2" class="nzb2"><b></b></div>
     <div class="fseg" id="fseg"><button type="button" class="on" data-f="0">${t("fitS1")}</button><button type="button" data-f="1">${t("fitS2")}</button></div><p class="hint s" id="fith" hidden>${t("fitHint")}</p>
     <div class="when nzwhen"><div class="wheels"><div class="wh" id="hh">${[...Array(24)].map((_,i)=>`<div>${pad(i)}</div>`).join("")}</div><b style="font-size:26px">:</b><div class="wh" id="mm">${[...Array(12)].map((_,i)=>`<div>${pad(i*5)}</div>`).join("")}</div></div>
     <div class="dayb"><button class="sel" data-d="0">${t("today")}</button><button data-d="1">${t("tomorrow")}</button><button data-d="x" class="dpb"><span id="dlab">${t("pickD")}</span></button></div></div></div>
@@ -8570,7 +8574,7 @@ function newView(){
   const nzC1=()=>{const d=$("#nzc1d");if(d)d.innerHTML=DZCAL+(fit?esc(t("fitS2")):dzChip((nzWheel?calcTm():t0).getTime()))};
   const nzShow=n=>{const rt=document.querySelector(".scr.nwz");if(rt)rt.classList.toggle("nzbk",n<nzStep);nzStep=n;document.querySelectorAll(".nzs").forEach(x=>x.classList.toggle("on",+x.dataset.s===n));document.querySelectorAll("#nzp i").forEach((x,i)=>x.classList.toggle("on",i<n));
     $("#nzl").hidden=n!==4;$("#nzn").textContent=nzNextLab();{const xb=$("#nzx");if(xb){xb.style.visibility=n===1?"hidden":"";xb.style.pointerEvents=n===1?"none":""}}
-    if(n===2){$("#nzsub").textContent=$("#ti").value.trim();if(nzWheel){setTimeout(()=>{$("#hh").scrollTop=wv($("#hh"))*40;$("#mm").scrollTop=wv($("#mm"))*40},0)}if(!nzWheel){nzWheel=true;wheel($("#hh"),t0.getHours());wheel($("#mm"),Math.min(11,Math.round(t0.getMinutes()/5)))}}
+    if(n===2){$("#nzsub").textContent="";{const bx=$("#nzb2"),u=nzPhU();bx.firstChild.textContent=$("#ti").value.trim();bx.style.backgroundImage=u?'linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.62)),url("'+u+'")':"";bx.hidden=!u}if(nzWheel){setTimeout(()=>{$("#hh").scrollTop=wv($("#hh"))*40;$("#mm").scrollTop=wv($("#mm"))*40},0)}if(!nzWheel){nzWheel=true;wheel($("#hh"),t0.getHours());wheel($("#mm"),Math.min(11,Math.round(t0.getMinutes()/5)))}}
     if(n===3){if(!cmM)cmShow(cmMe?[cmMe.la,cmMe.lo]:[52,19.4],cmMe?14:6);else setTimeout(()=>cmM&&cmM.invalidateSize(),30)}
     if(n===4)nzWho();if(n===5){nzIW();nzCard();nzHub();if($("#rptw"))$("#rptw").hidden=fit}
     if(n===1){nzC1();setTimeout(()=>{try{$("#ti").focus()}catch{}},250)}else{try{document.activeElement&&document.activeElement.blur()}catch{}}};
