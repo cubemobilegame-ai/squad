@@ -3414,6 +3414,52 @@ html:not([data-theme="light"]) body #app .scr.pmx .pmcard .pc .pch{justify-conte
 
 /* karta na mapie: dokladnie ta sama szerokosc co dolne menu (100% - 40px, max 440px) */
 html:not([data-theme="light"]) body #app .scr.pmx .pmcard{left:20px!important;right:20px!important;max-width:440px!important}
+
+/* ===== konto/ustawienia: lifting w stylu iOS 27 (szklo, kolorowe ikony), wymiary bez zmian, ciemny motyw ===== */
+/* iOS 27 (liquid glass) w dzisiejszych wielkosciach: zmieniam tylko material, kolor, linie i ksztalty */
+html:not([data-theme="light"]) body #app .scr.prf.pf{--ac:108,116,254}
+html:not([data-theme="light"]) body #app .scr.prf.pf .pft,html:not([data-theme="light"]) body #app .scr.prf.pf .pnm,html:not([data-theme="light"]) body #app .scr.prf.pf .srow .rl,html:not([data-theme="light"]) body #app .scr.prf.pf .sgrp>h3,html:not([data-theme="light"]) body #app .scr.prf.pf .phd{font-family:Rbt,Roboto,system-ui,sans-serif!important}
+html:not([data-theme="light"]) body #app .scr.prf.pf .pft span{color:rgba(255,255,255,.42)!important;font-weight:700}
+html:not([data-theme="light"]) body #app .scr.prf.pf .pfh .bk.ic{background:rgba(27,27,31,.55)!important;-webkit-backdrop-filter:blur(30px) saturate(1.5);backdrop-filter:blur(30px) saturate(1.5);border:0!important;box-shadow:inset 0 .5px 0 rgba(255,255,255,.22),0 0 0 .5px rgba(255,255,255,.14)!important}
+html:not([data-theme="light"]) body #app .scr.prf.pf .pfh .bk.ic svg{stroke-width:1.7}
+/* hero */
+html:not([data-theme="light"]) body #app .scr.prf.pf .prfc::before{content:"";position:absolute;left:50%;top:-14px;width:280px;height:210px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(var(--ac),.3),transparent);filter:blur(12px);pointer-events:none}
+html:not([data-theme="light"]) body #app .scr.prf.pf .phav{box-shadow:0 0 0 3px rgba(255,255,255,.1),0 10px 30px rgba(0,0,0,.45)}
+html:not([data-theme="light"]) body #app .scr.prf.pf .phb,html:not([data-theme="light"]) body #app .scr.prf.pf .pedit{background:rgba(27,27,31,.6)!important;-webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5);border:0!important;box-shadow:inset 0 .5px 0 rgba(255,255,255,.22),0 0 0 .5px rgba(255,255,255,.14)!important}
+html:not([data-theme="light"]) body #app .scr.prf.pf .phd{color:rgba(255,255,255,.5)!important;font-weight:500}
+/* sekcje: ten sam rozmiar, spokojniejszy kolor i rozstaw */
+html:not([data-theme="light"]) body #app .scr.prf.pf .sgrp>h3{margin-left:18px!important;letter-spacing:1.4px!important;font-weight:600!important;color:rgba(255,255,255,.4)!important}
+/* listy: szklo */
+html:not([data-theme="light"]) body #app .scr.prf.pf .slist{overflow:hidden;background:rgba(27,27,31,.55)!important;-webkit-backdrop-filter:blur(30px) saturate(1.5);backdrop-filter:blur(30px) saturate(1.5);border:0!important;box-shadow:inset 0 .5px 0 rgba(255,255,255,.14),0 0 0 .5px rgba(255,255,255,.08)!important}
+html:not([data-theme="light"]) body #app .scr.prf.pf .srow{background:none!important;border:0!important;position:relative}
+html:not([data-theme="light"]) body #app .scr.prf.pf .slist .srow:not(:first-child)::before{content:"";position:absolute;left:64px;right:0;top:0;height:.5px;background:rgba(255,255,255,.1)}
+html:not([data-theme="light"]) body #app .scr.prf.pf .srow .rl small{color:rgba(255,255,255,.45)!important;font-weight:400}
+html:not([data-theme="light"]) body #app .scr.prf.pf .srow>em,html:not([data-theme="light"]) body #app .scr.prf.pf .srow .gvl{color:rgba(255,255,255,.45)!important;font-style:normal;font-weight:400}
+html:not([data-theme="light"]) body #app .scr.prf.pf .srow .pcv svg{stroke-width:2.2;color:rgba(255,255,255,.28)}
+/* przelacznik: ten sam rozmiar, miekki cien gałki */
+html:not([data-theme="light"]) body #app .scr.prf.pf .tg.s{background:rgba(120,120,128,.32)!important;box-shadow:none!important}
+html:not([data-theme="light"]) body #app .scr.prf.pf .tg.s.on{background:#34c759!important}
+html:not([data-theme="light"]) body #app .scr.prf.pf .srow>svg{border-radius:13px!important;color:#fff!important;stroke-width:1.8;box-shadow:inset 0 .5px 0 rgba(255,255,255,.35),0 2px 6px rgba(0,0,0,.25)}
+html:not([data-theme="light"]) body #app .scr.prf.pf .prfc>:not(.pedit){position:relative;z-index:1}
+html:not([data-theme="light"]) body #app .scr.prf.pf .prfc::before{z-index:0}
+html:not([data-theme="light"]) body #app .scr.prf.pf .srow>svg{border-radius:13px!important;color:#fff!important;stroke-width:1.8;box-shadow:inset 0 .5px 0 rgba(255,255,255,.35),0 2px 6px rgba(0,0,0,.25);background:linear-gradient(160deg,#8a90ff,#5159f0)!important}
+html:not([data-theme="light"]) body #app .scr.prf.pf #fmr>svg{background:linear-gradient(160deg,#4cd964,#1fae48)!important}
+html:not([data-theme="light"]) body #app .scr.prf.pf #bhd>svg{background:linear-gradient(160deg,#ffb340,#ff8a00)!important}
+html:not([data-theme="light"]) body #app .scr.prf.pf .srow[onclick*="trustSheet"]>svg{background:linear-gradient(160deg,#3ddc97,#12a37a)!important}
+html:not([data-theme="light"]) body #app .scr.prf.pf #nhd>svg{background:linear-gradient(160deg,#ff6a5f,#e5342b)!important}
+html:not([data-theme="light"]) body #app .scr.prf.pf #prh>svg{background:linear-gradient(160deg,#4da3ff,#2a6df0)!important}
+html:not([data-theme="light"]) body #app .scr.prf.pf #ghd>svg{background:linear-gradient(160deg,#b07cff,#7a45e6)!important}
+html:not([data-theme="light"]) body #app .scr.prf.pf #thh>svg{background:linear-gradient(160deg,#ff7ac6,#e0409a)!important}
+html:not([data-theme="light"]) body #app .scr.prf.pf #lgb>svg{background:linear-gradient(160deg,#38c6f4,#1a8fd6)!important}
+html:not([data-theme="light"]) body #app .scr.prf.pf .srow[data-c="7"]>svg{background:linear-gradient(160deg,#4cd964,#1fae48)!important}
+html:not([data-theme="light"]) body #app .scr.prf.pf .srow[data-c="8"]>svg{background:linear-gradient(160deg,#2fd0c0,#0e9aa7)!important}
+html:not([data-theme="light"]) body #app .scr.prf.pf .srow[data-c="9"]>svg{background:linear-gradient(160deg,#ff6a5f,#e5342b)!important}
+html:not([data-theme="light"]) body #app .scr.prf.pf .srow[data-c="10"]>svg{background:linear-gradient(160deg,#9aa3b5,#6b7388)!important}
+html:not([data-theme="light"]) body #app .scr.prf.pf .srow[data-c="11"]>svg{background:linear-gradient(160deg,#4da3ff,#2a6df0)!important}
+html:not([data-theme="light"]) body #app .scr.prf.pf #hlp>svg{background:linear-gradient(160deg,#38c6f4,#1a8fd6)!important}
+html:not([data-theme="light"]) body #app .scr.prf.pf #bug>svg{background:linear-gradient(160deg,#ffb340,#ff8a00)!important}
+html:not([data-theme="light"]) body #app .scr.prf.pf #abh>svg{background:linear-gradient(160deg,#7c83ff,#4b52e8)!important}
+html:not([data-theme="light"]) body #app .scr.prf.pf a.srow:not([data-c])>svg{background:linear-gradient(160deg,#9aa3b5,#6b7388)!important}
 </style>
 </head>
 <body style="background:#000;margin:0">
