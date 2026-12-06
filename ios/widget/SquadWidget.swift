@@ -225,7 +225,7 @@ struct PlusGlyph: View {
         ZStack {
             Circle().fill(Color.black.opacity(0.32))
             Circle().stroke(Color.white.opacity(0.25), lineWidth: 1)
-            Image(systemName: "plus").font(.system(size: size * 0.42, weight: .bold)).foregroundColor(.white)
+            Image(systemName: "plus").font(.system(size: size * 0.52, weight: .bold)).foregroundColor(.white)
         }
         .frame(width: size, height: size)
     }
@@ -263,10 +263,13 @@ struct TimeChip: View {
     let d: WDrop
     let now: Date
     let size: CGFloat
+    var maxW: CGFloat = 400
     var body: some View {
         RelText(d: d, now: now)
             .font(.system(size: size, weight: .bold, design: .rounded)).foregroundColor(.white)
-            .lineLimit(1).minimumScaleFactor(0.7)
+            .lineLimit(1).minimumScaleFactor(0.5).allowsTightening(true)
+            .frame(maxWidth: maxW, alignment: .leading)
+            .fixedSize(horizontal: false, vertical: true)
             .padding(.horizontal, 10).padding(.vertical, 5)
             .background(Capsule().fill(Color.black.opacity(0.32)))
             .overlay(Capsule().stroke(Color.white.opacity(0.25), lineWidth: 1))
@@ -285,7 +288,7 @@ struct SmallA: View {
             HStack(alignment: .top) {
                 if let d = d { TimeChip(d: d, now: now, size: 12) }
                 Spacer(minLength: 4)
-                PlusButton(size: 32)
+                PlusButton(size: 38)
             }
             Spacer(minLength: 2)
             if let d = d {
@@ -333,13 +336,13 @@ struct MediumA: View {
         let dark = scheme == .dark
         let fg = dark ? Color.white : Color(red: 0.067, green: 0.067, blue: 0.078)
         let fg2 = dark ? Color.white.opacity(0.7) : Color(red: 0.067, green: 0.067, blue: 0.078).opacity(0.7)
-        let sep = dark ? Color.white.opacity(0.4) : Color.black.opacity(0.26)
+        let sep = dark ? Color.white.opacity(0.13) : Color.black.opacity(0.10)
         let f = drops.first
         let g = drops.count > 1 ? drops[1] : nil
         HStack(spacing: 14) {
             ZStack(alignment: .topLeading) {
                 DropPhoto(d: f, photos: photos)
-                if let f = f { TimeChip(d: f, now: now, size: 11).padding(8) }
+                if let f = f { TimeChip(d: f, now: now, size: 11, maxW: 78).padding(8) }
             }
             .frame(width: 112)
             .frame(maxHeight: .infinity)
