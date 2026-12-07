@@ -7681,7 +7681,7 @@ restaurant1:"ramen|azja|chin|wok|thai|wietnam|bao|pho|curry|indyj|indian|india|j
 restaurant2:"sniad|brunch|breakfast|desayuno|fruhstuck|petit dej|colazione|snidane|завтрак|сніданок|reggeli|lunch|gofry|nalesnik|pancake|tosty|jajk|croissant|bagiet|bufet|buffet|jajecznic|omlet|granola|porridge|tosty|bagel|waffle|crepe",
 restaurant3:"kolac|dinner|cena|abendessen|diner|cene|vecere|ужин|вечеря|vacsora|obiad|romant|randk|date|rocznic|taras|nad woda|wlosk|italian|steak|stek|pasta|makaron|risotto|ryby|fish|pescado|fisch|poisson|pesce|riba|рыба|owoce morza|seafood|mariscos|degustac|fine dining|restaur|rest|menu|obiadek|kuchnia|kuchni|gastro",
 restaurant4:"fries|mcdonald|hotdog|taco|burrito|nuggets|gyros|falafel|fastfood|бургер|піца|пицца|hamburg|hamburger|kanapk|sandwich|bocadillo|sandwich|panino|wrap|frytk|zapiekan|kebab|doner|durum|pizza|pizzeri",
-restaurant5:"skrzyd|wings|nachos|tapas|deska|przekask|snack|appetizer|antipasti|finger food|przystaw|zakask|piknik|picnic|tapa|pintxos|meze|charcuterie|cheese|queso|kase|fromage|formaggio|syr|сыр|sajt|przyjecie|catering|wine and cheese|serowa",
+restaurant5:"skrzyd|wings|nachos|tapas|deska|przekask|snack|appetizer|antipasti|finger food|przystaw|zakask|piknik|picnic|tapa|pintxos|meze|charcuterie|cheese|queso|fromage|formaggio|syr|сыр|sajt|przyjecie|catering|wine and cheese|serowa",
 coffee1:"drip|v60|chemex|filtr|specialty|palarnia|kawiarnia|roastery|barista|aeropress|brewing|przelew|ciast|cake|kuchen|gateau|torta|deser|dessert|donut|paczk|wafle|cukiernia|piekarnia|bakery|panaderia|backerei|boulangerie|panetteria|pekarna|пекарня|pekseg|ciasto|szarlotka|sernik|tiramisu|cupcake|muffin|cynamon|cinnamon",
 coffee2:"kawa|kawk|coffee|cafe|kaffee|caffe|kava|kafe|kave|кофе|кава|cappuccino|latte|herbata|tea|чай|tea time|spotkanie na kawie|na kawe|na kawke|kawiarn|cafeteria|cafeter",
 coffee3:"espresso|flat white|cortado|rano|morning|manana|morgen|matin|mattina|rano|утро|ранок|reggel|poranek|poranna|porank|wczesn|sniadanie kawa",
@@ -7840,9 +7840,9 @@ const dCard=(d,P,role,o={})=>{P=withHost(d,P);const st=d.startsAt.toMillis(),ins
 /* zdjęcie na karcie karuzeli: własne zdjęcie dropa, inaczej słowa z tytułu → pasujące zdjęcie z biblioteki (/ph), inaczej los wg id */
 const CPU=new Set(),PHM=new Map();window.dropPh=d=>PHM.get(d.id)||(CPU.clear(),cardPhoto(d));
 /* dopasowanie słowa kluczowego do tytułu: prefiks słowa (odmiana: skracamy dłuższe słowa), zwraca [pozycja, długość trzonu] lub null */
-const phM=(q,k0)=>{const kt=k0.trimEnd();if(k0!==kt){const ix=q.lastIndexOf(" "+k0);return ix>=0?[ix,k0.length]:null}
-  const L=kt.length,w=L>=9?kt.slice(0,-2):L>=6?kt.slice(0,-1):kt,ww=" "+w;let ix=q.lastIndexOf(ww);if(ix>=0)return[ix,w.length];
-  if(L===4&&"aeiouy".includes(kt[3])){ix=q.lastIndexOf(" "+kt.slice(0,3));if(ix>=0){const e=q.indexOf(" ",ix+1);if(e-ix-1<=L+1)return[ix,3]}}
+const phM=(q,k0)=>{const kt=k0.trimEnd();if(k0!==kt){const ix=q.lastIndexOf(" "+k0);return ix>=0?[ix+1+k0.length,k0.length]:null}
+  const L=kt.length,w=L>=9?kt.slice(0,-2):L>=6?kt.slice(0,-1):kt,ww=" "+w;let ix=q.lastIndexOf(ww);if(ix>=0)return[ix+ww.length,w.length];
+  if(L===4&&"aeiouy".includes(kt[3])){ix=q.lastIndexOf(" "+kt.slice(0,3));if(ix>=0){const e=q.indexOf(" ",ix+1);if(e-ix-1<=L+1)return[ix+4,3]}}
   return null};
 const cardPhoto=d=>{
   const q=" "+phN(d.title||"")+" ";let best=0,c=[];
