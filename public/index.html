@@ -3875,16 +3875,16 @@ html:root[data-theme="light"] .sheet:has(.fpg) .fbg,html:root[data-theme="light"
 </style>
 <style id="pskb">
 /* Publiczne: szkielet 1:1 jak karta dropa z głównej (rozmiar, rogi, układ) */
-html body #app .pskb{display:block;flex:none;position:relative;overflow:hidden;width:calc(100vw - 60px);max-width:350px;height:var(--chh,calc(100dvh - 273px));margin:28px 0 0 -3px;padding:0;border:0;border-radius:32px;background:rgba(128,128,136,.14)}
+html body #app .pskb{display:block;flex:none;position:relative;overflow:hidden;width:calc(100vw - 60px);max-width:350px;height:var(--chh,calc(100dvh - 273px));margin:28px 0 0 -3px;padding:0;border:0;border-radius:32px;background:rgba(128,128,136,.1)}
 html body #app .pskb .skl,html body #app .pskb .skc{background:rgba(128,128,136,.22);display:block}
 html body #app .pskb .skp{position:absolute}
-html body #app .pskb .skc{width:32px;height:32px;border-radius:50%;margin:0 2.5px}
+html body #app .pskb .skc{width:28px;height:28px;border-radius:50%;margin:0 2.5px}
 html body #app .pskb .pskv{display:flex;justify-content:center}
 html body #app .pskb .pskf{position:absolute;left:31px;right:31px;bottom:32px;display:flex;flex-direction:column;align-items:center}
 html body #app .pskb .pskf>.skl{align-self:center}
-html body #app .pskb .skl,html body #app .pskb .skc{background:linear-gradient(100deg,rgba(128,128,136,.2) 30%,rgba(255,255,255,.34) 50%,rgba(128,128,136,.2) 70%) 140% 0/250% 100% no-repeat,rgba(128,128,136,.2);animation:pskm 1.6s ease-in-out infinite}
-.pskb .pskv .skc:nth-child(2),.pskb .pskf>.skl:nth-of-type(2){animation-delay:.12s}.pskb .pskv .skc:nth-child(3),.pskb .pskf>.skl:nth-of-type(3){animation-delay:.24s}.pskb .pskv .skc:nth-child(4),.pskb .pskf>.skl:nth-of-type(4){animation-delay:.36s}
-@keyframes pskm{0%{background-position:140% 0,0 0}100%{background-position:-40% 0,0 0}}
+html body #app .pskb .skl,html body #app .pskb .skc{background:linear-gradient(100deg,transparent 25%,rgba(255,255,255,.075) 50%,transparent 75%) 100% 0/300% 100% no-repeat,rgba(128,128,136,.15);animation:pskm 2.4s cubic-bezier(.45,0,.35,1) infinite}
+.pskb .pskv .skc:nth-child(2),.pskb .pskf>.skl:nth-of-type(2){animation-delay:.1s}.pskb .pskv .skc:nth-child(3),.pskb .pskf>.skl:nth-of-type(3){animation-delay:.2s}.pskb .pskv .skc:nth-child(4),.pskb .pskf>.skl:nth-of-type(4){animation-delay:.3s}
+@keyframes pskm{0%{background-position:100% 0,0 0}70%,100%{background-position:0% 0,0 0}}
 @media (prefers-reduced-motion:reduce){html body #app .pskb .skl,html body #app .pskb .skc{animation:none}}
 </style>
 <style id="h1nun">
@@ -8459,7 +8459,7 @@ window.showPubRules=()=>{const s=sheet(`<h2>${t("prT")}</h2><ol class="prs">${PR
 const askLocOnce=()=>{if(DEMO||sget("locAsk")||sget("pub16")==="no"||!navigator.geolocation)return;if(document.querySelector(".sheetbg")){return setTimeout(askLocOnce,2500)}
   sset("locAsk","1");getPos().then(p=>{PUB.pos=p;if(pubOk()&&sget("pubRules")==="1")loadPub().then(()=>{if(homeTab==="pub")redraw?.()})}).catch(()=>{})};
 const taken=P=>(P||[]).filter(p=>["in","late"].includes(p.status)).length;
-const PUBSK=`<div class="cx pskb sk1" aria-hidden="true"><i class="skp skl" style="left:14px;top:14px;width:85px;height:44px;border-radius:22px"></i><i class="skp skl" style="right:14px;top:14px;width:44px;height:44px;border-radius:50%"></i><div class="pskf"><div class="pskv"><i class="skc"></i><i class="skc"></i><i class="skc"></i><i class="skc"></i></div><i class="skl" style="width:74%;height:26px;border-radius:13px;margin-top:16px"></i><i class="skl" style="width:52%;height:26px;border-radius:13px;margin-top:10px"></i><i class="skl" style="width:34%;height:14px;margin-top:16px"></i><i class="skl" style="width:24%;height:14px;margin-top:9px"></i></div></div>`;
+const PUBSK=`<div class="cx pskb sk1" aria-hidden="true"><i class="skp skl" style="left:14px;top:14px;width:85px;height:44px;border-radius:22px"></i><i class="skp skl" style="right:14px;top:14px;width:44px;height:44px;border-radius:50%"></i><div class="pskf"><div class="pskv"><i class="skc"></i><i class="skc"></i><i class="skc"></i><i class="skc"></i></div><i class="skl" style="width:60%;height:20px;border-radius:10px;margin-top:14px"></i><i class="skl" style="width:40%;height:20px;border-radius:10px;margin-top:9px"></i><i class="skl" style="width:30%;height:11px;margin-top:14px"></i><i class="skl" style="width:21%;height:11px;margin-top:8px"></i></div></div>`;
 function pubTab(el,redraw){
   if(sget("pub16")==="no"){el.innerHTML=`<div class="pubg"><img src="/e/lock.webp" alt=""><h3>${t("pubLockT")}</h3><p>${t("pubLockD")}</p></div>`;return}
   if(!pubOk()){const y=new Date().getFullYear();el.innerHTML=`<div class="pubg"><img src="/e/globe.webp" alt=""><h3>${t("pubAgeT")}</h3><p>${t("pubAgeD")}</p>
