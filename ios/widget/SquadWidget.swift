@@ -272,7 +272,6 @@ struct TimeChip: View {
         RelText(d: d, now: now)
             .font(.system(size: size, weight: .bold, design: .rounded)).foregroundColor(.white)
             .lineLimit(1).minimumScaleFactor(0.5).allowsTightening(true)
-            .frame(maxWidth: maxW, alignment: .leading)
             .fixedSize(horizontal: false, vertical: true)
             .padding(.horizontal, 10).padding(.vertical, 5)
             .background(Capsule().fill(Color.black.opacity(0.32)))
