@@ -284,36 +284,38 @@ struct SmallA: View {
     let d: WDrop?
     let now: Date
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            HStack(alignment: .top) {
-                if let d = d { TimeChip(d: d, now: now, size: 12) }
-                Spacer(minLength: 4)
-                PlusButton(size: 38)
-            }
-            Spacer(minLength: 2)
+        VStack(spacing: 0) {
             if let d = d {
-                Text(d.t).font(.system(size: 16, weight: .bold, design: .rounded)).foregroundColor(.white).lineLimit(1)
-                let sub = hhmm(d.start) + ((d.pl ?? "").isEmpty ? "" : " · " + (d.pl ?? ""))
-                Text(sub).font(.system(size: 12, weight: .medium, design: .rounded)).foregroundColor(Color.white.opacity(0.8)).lineLimit(1)
+                TimeChip(d: d, now: now, size: 11)
+                Spacer(minLength: 2)
+                Text(d.t).font(.system(size: 15, weight: .heavy, design: .rounded)).foregroundColor(.white).lineLimit(1).minimumScaleFactor(0.7)
+                Text(hhmm(d.start)).font(.system(size: 34, weight: .heavy, design: .rounded)).foregroundColor(.white).lineLimit(1).minimumScaleFactor(0.6)
+                if !(d.pl ?? "").isEmpty {
+                    Text(d.pl ?? "").font(.system(size: 11.5, weight: .semibold, design: .rounded)).foregroundColor(Color.white.opacity(0.82)).lineLimit(1).padding(.top, 2)
+                }
             } else {
-                Text(Tx.none).font(.system(size: 15, weight: .bold, design: .rounded)).foregroundColor(.white).lineLimit(2)
-                Text(Tx.noneHint).font(.system(size: 11, weight: .semibold, design: .rounded)).foregroundColor(Color.white.opacity(0.8)).lineLimit(2)
+                Spacer(minLength: 0)
+                Text(Tx.none).font(.system(size: 15, weight: .bold, design: .rounded)).foregroundColor(.white).lineLimit(2).multilineTextAlignment(.center)
+                Text(Tx.noneHint).font(.system(size: 11, weight: .semibold, design: .rounded)).foregroundColor(Color.white.opacity(0.8)).lineLimit(2).multilineTextAlignment(.center).padding(.top, 3)
+                Spacer(minLength: 0)
             }
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
     }
 }
 
-/// Tło małego widżetu: zdjęcie na całość + ciemniejszy dół pod tekst.
-struct SmallBG: View {
+/// Tło widżetów: zdjęcie na całość + ciemny środek pod napisy i ciemniejszy dół.
+struct PhotoBG: View {
     let d: WDrop?
     let photos: [String: UIImage]
     var body: some View {
         ZStack {
             DropPhoto(d: d, photos: photos)
+            RadialGradient(gradient: Gradient(colors: [Color(red: 0.024, green: 0.024, blue: 0.047).opacity(0.7), Color(red: 0.024, green: 0.024, blue: 0.047).opacity(0.25)]),
+                           center: .center, startRadius: 10, endRadius: 190)
             LinearGradient(gradient: Gradient(stops: [
-                .init(color: Color.black.opacity(0), location: 0.38),
-                .init(color: Color.black.opacity(0.78), location: 1.0),
+                .init(color: Color.black.opacity(0), location: 0.45),
+                .init(color: Color.black.opacity(0.45), location: 1.0),
             ]), startPoint: .top, endPoint: .bottom)
         }
     }
@@ -329,68 +331,36 @@ private func medSub(_ f: WDrop) -> String {
 
 struct MediumA: View {
     let drops: [WDrop]
-    let photos: [String: UIImage]
     let now: Date
-    @Environment(\.colorScheme) var scheme
     var body: some View {
-        let dark = scheme == .dark
-        let fg = dark ? Color.white : Color(red: 0.067, green: 0.067, blue: 0.078)
-        let fg2 = dark ? Color.white.opacity(0.7) : Color(red: 0.067, green: 0.067, blue: 0.078).opacity(0.7)
-        let sep = dark ? Color.white.opacity(0.13) : Color.black.opacity(0.10)
         let f = drops.first
         let g = drops.count > 1 ? drops[1] : nil
-        HStack(spacing: 14) {
-            ZStack(alignment: .topLeading) {
-                DropPhoto(d: f, photos: photos)
-                if let f = f { TimeChip(d: f, now: now, size: 11, maxW: 78).padding(8) }
-            }
-            .frame(width: 112)
-            .frame(maxHeight: .infinity)
-            .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+        let content = VStack(spacing: 0) {
             if let f = f {
-                Link(destination: URL(string: siteURL + "/d/" + f.id)!) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(tr("next")).font(.system(size: 11, weight: .bold, design: .rounded)).foregroundColor(fg2).lineLimit(1)
-                        Text(hhmm(f.start)).font(.system(size: 32, weight: .bold, design: .rounded)).foregroundColor(fg).lineLimit(1).minimumScaleFactor(0.6)
-                        Text(f.t).font(.system(size: 15, weight: .bold, design: .rounded)).foregroundColor(fg).lineLimit(1)
-                        let sub = medSub(f)
-                        if !sub.isEmpty {
-                            Text(sub).font(.system(size: 12, weight: .medium, design: .rounded)).foregroundColor(fg2).lineLimit(1)
-                        }
-                        if let g = g {
-                            Rectangle().fill(sep).frame(height: 1).padding(.vertical, 7)
-                            HStack(spacing: 8) {
-                                DropPhoto(d: g, photos: photos)
-                                    .frame(width: 30, height: 30)
-                                    .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-                                VStack(alignment: .leading, spacing: 1) {
-                                    Text(g.t).font(.system(size: 12, weight: .bold, design: .rounded)).foregroundColor(fg).lineLimit(1)
-                                    Text(dayLabel(g.start)).font(.system(size: 11, weight: .medium, design: .rounded)).foregroundColor(fg2).lineLimit(1)
-                                }
-                            }
-                        }
-                    }
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                TimeChip(d: f, now: now, size: 12)
+                Spacer(minLength: 2)
+                Text(f.t).font(.system(size: 16, weight: .heavy, design: .rounded)).foregroundColor(.white).lineLimit(1).minimumScaleFactor(0.7)
+                Text(hhmm(f.start)).font(.system(size: 32, weight: .heavy, design: .rounded)).foregroundColor(.white).lineLimit(1).minimumScaleFactor(0.6)
+                let sub = medSub(f)
+                if !sub.isEmpty {
+                    Text(sub).font(.system(size: 12.5, weight: .semibold, design: .rounded)).foregroundColor(Color.white.opacity(0.82)).lineLimit(1).padding(.top, 2)
+                }
+                if let g = g {
+                    Text(tr("next") + ": " + g.t + " · " + dayLabel(g.start))
+                        .font(.system(size: 10, weight: .bold, design: .rounded)).foregroundColor(Color.white.opacity(0.7)).lineLimit(1).padding(.top, 9)
                 }
             } else {
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(Tx.none).font(.system(size: 15, weight: .bold, design: .rounded)).foregroundColor(fg).lineLimit(2)
-                    Text(Tx.noneHint).font(.system(size: 12, weight: .medium, design: .rounded)).foregroundColor(fg2).lineLimit(2)
-                }
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                Spacer(minLength: 0)
+                Text(Tx.none).font(.system(size: 15, weight: .bold, design: .rounded)).foregroundColor(.white).lineLimit(2).multilineTextAlignment(.center)
+                Text(Tx.noneHint).font(.system(size: 12, weight: .medium, design: .rounded)).foregroundColor(Color.white.opacity(0.8)).lineLimit(2).multilineTextAlignment(.center).padding(.top, 3)
+                Spacer(minLength: 0)
             }
         }
-    }
-}
-
-/// Tło średniego widżetu: szklany tint (system nie pozwala widżetowi rozmywać tapety – to półprzezroczysty gradient).
-struct GlassBG: View {
-    @Environment(\.colorScheme) var scheme
-    var body: some View {
-        // półprzezroczysty „szklany” tint – tapeta/zawartość pod widżetem prześwituje
-        ZStack {
-            Rectangle().fill(.ultraThinMaterial)
-            (scheme == .dark ? Color.black.opacity(0.22) : Color.white.opacity(0.18))
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
+        if let f = f {
+            Link(destination: URL(string: siteURL + "/d/" + f.id)!) { content }
+        } else {
+            content
         }
     }
 }
@@ -402,11 +372,11 @@ struct SquadWidgetView: View {
         let f = entry.drops.first
         if family == .systemSmall {
             SmallA(d: f, now: entry.date)
-                .widgetBG(SmallBG(d: f, photos: entry.photos))
+                .widgetBG(PhotoBG(d: f, photos: entry.photos))
                 .widgetURL(URL(string: siteURL + (f.map { "/d/" + $0.id } ?? "/new")))
         } else {
-            MediumA(drops: entry.drops, photos: entry.photos, now: entry.date)
-                .widgetBG(GlassBG())
+            MediumA(drops: entry.drops, now: entry.date)
+                .widgetBG(PhotoBG(d: entry.drops.first, photos: entry.photos))
         }
     }
 }
