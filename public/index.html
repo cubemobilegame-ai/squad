@@ -3875,7 +3875,7 @@ html:root[data-theme="light"] .sheet:has(.fpg) .fbg,html:root[data-theme="light"
 </style>
 <style id="pskb">
 /* Publiczne: szkielet 1:1 jak karta dropa z głównej (rozmiar, rogi, układ) */
-html body #app .pskb{display:block;flex:none;position:relative;overflow:hidden;width:calc(100vw - 60px);max-width:350px;height:var(--chh,calc(100dvh - 273px));margin:0;padding:0;border:0;border-radius:32px;background:rgba(128,128,136,.14)}
+html body #app .pskb{display:block;flex:none;position:relative;overflow:hidden;width:calc(100vw - 60px);max-width:350px;height:var(--chh,calc(100dvh - 273px));margin:28px 0 0 -3px;padding:0;border:0;border-radius:32px;background:rgba(128,128,136,.14)}
 html body #app .pskb .skl,html body #app .pskb .skc{background:rgba(128,128,136,.22);display:block}
 html body #app .pskb .skp{position:absolute}
 html body #app .pskb .skc{width:32px;height:32px;border-radius:50%;margin:0 2.5px}
@@ -3889,6 +3889,7 @@ html body #app .pskb .pskf>.skl{align-self:center}
 /* tytuł na stronie dropa: ta sama zaokrąglona czcionka (Nunito) co tytuł na karcie z głównej */
 html body #app .scr.dv.n2 .hv h1,html body #app .scr.dv.n2:not(.gv) #cb .hv h1{font-family:Nun,Rbt,Roboto,system-ui,sans-serif!important;font-weight:800!important;letter-spacing:-.3px!important}
 </style>
+<style id="pubemp">html body #app .pubt .mut.emp.pubemp{margin:22vh auto 0;max-width:300px;font:600 17px/1.4 -apple-system,BlinkMacSystemFont,'SF Pro Text',Rbt,Roboto,system-ui,sans-serif;color:rgba(255,255,255,.55)}html[data-theme="light"] body #app .pubt .mut.emp.pubemp{color:rgba(14,16,24,.5)}</style>
 </head>
 <body style="background:#000;margin:0">
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="ng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4F86"/><stop offset="1" stop-color="#38BDF8"/></linearGradient></defs></svg>
@@ -8461,9 +8462,9 @@ function pubTab(el,redraw){
   const LST=BOX?pubBoxList().map(d=>(d.km=PUB.pos?kmTo(PUB.pos,dpt(d)):null,d)):PUB.list;
   try{const nb=document.querySelector('#tb button[data-t="pub"] i.n');if(nb)nb.textContent=LST.length}catch{}
   const RG=BOX?(()=>{const b=PUB.M.map.getBounds(),la=(b.getNorth()+b.getSouth())/2,w=Math.round(kmTo({la,lo:b.getWest()},{la,lo:b.getEast()})),h=Math.round(kmTo({la:b.getSouth(),lo:b.getWest()},{la:b.getNorth(),lo:b.getWest()}));return t("pubRgM",w,h)})():t("pubRgR");
-  el.innerHTML=safe+`<div class="pvr">${RG}</div>`+(LST.length?LST.map(d=>{const tk=taken(d.P),free=Math.max(0,(d.seats||0)-tk),role=d.hostId===me()?"host":((d.P||[]).find(p=>p.id===me())?.status||"inv");
+  el.innerHTML=safe+(LST.length?`<div class="pvr">${RG}</div>`:"")+(LST.length?LST.map(d=>{const tk=taken(d.P),free=Math.max(0,(d.seats||0)-tk),role=d.hostId===me()?"host":((d.P||[]).find(p=>p.id===me())?.status||"inv");
     return dCard(d,d.P||[],role,{km:d.km,seats:d.seats,free})}).join("")
-    :`<div class="emp">${t("pubEmp")}</div>`)}
+    :`<p class="mut emp pubemp">${t("pubEmp")}</p>`)}
 /* ---------- MAPA PUBLICZNYCH DROPÓW (Leaflet + OpenStreetMap/CARTO, grupowanie znaczników) ---------- */
 const dpt=d=>{const a=dmp(d);return{la:a[0],lo:a[1]}};
 const dmp=d=>d.pt&&isFinite(+d.pt.la)&&isFinite(+d.pt.lo)?[+d.pt.la,+d.pt.lo]:[d.geo.la,d.geo.lo];
