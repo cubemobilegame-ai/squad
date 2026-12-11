@@ -429,7 +429,7 @@ input.zr{width:min(84vw,340px);padding:0;border:0;background:none;accent-color:v
 .aadd{min-height:100px;border:2px dashed rgba(var(--accr),.6);background:rgba(var(--accr),.07);border-radius:10px;color:var(--acc);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;font:700 11px -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Rbt,Roboto,sans-serif;text-transform:uppercase}
 .aadd svg{width:26px;height:26px}.aadd small{font:700 10px -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Rbt,Roboto,sans-serif;color:rgba(255,255,255,.55);text-transform:none}
 .lb{position:fixed;inset:0;z-index:85;background:rgba(0,0,0,.95);display:flex;flex-direction:column;animation:fd .2s}
-.lbt{display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top,0px)) 18px 10px;font-weight:700}.lbx{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(14,14,14,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center;padding:0}.lbh{display:flex;gap:10px}
+.lbt{display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top,0px)) 18px 10px;font-weight:700}.lbx{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(14,14,14,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center;padding:0}.lbh{display:flex;gap:10px}.lbw{display:flex;align-items:center;gap:10px;min-width:0}.lbw .av{width:36px!important;height:36px!important;min-width:36px;flex:none}.lbw b{font-size:16px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lbw em{font-style:normal;font-size:13px;font-weight:600;color:rgba(255,255,255,.55);flex:none}
 .lb img{flex:1;min-height:0;width:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}.lbb{padding:12px 18px calc(18px + env(safe-area-inset-bottom,0px));text-align:center}
 .m{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .m>div.mb{background:none;padding:0;border-radius:0;display:flex;flex-direction:column;min-width:0;align-items:flex-start}
@@ -9133,7 +9133,7 @@ async function dropView(code){window.__askOn=0;
     const op=!!(window.__alo&&window.__alo[code]);el.innerHTML=`<div class="alc4${op?" open":""}"><button type="button" class="sech alh2" id="alt"><i class="alic">${CAMI}</i><span class="alx"><b>${t("alT")}</b><small>${PH.length?t("alN",PH.length):can?t("alSub1"):t("alN",0)}</small></span><i class="alv">›</i></button><div class="albd"${op?"":" hidden"}>
     ${PH.length?`<div class="amos n${Math.min(PH.length+(can?1:0),5)}">${tiles}</div>`:can?`<button class="aadd wide" id="aadd"><i>+</i><b>${t("alAddPh")}</b></button>`:`<p class="mut">${t("alEmpty")}</p>`}
     ${PH.length?`<button class="cta" id="col">${t("alCol")}</button>`:""}${PH.length>1?`<button class="ghost" id="rnd">${t("alRnd")}</button>`:""}<p class="hint s">${t("alHint")}</p></div></div><input type="file" id="af" accept="image/*" hidden>`;{const tg=el.querySelector("#alt");if(tg)tg.onclick=()=>{vib(8);window.__alo=window.__alo||{};window.__alo[code]=!window.__alo[code];const o=window.__alo[code];el.querySelector(".alc4").classList.toggle("open",o);el.querySelector(".albd").hidden=!o}}
-    el.querySelectorAll(".aph").forEach(b=>b.onclick=()=>{vib(8);lightbox(PH,+b.dataset.i,{ref,code})});
+    el.querySelectorAll(".aph").forEach(b=>b.onclick=()=>{vib(8);lightbox(PH,+b.dataset.i,{ref,code,P:()=>P})});
     const ad=el.querySelector("#aadd");if(ad){ad.onclick=()=>{vib(8);el.querySelector("#af").click()};const upl=async e=>{const f=e.target.files?.[0];e.target.value="";if(!f)return;
       const u=await (stor?compressImg(f,1080):compressImg(f,900,.7)).catch(()=>null);if(!u)return toast(t("phErr"));
       const used=new Set(my.map(p=>p.id)),id=[1,2,3].map(n=>me()+"_"+n).find(x=>!used.has(x));if(!id)return;
@@ -9471,7 +9471,7 @@ async function chatView(code,g){
       const mr=await sendMsg(collection(ref,"messages"),{authorId:me(),nickname:mine.nickname,text:clean(x),...(RP?{re:RP}:{}),createdAt:serverTimestamp()});pushNow({kind:"msg",code,id:mr.id,group:!!g});bump("msgs")};
     window.__vListen=async id=>{const m=M.find(x=>x.id===id);if(!m||!m.au||isMe(m.authorId)||(m.lp||{})[me()])return;try{await updateDoc(doc(ref,"messages",id),{["lp."+me()]:true})}catch{}};unsubs.push(()=>{window.__vListen=null});
     photoInit({pub:!g&&!!(d&&d.public),send:async(ph,pr)=>{sfx("send");vib(12);window.__justSent=Date.now();window.__chatEnd&&window.__chatEnd();const mr=await sendMsg(collection(ref,"messages"),{authorId:me(),nickname:mine.nickname,text:"📷 "+t("phMsg"),ph,pr,pm:true,createdAt:serverTimestamp()});pushNow({kind:"msg",code,id:mr.id,group:!!g});bump("msgs")}});
-    {const mb=$("#msgs");if(mb)mb.addEventListener("click",e=>{const im=e.target.closest&&e.target.closest(".mph[data-pi]");if(!im)return;e.stopPropagation();const L=M.filter(x=>x.ph&&!x.del).map(x=>({id:x.id,url:x.ph,nickname:x.nickname,authorId:x.authorId,msg:1})),k=L.findIndex(x=>x.id===im.dataset.pi);if(k<0)return;vib(6);lightbox(L,k,{ref,code,g:!!g,delMsg:id=>updateDoc(doc(ref,"messages",id),{del:true,text:"",ph:deleteField(),pr:deleteField(),pm:deleteField()})})})}
+    {const mb=$("#msgs");if(mb)mb.addEventListener("click",e=>{const im=e.target.closest&&e.target.closest(".mph[data-pi]");if(!im)return;e.stopPropagation();const L=M.filter(x=>x.ph&&!x.del).map(x=>({id:x.id,url:x.ph,nickname:x.nickname,authorId:x.authorId,msg:1})),k=L.findIndex(x=>x.id===im.dataset.pi);if(k<0)return;vib(6);lightbox(L,k,{ref,code,g:!!g,P:()=>P,delMsg:id=>updateDoc(doc(ref,"messages",id),{del:true,text:"",ph:deleteField(),pr:deleteField(),pm:deleteField()})})})}
     voiceInit({g:!!g,pub:!!(d&&d.public),editing:()=>!!EDIT,send:async(au,ad)=>{const mr=await sendMsg(collection(ref,"messages"),{authorId:me(),nickname:mine.nickname,text:"🎤 "+vfmt(ad),au,ad,createdAt:serverTimestamp()});pushNow({kind:"msg",code,id:mr.id,group:!!g});bump("msgs")}});
   },()=>{}));
 }
@@ -9508,6 +9508,7 @@ async function mediaSheet(ref,code,extra,isG){
   document.body.append(bg);const pn=bg.firstChild,hd=pn.querySelector(".mmh"),g=pn.querySelector("#mmg"),e=pn.querySelector("#mme"),cn=pn.querySelector(".mmc");
   const vh=()=>window.innerHeight,half=()=>Math.round(vh()*.52),full=()=>Math.round(vh()-(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--sat"))||0)-54);
   let H=half();pn.style.height=H+"px";requestAnimationFrame(()=>bg.classList.add("on"));
+  let PP=[];getDocs(collection(ref,isG?"members":"participants")).then(sn=>{PP=sn.docs.map(x=>({...x.data(),id:x.id}))}).catch(()=>{});
   const close=()=>{if(bg.__c)return;bg.__c=1;bg.classList.remove("on");setTimeout(()=>bg.remove(),320)};
   bg.onclick=ev=>{if(ev.target===bg)close()};
   /* przeciągnięcie za uchwyt: w górę – na całość, w dół – z powrotem do połowy / zamknięcie */
@@ -9530,7 +9531,7 @@ async function mediaSheet(ref,code,extra,isG){
       if(done&&!legacy){legacy=true;try{add((await getDocs(query(collection(ref,"messages"),where("ph",">",""),limit(200)))).docs)}catch{}}
     }catch{done=true}busy=false;const top=g.scrollTop;draw();g.scrollTop=top;if(!done&&g.scrollHeight<=g.clientHeight+40)more()};
   g.onscroll=()=>{if(g.scrollTop+g.clientHeight>g.scrollHeight-320)more()};
-  g.onclick=ev=>{const b=ev.target.closest(".mmt");if(!b)return;vib(6);lightbox(all,+b.dataset.i,{ref,code,g:!!isG,delMsg:async id=>{await updateDoc(doc(ref,"messages",id),{del:true,text:"",ph:deleteField(),pr:deleteField(),pm:deleteField()});all=all.filter(x=>x.id!==id);draw()}})};
+  g.onclick=ev=>{const b=ev.target.closest(".mmt");if(!b)return;vib(6);lightbox(all,+b.dataset.i,{ref,code,g:!!isG,P:()=>PP,delMsg:async id=>{await updateDoc(doc(ref,"messages",id),{del:true,text:"",ph:deleteField(),pr:deleteField(),pm:deleteField()});all=all.filter(x=>x.id!==id);draw()}})};
   draw();more()}
 
 /* ---------- WIADOMOŚCI GŁOSOWE (max 60 s; nagranie w dokumencie wiadomości jako data URL audio, pole au + czas ad) ---------- */
@@ -9745,7 +9746,7 @@ function lightbox(Lst,i,ctx){const el=document.createElement("div");el.className
   const DOTS='<svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>';
   const row=(k,path,l,red)=>`<button class="mrow${red?" red":""}" data-k="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${path}</svg><span>${l}</span><i></i></button>`;
   const draw=()=>{const p=Lst[i],own=p.authorId===me();
-    el.innerHTML=`<div class="lbt"><span>📸 ${esc(p.nickname)} · ${i+1}/${Lst.length}</span><span class="lbh"><button class="lbx lbm" aria-label="${t("cmMore")}">${DOTS}</button><button class="lbx" aria-label="${t("cancel")}">✕</button></span></div><img src="${esc(p.url)}" alt="">`;
+    el.innerHTML=`<div class="lbt"><span class="lbw">${avc("mini",avIdx(((ctx&&ctx.P&&ctx.P())||[]).find(x=>x.id===p.authorId)||{id:p.authorId}))}<b>${esc(clean(p.nickname||""))}</b><em>${i+1}/${Lst.length}</em></span><span class="lbh"><button class="lbx lbm" aria-label="${t("cmMore")}">${DOTS}</button><button class="lbx" aria-label="${t("cancel")}">✕</button></span></div><img src="${esc(p.url)}" alt="">`;
     el.querySelector(".lbx:not(.lbm)").onclick=()=>el.remove();
     el.querySelector(".lbm").onclick=ev=>{ev.stopPropagation();vib(8);
       const B=[row("sv",SI.dl,t("phSv"))];if(!own)B.push(row("rp",MI.flag,t("repPhoto")));const D=own&&(p.msg?ctx.delMsg:ctx.ref)?[row("dl",MI.trash,t("alDel"),1)]:[];
