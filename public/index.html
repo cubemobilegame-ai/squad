@@ -8517,11 +8517,9 @@ function pubTab(el,redraw){
   if(PUB.err&&!PUB.list){el.innerHTML=safe+`<div class="pubg"><img src="/e/pin.webp" alt=""><h3>${t("pubLocT")}</h3><p>${t(PUB.err==="deny"?"pubLocDeny":"pubLocD")}</p><button class="cta" id="pgo">${t("pubLocBtn")}</button></div>`;$("#pgo").onclick=()=>{PUB.err=null;PUB.pos=null;el.innerHTML=`${LDR}`;loadPub().then(redraw)};return}
   const BOX=!!(PUB.M&&PUB.M.map),have=BOX?!!PUB.bat:!!PUB.list,stale=!have||Date.now()-(BOX?PUB.bat:PUB.at)>60e3||(BOX&&PUB.bkey!==pubBoxKey());
   if(!have&&window.__pubFail&&Date.now()-window.__pubFail<30e3){el.innerHTML=safe+`<div class="pubg"><img src="/e/pin.webp" alt=""><h3>${t("pubLocT")}</h3><p>${t("pubLocD")}</p>${PUB.em?`<p style="font-size:11px;opacity:.4;margin-top:6px">${esc(PUB.em)}</p>`:""}<button class="cta" id="pgo">${t("pubLocBtn")}</button></div>`;$("#pgo").onclick=()=>{window.__pubFail=0;PUB.err=null;PUB.pos=null;el.innerHTML=`${LDR}`;pubLoadAny().then(redraw,redraw)};return}
-  if(window.__pubSk&&have){window.__pubSk=0;window.__pubSkT=Date.now();el.innerHTML=PUBSK;setTimeout(()=>{if(homeTab==="pub")redraw()},1800);if(stale)pubLoadAny().then(()=>{if(homeTab==="pub")redraw()});return}
-  if(window.__pubSkT&&Date.now()-window.__pubSkT<1750){if(!el.querySelector(".pskb"))el.innerHTML=PUBSK;return}
-  if(stale){if(!have)el.innerHTML=safe+`<div class="pubg"><img src="/e/pin.webp" alt=""><h3>${t("pubLocT")}</h3><p>${t("pubLocD")}</p><button class="cta" id="pgo">${t("pubLocBtn")}</button></div>`;
+  if(stale){if(!have)el.innerHTML=safe;
     window.__pubSk=0;
-    const go_=()=>{el.innerHTML=PUBSK;Promise.all([pubLoadAny().catch(()=>{}),new Promise(r=>setTimeout(r,1800))]).then(()=>{if(!(BOX?PUB.bat:PUB.list))window.__pubFail=Date.now();if(homeTab==="pub")redraw()})};
+    const go_=()=>{el.innerHTML=have?el.innerHTML:safe;pubLoadAny().catch(()=>{}).then(()=>{if(!(BOX?PUB.bat:PUB.list))window.__pubFail=Date.now();if(homeTab==="pub")redraw()})};
     go_();if(!have)return}
   const LST=BOX?pubBoxList().map(d=>(d.km=PUB.pos?kmTo(PUB.pos,dpt(d)):null,d)):PUB.list;
   try{const nb=document.querySelector('#tb button[data-t="pub"] i.n');if(nb)nb.textContent=LST.length}catch{}
