@@ -8476,7 +8476,8 @@ const lastPos=()=>{try{const p=JSON.parse(localStorage.getItem("lastPos")||"null
 const warmPos=()=>{if(PUB.pos||warmPos.b)return;warmPos.b=1;getPos().then(p=>{PUB.pos=PUB.pos||p}).catch(()=>{}).finally(()=>{warmPos.b=0})};
 const PPC=new Map(),pubPs=async id=>{const c=PPC.get(id);if(c&&Date.now()-c.t<18e4)return c.P;const ps=await getDocs(collection(db,"drops",id,"participants")),P=ps.docs.map(x=>({...x.data(),id:x.id}));PPC.set(id,{t:Date.now(),P});if(PPC.size>200)PPC.delete(PPC.keys().next().value);return P};
 function loadPub(){if(PUB.p)return PUB.p;PUB.p=Promise.race([loadPub0(),new Promise(r=>setTimeout(()=>{if(!PUB.list)PUB.err=PUB.err||"err";r()},12000))]).finally(()=>{PUB.p=null});return PUB.p}
-async function loadPub0(){if(PUB.busy)return;PUB.busy=true;try{
+function loadPub0(){if(PUB.busy)return PUB.busy;PUB.busy=loadPub1().finally(()=>{PUB.busy=null});return PUB.busy}
+async function loadPub1(){try{
   if(!PUB.pos)PUB.pos=await getPos();
   if(DEMO){PUB.list=demoPub(PUB.pos)}else{
   const q=await getDocs(query(collection(db,"drops"),where("public","==",true),where("gh4","in",cells(PUB.pos.la,PUB.pos.lo)),limit(100)));
@@ -8486,7 +8487,7 @@ async function loadPub0(){if(PUB.busy)return;PUB.busy=true;try{
   PUB.list=L.sort((a,b)=>a.startsAt.toMillis()-b.startsAt.toMillis())}
   /* własnych dropów nie pokazujemy w Publicznych – są w Moich dropach */
   PUB.list=(PUB.list||[]).filter(d=>d.hostId!==me());
-  PUB.err=null;PUB.at=Date.now()}catch(e){PUB.err=e?.code===1||/denied/i.test(e?.message||"")?"deny":"err"}finally{PUB.busy=false}}
+  PUB.err=null;PUB.at=Date.now()}catch(e){console.warn("pub",e);PUB.em=String(e?.code||e?.message||e).slice(0,80);PUB.err=e?.code===1||/denied/i.test(e?.message||"")?"deny":"err"}}
 const PR=["pr1","pr2","pr3","pr4","pr5","pr6"],PRI=["👀","🔒","📣","🚫","🆘","⛔"];
 const pubRulesHtml=()=>`<div class="pubr"><img src="/e/lock.webp" alt=""><h3>${t("prT")}</h3><p class="prl">${t("prLead")}</p>
   ${sget("pubU18")==="1"?`<div class="pru18">${(u=>{const i=u.search(/[.!。] /);return i>0?`<b>${esc(u.slice(0,i+1))}</b>${esc(u.slice(i+2))}`:esc(u)})(t("prU18"))}</div>`:""}
@@ -8515,7 +8516,7 @@ function pubTab(el,redraw){
   if(pvMode()==="map")return pubMap(el,safe);
   if(PUB.err&&!PUB.list){el.innerHTML=safe+`<div class="pubg"><img src="/e/pin.webp" alt=""><h3>${t("pubLocT")}</h3><p>${t(PUB.err==="deny"?"pubLocDeny":"pubLocD")}</p><button class="cta" id="pgo">${t("pubLocBtn")}</button></div>`;$("#pgo").onclick=()=>{PUB.err=null;PUB.pos=null;el.innerHTML=`${LDR}`;loadPub().then(redraw)};return}
   const BOX=!!(PUB.M&&PUB.M.map),have=BOX?!!PUB.bat:!!PUB.list,stale=!have||Date.now()-(BOX?PUB.bat:PUB.at)>60e3||(BOX&&PUB.bkey!==pubBoxKey());
-  if(!have&&window.__pubFail&&Date.now()-window.__pubFail<30e3){el.innerHTML=safe+`<div class="pubg"><img src="/e/pin.webp" alt=""><h3>${t("pubLocT")}</h3><p>${t("pubLocD")}</p><button class="cta" id="pgo">${t("pubLocBtn")}</button></div>`;$("#pgo").onclick=()=>{window.__pubFail=0;PUB.err=null;PUB.pos=null;el.innerHTML=`${LDR}`;pubLoadAny().then(redraw,redraw)};return}
+  if(!have&&window.__pubFail&&Date.now()-window.__pubFail<30e3){el.innerHTML=safe+`<div class="pubg"><img src="/e/pin.webp" alt=""><h3>${t("pubLocT")}</h3><p>${t("pubLocD")}</p>${PUB.em?`<p style="font-size:11px;opacity:.4;margin-top:6px">${esc(PUB.em)}</p>`:""}<button class="cta" id="pgo">${t("pubLocBtn")}</button></div>`;$("#pgo").onclick=()=>{window.__pubFail=0;PUB.err=null;PUB.pos=null;el.innerHTML=`${LDR}`;pubLoadAny().then(redraw,redraw)};return}
   if(window.__pubSk&&have){window.__pubSk=0;window.__pubSkT=Date.now();el.innerHTML=PUBSK;setTimeout(()=>{if(homeTab==="pub")redraw()},1800);if(stale)pubLoadAny().then(()=>{if(homeTab==="pub")redraw()});return}
   if(window.__pubSkT&&Date.now()-window.__pubSkT<1750){if(!el.querySelector(".pskb"))el.innerHTML=PUBSK;return}
   if(stale){if(!have)el.innerHTML=safe+`<div class="pubg"><img src="/e/pin.webp" alt=""><h3>${t("pubLocT")}</h3><p>${t("pubLocD")}</p><button class="cta" id="pgo">${t("pubLocBtn")}</button></div>`;
