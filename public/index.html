@@ -3819,6 +3819,9 @@ html.droid *,html.droid *::before,html.droid *::after{-webkit-backdrop-filter:no
 html.droid body nav.nv5{background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03) 45%,rgba(255,255,255,.06)),rgba(30,30,36,.93)!important}
 html.droid .sheetbg{background:rgba(0,0,0,.6)!important}
 html.droid body #app .scr.hm #amb .ap{filter:blur(14px)!important}
+html.droid body #app .scr.hm .cx>*{filter:none!important;-webkit-filter:none!important}
+html.droid .scr,html.droid #list,html.droid #msgs{overscroll-behavior:contain}
+html.droid .cx{box-shadow:none!important}
 html.droid .cbar .hbk,html.droid .cbar .hmo,html.droid .lbx,html.droid .bk,html.droid .xq,html.droid .ngb{background:rgba(48,48,54,.92)!important}
 html.droid nav.nv5 .gl::after{display:none}
 html.droid *{-webkit-tap-highlight-color:transparent}
@@ -11093,6 +11096,8 @@ Object.assign(L.uk,{"n2st": "Старт через", "n2st2": "Старт", "n2t
 
 /* karuzela dropow: karta wystajaca z prawej jest rozmazana i wyostrza sie wraz z przeciaganiem do pozycji 1:1 */
 (function(){try{
+  /* Android: bez rozmazania kart przy przewijaniu (kosztowne filtry + pomiary na każdą klatkę) */
+  if(/Android/i.test(navigator.userAgent))return;
   let raf=0;
   function run(){raf=0;
     const L=document.querySelector("#list.crl");if(!L)return;
