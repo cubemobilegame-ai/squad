@@ -3875,24 +3875,24 @@ html:root[data-theme="light"] .sheet:has(.fpg) .fbg,html:root[data-theme="light"
 </style>
 <style id="pskb">
 /* Publiczne: szkielet 1:1 jak karta dropa z głównej (rozmiar, rogi, układ) */
-html body #app .pskb{display:block;flex:none;position:relative;overflow:hidden;width:calc(100vw - 60px);max-width:350px;height:var(--chh,calc(100dvh - 273px));margin:28px 0 0 -3px;padding:0;border:0;border-radius:32px;background:rgba(255,255,255,.03);animation:pskIn .35s ease both}
+html body #app .pskb{display:block;flex:none;position:relative;overflow:hidden;width:calc(100vw - 60px);max-width:350px;height:var(--chh,calc(100dvh - 273px));margin:28px 0 0 -3px;padding:0;border:0;border-radius:32px;background:#0d0d0f;filter:none;animation:pskIn .3s ease both}
 @keyframes pskIn{from{opacity:0}to{opacity:1}}
 html body #app .pskb .skl,html body #app .pskb .skc{background:rgba(128,128,136,.22);display:block}
 html body #app .pskb .skp{position:absolute}
 html body #app .pskb .skc{width:28px;height:28px;border-radius:50%;margin:0 2.5px}
+html body #app .pskb .skl{border-radius:999px}
 html body #app .pskb .pskv{display:flex;justify-content:center}
 html body #app .pskb .pskf{position:absolute;left:31px;right:31px;bottom:32px;display:flex;flex-direction:column;align-items:center}
 html body #app .pskb .pskf>.skl{align-self:center}
-html body #app .pskb .skl,html body #app .pskb .skc{background:linear-gradient(100deg,transparent 25%,rgba(255,255,255,.05) 50%,transparent 75%) 100% 0/300% 100% no-repeat,rgba(255,255,255,.065);animation:pskm 2.4s cubic-bezier(.45,0,.35,1) infinite}
-.pskb .pskv .skc:nth-child(2),.pskb .pskf>.skl:nth-of-type(2){animation-delay:.1s}.pskb .pskv .skc:nth-child(3),.pskb .pskf>.skl:nth-of-type(3){animation-delay:.2s}.pskb .pskv .skc:nth-child(4),.pskb .pskf>.skl:nth-of-type(4){animation-delay:.3s}
-@keyframes pskm{0%{background-position:100% 0,0 0}70%,100%{background-position:0% 0,0 0}}
+html body #app .pskb .skl,html body #app .pskb .skc{background:linear-gradient(90deg,#17171a 0%,#222226 50%,#17171a 100%);background-size:260% 100%;animation:pskm 1.5s ease-in-out infinite;filter:none}
+@keyframes pskm{0%{background-position:130% 0}100%{background-position:-130% 0}}
 @media (prefers-reduced-motion:reduce){html body #app .pskb .skl,html body #app .pskb .skc{animation:none}}
 </style>
 <style id="h1nun">
 /* tytuł na stronie dropa: ta sama zaokrąglona czcionka (Nunito) co tytuł na karcie z głównej */
 html body #app .scr.dv.n2 .hv h1,html body #app .scr.dv.n2:not(.gv) #cb .hv h1{font-family:Nun,Rbt,Roboto,system-ui,sans-serif!important;font-weight:800!important;letter-spacing:-.3px!important}
 </style>
-<style id="pubemp">html body #app .pubt .mut.emp.pubemp{margin:22vh auto 0;max-width:300px;font:600 17px/1.4 -apple-system,BlinkMacSystemFont,'SF Pro Text',Rbt,Roboto,system-ui,sans-serif;color:rgba(255,255,255,.55)}html[data-theme="light"] body #app .pubt .mut.emp.pubemp{color:rgba(14,16,24,.5)}</style>
+<style id="pubemp">html body #app .pubt .mut.emp.pubemp{position:fixed;left:24px;right:24px;top:51.5dvh;transform:translateY(-50%);margin:0 auto;max-width:280px;width:auto;font:600 15px/1.45 -apple-system,BlinkMacSystemFont,'SF Pro Text',Rbt,Roboto,system-ui,sans-serif;color:rgba(255,255,255,.34)}html[data-theme="light"] body #app .pubt .mut.emp.pubemp{color:rgba(14,16,24,.4)}</style>
 <style id="cxb2">
 /* karta „Zbierz ekipę”: układ B (wyśrodkowany) + szklane elementy z cienką ramką jaśniejszą u góry i u dołu */
 html body #app .scr.hm .cx.cxn.cxv2{background:radial-gradient(70% 45% at 50% 38%,#6c5cff 0%,rgba(108,92,255,0) 70%),radial-gradient(90% 50% at 0% 100%,#ff7ab8 0%,rgba(255,122,184,0) 60%),radial-gradient(80% 50% at 100% 100%,#2f7bf5 0%,rgba(47,123,245,0) 65%),#151a3a!important}
@@ -8478,7 +8478,7 @@ window.showPubRules=()=>{const s=sheet(`<h2>${t("prT")}</h2><ol class="prs">${PR
 const askLocOnce=()=>{if(DEMO||sget("locAsk")||sget("pub16")==="no"||!navigator.geolocation)return;if(document.querySelector(".sheetbg")){return setTimeout(askLocOnce,2500)}
   sset("locAsk","1");getPos().then(p=>{PUB.pos=p;if(pubOk()&&sget("pubRules")==="1")loadPub().then(()=>{if(homeTab==="pub")redraw?.()})}).catch(()=>{})};
 const taken=P=>(P||[]).filter(p=>["in","late"].includes(p.status)).length;
-const PUBSK=`<div class="cx pskb" aria-hidden="true"><i class="skp skl" style="left:14px;top:14px;width:85px;height:44px;border-radius:22px"></i><i class="skp skl" style="right:14px;top:14px;width:44px;height:44px;border-radius:50%"></i><div class="pskf"><div class="pskv"><i class="skc"></i><i class="skc"></i><i class="skc"></i><i class="skc"></i></div><i class="skl" style="width:60%;height:20px;border-radius:10px;margin-top:14px"></i><i class="skl" style="width:40%;height:20px;border-radius:10px;margin-top:9px"></i><i class="skl" style="width:30%;height:11px;margin-top:14px"></i><i class="skl" style="width:21%;height:11px;margin-top:8px"></i></div></div>`;
+const PUBSK=`<div class="pskb" aria-hidden="true"><i class="skp skl" style="left:14px;top:14px;width:85px;height:44px;border-radius:22px"></i><i class="skp skl" style="right:14px;top:14px;width:44px;height:44px;border-radius:50%"></i><div class="pskf"><div class="pskv"><i class="skc"></i><i class="skc"></i><i class="skc"></i><i class="skc"></i></div><i class="skl" style="width:60%;height:20px;border-radius:10px;margin-top:14px"></i><i class="skl" style="width:40%;height:20px;border-radius:10px;margin-top:9px"></i><i class="skl" style="width:30%;height:11px;margin-top:14px"></i><i class="skl" style="width:21%;height:11px;margin-top:8px"></i></div></div>`;
 function pubTab(el,redraw){
   if(sget("pub16")==="no"){el.innerHTML=`<div class="pubg"><img src="/e/lock.webp" alt=""><h3>${t("pubLockT")}</h3><p>${t("pubLockD")}</p></div>`;return}
   if(!pubOk()){const y=new Date().getFullYear();el.innerHTML=`<div class="pubg"><img src="/e/globe.webp" alt=""><h3>${t("pubAgeT")}</h3><p>${t("pubAgeD")}</p>
