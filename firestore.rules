@@ -96,7 +96,7 @@ service cloud.firestore {
     // usunięcie własnej wiadomości dla wszystkich: tylko autor, treść czyszczona, znacznik del
     function okDel() {
       return resource.data.authorId == request.auth.uid
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['del', 'text', 'r', 're', 'poll', 'drop', 'em', 'v', 'au', 'ad', 'lp', 'ph', 'pr'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['del', 'text', 'r', 're', 'poll', 'drop', 'em', 'v', 'au', 'ad', 'lp', 'ph', 'pr', 'pm'])
         && request.resource.data.del == true
         && request.resource.data.get('text', '') == '';
     }
@@ -111,7 +111,7 @@ service cloud.firestore {
         && !('poll' in resource.data) && !('drop' in resource.data) && !('em' in resource.data) && !('ph' in resource.data) && !('au' in resource.data);
     }
     function okMsgShape() {
-      return request.resource.data.keys().hasOnly(['authorId', 'nickname', 'text', 'poll', 'v', 'em', 're', 'drop', 'createdAt', 'h', 'au', 'ad', 'ph', 'pr'])
+      return request.resource.data.keys().hasOnly(['authorId', 'nickname', 'text', 'poll', 'v', 'em', 're', 'drop', 'createdAt', 'h', 'au', 'ad', 'ph', 'pr', 'pm'])
         && (!('h' in request.resource.data) || (okHandle(request.resource.data.h) && hOwner(request.resource.data.h)))
         && request.resource.data.get('createdAt', null) == request.time
         && okNick(request.resource.data.get('nickname', ''))
@@ -134,7 +134,8 @@ service cloud.firestore {
     }
     // zdjęcie w czacie: ph = JPEG jako data URL (do ~600 KB, po stronie aplikacji zmniejszone do 1080 px), pr = proporcje (szer./wys.); razem albo wcale
     function okPh() {
-      return ('ph' in request.resource.data) == ('pr' in request.resource.data)
+      return (!('pm' in request.resource.data) || request.resource.data.pm == true)
+        && ('ph' in request.resource.data) == ('pr' in request.resource.data)
         && (!('ph' in request.resource.data) || (request.resource.data.ph is string && request.resource.data.ph.size() < 600000
             && request.resource.data.ph[0:23] == 'data:image/jpeg;base64,'
             && (request.resource.data.pr is int || request.resource.data.pr is float) && request.resource.data.pr >= 0.1 && request.resource.data.pr <= 10));

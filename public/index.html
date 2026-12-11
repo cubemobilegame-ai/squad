@@ -9435,8 +9435,8 @@ async function chatView(code,g){
     $("#mf").onsubmit=async e=>{e.preventDefault();const x=emo($("#mi").value.trim());if(!x)return;if(pornLink(x)){vib([50,30,50]);toast(t("pornLnk"));return}if(!g&&d.public){const pk=pubChk(x);if(pk){toast(t(pk==="pubNo"?"pubNo":"pubNoM"));return}}if(EDIT){const E=EDIT,nx=clean(x),em0=M.find(q=>q.id===E.id);if(em0&&Date.now()-tms(em0)>=21*60e3){setEdit(null);$("#mi").value="";toast(t("edLate"));return}setEdit(null);$("#mi").value="";try{window.__miFit()}catch{}if(nx!==clean(E.text)){try{await updateDoc(doc(ref,"messages",E.id),{text:nx,ed:true});sfx("send");vib(12)}catch{toast(t("err"))}}return}$("#mi").value="";const RP=REP;setRep(null);try{window.__miFit()}catch{}typing(false);seen0=0;below=0;sset(grtK,"1");$("#grt").hidden=true;$("#mi").focus();sfx("send");vib(12);{const b=$("#msb");b.classList.remove("sgo");void b.offsetWidth;b.classList.add("sgo")}window.__justSent=Date.now();window.__chatEnd&&window.__chatEnd();
       const mr=await sendMsg(collection(ref,"messages"),{authorId:me(),nickname:mine.nickname,text:clean(x),...(RP?{re:RP}:{}),createdAt:serverTimestamp()});pushNow({kind:"msg",code,id:mr.id,group:!!g});bump("msgs")};
     window.__vListen=async id=>{const m=M.find(x=>x.id===id);if(!m||!m.au||isMe(m.authorId)||(m.lp||{})[me()])return;try{await updateDoc(doc(ref,"messages",id),{["lp."+me()]:true})}catch{}};unsubs.push(()=>{window.__vListen=null});
-    photoInit({pub:!g&&!!(d&&d.public),send:async(ph,pr)=>{sfx("send");vib(12);window.__justSent=Date.now();window.__chatEnd&&window.__chatEnd();const mr=await sendMsg(collection(ref,"messages"),{authorId:me(),nickname:mine.nickname,text:"📷 "+t("phMsg"),ph,pr,createdAt:serverTimestamp()});pushNow({kind:"msg",code,id:mr.id,group:!!g});bump("msgs")}});
-    {const mb=$("#msgs");if(mb)mb.addEventListener("click",e=>{const im=e.target.closest&&e.target.closest(".mph[data-pi]");if(!im)return;e.stopPropagation();const L=M.filter(x=>x.ph&&!x.del).map(x=>({id:x.id,url:x.ph,nickname:x.nickname,authorId:x.authorId,msg:1})),k=L.findIndex(x=>x.id===im.dataset.pi);if(k<0)return;vib(6);lightbox(L,k,{ref,code,delMsg:id=>updateDoc(doc(ref,"messages",id),{del:true,text:"",ph:deleteField(),pr:deleteField()})})})}
+    photoInit({pub:!g&&!!(d&&d.public),send:async(ph,pr)=>{sfx("send");vib(12);window.__justSent=Date.now();window.__chatEnd&&window.__chatEnd();const mr=await sendMsg(collection(ref,"messages"),{authorId:me(),nickname:mine.nickname,text:"📷 "+t("phMsg"),ph,pr,pm:true,createdAt:serverTimestamp()});pushNow({kind:"msg",code,id:mr.id,group:!!g});bump("msgs")}});
+    {const mb=$("#msgs");if(mb)mb.addEventListener("click",e=>{const im=e.target.closest&&e.target.closest(".mph[data-pi]");if(!im)return;e.stopPropagation();const L=M.filter(x=>x.ph&&!x.del).map(x=>({id:x.id,url:x.ph,nickname:x.nickname,authorId:x.authorId,msg:1})),k=L.findIndex(x=>x.id===im.dataset.pi);if(k<0)return;vib(6);lightbox(L,k,{ref,code,delMsg:id=>updateDoc(doc(ref,"messages",id),{del:true,text:"",ph:deleteField(),pr:deleteField(),pm:deleteField()})})})}
     voiceInit({g:!!g,pub:!!(d&&d.public),editing:()=>!!EDIT,send:async(au,ad)=>{const mr=await sendMsg(collection(ref,"messages"),{authorId:me(),nickname:mine.nickname,text:"🎤 "+vfmt(ad),au,ad,createdAt:serverTimestamp()});pushNow({kind:"msg",code,id:mr.id,group:!!g});bump("msgs")}});
   },()=>{}));
 }
@@ -9459,12 +9459,21 @@ function photoInit(o){const form=document.getElementById("mf"),b=document.getEle
 /* Multimedia: wszystkie zdjęcia z czatu (i album dropa) w jednym oknie */
 async function mediaSheet(ref,code,extra){
   const s=sheet(`<div class="dsh popm"><h2>${t("mmT")}</h2><div class="mmg" id="mmg"></div><p class="mut" id="mme" style="text-align:center;margin:10px 0 6px">…</p></div>`);
-  let L=[];try{const q=await getDocs(query(collection(ref,"messages"),where("ph",">",""),limit(200)));L=q.docs.map(x=>({id:x.id,...x.data()})).filter(m=>!m.del&&typeof m.ph==="string"&&m.ph.indexOf("data:image/jpeg;base64,")===0).sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0)).map(m=>({id:m.id,url:m.ph,nickname:m.nickname,authorId:m.authorId,msg:1}))}catch{}
-  const all=L.concat((extra||[]).map(p=>({id:p.id,url:p.url,nickname:p.nickname,authorId:p.authorId})));
   const g=s.querySelector("#mmg"),e=s.querySelector("#mme");if(!g)return;
-  if(!all.length){e.textContent=t("mmE");return}e.remove();
-  g.innerHTML=all.map((p,i)=>`<button type="button" class="mmt" data-i="${i}" style="background-image:url('${esc(p.url)}')"></button>`).join("");
-  g.onclick=ev=>{const b=ev.target.closest(".mmt");if(!b)return;vib(6);lightbox(all,+b.dataset.i,{ref,code,delMsg:id=>updateDoc(doc(ref,"messages",id),{del:true,text:"",ph:deleteField(),pr:deleteField()})})}}
+  const ok=m=>!m.del&&typeof m.ph==="string"&&m.ph.indexOf("data:image/jpeg;base64,")===0,ts=m=>m.createdAt?.toMillis?.()||0,seen=new Set();let all=[],cur=null,done=false,busy=false,legacy=false;
+  const add=ds=>{ds.forEach(x=>{const m={id:x.id,...x.data()};if(seen.has(m.id)||!ok(m))return;seen.add(m.id);all.push({id:m.id,url:m.ph,nickname:m.nickname,authorId:m.authorId,msg:1,ts:ts(m)})})};
+  (extra||[]).forEach(p=>{if(seen.has("a"+p.id))return;seen.add("a"+p.id);all.push({id:p.id,url:p.url,nickname:p.nickname,authorId:p.authorId,ts:p.createdAt?.toMillis?.()||0})});
+  const draw=()=>{all.sort((a,b)=>b.ts-a.ts);if(!all.length){e.hidden=false;e.textContent=done?t("mmE"):"…";g.innerHTML="";return}e.hidden=true;g.innerHTML=all.map((p,i)=>`<button type="button" class="mmt" data-i="${i}" style="background-image:url('${esc(p.url)}')"></button>`).join("")};
+  /* 200 najnowszych naraz; starsze dociągają się przy przewijaniu w dół */
+  const more=async()=>{if(busy||done)return;busy=true;try{
+      let qs;try{qs=await getDocs(query(collection(ref,"messages"),where("pm","==",true),orderBy("createdAt","desc"),...(cur?[FB.startAfter(cur)]:[]),limit(200)))}catch{qs=null}
+      if(qs){add(qs.docs);if(qs.docs.length)cur=qs.docs[qs.docs.length-1];if(qs.docs.length<200)done=true}else done=true;
+      if(done&&!legacy){legacy=true;try{add((await getDocs(query(collection(ref,"messages"),where("ph",">",""),limit(200)))).docs)}catch{}}
+    }catch{done=true}busy=false;draw();if(!done&&g.scrollHeight<=g.clientHeight+40)more()};
+  g.onscroll=()=>{if(g.scrollTop+g.clientHeight>g.scrollHeight-320)more()};
+  g.onclick=ev=>{const b=ev.target.closest(".mmt");if(!b)return;vib(6);lightbox(all,+b.dataset.i,{ref,code,delMsg:id=>updateDoc(doc(ref,"messages",id),{del:true,text:"",ph:deleteField(),pr:deleteField(),pm:deleteField()})})};
+  draw();more()}
+
 /* ---------- WIADOMOŚCI GŁOSOWE (max 60 s; nagranie w dokumencie wiadomości jako data URL audio, pole au + czas ad) ---------- */
 const VMI='<i class="pmi vmi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><path d="M4.5 10v4M9.2 6.5v11M14.8 4v16M19.5 8.5v7"/></svg></i>';
 const VMAX=60,VBARS=26,vfmt=x=>{x=Math.max(0,Math.floor(x));return Math.floor(x/60)+":"+String(x%60).padStart(2,"0")};
@@ -10884,7 +10893,7 @@ function delDlg(m,ref,redraw){vib(10);const own=isMe(m.authorId);
   const s=sheet(`<div class="dsh cmenu2"><h2>${t("delT")}</h2><p class="qt">${esc(m.poll?m.poll.q:m.drop?m.drop.title||"":clean(m.text||"")).slice(0,140)}</p><div class="dsb lst">${own?`<button class="dsx g cmd" id="dla" type="button">${lic("trash")}<span>${t("delAll")}</span></button>`:""}<button class="dsx g" id="dme" type="button">${lic("eyeoff")}<span>${t("delMe")}</span></button></div></div>`);
 
   s.querySelector("#dme").onclick=()=>{s.close();hideMsg(m.id);vib(12);redraw?.()};
-  const a=s.querySelector("#dla");if(a)a.onclick=async()=>{a.disabled=true;try{await updateDoc(doc(ref,"messages",m.id),{del:true,text:"",r:deleteField(),re:deleteField(),poll:deleteField(),drop:deleteField(),em:deleteField(),v:deleteField(),au:deleteField(),ad:deleteField(),lp:deleteField(),ph:deleteField(),pr:deleteField()});s.close();vib([20,30,20])}catch{a.disabled=false;toast(t("err"))}}}
+  const a=s.querySelector("#dla");if(a)a.onclick=async()=>{a.disabled=true;try{await updateDoc(doc(ref,"messages",m.id),{del:true,text:"",r:deleteField(),re:deleteField(),poll:deleteField(),drop:deleteField(),em:deleteField(),v:deleteField(),au:deleteField(),ad:deleteField(),lp:deleteField(),ph:deleteField(),pr:deleteField(),pm:deleteField()});s.close();vib([20,30,20])}catch{a.disabled=false;toast(t("err"))}}}
 function msgActions(m,P,info,redrawChat){vib(10);
   const s=sheet(`<div class="dsh cmenu2"><h2>${t("mActT",esc(m.nickname))}</h2><p class="qt">${esc(m.text)}</p><div class="dsb lst"><button class="dsx cmw" id="ar" type="button">${lic("flag")}<span>${t("repMsg")}</span></button><button class="dsx g" id="adm" type="button">${lic("eyeoff")}<span>${t("delMe")}</span></button><button class="dsx g cmd" id="ab" type="button">${lic("block")}<span>${t("blockU",esc(m.nickname))}</span></button></div></div>`);s
   s.querySelector("#adm").onclick=()=>{s.close();hideMsg(m.id);vib(12);redrawChat?.()};
