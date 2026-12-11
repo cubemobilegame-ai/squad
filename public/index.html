@@ -2459,7 +2459,7 @@ html body #app .scr.hm .cx .cxi.out{background:#8e8e93}
 html body #app .scr.hm #fre{display:none!important}
 html body #app .scr.dv .av{border:0!important;box-shadow:none!important;outline:0!important}
 /* Android: większy odstęp menu od dołu (pasek gestów) */
-html.droid body nav.nv5{bottom:max(49px,calc(env(safe-area-inset-bottom,0px) + 33px))!important}
+html.droid body nav.nv5{bottom:max(12px,calc(env(safe-area-inset-bottom,0px) + 6px))!important}
 /* karta "Zrób drop" w karuzeli */
 html body #app .scr.hm .cx.cxn .cxb{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center}
 html body #app .scr.hm .cx.cxn .cxb::before{display:none}
@@ -3811,6 +3811,17 @@ html body .spl,html:root[data-theme="light"] body .spl{background:#000!important
 html body #app .boot .bst{display:none!important}
 html body #app .boot{background:#000!important}
 html body .spl .sbar{display:none!important}
+</style>
+<script>try{if(/Android/i.test(navigator.userAgent))document.documentElement.classList.add("droid")}catch(e){}</script>
+<style id="droid">
+/* Android: płynność – rozmycie tła (backdrop-filter) i filtry na dużych, ruchomych warstwach mocno tną animacje w WebView, więc zastępujemy je gęstszym tłem */
+html.droid *,html.droid *::before,html.droid *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.droid body nav.nv5{background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03) 45%,rgba(255,255,255,.06)),rgba(30,30,36,.93)!important}
+html.droid .sheetbg{background:rgba(0,0,0,.6)!important}
+html.droid body #app .scr.hm #amb .ap{filter:blur(14px)!important}
+html.droid .cbar .hbk,html.droid .cbar .hmo,html.droid .lbx,html.droid .bk,html.droid .xq,html.droid .ngb{background:rgba(48,48,54,.92)!important}
+html.droid nav.nv5 .gl::after{display:none}
+html.droid *{-webkit-tap-highlight-color:transparent}
 </style>
 </head>
 <body style="background:#000;margin:0">
