@@ -3938,6 +3938,19 @@ html:not([data-theme="light"]) body .pmw :is(.pmbk,.pmfs){background:rgba(20,20,
 </style>
 <style id="pfnoglow">html body .scr.pf .prfc::before,html body .scr.pf .prfc::after,html body .scr.pf .glass.prfc::before{display:none!important;content:none!important;background:none!important;filter:none!important}</style>
 <style id="nmofix">/* powiadomienia: przycisk „…” tego samego rozmiaru co wstecz i inne ikony */html body .scr .nhd .nmo{width:44px!important;height:44px!important;background:#1b1b1d!important}html body .scr .nhd .nmo svg{width:28px!important;height:28px!important}</style>
+<style id="mapdark">/* zakładka Mapa: ciemniejsze tła elementów z rozmyciem pod spodem */
+html:not([data-theme="light"]) body .pmw .pmme,html:not([data-theme="light"]) body .pmw :is(.pmbk,.pmfs){background:rgba(10,10,13,.78)!important}
+html:not([data-theme="light"]) body .pmw .pmadd{background:rgba(6,6,8,.82)!important}
+html:not([data-theme="light"]) body #app .scr.pmx .pmt{background:rgba(10,10,13,.78)!important}
+html:not([data-theme="light"]) body #app .scr.pmx .pmm2{background:rgba(9,9,12,.94)!important}
+html:not([data-theme="light"]) body #app .scr.pmx .pmm2 button.on{background:rgba(255,255,255,.1)!important}
+html:has(.scr.pmx) body nav.nv5{background:rgba(10,10,13,.8)!important}
+html:not([data-theme="light"]) body #app .scr.pmx .pmcard .pc{background:rgba(10,10,13,.82)!important;-webkit-backdrop-filter:blur(24px) saturate(1.3)!important;backdrop-filter:blur(24px) saturate(1.3)!important}
+html:not([data-theme="light"]) body #app .scr.pmx .pmcard>.pmx{background:rgba(10,10,13,.8)!important}
+.pmc{background:#08080a!important;border-color:rgba(255,255,255,.9)!important}
+.pmk.pmk-ph .pmi{background:#0b0b0d!important;border-color:#fff!important;position:relative}.pmk.pmk-ph .pmi img{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover;display:block}
+html body #app .scr.dv.gv .dtop button svg{width:25px!important;height:25px!important}
+</style>
 </head>
 <body style="background:#000;margin:0">
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="ng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4F86"/><stop offset="1" stop-color="#38BDF8"/></linearGradient></defs></svg>
@@ -8571,8 +8584,8 @@ function pubMap(el,safe){
       if(PUB.pos)fit(PUB.pos);else getPos().then(p=>{PUB.pos=p;fit(p)}).catch(()=>{})}
     else setTimeout(()=>P.map.invalidateSize(),30);
     pubMapLoad(P,hint)}).catch(()=>hint(t("pmErr")))}
-const pubMapIcon=d=>{const [c1,c2]=thm(d),hasAv=d.hostAv!=null||d.hostPh,av=hasAv?avc("",avIdx({id:d.hostId,av:d.hostAv,ph:d.hostPh})):"";
-  return window.L.divIcon({className:"",iconSize:[46,54],iconAnchor:[23,54],html:`<div class="pmk" style="--c1:${c1};--c2:${c2}"><div class="pmi">${ic(d.category)}</div></div>`})};
+const pubMapIcon=d=>{let ph="";try{ph=(PHM.get(d.id)||cardPhoto(d)||"")}catch{}const [c1,c2]=thm(d),hasAv=d.hostAv!=null||d.hostPh,av=hasAv?avc("",avIdx({id:d.hostId,av:d.hostAv,ph:d.hostPh})):"";
+  return window.L.divIcon({className:"",iconSize:[46,54],iconAnchor:[23,54],html:`<div class="pmk${ph?" pmk-ph":""}" style="--c1:${c1};--c2:${c2}"><div class="pmi">${ic(d.category)}${ph?`<img src="${esc(ph)}" alt="" decoding="async" onerror="this.remove()">`:""}</div></div>`})};
 function pmMe(P){try{const m=P.map,p=PUB.pos;if(!m||!p||!window.L)return;const key=JSON.stringify(meAv()),ic=window.L.divIcon({className:"",iconSize:[46,46],iconAnchor:[23,23],html:`<div class="pmmw"><i class="pms"></i><i class="pms d"></i><i class="pms d2"></i><div class="pmme2">${avc("",meAv())}</div><img class="pmhat" src="/e/p/czapka.webp?v=1" alt="" aria-hidden="true"></div>`});
   if(P.me){P.me.setLatLng([p.la,p.lo]);if(P.meKey!==key){P.me.setIcon(ic);P.meKey=key}}else{P.me=window.L.marker([p.la,p.lo],{icon:ic,interactive:false,keyboard:false,zIndexOffset:2000}).addTo(m);P.meKey=key}
   if(P.scanReq&&P.me){P.scanReq=0;P.scanEnd=Date.now()+2300;const e=P.me.getElement&&P.me.getElement(),w=e&&e.querySelector(".pmmw");if(w){w.classList.remove("scan");void w.offsetWidth;w.classList.add("scan")}}}catch(e){console.warn("me",e)}}
@@ -8611,14 +8624,21 @@ async function pubMapLoad0(P,hint){pmMe(P);const m=P.map;if(!m)return;
     vis=[...C.values()];
     if(need.length&&!DEMO){P.gc=P.gc||new Map();need.slice(0,12).forEach(async d=>{P.gc.set(d.id,null);try{const g=await placeGeo(clean(d.place),PUB.pos||null);if(g){P.gc.set(d.id,{la:g.la,lo:g.lo});if(sget("mflt")==="mine")pubMapLoad(P,hint)}}catch{}})}}
   else vis=[...P.items.values()].filter(d=>d.startsAt?.toMillis?.()>now&&d.geo&&d.hostId!==me()&&!isBlk(d.hostId));
+  P.vis=vis;
   if(vis.some(d=>m.getBounds().contains(dmp(d)))){P.scanEnd=0;pmScanStop(P)}
   {let n=0;const wt=Math.max(0,(P.scanEnd||0)-Date.now()-500);vis.forEach(d=>{if(P.mk.has(d.id))return;const k=window.L.marker(dmp(d),{icon:pubMapIcon(d)});k.on("click",()=>pubMapCard(P,d));P.mk.set(d.id,k);if(wt>0){const dl=wt+(n++)*80;setTimeout(()=>{if(P.mk.get(d.id)===k)P.cl.addLayer(k)},dl)}else P.cl.addLayer(k)})}
   const ids=new Set(vis.map(d=>d.id));P.mk.forEach((k,id)=>{if(!ids.has(id)){P.cl.removeLayer(k);P.mk.delete(id)}});
   if(mf==="mine"&&P.fitMine&&vis.length){P.fitMine=0;try{m.fitBounds(window.L.latLngBounds(vis.map(dmp)),{padding:[60,60],maxZoom:15,animate:true})}catch{}}
   const inV=vis.filter(d=>m.getBounds().contains(dmp(d))).length,sw=(P.scanEnd||0)-Date.now();
   clearTimeout(P.hT);if(!inV&&sw>0){hint("");P.hT=setTimeout(()=>{try{if(!P.wrap.isConnected)return;const n=[...P.mk.values()].filter(k=>m.getBounds().contains(k.getLatLng())).length;hint(n?"":t("pmNo"))}catch{}},sw+80)}else hint(inV?"":t("pmNo"))}
+function pmSwipeInit(P,c){if(c.__sw)return;c.__sw=1;let x0=0,y0=0,on=false,moved=false;
+  c.addEventListener("touchstart",e=>{if(e.touches.length!==1){on=false;return}x0=e.touches[0].clientX;y0=e.touches[0].clientY;on=true;moved=false},{passive:true});
+  c.addEventListener("touchend",e=>{if(!on)return;on=false;const t_=e.changedTouches[0],dx=t_.clientX-x0,dy=t_.clientY-y0;if(Math.abs(dx)<48||Math.abs(dx)<Math.abs(dy)*1.4)return;moved=true;setTimeout(()=>{moved=false},350);
+    const L=(P.vis||[]).filter(d=>d.startsAt?.toMillis&&dmp(d)).slice().sort((a,b)=>a.startsAt.toMillis()-b.startsAt.toMillis());if(L.length<2||!P.cur)return;
+    const i=L.findIndex(d=>d.id===P.cur.id);if(i<0)return;const n=L[(i+(dx<0?1:-1)+L.length)%L.length];pubMapCard(P,n)},{passive:true});
+  c.addEventListener("click",e=>{if(moved){e.stopPropagation();e.preventDefault()}},true)}
 async function pubMapCard(P,d){try{await pubMapCard0(P,d)}catch(e){console.warn("card",e)}}
-async function pubMapCard0(P,d){const c=P.wrap.querySelector("#pmcard");if(!c)return;vib(8);
+async function pubMapCard0(P,d){const c=P.wrap.querySelector("#pmcard");if(!c)return;vib(8);P.cur=d;pmSwipeInit(P,c);
   if(!d.P){try{if(DEMO)d.P=d.P||[];else d.P=await pubPs(d.id)}catch{d.P=[]}}
   const tk=taken(d.P),free=Math.max(0,(d.seats||0)-tk),role=(d.P.find(p=>p.id===me())?.status)||"inv",km=PUB.pos?kmTo(PUB.pos,dpt(d)):null;
   const [c1,c2]=thm(d),st=d.startsAt.toMillis(),ins=(d.P||[]).filter(p=>p.status==="in").length,pl=plc(d);
