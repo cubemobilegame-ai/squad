@@ -3924,6 +3924,13 @@ html:not([data-theme="light"]) body .rng{border-color:transparent!important}
 html:not([data-theme="light"]) body .rng::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(180deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.08) 28%,rgba(255,255,255,.045) 50%,rgba(255,255,255,.08) 72%,rgba(255,255,255,.26) 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask-composite:exclude;pointer-events:none;z-index:3;display:block}
 html:not([data-theme="light"]) body .rng.rng-b::after{display:none}
 </style>
+<style id="kxdark">
+/* kontakty: przyciski ✕ po prawej – ciemny znak na nieco jaśniejszym tle, bez ramki i efektu */
+html body .scr.kn2 .kx,html body .scr.kn2 .kx.rng{background:#19191c!important;border:0!important;border-color:transparent!important;box-shadow:none!important;color:rgba(255,255,255,.34)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body .scr.kn2 .kx.rng::after,html body .scr.kn2 .kx::before{display:none!important}
+html body .scr.kn2 .kx svg{color:inherit;stroke:currentColor}
+html:root[data-theme="light"] body .scr.kn2 .kx{background:#eceef3!important;color:rgba(14,16,24,.4)!important}
+</style>
 </head>
 <body style="background:#000;margin:0">
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="ng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4F86"/><stop offset="1" stop-color="#38BDF8"/></linearGradient></defs></svg>
