@@ -9462,8 +9462,8 @@ function photoInit(o){const form=document.getElementById("mf"),b=document.getEle
   window.__phClr=()=>{att=[];draw()};
   pat.addEventListener("click",e=>{const x=e.target.closest("button[data-x]");if(!x)return;e.preventDefault();vib(6);att.splice(+x.dataset.x,1);draw()});
   if(o.pub){form.classList.add("nopho");return}
-  const take=async files=>{let L=[...files].filter(f=>!f.type||/^image\//.test(f.type));if(!L.length)return;const room=MAXP-att.length;if(L.length>room){toast(t("phMax"));L=L.slice(0,Math.max(0,room))}
-    busy++;for(const f of L){try{const r=await phResize(f);if(att.length<MAXP){att.push({u:r.u,r:r.r});draw()}}catch{toast(t("err"))}}busy--;try{document.getElementById("mi").focus({preventScroll:true})}catch{}};
+  const take=async files=>{let L=[...files].filter(f=>!f.type||/^image\//.test(f.type));if(!L.length)return;const room=MAXP-att.length;let over=false;if(L.length>room){over=true;vib([30,40,30]);toast(t("phMax"));L=L.slice(0,Math.max(0,room))}
+    busy++;for(const f of L){try{const r=await phResize(f);if(att.length<MAXP){att.push({u:r.u,r:r.r});draw()}}catch{toast(t("err"))}}busy--;if(over)setTimeout(()=>toast(t("phMax")),150);try{document.getElementById("mi").focus({preventScroll:true})}catch{}};
   const mk=(cam)=>{const i=document.createElement("input");i.type="file";i.accept="image/*";if(cam)i.setAttribute("capture","environment");else i.multiple=true;i.style.display="none";document.body.append(i);i.onchange=()=>{const f=[...(i.files||[])];i.remove();take(f)};i.click()};
   b.onclick=()=>{vib(8);if(att.length>=MAXP){toast(t("phMax"));return}mk(false)}}
 /* Multimedia: wszystkie zdjęcia z czatu (i album dropa) w jednym oknie */
