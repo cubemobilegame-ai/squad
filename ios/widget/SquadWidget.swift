@@ -199,11 +199,9 @@ struct DropPhoto: View {
     let photos: [String: UIImage]
     var body: some View {
         if let p = d?.ph, let im = photos[p] {
-            GeometryReader { g in
+            Color.clear.overlay(
                 Image(uiImage: im).resizable().scaledToFill()
-                    .frame(width: g.size.width, height: g.size.height)
-                    .clipped()
-            }
+            ).clipped()
         } else {
             LinearGradient(gradient: Gradient(colors: [d.map { Color(hex: $0.c1) } ?? fallbackA, d.map { Color(hex: $0.c2) } ?? fallbackB]),
                            startPoint: .topLeading, endPoint: .bottomTrailing)
