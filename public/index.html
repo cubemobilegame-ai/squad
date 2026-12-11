@@ -8631,11 +8631,18 @@ async function pubMapLoad0(P,hint){pmMe(P);const m=P.map;if(!m)return;
   if(mf==="mine"&&P.fitMine&&vis.length){P.fitMine=0;try{m.fitBounds(window.L.latLngBounds(vis.map(dmp)),{padding:[60,60],maxZoom:15,animate:true})}catch{}}
   const inV=vis.filter(d=>m.getBounds().contains(dmp(d))).length,sw=(P.scanEnd||0)-Date.now();
   clearTimeout(P.hT);if(!inV&&sw>0){hint("");P.hT=setTimeout(()=>{try{if(!P.wrap.isConnected)return;const n=[...P.mk.values()].filter(k=>m.getBounds().contains(k.getLatLng())).length;hint(n?"":t("pmNo"))}catch{}},sw+80)}else hint(inV?"":t("pmNo"))}
-function pmSwipeInit(P,c){if(c.__sw)return;c.__sw=1;let x0=0,y0=0,on=false,moved=false;
-  c.addEventListener("touchstart",e=>{if(e.touches.length!==1){on=false;return}x0=e.touches[0].clientX;y0=e.touches[0].clientY;on=true;moved=false},{passive:true});
-  c.addEventListener("touchend",e=>{if(!on)return;on=false;const t_=e.changedTouches[0],dx=t_.clientX-x0,dy=t_.clientY-y0;if(Math.abs(dx)<48||Math.abs(dx)<Math.abs(dy)*1.4)return;moved=true;setTimeout(()=>{moved=false},350);
-    const L=(P.vis||[]).filter(d=>d.startsAt?.toMillis&&dmp(d)).slice().sort((a,b)=>a.startsAt.toMillis()-b.startsAt.toMillis());if(L.length<2||!P.cur)return;
-    const i=L.findIndex(d=>d.id===P.cur.id);if(i<0)return;const n=L[(i+(dx<0?1:-1)+L.length)%L.length];pubMapCard(P,n)},{passive:true});
+function pmSwipeInit(P,c){if(c.__sw)return;c.__sw=1;let x0=0,y0=0,on=false,hz=0,moved=false;const pc=()=>c.querySelector(".pc");
+  const set=(el,x,tr)=>{if(!el)return;el.style.transition=tr||"none";el.style.transform=x?`translateX(${x}px)`:"";el.style.opacity=x?String(Math.max(.35,1-Math.abs(x)/320)):""};
+  c.addEventListener("touchstart",e=>{if(e.touches.length!==1){on=false;return}x0=e.touches[0].clientX;y0=e.touches[0].clientY;on=true;hz=0},{passive:true});
+  c.addEventListener("touchmove",e=>{if(!on)return;const t_=e.touches[0],dx=t_.clientX-x0,dy=t_.clientY-y0;if(!hz){if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.3)hz=1;else if(Math.abs(dy)>10){on=false;return}}if(hz)set(pc(),dx*.7)},{passive:true});
+  c.addEventListener("touchend",e=>{if(!on)return;on=false;const t_=e.changedTouches[0],dx=t_.clientX-x0;const el=pc();
+    if(!hz||Math.abs(dx)<56){set(el,0,"transform .22s cubic-bezier(.2,.8,.3,1),opacity .22s");return}
+    moved=true;setTimeout(()=>{moved=false},500);
+    const L=(P.vis||[]).filter(d=>d.startsAt?.toMillis&&dmp(d)).slice().sort((a,b)=>a.startsAt.toMillis()-b.startsAt.toMillis());
+    const i=P.cur?L.findIndex(d=>d.id===P.cur.id):-1;if(L.length<2||i<0){set(el,0,"transform .22s cubic-bezier(.2,.8,.3,1),opacity .22s");return}
+    const dir=dx<0?1:-1,n=L[(i+dir+L.length)%L.length],W=Math.round(c.getBoundingClientRect().width*.55);vib(10);
+    if(el){el.style.transition="transform .16s ease-in,opacity .16s";el.style.transform=`translateX(${-dir*W}px)`;el.style.opacity="0"}
+    setTimeout(async()=>{await pubMapCard(P,n);const ne=pc();if(ne){set(ne,dir*W);ne.style.opacity="0";void ne.offsetWidth;ne.style.transition="transform .26s cubic-bezier(.2,.9,.3,1),opacity .26s";ne.style.transform="";ne.style.opacity=""}},150)},{passive:true});
   c.addEventListener("click",e=>{if(moved){e.stopPropagation();e.preventDefault()}},true)}
 async function pubMapCard(P,d){try{await pubMapCard0(P,d)}catch(e){console.warn("card",e)}}
 async function pubMapCard0(P,d){const c=P.wrap.querySelector("#pmcard");if(!c)return;vib(8);P.cur=d;pmSwipeInit(P,c);
