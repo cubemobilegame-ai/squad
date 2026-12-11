@@ -3917,6 +3917,13 @@ html:not([data-theme="light"]) body .scr.dv .dtop .dpl .dsep{display:none!import
 html:not([data-theme="light"]) body .scr.dv .dtop .dpl>button{position:relative;width:44px!important;height:44px!important;border-radius:50%!important;border:0!important;box-shadow:none!important;background:rgba(14,14,14,.5)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 html:not([data-theme="light"]) body .scr.dv .dtop .dpl>button::before{content:"";position:absolute;inset:0;border-radius:50%;padding:1px;background:linear-gradient(180deg,rgba(255,255,255,.4) 0%,rgba(255,255,255,.09) 28%,rgba(255,255,255,.05) 50%,rgba(255,255,255,.09) 72%,rgba(255,255,255,.3) 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask-composite:exclude;pointer-events:none;display:block!important}
 </style>
+<style id="ringall">
+/* wszystkie okrągłe ikony (dodaje klasę .rng skrypt poniżej): ta sama cienka ramka, jaśniejsza u góry i u dołu */
+html:not([data-theme="light"]) body .rng{border-color:transparent!important}
+html:not([data-theme="light"]) body .rng:not(.rng-abs){position:relative}
+html:not([data-theme="light"]) body .rng::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(180deg,rgba(255,255,255,.4) 0%,rgba(255,255,255,.09) 28%,rgba(255,255,255,.05) 50%,rgba(255,255,255,.09) 72%,rgba(255,255,255,.3) 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask-composite:exclude;pointer-events:none;z-index:3;display:block}
+html:not([data-theme="light"]) body .rng.rng-b::after{display:none}
+</style>
 </head>
 <body style="background:#000;margin:0">
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="ng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4F86"/><stop offset="1" stop-color="#38BDF8"/></linearGradient></defs></svg>
@@ -11230,6 +11237,28 @@ Object.assign(L.uk,{"n2st": "Старт через", "n2st2": "Старт", "n2t
   window.addEventListener("resize",q);
   new MutationObserver(q).observe(document.documentElement,{childList:true,subtree:true});
   q();window.addEventListener("load",q);
+}catch(e){}})();
+</script>
+<script>
+(()=>{try{
+  const SKIP=",.nv5 button,.pvt button,.cd,.byi,.rng-no";
+  let raf=0;
+  const chk=b=>{
+    if(b.__rg)return;
+    const w=b.offsetWidth,h=b.offsetHeight;if(!w||!h)return;
+    b.__rg=1;
+    if(w<30||w>64||Math.abs(w-h)>3)return;
+    if(b.closest("nav,.pvt,.cd,.byi,.sheet .byl"))return;
+    const cs=getComputedStyle(b),br=parseFloat(cs.borderTopLeftRadius)||0;
+    if(!(cs.borderTopLeftRadius.includes("%")?parseFloat(cs.borderTopLeftRadius)>=45:br>=w/2-1))return;
+    if(getComputedStyle(b,"::after").content!=="none"&&getComputedStyle(b,"::after").content!=='""')return;
+    b.classList.add("rng");
+    if(cs.position==="absolute"||cs.position==="fixed"||cs.position==="sticky")b.classList.add("rng-abs");
+  };
+  const run=()=>{raf=0;document.querySelectorAll("button,[role=button]").forEach(chk)};
+  const q=()=>{if(!raf)raf=requestAnimationFrame(run)};
+  new MutationObserver(q).observe(document.documentElement,{childList:true,subtree:true});
+  window.addEventListener("load",q);q();
 }catch(e){}})();
 </script>
 </body>
