@@ -3953,6 +3953,13 @@ html body #app .scr.dv.gv .dtop button svg{width:25px!important;height:25px!impo
 html body #app .scr.dv.gv .dtop button{scale:1.15}
 html body #app .scr.dv.gv .hv,html body #app .scr.dv.gv .dtop,html body #app .scr.dv.gv .dtop .dpl{overflow:visible!important}html body #app .scr.dv.gv .dtop .dpl{gap:14px!important}
 </style>
+<style id="pmcbig">/* karta dropa na mapie: wyższa, większe zdjęcie */
+html:not([data-theme="light"]) body #app .scr.pmx .pmcard .pc .pcm,html:not([data-theme="light"]) body #app .scr.pmx .pmcard .pc .pfr{min-height:142px!important;padding:46px 6px 2px 156px!important}
+html:not([data-theme="light"]) body #app .scr.pmx .pmcard .pc .pcm::before,html:not([data-theme="light"]) body #app .scr.pmx .pmcard .pc .pfr::before{width:134px!important;height:134px!important;border-radius:30px!important}
+html:not([data-theme="light"]) body #app .scr.pmx .pmcard .pc :is(.pphx,.pph,.pcut,.pem,.pfr>img){width:134px!important;height:134px!important;border-radius:30px!important}
+html:not([data-theme="light"]) body #app .scr.pmx .pmcard .pc .pch{left:166px!important;top:16px!important}
+html:not([data-theme="light"]) body #app .scr.pmx .pmcard .pc .pcat{left:10px!important;top:10px!important}
+</style>
 </head>
 <body style="background:#000;margin:0">
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="ng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4F86"/><stop offset="1" stop-color="#38BDF8"/></linearGradient></defs></svg>
@@ -8636,17 +8643,17 @@ function pmSwipeInit(P,c){if(c.__sw)return;c.__sw=1;let x0=0,y0=0,on=false,hz=0,
   const lst=()=>(P.vis||[]).filter(d=>d.startsAt?.toMillis&&dmp(d)).slice().sort((a,b)=>a.startsAt.toMillis()-b.startsAt.toMillis());
   const nb=dir=>{const L=lst(),i=P.cur?L.findIndex(d=>d.id===P.cur.id):-1;return L.length<2||i<0?null:L[(i+dir+L.length)%L.length]};
   const tx=(el,x,tr)=>{if(el){el.style.transition=tr||"none";el.style.transform=x?`translate3d(${x}px,0,0)`:""}};
-  const mk=async dir=>{const d=nb(dir);if(!d)return null;const g=gen,t_=document.createElement("div");await pubMapCard(P,d,t_);if(g!==gen)return null;const n=t_.querySelector(".pc");if(!n)return null;n.removeAttribute("onclick");const w=document.createElement("div");w.className="pmn";w.style.cssText="position:absolute;left:0;top:0;width:100%;pointer-events:none;will-change:transform";w.appendChild(n);c.appendChild(w);const W=c.getBoundingClientRect().width;tx(w,dir*W);return{w,d,dir,W}};
+  const mk=async dir=>{const d=nb(dir);if(!d)return null;const g=gen,t_=document.createElement("div");await pubMapCard(P,d,t_);if(g!==gen)return null;const n=t_.querySelector(".pc");if(!n)return null;n.removeAttribute("onclick");const w=document.createElement("div");w.className="pmn";w.style.cssText="position:absolute;left:0;top:0;width:100%;pointer-events:none;will-change:transform";w.appendChild(n);c.appendChild(w);const W=(c.getBoundingClientRect().width+22);tx(w,dir*W);return{w,d,dir,W}};
   const clean=()=>{gen++;c.querySelectorAll(".pmn").forEach(x=>x.remove());N=null};
   c.addEventListener("touchstart",e=>{if(e.touches.length!==1){on=false;return}clean();x0=e.touches[0].clientX;y0=e.touches[0].clientY;on=true;hz=0;N={p:null,n:null}},{passive:true});
   c.addEventListener("touchmove",e=>{if(!on)return;const t_=e.touches[0],dx=t_.clientX-x0,dy=t_.clientY-y0;
     if(!hz){if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.3){hz=1;N={p:mk(-1),n:mk(1)}}else if(Math.abs(dy)>10){on=false;return}}
-    if(hz){const W=c.getBoundingClientRect().width,has=!!nb(1);tx(pc(),has?dx:dx*.35);Object.values(N||{}).forEach(pr=>pr&&pr.then(o=>{if(o)tx(o.w,o.dir*W+(has?dx:0))}))}},{passive:true});
+    if(hz){const W=(c.getBoundingClientRect().width+22),has=!!nb(1);tx(pc(),has?dx:dx*.35);Object.values(N||{}).forEach(pr=>pr&&pr.then(o=>{if(o)tx(o.w,o.dir*W+(has?dx:0))}))}},{passive:true});
   c.addEventListener("touchend",e=>{if(!on)return;on=false;const dx=e.changedTouches[0].clientX-x0,el=pc(),Np=N;
     const TR="transform .28s cubic-bezier(.2,.85,.25,1)";
     if(!hz||!Np){tx(el,0,TR);return}
     const dir=dx<0?1:-1,go_=Math.abs(dx)>=64&&!!nb(dir);
-    Promise.all([Np.p,Np.n]).then(([a,b])=>{const o=dir<0?a:b,W=c.getBoundingClientRect().width;
+    Promise.all([Np.p,Np.n]).then(([a,b])=>{const o=dir<0?a:b,W=(c.getBoundingClientRect().width+22);
       if(go_&&o){moved=true;setTimeout(()=>{moved=false},600);vib(10);tx(el,-dir*W,TR);Object.values({a,b}).forEach(q=>q&&tx(q.w,q.dir*W-dir*W,TR));setTimeout(()=>{pubMapCard(P,o.d)},290)}
       else{tx(el,0,TR);[a,b].forEach(q=>q&&tx(q.w,q.dir*W,TR));setTimeout(clean,300)}})},{passive:true});
   c.addEventListener("click",e=>{if(moved){e.stopPropagation();e.preventDefault()}},true)}
