@@ -40,7 +40,7 @@ private func loadPhoto(_ ph: String?) -> UIImage? {
     let opts: [CFString: Any] = [
         kCGImageSourceCreateThumbnailFromImageAlways: true,
         kCGImageSourceCreateThumbnailWithTransform: true,
-        kCGImageSourceThumbnailMaxPixelSize: 640,
+        kCGImageSourceThumbnailMaxPixelSize: 1000,
     ]
     guard let cg = CGImageSourceCreateThumbnailAtIndex(src, 0, opts as CFDictionary) else { return nil }
     return UIImage(cgImage: cg)
@@ -199,7 +199,11 @@ struct DropPhoto: View {
     let photos: [String: UIImage]
     var body: some View {
         if let p = d?.ph, let im = photos[p] {
-            Image(uiImage: im).resizable().scaledToFill()
+            GeometryReader { g in
+                Image(uiImage: im).resizable().scaledToFill()
+                    .frame(width: g.size.width, height: g.size.height)
+                    .clipped()
+            }
         } else {
             LinearGradient(gradient: Gradient(colors: [d.map { Color(hex: $0.c1) } ?? fallbackA, d.map { Color(hex: $0.c2) } ?? fallbackB]),
                            startPoint: .topLeading, endPoint: .bottomTrailing)
@@ -291,7 +295,7 @@ struct SmallA: View {
                 Text(d.t).font(.system(size: 15, weight: .heavy, design: .rounded)).foregroundColor(.white).lineLimit(1).minimumScaleFactor(0.7)
                 Text(hhmm(d.start)).font(.system(size: 34, weight: .heavy, design: .rounded)).foregroundColor(.white).lineLimit(1).minimumScaleFactor(0.6)
                 if !(d.pl ?? "").isEmpty {
-                    Text(d.pl ?? "").font(.system(size: 11.5, weight: .semibold, design: .rounded)).foregroundColor(Color.white.opacity(0.82)).lineLimit(1).padding(.top, 2)
+                    Text(shortPlace(d.pl)).font(.system(size: 11.5, weight: .semibold, design: .rounded)).foregroundColor(Color.white.opacity(0.82)).lineLimit(1).padding(.top, 2)
                 }
             } else {
                 Spacer(minLength: 0)
@@ -321,8 +325,19 @@ struct PhotoBG: View {
     }
 }
 
+/// Krótka nazwa miejsca: bez adresu po przecinku, max ~18 znaków (ucięcie na granicy słowa).
+private func shortPlace(_ raw: String?) -> String {
+    var s = (raw ?? "").trimmingCharacters(in: .whitespaces)
+    if let i = s.firstIndex(of: ",") { s = String(s[..<i]).trimmingCharacters(in: .whitespaces) }
+    let maxLen = 18
+    if s.count <= maxLen { return s }
+    let cut = String(s.prefix(maxLen))
+    if let sp = cut.lastIndex(of: " "), cut.distance(from: cut.startIndex, to: sp) >= 8 { return String(cut[..<sp]) + "…" }
+    return cut.trimmingCharacters(in: .whitespaces) + "…"
+}
+
 private func medSub(_ f: WDrop) -> String {
-    let pl = f.pl ?? ""
+    let pl = shortPlace(f.pl)
     let n = f.n ?? 0
     if n <= 0 { return pl }
     let g = String(n) + " " + tr("going")
@@ -345,9 +360,10 @@ struct MediumA: View {
                 if !sub.isEmpty {
                     Text(sub).font(.system(size: 12.5, weight: .semibold, design: .rounded)).foregroundColor(Color.white.opacity(0.82)).lineLimit(1).padding(.top, 2)
                 }
+                Spacer(minLength: 4)
                 if let g = g {
                     Text(tr("next") + ": " + g.t + " · " + dayLabel(g.start))
-                        .font(.system(size: 10, weight: .bold, design: .rounded)).foregroundColor(Color.white.opacity(0.7)).lineLimit(1).padding(.top, 9)
+                        .font(.system(size: 10, weight: .bold, design: .rounded)).foregroundColor(Color.white.opacity(0.7)).lineLimit(1).minimumScaleFactor(0.8)
                 }
             } else {
                 Spacer(minLength: 0)
