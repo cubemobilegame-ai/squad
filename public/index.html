@@ -3882,8 +3882,10 @@ html body #app .pskb .skc{width:32px;height:32px;border-radius:50%;margin:0 2.5p
 html body #app .pskb .pskv{display:flex;justify-content:center}
 html body #app .pskb .pskf{position:absolute;left:31px;right:31px;bottom:32px;display:flex;flex-direction:column;align-items:center}
 html body #app .pskb .pskf>.skl{align-self:center}
-.pskb:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.07) 50%,transparent 70%);transform:translateX(-100%);animation:pskm 1.5s ease-in-out infinite}
-@keyframes pskm{to{transform:translateX(100%)}}
+html body #app .pskb .skl,html body #app .pskb .skc{background:linear-gradient(100deg,rgba(128,128,136,.2) 30%,rgba(255,255,255,.34) 50%,rgba(128,128,136,.2) 70%) 140% 0/250% 100% no-repeat,rgba(128,128,136,.2);animation:pskm 1.6s ease-in-out infinite}
+.pskb .pskv .skc:nth-child(2),.pskb .pskf>.skl:nth-of-type(2){animation-delay:.12s}.pskb .pskv .skc:nth-child(3),.pskb .pskf>.skl:nth-of-type(3){animation-delay:.24s}.pskb .pskv .skc:nth-child(4),.pskb .pskf>.skl:nth-of-type(4){animation-delay:.36s}
+@keyframes pskm{0%{background-position:140% 0,0 0}100%{background-position:-40% 0,0 0}}
+@media (prefers-reduced-motion:reduce){html body #app .pskb .skl,html body #app .pskb .skc{animation:none}}
 </style>
 <style id="h1nun">
 /* tytuł na stronie dropa: ta sama zaokrąglona czcionka (Nunito) co tytuł na karcie z głównej */
@@ -8462,7 +8464,7 @@ function pubTab(el,redraw){
   const LST=BOX?pubBoxList().map(d=>(d.km=PUB.pos?kmTo(PUB.pos,dpt(d)):null,d)):PUB.list;
   try{const nb=document.querySelector('#tb button[data-t="pub"] i.n');if(nb)nb.textContent=LST.length}catch{}
   const RG=BOX?(()=>{const b=PUB.M.map.getBounds(),la=(b.getNorth()+b.getSouth())/2,w=Math.round(kmTo({la,lo:b.getWest()},{la,lo:b.getEast()})),h=Math.round(kmTo({la:b.getSouth(),lo:b.getWest()},{la:b.getNorth(),lo:b.getWest()}));return t("pubRgM",w,h)})():t("pubRgR");
-  el.innerHTML=safe+(LST.length?`<div class="pvr">${RG}</div>`:"")+(LST.length?LST.map(d=>{const tk=taken(d.P),free=Math.max(0,(d.seats||0)-tk),role=d.hostId===me()?"host":((d.P||[]).find(p=>p.id===me())?.status||"inv");
+  el.innerHTML=(LST.length?safe+`<div class="pvr">${RG}</div>`:"")+(LST.length?LST.map(d=>{const tk=taken(d.P),free=Math.max(0,(d.seats||0)-tk),role=d.hostId===me()?"host":((d.P||[]).find(p=>p.id===me())?.status||"inv");
     return dCard(d,d.P||[],role,{km:d.km,seats:d.seats,free})}).join("")
     :`<p class="mut emp pubemp">${t("pubEmp")}</p>`)}
 /* ---------- MAPA PUBLICZNYCH DROPÓW (Leaflet + OpenStreetMap/CARTO, grupowanie znaczników) ---------- */
