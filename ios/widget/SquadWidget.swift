@@ -19,6 +19,8 @@ struct WDrop: Codable, Identifiable {
     let r: String?     // rola: host / in / late
     let n: Int?        // ile osób „in”
     let ph: String?    // zdjęcie dropa (ścieżka na stronie, np. /ph/sport7.webp)
+    var f: [String]? = nil   // twarze osób IN/LATE (JPEG 96 px, base64), max 5
+    var fc: Int? = nil       // ile osób IN/LATE łącznie
     var start: Date { Date(timeIntervalSince1970: ts / 1000) }
 }
 
@@ -244,36 +246,76 @@ struct PlusButton: View {
     }
 }
 
-/// „za 42 min” (żywo), w dniu startu; później data.
+/// „za 42 min” (żywo), w dniu startu; później data (dayOnly: sama data, bez godziny).
 struct RelText: View {
     let d: WDrop
     let now: Date
+    var dayOnly: Bool = false
     var body: some View {
         if d.start <= now {
             Text(tr("live"))
         } else if d.start.timeIntervalSince(now) < 24 * 3600 {
             let post = tr("post")
             Text(tr("pre") + " ") + Text(d.start, style: .relative) + Text(post.isEmpty ? "" : " " + post)
+        } else if dayOnly {
+            Text(dateOnly(d.start))
         } else {
             Text(dayLabel(d.start))
         }
     }
 }
 
-/// Szklana pigułka z czasem do startu.
+private func dateOnly(_ d: Date) -> String {
+    let f = DateFormatter()
+    f.locale = loc
+    f.setLocalizedDateFormatFromTemplate("EEE d MMM")
+    return f.string(from: d)
+}
+
+/// Szklana pigułka z czasem do startu (dopasowana do tekstu, wyśrodkowana).
 struct TimeChip: View {
     let d: WDrop
     let now: Date
     let size: CGFloat
-    var maxW: CGFloat = 400
+    var hPad: CGFloat = 9.3
+    var vPad: CGFloat = 2.7
+    var dayOnly: Bool = false
     var body: some View {
-        RelText(d: d, now: now)
-            .font(.system(size: size, weight: .bold, design: .rounded)).foregroundColor(.white)
+        RelText(d: d, now: now, dayOnly: dayOnly)
+            .font(.system(size: size, weight: .bold)).foregroundColor(.white)
             .lineLimit(1).minimumScaleFactor(0.5).allowsTightening(true)
             .fixedSize(horizontal: false, vertical: true)
-            .padding(.horizontal, 10).padding(.vertical, 5)
+            .padding(.horizontal, hPad).padding(.vertical, vPad)
             .background(Capsule().fill(Color.black.opacity(0.32)))
             .overlay(Capsule().stroke(Color.white.opacity(0.25), lineWidth: 1))
+    }
+}
+
+/// Grupa twarzy (IN i LATE razem), nachodzące na siebie; „+N” gdy jest ich więcej.
+struct FaceStack: View {
+    let d: WDrop
+    let size: CGFloat
+    var body: some View {
+        let imgs: [UIImage] = (d.f ?? []).compactMap { Data(base64Encoded: $0).flatMap { UIImage(data: $0) } }
+        let more = max(0, (d.fc ?? imgs.count) - imgs.count)
+        let ring = Color(red: 0.078, green: 0.078, blue: 0.110).opacity(0.85)
+        if !imgs.isEmpty {
+            HStack(spacing: -size * 0.276) {
+                ForEach(0..<imgs.count, id: \.self) { i in
+                    Image(uiImage: imgs[i]).resizable().scaledToFill()
+                        .frame(width: size, height: size).clipShape(Circle())
+                        .overlay(Circle().stroke(ring, lineWidth: size * 0.06))
+                }
+                if more > 0 {
+                    ZStack {
+                        Circle().fill(Color(red: 0.157, green: 0.157, blue: 0.196).opacity(0.85))
+                        Text("+" + String(more)).font(.system(size: size * 0.41, weight: .heavy)).foregroundColor(.white)
+                    }
+                    .frame(width: size, height: size)
+                    .overlay(Circle().stroke(ring, lineWidth: size * 0.06))
+                }
+            }
+        }
     }
 }
 
@@ -287,18 +329,16 @@ struct SmallA: View {
     var body: some View {
         VStack(spacing: 0) {
             if let d = d {
-                TimeChip(d: d, now: now, size: 11)
-                Spacer(minLength: 2)
-                Text(d.t).font(.system(size: 15, weight: .heavy, design: .rounded)).foregroundColor(.white).lineLimit(1).minimumScaleFactor(0.7)
-                Text(hhmm(d.start)).font(.system(size: 34, weight: .heavy, design: .rounded)).foregroundColor(.white).lineLimit(1).minimumScaleFactor(0.6)
+                TimeChip(d: d, now: now, size: 10.3, hPad: 6.7, vPad: 2, dayOnly: true)
+                Text(d.t).font(.system(size: 15, weight: .heavy)).foregroundColor(.white).lineLimit(1).minimumScaleFactor(0.7).padding(.top, 4)
+                Text(hhmm(d.start)).font(.system(size: 33.3, weight: .heavy)).foregroundColor(.white).lineLimit(1).minimumScaleFactor(0.6)
                 if !(d.pl ?? "").isEmpty {
-                    Text(shortPlace(d.pl)).font(.system(size: 11.5, weight: .semibold, design: .rounded)).foregroundColor(Color.white.opacity(0.82)).lineLimit(1).padding(.top, 2)
+                    Text(shortPlace(d.pl)).font(.system(size: 11.3, weight: .semibold)).foregroundColor(Color.white.opacity(0.85)).lineLimit(1).padding(.top, 0.7)
                 }
+                FaceStack(d: d, size: 18).padding(.top, 4.7)
             } else {
-                Spacer(minLength: 0)
-                Text(Tx.none).font(.system(size: 15, weight: .bold, design: .rounded)).foregroundColor(.white).lineLimit(2).multilineTextAlignment(.center)
-                Text(Tx.noneHint).font(.system(size: 11, weight: .semibold, design: .rounded)).foregroundColor(Color.white.opacity(0.8)).lineLimit(2).multilineTextAlignment(.center).padding(.top, 3)
-                Spacer(minLength: 0)
+                Text(Tx.none).font(.system(size: 15, weight: .bold)).foregroundColor(.white).lineLimit(2).multilineTextAlignment(.center)
+                Text(Tx.noneHint).font(.system(size: 11, weight: .semibold)).foregroundColor(Color.white.opacity(0.8)).lineLimit(2).multilineTextAlignment(.center).padding(.top, 3)
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
@@ -309,14 +349,15 @@ struct SmallA: View {
 struct PhotoBG: View {
     let d: WDrop?
     let photos: [String: UIImage]
+    var endR: CGFloat = 188
     var body: some View {
         ZStack {
             DropPhoto(d: d, photos: photos)
-            RadialGradient(gradient: Gradient(colors: [Color(red: 0.024, green: 0.024, blue: 0.047).opacity(0.7), Color(red: 0.024, green: 0.024, blue: 0.047).opacity(0.25)]),
-                           center: .center, startRadius: 10, endRadius: 190)
+            RadialGradient(gradient: Gradient(colors: [Color(red: 0.024, green: 0.024, blue: 0.047).opacity(0.72), Color(red: 0.024, green: 0.024, blue: 0.047).opacity(0.25)]),
+                           center: UnitPoint(x: 0.5, y: 0.46), startRadius: 0, endRadius: endR)
             LinearGradient(gradient: Gradient(stops: [
                 .init(color: Color.black.opacity(0), location: 0.45),
-                .init(color: Color.black.opacity(0.45), location: 1.0),
+                .init(color: Color.black.opacity(0.5), location: 1.0),
             ]), startPoint: .top, endPoint: .bottom)
         }
     }
@@ -333,45 +374,29 @@ private func shortPlace(_ raw: String?) -> String {
     return cut.trimmingCharacters(in: .whitespaces) + "…"
 }
 
-private func medSub(_ f: WDrop) -> String {
-    let pl = shortPlace(f.pl)
-    let n = f.n ?? 0
-    if n <= 0 { return pl }
-    let g = String(n) + " " + tr("going")
-    return pl.isEmpty ? g : pl + " · " + g
-}
-
 struct MediumA: View {
     let drops: [WDrop]
     let now: Date
     var body: some View {
         let f = drops.first
-        let g = drops.count > 1 ? drops[1] : nil
         let content = VStack(spacing: 0) {
             if let f = f {
-                TimeChip(d: f, now: now, size: 12)
-                Spacer(minLength: 2)
-                Text(f.t).font(.system(size: 16, weight: .heavy, design: .rounded)).foregroundColor(.white).lineLimit(1).minimumScaleFactor(0.7)
-                Text(hhmm(f.start)).font(.system(size: 32, weight: .heavy, design: .rounded)).foregroundColor(.white).lineLimit(1).minimumScaleFactor(0.6)
-                let sub = medSub(f)
+                TimeChip(d: f, now: now, size: 11.3)
+                Text(f.t).font(.system(size: 16, weight: .heavy)).foregroundColor(.white).lineLimit(1).minimumScaleFactor(0.7).padding(.top, 5.3)
+                Text(hhmm(f.start)).font(.system(size: 33.3, weight: .heavy)).foregroundColor(.white).lineLimit(1).minimumScaleFactor(0.6)
+                let sub = shortPlace(f.pl)
                 if !sub.isEmpty {
-                    Text(sub).font(.system(size: 12.5, weight: .semibold, design: .rounded)).foregroundColor(Color.white.opacity(0.82)).lineLimit(1).padding(.top, 2)
+                    Text(sub).font(.system(size: 12.3, weight: .semibold)).foregroundColor(Color.white.opacity(0.85)).lineLimit(1).padding(.top, 0.7)
                 }
-                Spacer(minLength: 4)
-                if let g = g {
-                    Text(tr("next") + ": " + g.t + " · " + dayLabel(g.start))
-                        .font(.system(size: 10, weight: .bold, design: .rounded)).foregroundColor(Color.white.opacity(0.7)).lineLimit(1).minimumScaleFactor(0.8)
-                }
+                FaceStack(d: f, size: 19.3).padding(.top, 6)
             } else {
-                Spacer(minLength: 0)
-                Text(Tx.none).font(.system(size: 15, weight: .bold, design: .rounded)).foregroundColor(.white).lineLimit(2).multilineTextAlignment(.center)
-                Text(Tx.noneHint).font(.system(size: 12, weight: .medium, design: .rounded)).foregroundColor(Color.white.opacity(0.8)).lineLimit(2).multilineTextAlignment(.center).padding(.top, 3)
-                Spacer(minLength: 0)
+                Text(Tx.none).font(.system(size: 15, weight: .bold)).foregroundColor(.white).lineLimit(2).multilineTextAlignment(.center)
+                Text(Tx.noneHint).font(.system(size: 12, weight: .medium)).foregroundColor(Color.white.opacity(0.8)).lineLimit(2).multilineTextAlignment(.center).padding(.top, 3)
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
-        if let f = f {
-            Link(destination: URL(string: siteURL + "/d/" + f.id)!) { content }
+        if let f = f, let url = URL(string: siteURL + "/d/" + f.id) {
+            Link(destination: url) { content }
         } else {
             content
         }
@@ -385,7 +410,7 @@ struct SquadWidgetView: View {
         let f = entry.drops.first
         if family == .systemSmall {
             SmallA(d: f, now: entry.date)
-                .widgetBG(PhotoBG(d: f, photos: entry.photos))
+                .widgetBG(PhotoBG(d: f, photos: entry.photos, endR: 108))
                 .widgetURL(URL(string: siteURL + (f.map { "/d/" + $0.id } ?? "/new")))
         } else {
             MediumA(drops: entry.drops, now: entry.date)
