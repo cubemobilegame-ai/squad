@@ -3917,10 +3917,10 @@ html:not([data-theme="light"]) body .scr.dv .dtop .dpl>button{position:relative;
 </style>
 <style id="ringall">
 /* wszystkie okrągłe ikony (klasę .rng dodaje skrypt): lekka ramka bez pseudoelementów – jaśniejsza u góry i u dołu */
-html:not([data-theme="light"]) body .rng{border-color:transparent!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.26),inset 0 -1px 0 rgba(255,255,255,.19),inset 0 0 0 1px rgba(255,255,255,.05)!important}
+html:not([data-theme="light"]) body .rng.rng.rng.rng.rng.rng.rng.rng.rng.rng.rng.rng.rng.rng.rng.rng,html:not([data-theme="light"]) body #app .rng.rng.rng.rng.rng.rng.rng.rng.rng.rng.rng.rng.rng.rng.rng.rng{border-color:transparent!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.26),inset 0 -1px 0 rgba(255,255,255,.19),inset 0 0 0 1px rgba(255,255,255,.05)!important}
 html:not([data-theme="light"]) body .rng::after{display:none!important}
-/* przyciski animowane przy wejściu: bez rozmycia tła (płynność) */
-html:not([data-theme="light"]) body :is(.scr.dv .dtop>*,.scr.dv .dtop .dpl>button,.scr.chs .cbar .hbk,.scr.chs .cbar .hmo).rng{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(22,22,26,.8)!important}
+/* przyciski na stronie dropa/grupy/czatu: ciemne tło, bez rozmycia (płynność animacji) */
+html:not([data-theme="light"]) body .rng.rng.rng.rng.rng.rng.rng.rng.rng.rng.rng.rng.rng.rng.rng.rng:is(.dtop>*,.dtop .dpl>button,.cbar .hbk,.cbar .hmo),html:not([data-theme="light"]) body #app .rng.rng.rng.rng.rng.rng.rng.rng.rng.rng.rng.rng.rng.rng.rng.rng:is(.dtop>*,.dtop .dpl>button,.cbar .hbk,.cbar .hmo){-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(22,22,26,.82)!important}
 </style>
 <style id="kxdark">
 /* kontakty: przyciski ✕ po prawej – ciemny znak na nieco jaśniejszym tle, bez ramki i efektu */
@@ -3929,6 +3929,15 @@ html body .scr.kn2 .kx.rng::after,html body .scr.kn2 .kx::before{display:none!im
 html body .scr.kn2 .kx svg{color:inherit;stroke:currentColor}
 html:root[data-theme="light"] body .scr.kn2 .kx{background:#eceef3!important;color:rgba(14,16,24,.4)!important}
 </style>
+<style id="mapbtn">
+/* mapa: kolor tła przycisków zostaje, dochodzi wspólna ramka i rozmycie tła pod nimi */
+html:not([data-theme="light"]) body .pmw :is(.pmme,.pmadd,.pmbk,.pmfs,.pmq).pmw-b,html:not([data-theme="light"]) body .pmw :is(.pmme,.pmadd,.pmbk,.pmfs){border-color:transparent!important;box-shadow:0 6px 18px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.26),inset 0 -1px 0 rgba(255,255,255,.19),inset 0 0 0 1px rgba(255,255,255,.05)!important;-webkit-backdrop-filter:blur(16px) saturate(1.4)!important;backdrop-filter:blur(16px) saturate(1.4)!important}
+html:not([data-theme="light"]) body .pmw .pmme{background:rgba(20,20,28,.66)!important}
+html:not([data-theme="light"]) body .pmw .pmadd{background:rgba(14,14,14,.66)!important}
+html:not([data-theme="light"]) body .pmw :is(.pmbk,.pmfs){background:rgba(20,20,28,.66)!important}
+</style>
+<style id="pfnoglow">html body .scr.pf .prfc::before,html body .scr.pf .prfc::after,html body .scr.pf .glass.prfc::before{display:none!important;content:none!important;background:none!important;filter:none!important}</style>
+<style id="nmofix">/* powiadomienia: przycisk „…” tego samego rozmiaru co wstecz i inne ikony */html body .scr .nhd .nmo{width:44px!important;height:44px!important;background:#1b1b1d!important}html body .scr .nhd .nmo svg{width:28px!important;height:28px!important}</style>
 </head>
 <body style="background:#000;margin:0">
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="ng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4F86"/><stop offset="1" stop-color="#38BDF8"/></linearGradient></defs></svg>
