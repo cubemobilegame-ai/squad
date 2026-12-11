@@ -12,6 +12,7 @@ import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.LinearGradient;
+import android.graphics.RadialGradient;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.Rect;
@@ -19,7 +20,10 @@ import android.graphics.RectF;
 import android.graphics.Shader;
 import android.graphics.Typeface;
 import android.net.Uri;
+import android.util.Base64;
 import android.os.Bundle;
+import android.text.Layout;
+import android.text.StaticLayout;
 import android.text.TextPaint;
 import android.text.TextUtils;
 import android.widget.RemoteViews;
@@ -226,137 +230,168 @@ public class SquadWidgetProvider extends AppWidgetProvider {
         return day(c, ts);
     }
 
-    static Bitmap drawSmall(Context c, int wdp, int hdp, JSONObject f, long now) {
-        float[] uu = new float[1];
-        Bitmap bm = canvasBmp(wdp, hdp, c.getResources().getDisplayMetrics().density, uu);
-        float u = uu[0], w = bm.getWidth(), h = bm.getHeight();
-        Canvas cv = new Canvas(bm);
-        RectF all = new RectF(0, 0, w, h);
-        float rad = 26 * u;
-        int c1 = f == null ? 0xFF2A3F7A : col("#" + f.optString("c1", "").replace("#", ""), 0xFF2A3F7A), c2 = f == null ? 0xFF0B0B12 : col("#" + f.optString("c2", "").replace("#", ""), 0xFF0B0B12);
-        Bitmap ph = f == null ? null : photo(c, f.optString("ph"));
-        fillPhoto(cv, ph, all, rad, c1, c2);
-        // gradient u dołu pod tekst
-        cv.save();
-        Path cp = new Path();
-        cp.addRoundRect(all, rad, rad, Path.Direction.CW);
-        cv.clipPath(cp);
-        Paint gp = new Paint(Paint.ANTI_ALIAS_FLAG);
-        gp.setShader(new LinearGradient(0, h * 0.38f, 0, h, 0x00000000, 0xE6000000, Shader.TileMode.CLAMP));
-        cv.drawRect(all, gp);
-        cv.restore();
-        // plus w szklanym kółku (prawy-górny)
-        float pr = 17 * u, pcx = w - 12 * u - pr, pcy = 12 * u + pr;
-        Paint cp2 = new Paint(Paint.ANTI_ALIAS_FLAG);
-        cp2.setColor(0x52000000);
-        cv.drawCircle(pcx, pcy, pr, cp2);
-        cp2.setStyle(Paint.Style.STROKE);
-        cp2.setStrokeWidth(Math.max(1f, u));
-        cp2.setColor(0x40FFFFFF);
-        cv.drawCircle(pcx, pcy, pr - u / 2f, cp2);
-        cp2.setColor(0xFFFFFFFF);
-        cp2.setStrokeWidth(2f * u);
-        cp2.setStrokeCap(Paint.Cap.ROUND);
-        cv.drawLine(pcx - 6 * u, pcy, pcx + 6 * u, pcy, cp2);
-        cv.drawLine(pcx, pcy - 6 * u, pcx, pcy + 6 * u, cp2);
-        float pad = 14 * u;
-        TextPaint tt = tp(0xFFFFFFFF, 16 * u, true), ts2 = tp(0xCCFFFFFF, 12 * u, false);
-        String title, sub;
-        if (f == null) {
-            title = c.getString(R.string.w_none);
-            sub = c.getString(R.string.w_none_hint);
-        } else {
-            long ts = f.optLong("ts");
-            boolean live = ts <= now, soon = !live && ts - now < 24 * 3600000L;
-            chip(cv, chipText(c, ts, now, live, soon), pad, 12 * u, u, 12, w - pad - 12 * u - 2 * pr - 8 * u);
-            title = f.optString("t");
-            String pl = f.optString("pl");
-            sub = new SimpleDateFormat("HH:mm", Locale.getDefault()).format(new Date(ts)) + (pl.isEmpty() ? "" : " · " + pl);
-        }
-        float aw = w - 2 * pad;
-        Paint.FontMetrics f2 = ts2.getFontMetrics(), f1 = tt.getFontMetrics();
-        float baseSub = h - pad - f2.descent;
-        cv.drawText(fit(sub, ts2, aw), pad, baseSub, ts2);
-        float baseT = baseSub + f2.ascent - 3 * u - f1.descent;
-        cv.drawText(fit(title, tt, aw), pad, baseT, tt);
-        return bm;
+    /** krótka nazwa miejsca: bez adresu po przecinku, max 18 znaków (ucięcie na granicy słowa) */
+    static String shortPlace(String raw) {
+        String s = raw == null ? "" : raw.trim();
+        int i = s.indexOf(',');
+        if (i >= 0) s = s.substring(0, i).trim();
+        int max = 18;
+        if (s.length() <= max) return s;
+        String cut = s.substring(0, max);
+        int sp = cut.lastIndexOf(' ');
+        if (sp >= 8) return cut.substring(0, sp) + "\u2026";
+        return cut.trim() + "\u2026";
     }
 
-    static Bitmap drawMedium(Context c, int wdp, int hdp, JSONObject f, JSONObject g, long now, boolean dark) {
+    static String dateOnly(long ts) {
+        try {
+            String pat = android.text.format.DateFormat.getBestDateTimePattern(Locale.getDefault(), "EEEd MMM");
+            return new SimpleDateFormat(pat, Locale.getDefault()).format(new Date(ts));
+        } catch (Throwable e) {
+            return new SimpleDateFormat("EEE d MMM", Locale.getDefault()).format(new Date(ts));
+        }
+    }
+
+    static float lineH(TextPaint t) {
+        Paint.FontMetrics m = t.getFontMetrics();
+        return m.descent - m.ascent;
+    }
+
+    /** tekst wyśrodkowany w poziomie; y = górna krawędź linii */
+    static void ctext(Canvas cv, String s, TextPaint t, float cx, float y, float maxW) {
+        t.setTextAlign(Paint.Align.CENTER);
+        cv.drawText(fit(s, t, maxW), cx, y - t.getFontMetrics().ascent, t);
+    }
+
+    /** grupa twarzy (IN + LATE razem), nachodzą na siebie; „+N” gdy jest ich więcej. Zwraca wysokość (0 gdy brak twarzy). */
+    static float faces(Canvas cv, JSONObject f, float cx, float top, float size, boolean draw) {
+        JSONArray fa = f == null ? null : f.optJSONArray("f");
+        if (fa == null || fa.length() == 0) return 0;
+        java.util.ArrayList<Bitmap> bl = new java.util.ArrayList<>();
+        for (int i = 0; i < fa.length(); i++) {
+            try {
+                byte[] d = Base64.decode(fa.optString(i), Base64.DEFAULT);
+                Bitmap b = BitmapFactory.decodeByteArray(d, 0, d.length);
+                if (b != null) bl.add(b);
+            } catch (Throwable e) { }
+        }
+        if (bl.isEmpty()) return 0;
+        if (!draw) return size;
+        int n = bl.size();
+        int more = Math.max(0, f.optInt("fc", n) - n);
+        int cnt = n + (more > 0 ? 1 : 0);
+        float ov = size * 0.276f, ring = size * 0.06f;
+        float totalW = size * cnt - ov * (cnt - 1), x = cx - totalW / 2f;
+        Paint bp = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+        Paint rp = new Paint(Paint.ANTI_ALIAS_FLAG);
+        rp.setStyle(Paint.Style.STROKE);
+        rp.setStrokeWidth(ring);
+        rp.setColor(0xD9141420);
+        for (int i = 0; i < cnt; i++) {
+            float cxx = x + size / 2f, cyy = top + size / 2f;
+            if (i < n) {
+                Bitmap b = bl.get(i);
+                cv.save();
+                Path cp = new Path();
+                cp.addCircle(cxx, cyy, size / 2f, Path.Direction.CW);
+                cv.clipPath(cp);
+                cv.drawBitmap(b, null, new RectF(x, top, x + size, top + size), bp);
+                cv.restore();
+            } else {
+                Paint fp = new Paint(Paint.ANTI_ALIAS_FLAG);
+                fp.setColor(0xD9282832);
+                cv.drawCircle(cxx, cyy, size / 2f, fp);
+                TextPaint mt = tp(0xFFFFFFFF, size * 0.41f, true);
+                mt.setTypeface(Typeface.create("sans-serif-black", Typeface.NORMAL));
+                mt.setTextAlign(Paint.Align.CENTER);
+                Paint.FontMetrics fm = mt.getFontMetrics();
+                cv.drawText("+" + more, cxx, cyy - (fm.ascent + fm.descent) / 2f, mt);
+            }
+            cv.drawCircle(cxx, cyy, size / 2f - ring / 2f, rp);
+            x += size - ov;
+        }
+        return size;
+    }
+
+    /** Wspólny wygląd małego i średniego widżetu (1:1 z iOS): zdjęcie w tle, zwarta wyśrodkowana kolumna. Wymiary w „pt” z makiety × s. */
+    static Bitmap drawCard(Context c, int wdp, int hdp, JSONObject f, long now, boolean small) {
         float[] uu = new float[1];
         Bitmap bm = canvasBmp(wdp, hdp, c.getResources().getDisplayMetrics().density, uu);
-        float u = uu[0], w = bm.getWidth(), h = bm.getHeight();
+        float w = bm.getWidth(), h = bm.getHeight();
+        float s = Math.min(w / (small ? 158f : 345f), h / (small ? 158f : 163f));
         Canvas cv = new Canvas(bm);
         RectF all = new RectF(0, 0, w, h);
-        float rad = 26 * u;
-        // szklane tło (półprzezroczysty tint; system nie pozwala na prawdziwy blur tapety)
-        Paint bp = new Paint(Paint.ANTI_ALIAS_FLAG);
-        bp.setShader(new LinearGradient(0, 0, w, h, dark ? 0xCC1E2028 : 0xE0FFFFFF, dark ? 0xCC0E0F14 : 0xCCF0F1F6, Shader.TileMode.CLAMP));
-        cv.drawRoundRect(all, rad, rad, bp);
-        Paint rim = new Paint(Paint.ANTI_ALIAS_FLAG);
-        rim.setStyle(Paint.Style.STROKE);
-        rim.setStrokeWidth(Math.max(1f, 1.2f * u));
-        rim.setColor(dark ? 0x30FFFFFF : 0x80FFFFFF);
-        float hh = rim.getStrokeWidth() / 2f;
-        cv.drawRoundRect(new RectF(hh, hh, w - hh, h - hh), rad, rad, rim);
-        int fg = dark ? 0xFFFFFFFF : 0xFF111114, fg2 = dark ? 0xB3FFFFFF : 0xB3111114, sep = dark ? 0x66FFFFFF : 0x42000000;
-        float m = 14 * u, tw = 112 * u, tr = 14 * u;
-        RectF tile = new RectF(m, m, m + tw, h - m);
+        float rad = 28 * s;
         int c1 = f == null ? 0xFF2A3F7A : col("#" + f.optString("c1", "").replace("#", ""), 0xFF2A3F7A), c2 = f == null ? 0xFF0B0B12 : col("#" + f.optString("c2", "").replace("#", ""), 0xFF0B0B12);
-        fillPhoto(cv, f == null ? null : photo(c, f.optString("ph")), tile, tr, c1, c2);
-        float x0 = tile.right + m, aw = w - x0 - m;
-        TextPaint tl = tp(fg2, 11 * u, true), tbig = tp(fg, 32 * u, true), tt = tp(fg, 15 * u, true), ts = tp(fg2, 12 * u, false);
-        String label = c.getString(R.string.w_next), big, title, sub = "";
-        long t0 = 0;
-        boolean live = false;
+        fillPhoto(cv, f == null ? null : photo(c, f.optString("ph")), all, rad, c1, c2);
+        // ciemny środek pod napisy + ciemniejszy dół
+        cv.save();
+        Path clip = new Path();
+        clip.addRoundRect(all, rad, rad, Path.Direction.CW);
+        cv.clipPath(clip);
+        float cx = w * 0.5f, cy = h * 0.46f, rr = (float) Math.hypot(Math.max(cx, w - cx), Math.max(cy, h - cy));
+        Paint rp = new Paint(Paint.ANTI_ALIAS_FLAG);
+        rp.setShader(new RadialGradient(cx, cy, rr, 0xB806060C, 0x4006060C, Shader.TileMode.CLAMP));
+        cv.drawRect(all, rp);
+        Paint gp = new Paint(Paint.ANTI_ALIAS_FLAG);
+        gp.setShader(new LinearGradient(0, h * 0.45f, 0, h, 0x00000000, 0x80000000, Shader.TileMode.CLAMP));
+        cv.drawRect(all, gp);
+        cv.restore();
+
+        float maxW = w - 2 * 10 * s;
+        Typeface heavy = Typeface.create("sans-serif-black", Typeface.NORMAL), semi = Typeface.create("sans-serif-medium", Typeface.NORMAL);
         if (f == null) {
-            big = "+";
-            title = c.getString(R.string.w_none);
-            sub = c.getString(R.string.w_none_hint);
-        } else {
-            t0 = f.optLong("ts");
-            live = t0 <= now;
-            boolean soon = !live && t0 - now < 24 * 3600000L;
-            chip(cv, chipText(c, t0, now, live, soon), tile.left + 8 * u, tile.top + 8 * u, u, 11, tw - 16 * u);
-            big = new SimpleDateFormat("HH:mm", Locale.getDefault()).format(new Date(t0));
-            title = f.optString("t");
-            String pl = f.optString("pl");
-            int n = f.optInt("n", 0);
-            sub = pl + (n > 0 ? (pl.isEmpty() ? "" : " · ") + n + " " + c.getString(R.string.w_going) : "");
+            TextPaint t1 = tp(0xFFFFFFFF, 15 * s, true), t2 = tp(0xCCFFFFFF, (small ? 11 : 12) * s, false);
+            t1.setTextAlign(Paint.Align.CENTER);
+            t2.setTextAlign(Paint.Align.CENTER);
+            int lw = Math.round(maxW);
+            StaticLayout l1 = new StaticLayout(c.getString(R.string.w_none), t1, lw, Layout.Alignment.ALIGN_CENTER, 1f, 0f, false);
+            StaticLayout l2 = new StaticLayout(c.getString(R.string.w_none_hint), t2, lw, Layout.Alignment.ALIGN_CENTER, 1f, 0f, false);
+            float tot = l1.getHeight() + 3 * s + l2.getHeight(), y0 = (h - tot) / 2f;
+            cv.save();
+            cv.translate(w / 2f - lw / 2f, y0);
+            l1.draw(cv);
+            cv.restore();
+            cv.save();
+            cv.translate(w / 2f - lw / 2f, y0 + l1.getHeight() + 3 * s);
+            l2.draw(cv);
+            cv.restore();
+            return bm;
         }
-        // wysokości bloków
-        Paint.FontMetrics fl = tl.getFontMetrics(), fb = tbig.getFontMetrics(), ft = tt.getFontMetrics(), fs = ts.getFontMetrics();
-        float hl = fl.descent - fl.ascent, hb = fb.descent - fb.ascent, htt = ft.descent - ft.ascent, hs = fs.descent - fs.ascent;
-        boolean hasNext = g != null;
-        float gap = 2 * u, rowH = 30 * u, sepGap = 9 * u;
-        float total = hl + gap + hb + gap + htt + (sub.isEmpty() ? 0 : hs) + (hasNext ? sepGap + u + sepGap + rowH : 0);
+        long ts = f.optLong("ts");
+        boolean live = ts <= now, soon = !live && ts - now < 24 * 3600000L;
+        String chipS = live || soon ? chipText(c, ts, now, live, soon) : (small ? dateOnly(ts) : day(c, ts));
+        String title = f.optString("t"), time = new SimpleDateFormat("HH:mm", Locale.getDefault()).format(new Date(ts)), place = shortPlace(f.optString("pl"));
+        float chipSz = (small ? 10.3f : 11.3f) * s, chipPx = (small ? 6.7f : 9.3f) * s, chipPy = (small ? 2f : 2.7f) * s;
+        float titleSz = (small ? 15f : 16f) * s, titleGap = (small ? 4f : 5.3f) * s, timeSz = 33.3f * s;
+        float placeSz = (small ? 11.3f : 12.3f) * s, placeGap = 0.7f * s, faceSz = (small ? 18f : 19.3f) * s, faceGap = (small ? 4.7f : 6f) * s;
+        TextPaint tchip = tp(0xFFFFFFFF, chipSz, true), ttl = tp(0xFFFFFFFF, titleSz, true), ttm = tp(0xFFFFFFFF, timeSz, true), tpl = tp(0xD9FFFFFF, placeSz, false);
+        ttl.setTypeface(heavy);
+        ttm.setTypeface(heavy);
+        tpl.setTypeface(semi);
+        float chipH = lineH(tchip) + 2 * chipPy, hTitle = lineH(ttl), hTime = lineH(ttm), hPlace = place.isEmpty() ? 0 : lineH(tpl);
+        float hFaces = faces(cv, f, 0, 0, faceSz, false);
+        float total = chipH + titleGap + hTitle + hTime + (hPlace > 0 ? placeGap + hPlace : 0) + (hFaces > 0 ? faceGap + hFaces : 0);
         float y = (h - total) / 2f;
-        cv.drawText(fit(label, tl, aw), x0, y - fl.ascent, tl);
-        y += hl + gap;
-        cv.drawText(fit(big, tbig, aw), x0, y - fb.ascent, tbig);
-        y += hb + gap;
-        cv.drawText(fit(title, tt, aw), x0, y - ft.ascent, tt);
-        y += htt;
-        if (!sub.isEmpty()) {
-            cv.drawText(fit(sub, ts, aw), x0, y - fs.ascent, ts);
-            y += hs;
+        // pigułka dopasowana do tekstu, wyśrodkowana
+        String cs = fit(chipS, tchip, maxW - 2 * chipPx);
+        float cw = tchip.measureText(cs) + 2 * chipPx;
+        glass(cv, new RectF(cx - cw / 2f, y, cx + cw / 2f, y + chipH), chipH / 2f, 0x52000000, 0x40FFFFFF, s);
+        tchip.setTextAlign(Paint.Align.CENTER);
+        cv.drawText(cs, cx, y + chipPy - tchip.getFontMetrics().ascent, tchip);
+        y += chipH + titleGap;
+        ctext(cv, title, ttl, cx, y, maxW);
+        y += hTitle;
+        ctext(cv, time, ttm, cx, y, maxW);
+        y += hTime;
+        if (hPlace > 0) {
+            y += placeGap;
+            ctext(cv, place, tpl, cx, y, maxW);
+            y += hPlace;
         }
-        if (hasNext) {
-            y += sepGap;
-            Paint sp = new Paint();
-            sp.setColor(sep);
-            cv.drawRect(x0, y, x0 + aw, y + Math.max(1f, u), sp);
-            y += u + sepGap;
-            float th = rowH;
-            RectF thr = new RectF(x0, y, x0 + th, y + th);
-            int g1 = col("#" + g.optString("c1", "").replace("#", ""), 0xFF2A3F7A), g2 = col("#" + g.optString("c2", "").replace("#", ""), 0xFF0B0B12);
-            fillPhoto(cv, photo(c, g.optString("ph")), thr, 8 * u, g1, g2);
-            TextPaint gt = tp(fg, 12 * u, true), gs = tp(fg2, 11 * u, false);
-            float tx = thr.right + 8 * u, gw = x0 + aw - tx;
-            Paint.FontMetrics fg1 = gt.getFontMetrics(), fg3 = gs.getFontMetrics();
-            float bh = (fg1.descent - fg1.ascent) + (fg3.descent - fg3.ascent), by = thr.centerY() - bh / 2f;
-            cv.drawText(fit(g.optString("t"), gt, gw), tx, by - fg1.ascent, gt);
-            cv.drawText(fit(day(c, g.optLong("ts")), gs, gw), tx, by + (fg1.descent - fg1.ascent) - fg3.ascent, gs);
+        if (hFaces > 0) {
+            y += faceGap;
+            faces(cv, f, cx, y, faceSz, true);
         }
         return bm;
     }
@@ -374,15 +409,13 @@ public class SquadWidgetProvider extends AppWidgetProvider {
         for (int i = 0; i < arr.length(); i++) { JSONObject d = arr.optJSONObject(i); if (d != null && d.optLong("ts") + 2 * 3600000L > now) L.add(d); }
         JSONObject f = L.isEmpty() ? null : L.get(0), g = L.size() > 1 ? L.get(1) : null;
         if (f != null) fetch(c, f.optString("ph"));
-        if (mode == 1 && g != null) fetch(c, g.optString("ph"));
         boolean dark = (c.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
         Bitmap bm;
         try {
-            bm = mode == 0 ? drawSmall(c, wd, hd, f, now) : drawMedium(c, wd, hd, f, g, now, dark);
+            bm = drawCard(c, wd, hd, f, now, mode == 0);
             v.setImageViewBitmap(R.id.bg, bm);
         } catch (Throwable e) { }
         v.setOnClickPendingIntent(R.id.root, open(c, f == null ? "/new" : "/d/" + f.optString("id"), id * 10));
-        if (mode == 0) v.setOnClickPendingIntent(R.id.btnNew, open(c, "/new", id * 10 + 7));
         long ts = f == null ? 0 : f.optLong("ts");
         boolean live = f != null && ts <= now;
         m.updateAppWidget(id, v);
