@@ -1816,6 +1816,7 @@ h1,h2,h3,.pnm,.pft{word-spacing:.04em}
 .scr.chs{transition:height .28s cubic-bezier(.42,0,.58,1),padding-bottom .28s cubic-bezier(.42,0,.58,1)}.sk #mf{transition:margin-bottom .28s cubic-bezier(.42,0,.58,1)}
 :root.kb .scr.chs{transition:height .24s cubic-bezier(.2,.9,.25,1),padding-bottom .24s cubic-bezier(.2,.9,.25,1)}:root.kb .sk #mf{transition:margin-bottom .24s cubic-bezier(.2,.9,.25,1)}/* iOS z natywną klawiaturą: ten sam czas i krzywa w obie strony, jak animacja klawiatury systemowej */
 :root.knat.knat .scr.chs,:root.knat.knat.kb .scr.chs{transition:height .25s cubic-bezier(.33,.9,.4,1),padding-bottom .25s cubic-bezier(.33,.9,.4,1)}:root.knat.knat .sk #mf,:root.knat.knat.kb .sk #mf{transition:margin-bottom .25s cubic-bezier(.33,.9,.4,1)}
+:root:not(.kb) .scr.chs #mf{transform:translateY(min(8px,max(0px,calc(env(safe-area-inset-bottom,0px) - 2px))));transition:transform .25s cubic-bezier(.33,.9,.4,1)}
 @media(prefers-reduced-motion:reduce){.scr.chs,.sk #mf{transition:none}}
 .cbar .shd2.sent{color:var(--acc)}.cbar .shd2 svg{width:22px;height:22px}
 #nl .nlist .chat.sosr,#nl .nlist .chat.sosr.u{background:linear-gradient(120deg,rgba(255,77,77,.2),rgba(255,77,77,.05) 70%)!important;border:1px solid rgba(255,77,77,.5)!important;border-radius:22px!important;box-shadow:none!important;margin:0 0 12px!important;padding:13px 14px!important}
