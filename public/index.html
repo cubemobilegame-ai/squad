@@ -3909,20 +3909,18 @@ html body #app .scr.hm .cx.cxn.cxv2 .cxorb::before,html body #app .scr.hm .cx.cx
 /* ikony w aplikacji: ta sama cienka ramka (jaśniejsza u góry i u dołu), tylko ciemny motyw */
 html:not([data-theme="light"]) body :is(.scr.hm .top.hd2 .bell,.scr.hm .top.hd2 #mav,.scr.hm .cx .cxq,.scr.dv .dtop>.bk.ic,.scr.dv .dtop .dpl,.n2t .bk,.scr .hbk,.scr :not(.dpl)>.bk.ic){border-color:transparent!important}
 html:not([data-theme="light"]) body :is(.scr.hm .top.hd2 .bell,.scr.hm .top.hd2 #mav,.scr.dv .dtop>.bk.ic,.scr.dv .dtop .dpl,.n2t .bk,.scr :not(.dpl)>.bk.ic){position:relative}
-html:not([data-theme="light"]) body :is(.scr.hm .top.hd2 .bell,.scr.hm .top.hd2 #mav,.scr.hm .cx .cxq,.scr.dv .dtop>.bk.ic,.scr.dv .dtop .dpl,.n2t .bk,.scr .hbk,.scr :not(.dpl)>.bk.ic)::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(180deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.08) 28%,rgba(255,255,255,.045) 50%,rgba(255,255,255,.08) 72%,rgba(255,255,255,.26) 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask-composite:exclude;pointer-events:none;z-index:2}
-html:not([data-theme="light"]) body .scr.dv .dtop .dpl .bk.ic{border-color:transparent!important;box-shadow:none!important;background:transparent!important}
 html:not([data-theme="light"]) body :is(.scr .cbar .hbk,.scr .cbar .hmo,.scr.chs .cbar .bk){position:relative;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important}
 html:not([data-theme="light"]) body .scr.dv .dtop .dpl{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;gap:10px;height:44px;border-radius:0!important}
 html:not([data-theme="light"]) body .scr.dv .dtop .dpl::before{display:none!important}
 html:not([data-theme="light"]) body .scr.dv .dtop .dpl .dsep{display:none!important}
-html:not([data-theme="light"]) body .scr.dv .dtop .dpl>button{position:relative;width:44px!important;height:44px!important;border-radius:50%!important;border:0!important;box-shadow:none!important;background:rgba(20,20,22,.72)!important}
-html:not([data-theme="light"]) body .scr.dv .dtop .dpl>button::before{content:"";position:absolute;inset:0;border-radius:50%;padding:1px;background:linear-gradient(180deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.08) 28%,rgba(255,255,255,.045) 50%,rgba(255,255,255,.08) 72%,rgba(255,255,255,.26) 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask-composite:exclude;pointer-events:none;display:block!important}
+html:not([data-theme="light"]) body .scr.dv .dtop .dpl>button{position:relative;width:44px!important;height:44px!important;border-radius:50%!important;border:0!important}
 </style>
 <style id="ringall">
-/* wszystkie okrągłe ikony (dodaje klasę .rng skrypt poniżej): ta sama cienka ramka, jaśniejsza u góry i u dołu */
-html:not([data-theme="light"]) body .rng{border-color:transparent!important}
-html:not([data-theme="light"]) body .rng::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(180deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.08) 28%,rgba(255,255,255,.045) 50%,rgba(255,255,255,.08) 72%,rgba(255,255,255,.26) 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask-composite:exclude;pointer-events:none;z-index:3;display:block}
-html:not([data-theme="light"]) body .rng.rng-b::after{display:none}
+/* wszystkie okrągłe ikony (klasę .rng dodaje skrypt): lekka ramka bez pseudoelementów – jaśniejsza u góry i u dołu */
+html:not([data-theme="light"]) body .rng{border-color:transparent!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.26),inset 0 -1px 0 rgba(255,255,255,.19),inset 0 0 0 1px rgba(255,255,255,.05)!important}
+html:not([data-theme="light"]) body .rng::after{display:none!important}
+/* przyciski animowane przy wejściu: bez rozmycia tła (płynność) */
+html:not([data-theme="light"]) body :is(.scr.dv .dtop>*,.scr.dv .dtop .dpl>button,.scr.chs .cbar .hbk,.scr.chs .cbar .hmo).rng{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(22,22,26,.8)!important}
 </style>
 <style id="kxdark">
 /* kontakty: przyciski ✕ po prawej – ciemny znak na nieco jaśniejszym tle, bez ramki i efektu */
