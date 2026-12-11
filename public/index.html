@@ -3875,14 +3875,15 @@ html:root[data-theme="light"] .sheet:has(.fpg) .fbg,html:root[data-theme="light"
 </style>
 <style id="pskb">
 /* Publiczne: szkielet 1:1 jak karta dropa z głównej (rozmiar, rogi, układ) */
-html body #app .pskb{display:block;flex:none;position:relative;overflow:hidden;width:calc(100vw - 60px);max-width:350px;height:var(--chh,calc(100dvh - 273px));margin:28px 0 0 -3px;padding:0;border:0;border-radius:32px;background:rgba(128,128,136,.1)}
+html body #app .pskb{display:block;flex:none;position:relative;overflow:hidden;width:calc(100vw - 60px);max-width:350px;height:var(--chh,calc(100dvh - 273px));margin:28px 0 0 -3px;padding:0;border:0;border-radius:32px;background:rgba(255,255,255,.03);animation:pskIn .35s ease both}
+@keyframes pskIn{from{opacity:0}to{opacity:1}}
 html body #app .pskb .skl,html body #app .pskb .skc{background:rgba(128,128,136,.22);display:block}
 html body #app .pskb .skp{position:absolute}
 html body #app .pskb .skc{width:28px;height:28px;border-radius:50%;margin:0 2.5px}
 html body #app .pskb .pskv{display:flex;justify-content:center}
 html body #app .pskb .pskf{position:absolute;left:31px;right:31px;bottom:32px;display:flex;flex-direction:column;align-items:center}
 html body #app .pskb .pskf>.skl{align-self:center}
-html body #app .pskb .skl,html body #app .pskb .skc{background:linear-gradient(100deg,transparent 25%,rgba(255,255,255,.075) 50%,transparent 75%) 100% 0/300% 100% no-repeat,rgba(128,128,136,.15);animation:pskm 2.4s cubic-bezier(.45,0,.35,1) infinite}
+html body #app .pskb .skl,html body #app .pskb .skc{background:linear-gradient(100deg,transparent 25%,rgba(255,255,255,.05) 50%,transparent 75%) 100% 0/300% 100% no-repeat,rgba(255,255,255,.065);animation:pskm 2.4s cubic-bezier(.45,0,.35,1) infinite}
 .pskb .pskv .skc:nth-child(2),.pskb .pskf>.skl:nth-of-type(2){animation-delay:.1s}.pskb .pskv .skc:nth-child(3),.pskb .pskf>.skl:nth-of-type(3){animation-delay:.2s}.pskb .pskv .skc:nth-child(4),.pskb .pskf>.skl:nth-of-type(4){animation-delay:.3s}
 @keyframes pskm{0%{background-position:100% 0,0 0}70%,100%{background-position:0% 0,0 0}}
 @media (prefers-reduced-motion:reduce){html body #app .pskb .skl,html body #app .pskb .skc{animation:none}}
@@ -8448,7 +8449,8 @@ const getPos=async()=>{const p=await getPos0();try{localStorage.setItem("lastPos
 const lastPos=()=>{try{const p=JSON.parse(localStorage.getItem("lastPos")||"null");return p&&isFinite(p.la)&&isFinite(p.lo)?{la:+p.la,lo:+p.lo}:null}catch{return null}};
 const warmPos=()=>{if(PUB.pos||warmPos.b)return;warmPos.b=1;getPos().then(p=>{PUB.pos=PUB.pos||p}).catch(()=>{}).finally(()=>{warmPos.b=0})};
 const PPC=new Map(),pubPs=async id=>{const c=PPC.get(id);if(c&&Date.now()-c.t<18e4)return c.P;const ps=await getDocs(collection(db,"drops",id,"participants")),P=ps.docs.map(x=>({...x.data(),id:x.id}));PPC.set(id,{t:Date.now(),P});if(PPC.size>200)PPC.delete(PPC.keys().next().value);return P};
-async function loadPub(){if(PUB.busy)return;PUB.busy=true;try{
+function loadPub(){if(PUB.p)return PUB.p;PUB.p=Promise.race([loadPub0(),new Promise(r=>setTimeout(()=>{if(!PUB.list)PUB.err=PUB.err||"err";r()},12000))]).finally(()=>{PUB.p=null});return PUB.p}
+async function loadPub0(){if(PUB.busy)return;PUB.busy=true;try{
   if(!PUB.pos)PUB.pos=await getPos();
   if(DEMO){PUB.list=demoPub(PUB.pos)}else{
   const q=await getDocs(query(collection(db,"drops"),where("public","==",true),where("gh4","in",cells(PUB.pos.la,PUB.pos.lo)),limit(100)));
@@ -8458,7 +8460,7 @@ async function loadPub(){if(PUB.busy)return;PUB.busy=true;try{
   PUB.list=L.sort((a,b)=>a.startsAt.toMillis()-b.startsAt.toMillis())}
   /* własnych dropów nie pokazujemy w Publicznych – są w Moich dropach */
   PUB.list=(PUB.list||[]).filter(d=>d.hostId!==me());
-  PUB.at=Date.now()}catch(e){PUB.err=e?.code===1||/denied/i.test(e?.message||"")?"deny":"err"}finally{PUB.busy=false}}
+  PUB.err=null;PUB.at=Date.now()}catch(e){PUB.err=e?.code===1||/denied/i.test(e?.message||"")?"deny":"err"}finally{PUB.busy=false}}
 const PR=["pr1","pr2","pr3","pr4","pr5","pr6"],PRI=["👀","🔒","📣","🚫","🆘","⛔"];
 const pubRulesHtml=()=>`<div class="pubr"><img src="/e/lock.webp" alt=""><h3>${t("prT")}</h3><p class="prl">${t("prLead")}</p>
   ${sget("pubU18")==="1"?`<div class="pru18">${(u=>{const i=u.search(/[.!。] /);return i>0?`<b>${esc(u.slice(0,i+1))}</b>${esc(u.slice(i+2))}`:esc(u)})(t("prU18"))}</div>`:""}
@@ -8472,7 +8474,7 @@ window.showPubRules=()=>{const s=sheet(`<h2>${t("prT")}</h2><ol class="prs">${PR
 const askLocOnce=()=>{if(DEMO||sget("locAsk")||sget("pub16")==="no"||!navigator.geolocation)return;if(document.querySelector(".sheetbg")){return setTimeout(askLocOnce,2500)}
   sset("locAsk","1");getPos().then(p=>{PUB.pos=p;if(pubOk()&&sget("pubRules")==="1")loadPub().then(()=>{if(homeTab==="pub")redraw?.()})}).catch(()=>{})};
 const taken=P=>(P||[]).filter(p=>["in","late"].includes(p.status)).length;
-const PUBSK=`<div class="cx pskb sk1" aria-hidden="true"><i class="skp skl" style="left:14px;top:14px;width:85px;height:44px;border-radius:22px"></i><i class="skp skl" style="right:14px;top:14px;width:44px;height:44px;border-radius:50%"></i><div class="pskf"><div class="pskv"><i class="skc"></i><i class="skc"></i><i class="skc"></i><i class="skc"></i></div><i class="skl" style="width:60%;height:20px;border-radius:10px;margin-top:14px"></i><i class="skl" style="width:40%;height:20px;border-radius:10px;margin-top:9px"></i><i class="skl" style="width:30%;height:11px;margin-top:14px"></i><i class="skl" style="width:21%;height:11px;margin-top:8px"></i></div></div>`;
+const PUBSK=`<div class="cx pskb" aria-hidden="true"><i class="skp skl" style="left:14px;top:14px;width:85px;height:44px;border-radius:22px"></i><i class="skp skl" style="right:14px;top:14px;width:44px;height:44px;border-radius:50%"></i><div class="pskf"><div class="pskv"><i class="skc"></i><i class="skc"></i><i class="skc"></i><i class="skc"></i></div><i class="skl" style="width:60%;height:20px;border-radius:10px;margin-top:14px"></i><i class="skl" style="width:40%;height:20px;border-radius:10px;margin-top:9px"></i><i class="skl" style="width:30%;height:11px;margin-top:14px"></i><i class="skl" style="width:21%;height:11px;margin-top:8px"></i></div></div>`;
 function pubTab(el,redraw){
   if(sget("pub16")==="no"){el.innerHTML=`<div class="pubg"><img src="/e/lock.webp" alt=""><h3>${t("pubLockT")}</h3><p>${t("pubLockD")}</p></div>`;return}
   if(!pubOk()){const y=new Date().getFullYear();el.innerHTML=`<div class="pubg"><img src="/e/globe.webp" alt=""><h3>${t("pubAgeT")}</h3><p>${t("pubAgeD")}</p>
@@ -8488,7 +8490,7 @@ function pubTab(el,redraw){
   if(PUB.err&&!PUB.list){el.innerHTML=safe+`<div class="pubg"><img src="/e/pin.webp" alt=""><h3>${t("pubLocT")}</h3><p>${t(PUB.err==="deny"?"pubLocDeny":"pubLocD")}</p><button class="cta" id="pgo">${t("pubLocBtn")}</button></div>`;$("#pgo").onclick=()=>{PUB.err=null;PUB.pos=null;el.innerHTML=`${LDR}`;loadPub().then(redraw)};return}
   const BOX=!!(PUB.M&&PUB.M.map),have=BOX?!!PUB.bat:!!PUB.list,stale=!have||Date.now()-(BOX?PUB.bat:PUB.at)>60e3||(BOX&&PUB.bkey!==pubBoxKey());
   if(window.__pubSk&&have){window.__pubSk=0;window.__pubSkT=Date.now();el.innerHTML=PUBSK;setTimeout(()=>{if(homeTab==="pub")redraw()},1800);if(stale)pubLoadAny().then(()=>{if(homeTab==="pub")redraw()});return}
-  if(window.__pubSkT&&Date.now()-window.__pubSkT<1750){if(!el.querySelector(".sk1"))el.innerHTML=PUBSK;return}
+  if(window.__pubSkT&&Date.now()-window.__pubSkT<1750){if(!el.querySelector(".pskb"))el.innerHTML=PUBSK;return}
   if(stale){if(!have)el.innerHTML=safe+`<div class="pubg"><img src="/e/pin.webp" alt=""><h3>${t("pubLocT")}</h3><p>${t("pubLocD")}</p><button class="cta" id="pgo">${t("pubLocBtn")}</button></div>`;
     window.__pubSk=0;
     const go_=()=>{el.innerHTML=PUBSK;Promise.all([pubLoadAny(),new Promise(r=>setTimeout(r,1800))]).then(()=>{if(homeTab==="pub")redraw()})};
