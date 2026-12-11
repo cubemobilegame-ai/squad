@@ -3824,7 +3824,8 @@ html body .spl .sbar{display:none!important}
 html.droid *,html.droid *::before,html.droid *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html.droid body nav.nv5{background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03) 45%,rgba(255,255,255,.06)),rgba(30,30,36,.93)!important}
 html.droid .sheetbg{background:rgba(0,0,0,.6)!important}
-html.droid body #app .scr.hm #amb .ap{filter:blur(14px)!important}
+/* Android: ambient bez animowania w każdej klatce przewijania – warstwy stoją, a przy zmianie karty płynnie zmienia się tylko widoczna (przenikanie, GPU) */
+html.droid body #app .scr.hm #amb .ap{filter:blur(16px)!important;transform:scale(2.6)!important;transition:opacity .45s ease!important;will-change:opacity}
 html.droid body #app .scr.hm .cx>*{filter:none!important;-webkit-filter:none!important}
 html.droid .scr,html.droid #list,html.droid #msgs{overscroll-behavior:contain}
 html.droid .cx{box-shadow:none!important}
@@ -8312,7 +8313,7 @@ function home(){
       if(tab==="mine"){const fe=SQ("#fre");if(fe)dd.after(fe)}
       const hm0=document.querySelector("#app .scr.hm")||document.querySelector(".scr.hm");let am=hm0?hm0.querySelector("#amb"):null;if(!am&&hm0){am=document.createElement("div");am.id="amb";hm0.prepend(am)}
       if(am){am.hidden=tab!=="mine"||!cs.length;am.innerHTML=cs.map((c,k)=>{const u=c.querySelector(".cxp").dataset.u;return`<i class="ap" data-k="${k}" style="background-image:url('${u}')"></i><i class="ap apb" data-k="${k}" style="background-image:url('${u}')"></i>`}).join("")}
-      const tn=()=>{try{const w=(cs[0]?cs[0].offsetWidth:300)+12,f=L.scrollLeft/w;am&&[...am.children].forEach(p=>{const d=+p.dataset.k-f;p.style.opacity=Math.max(0,1-Math.abs(d)).toFixed(3);p.style.transform=`translateX(${(d*28).toFixed(1)}vw) scale(2.6)`})}catch{}};
+      const tn=()=>{try{const w=(cs[0]?cs[0].offsetWidth:300)+12,f=L.scrollLeft/w;if(am&&/Android/i.test(navigator.userAgent)){const a=Math.round(f);[...am.children].forEach(p=>{const o=+p.dataset.k===a?"1":"0";if(p.__o!==o){p.__o=o;p.style.opacity=o}});return}am&&[...am.children].forEach(p=>{const d=+p.dataset.k-f;p.style.opacity=Math.max(0,1-Math.abs(d)).toFixed(3);p.style.transform=`translateX(${(d*28).toFixed(1)}vw)${/Android/i.test(navigator.userAgent)?"":" scale(2.6)"}`})}catch{}};
       cs.forEach(c=>{const u=c.querySelector(".cxp")?.dataset.u;if(u)cxCol(u,col=>{c.style.setProperty("--cx",col)})});tn();
       if(!window.__fitCx){window.__fitCx=()=>{try{const L=document.querySelector("#list.crl"),n=document.querySelector("nav.nv5");if(!L||!n)return;const h=Math.max(320,Math.round(n.getBoundingClientRect().top-41-(L.getBoundingClientRect().top+window.scrollY)));L.style.setProperty("--chh",h+"px")}catch{}};["resize","orientationchange"].forEach(e=>window.addEventListener(e,()=>{setTimeout(window.__fitCx,60);setTimeout(window.__fitCx,400)}));try{window.visualViewport&&window.visualViewport.addEventListener("resize",()=>window.__fitCx())}catch{}}
       window.__fitCx();requestAnimationFrame(window.__fitCx);[150,700,1500,2800].forEach(t=>setTimeout(window.__fitCx,t));try{const nv=document.querySelector("nav.nv5");if(nv&&!nv.__fx){nv.__fx=1;nv.addEventListener("transitionend",()=>window.__fitCx())}}catch{}
