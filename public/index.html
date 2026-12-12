@@ -4207,7 +4207,7 @@ vv.addEventListener("resize",q);vv.addEventListener("scroll",q);/* straż: w cza
 document.addEventListener("touchstart",function(e){var t=e.target;if(t&&t.closest&&t.closest("textarea,input"))window.__tpAt=Date.now()},{passive:true,capture:true});document.addEventListener("focusin",function(){window.__fiAt=Date.now();later()});document.addEventListener("focusout",later);document.addEventListener("visibilitychange",later);window.addEventListener("pageshow",later);window.addEventListener("orientationchange",function(){B=0;if(window.__kbN)window.__kbN.b=0;later()});
 try{var Cp=window.Capacitor,Kp=Cp&&Cp.Plugins&&Cp.Plugins.Keyboard;if(Cp&&Cp.getPlatform&&Cp.getPlatform()==="ios"&&Kp&&Kp.addListener){var NK0=window.__kbN={on:1,show:0,h:0,b:window.innerHeight};R.classList.add("knat");
 Kp.addListener("keyboardWillShow",function(e){NK0.h=Math.round((e&&e.keyboardHeight)||0)||KE();NK0.show=1;q()});Kp.addListener("keyboardDidShow",function(e){if(e&&e.keyboardHeight)NK0.h=Math.round(e.keyboardHeight);NK0.show=1;q()});
-window.__kbQ=q;Kp.addListener("keyboardWillHide",function(){if(window.__rkp)return;NK0.show=0;q()});Kp.addListener("keyboardDidHide",function(){NK0.show=0;NK0.h=0;q()})}}catch(e){}
+window.__kbQ=q;Kp.addListener("keyboardWillHide",function(){if(window.__rkp)return;NK0.show=0;q()});Kp.addListener("keyboardDidHide",function(){if(window.__rkp)return;NK0.show=0;NK0.h=0;q()})}}catch(e){}
 f()})();
 </script>
 <script>
