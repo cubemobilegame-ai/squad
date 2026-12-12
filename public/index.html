@@ -4032,6 +4032,7 @@ html:root[data-theme="light"] body .xpn .xsg button.on{box-shadow:inset 0 0 14px
 html:root[data-theme="light"] body .xpn .xsg button.on{background:linear-gradient(180deg,#e9ecf3,#e1e5ee)!important;color:#0e1016!important;box-shadow:inset 0 0 14px rgba(255,255,255,.7),inset 0 1px 1px rgba(255,255,255,.9),inset 0 -1px 1px rgba(20,30,60,.05)!important}
 :root[data-cbg="gm"] .scr.chs.sk{background:var(--cbgv) no-repeat #000!important}
 .cbp[data-s="gm"]{background:var(--cbgv) no-repeat #000!important}
+:root:has(.xpn:not([hidden])) .scr.chs,:root.xnt .scr.chs,:root.xnt.kb .scr.chs,:root.xnt.knat.knat .scr.chs{transition:none!important}
 </style>
 </head>
 <body style="background:#000;margin:0">
@@ -9696,7 +9697,7 @@ async function chatView(code,g){
         const setT=n=>{xpn.querySelectorAll(".xsg button").forEach(b=>b.classList.toggle("on",+b.dataset.x===n));epa.hidden=n!==0;emp.hidden=n!==1;pc.hidden=n!==2;if(n===0)drawA();if(n===1)drawS()};
         xpn.querySelector(".xsg").onclick=e=>{const b=e.target.closest("button");if(b){vib(6);setT(+b.dataset.x)}};
         xc=()=>{xpn.hidden=true;$("#mf").classList.remove("xo");pl.classList.remove("on")};
-        pl.onclick=()=>{vib(8);if(xpn.hidden){window.__rkb=document.activeElement===$("#mi");{let kh=0;try{kh=(window.__kbN&&window.__kbN.h)||+localStorage.kbh||0}catch{}if(window.__rkb&&kh>150&&kh<450)xpn.style.height=(kh+6)+"px";else xpn.style.height=""}try{document.activeElement&&document.activeElement.blur&&document.activeElement.blur()}catch{}xpn.hidden=false;$("#mf").classList.add("xo");pl.classList.add("on");setT(0);setTimeout(()=>{try{window.__chatEnd&&window.__chatEnd()}catch{}},60)}else{if(window.__rkb){window.__rkb=false;window.__kf=1;try{$("#mi").focus({preventScroll:true})}catch{}setTimeout(()=>{window.__kf=0;xc()},420)}else xc()}}}
+        pl.onclick=()=>{vib(8);if(xpn.hidden){window.__rkb=document.activeElement===$("#mi");{let gp=0;try{const r=document.querySelector("#mf .mfp").getBoundingClientRect();gp=innerHeight-r.bottom}catch{}if(window.__rkb&&gp>200&&gp<560)xpn.style.height=Math.round(gp-8)+"px";else xpn.style.height=""}try{document.activeElement&&document.activeElement.blur&&document.activeElement.blur()}catch{}xpn.hidden=false;$("#mf").classList.add("xo");pl.classList.add("on");setT(0);setTimeout(()=>{try{window.__chatEnd&&window.__chatEnd()}catch{}},60)}else{if(window.__rkb){window.__rkb=false;window.__kf=1;try{$("#mi").focus({preventScroll:true})}catch{}setTimeout(()=>{window.__kf=0;const R=document.documentElement;R.classList.add("xnt");xc();setTimeout(()=>R.classList.remove("xnt"),700)},420)}else xc()}}}
       /* dotknięcie plusa/menu nie zabiera fokusu polu pisania – klawiatura i pole zostają na miejscu (iOS) */
       [pl,fab,emp,epa,document.querySelector(".hmo")].forEach(x=>x&&x.addEventListener("mousedown",e=>{if(e.target.closest("button"))e.preventDefault()}));
       $("#fbp").onclick=()=>{close();pollSheet()};
