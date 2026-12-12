@@ -32,13 +32,18 @@ struct WEntry: TimelineEntry {
 
 /// Zdjęcia dropów: pobierane do Caches rozszerzenia, dekodowane jako miniatury (limit pamięci widżetu).
 private func photoFile(_ ph: String) -> URL {
-    let dir = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
+    // Application Support zamiast Caches: system czyści Caches, a wtedy zdjęcie znikało do następnego pobrania
+    let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+    try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
     return dir.appendingPathComponent("swp" + ph.replacingOccurrences(of: "/", with: "_"))
 }
 
 private func loadPhoto(_ ph: String?) -> UIImage? {
     guard let ph = ph, !ph.isEmpty else { return nil }
-    guard let src = CGImageSourceCreateWithURL(photoFile(ph) as CFURL, nil) else { return nil }
+    guard let src = CGImageSourceCreateWithURL(photoFile(ph) as CFURL, nil) else {
+        try? FileManager.default.removeItem(at: photoFile(ph))   // uszkodzony plik: pobierz od nowa
+        return nil
+    }
     let opts: [CFString: Any] = [
         kCGImageSourceCreateThumbnailFromImageAlways: true,
         kCGImageSourceCreateThumbnailWithTransform: true,
@@ -50,30 +55,47 @@ private func loadPhoto(_ ph: String?) -> UIImage? {
 
 private func loadPhotos(_ drops: [WDrop]) -> [String: UIImage] {
     var out: [String: UIImage] = [:]
-    for d in drops.prefix(3) {
+    for d in drops.prefix(6) {
         if let p = d.ph, out[p] == nil, let im = loadPhoto(p) { out[p] = im }
     }
     return out
 }
 
-private func fetchPhotos(_ drops: [WDrop], done: @escaping () -> Void) {
-    let group = DispatchGroup()
-    for d in drops.prefix(3) {
-        guard let ph = d.ph, !ph.isEmpty, !FileManager.default.fileExists(atPath: photoFile(ph).path),
-              let url = URL(string: siteURL + ph) else { continue }
-        group.enter()
-        var req = URLRequest(url: url)
-        req.timeoutInterval = 8
-        URLSession.shared.dataTask(with: req) { data, resp, _ in
-            if let data = data, let http = resp as? HTTPURLResponse, http.statusCode == 200, data.count > 100 {
-                try? data.write(to: photoFile(ph), options: .atomic)
-            }
-            group.leave()
-        }.resume()
-    }
-    group.notify(queue: .main, execute: done)
+private func fetchOne(_ url: URL, to file: URL, tries: Int, done: @escaping () -> Void) {
+    var req = URLRequest(url: url)
+    req.timeoutInterval = 10
+    req.cachePolicy = .reloadIgnoringLocalCacheData
+    URLSession.shared.dataTask(with: req) { data, resp, _ in
+        if let data = data, let http = resp as? HTTPURLResponse, http.statusCode == 200, data.count > 100,
+           CGImageSourceCreateWithData(data as CFData, nil) != nil {
+            try? data.write(to: file, options: .atomic)
+            done()
+        } else if tries > 1 {
+            DispatchQueue.global().asyncAfter(deadline: .now() + 1.0) { fetchOne(url, to: file, tries: tries - 1, done: done) }
+        } else {
+            done()
+        }
+    }.resume()
 }
-
+/// Pobiera brakujące zdjęcia (do 6 najbliższych dropów, 3 próby). `done(brak)` – brak=true, gdy czegoś nadal nie ma.
+private func fetchPhotos(_ drops: [WDrop], done: @escaping (Bool) -> Void) {
+    let group = DispatchGroup()
+    var missing = false
+    for d in drops.prefix(6) {
+        guard let ph = d.ph, !ph.isEmpty else { continue }
+        let file = photoFile(ph)
+        if FileManager.default.fileExists(atPath: file.path) { continue }
+        guard let url = URL(string: siteURL + ph) else { continue }
+        group.enter()
+        fetchOne(url, to: file, tries: 3) { group.leave() }
+    }
+    group.notify(queue: .main) {
+        for d in drops.prefix(6) {
+            if let ph = d.ph, !ph.isEmpty, !FileManager.default.fileExists(atPath: photoFile(ph).path) { missing = true }
+        }
+        done(missing)
+    }
+}
 private func loadDrops(now: Date) -> [WDrop] {
     guard let data = UserDefaults(suiteName: appGroup)?.data(forKey: "drops"),
           let all = try? JSONDecoder().decode([WDrop].self, from: data) else { return [] }
@@ -134,10 +156,10 @@ struct Provider: TimelineProvider {
             if end > now { dates.append(end) }
         }
         let when = Array(Set(dates)).sorted().prefix(8)
-        fetchPhotos(drops) {
+        fetchPhotos(drops) { missing in
             let photos = loadPhotos(drops)
             let entries = when.map { t in WEntry(date: t, drops: drops.filter { $0.start.addingTimeInterval(2 * 3600) > t }, photos: photos) }
-            completion(Timeline(entries: entries, policy: .after(now.addingTimeInterval(20 * 60))))
+            completion(Timeline(entries: entries, policy: .after(now.addingTimeInterval(missing ? 3 * 60 : 20 * 60))))
         }
     }
 }
