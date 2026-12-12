@@ -7839,7 +7839,7 @@ window.runTour=(cust,after,lastL)=>{const steps=(cust||[["#nd","tr1"],["#qrh","t
     <div class="tp" style="width:${bw}px;left:${bl}px;${below?`top:${yy+h+14}px`:`bottom:${H-yy+14}px`}"><span class="ta ${below?"up":"dn"}" style="left:${ax}px"></span><h3>${t(k+"T")}</h3><p>${t(k+"D")}</p><div class="tf"><em>${t("trOf",i+1,steps.length)}</em><button type="button" class="tk" id="tks"${last&&!lastL?" hidden":""}>${t(last&&lastL?"wlOk":"trSkip")}</button><button type="button" class="tn" id="tnx">${t(last?(lastL||"trDone"):"trNext")}</button></div></div>`;
     ov.querySelector("#tnx").onclick=()=>{vib(8);if(last)return done();i++;draw()};const sk=ov.querySelector("#tks");if(sk)sk.onclick=()=>done(1)}
   addEventListener("resize",draw);draw()};
-window.maybeTour=async()=>{if(sget("tourDone")==="1"||gp()!=="/"||document.querySelector(".tour")||!document.querySelector("#nd"))return;
+window.maybeTour=async()=>{if(1||sget("tourDone")==="1"||gp()!=="/"||document.querySelector(".tour")||!document.querySelector("#nd"))return;
   if(DEMO){if(/[?&]tour/.test(location.search))runTour();return}
   const u=auth.currentUser;if(!u)return;
   /* tylko dla nowego konta: starsze konto (np. po reinstalacji) i konto z zapisanym znacznikiem nie dostają wycieczki */
