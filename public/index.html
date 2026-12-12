@@ -634,7 +634,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;bac
 .sk .m.cont .bub{border-radius:6px 20px 20px 6px}
 .sk .m.me .bub{background:#f6f4f0;color:#15151c;border-radius:20px 20px 6px 20px;box-shadow:none}.sk .m.me.cont .bub{border-radius:20px 6px 6px 20px}
 .sk .bub small,.sk .bub time{display:none}
-.sk .m .bub,.sk .m.me .bub{font-weight:520;letter-spacing:0}
+.sk .m .bub,.sk .m.me .bub{font-weight:430;letter-spacing:0}
 .sk .m{align-items:flex-start}.sk .m .av{width:34px!important;height:34px!important;border-radius:50%!important;margin-top:4px}.sk .avsp{width:34px}
 .mmeta{display:flex;align-items:center;gap:6px;margin:5px 4px 10px;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.45)}.mmeta b{color:rgba(255,255,255,.7);font-weight:700}
 .sk .m.me .mmeta{justify-content:flex-end}
@@ -2372,7 +2372,7 @@ html.fwd .scr{animation:scrFw .34s cubic-bezier(.22,1,.36,1)}
 :root[data-theme="light"] .stx,:root[data-theme="light"] .stx.out{background:#f2f3f7!important}:root[data-theme="light"] .stx h1{color:#0e1016}:root[data-theme="light"] .stx p{color:rgba(14,16,24,.6)}:root[data-theme="light"] .stx .stt2{background:rgba(14,16,24,.07);color:rgba(14,16,24,.55)}:root[data-theme="light"] .stx .cta{background:#0e1016!important;color:#fff!important}
 :root[data-theme="light"] .chrow .bd,:root[data-theme="light"] .bd.bdi,:root[data-theme="light"] .chrow .bd.bdi{box-shadow:none!important;border:0!important;outline:0!important}
 :root[data-theme="light"] .nv5{background:rgba(255,255,255,.9)!important;-webkit-backdrop-filter:blur(26px) saturate(1.8)!important;backdrop-filter:blur(26px) saturate(1.8)!important}
-#mi,#mf #mi,.cbar #mi{font-weight:520!important;font-size:17.5px!important;line-height:1.35!important;letter-spacing:0!important}#mi::placeholder{font-weight:520}
+#mi,#mf #mi,.cbar #mi{font-weight:430!important;font-size:17.5px!important;line-height:1.35!important;letter-spacing:0!important}#mi::placeholder{font-weight:430}
 :root[data-theme="light"] .scr.chl .cr1 .gtg{background:#e8eaf0!important;color:#5b6072!important}
 :root[data-theme="light"] .pmadd,:root[data-theme="light"] .scr.pmx .pmw .pmadd{background:#0b0b0b!important;border:0!important;color:#fff!important;box-shadow:0 4px 14px rgba(0,0,0,.28)!important}
 .chrow .cav .gphc{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
@@ -4036,6 +4036,9 @@ html:root[data-theme="light"] body .xpn .xsg button.on{background:linear-gradien
 :root:has(.xpn:not([hidden])) .scr.chs,:root.xnt .scr.chs,:root.xnt.kb .scr.chs,:root.xnt.knat.knat .scr.chs{transition:none!important}
 html:root:not(.kb) body .sk #mf:not(.xo){margin-bottom:-3px!important}
 html:root:not([data-theme="light"]) body #app .bell.bell.bell.rng,html:root:not([data-theme="light"]) body #app #newd#newd.rng,html:root:not([data-theme="light"]) body #app .scr.chl #newg.ngb,html:root:not([data-theme="light"]) body #app .scr.chl .ngb.ngb{box-shadow:inset 0 1px 0 rgba(255,255,255,.29),inset 0 -1px 0 rgba(255,255,255,.21),inset 0 0 0 1px rgba(255,255,255,.05)!important;border-color:transparent!important}
+html:root:not([data-theme="light"]) body #app .bell.bell.bell,html:root:not([data-theme="light"]) body #app #nd#nd,html:root:not([data-theme="light"]) body #app #bel#bel,html:root:not([data-theme="light"]) body #app #mav#mav,html:root:not([data-theme="light"]) body #app .cxq.cxq.cxq,html:root:not([data-theme="light"]) body #app .cxq.cxq.cxq.rng{box-shadow:inset 0 1px 0 rgba(255,255,255,.29),inset 0 -1px 0 rgba(255,255,255,.21),inset 0 0 0 1px rgba(255,255,255,.05)!important;border-color:transparent!important}
+.lb img{touch-action:none;will-change:transform;transform-origin:50% 50%}
+.lb{touch-action:none}
 </style>
 </head>
 <body style="background:#000;margin:0">
@@ -10006,7 +10009,7 @@ const compressImg=(file,max,q=.8)=>new Promise((ok,no)=>{const u=URL.createObjec
 function lightbox(Lst,i,ctx){const el=document.createElement("div");el.className="lb";document.body.append(el);
   const DOTS='<svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>';
   const row=(k,path,l,red)=>`<button class="mrow${red?" red":""}" data-k="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${path}</svg><span>${l}</span><i></i></button>`;
-  const draw=()=>{const p=Lst[i],own=p.authorId===me();
+  let sc=1,tx=0,ty=0;const draw=()=>{sc=1;tx=0;ty=0;const p=Lst[i],own=p.authorId===me();
     el.innerHTML=`<div class="lbt"><span class="lbw">${avc("mini",avIdx(((ctx&&ctx.P&&ctx.P())||[]).find(x=>x.id===p.authorId)||{id:p.authorId}))}<b>${esc(clean(p.nickname||""))}</b><em>${i+1}/${Lst.length}</em></span><span class="lbh"><button class="lbx lbm" aria-label="${t("cmMore")}">${DOTS}</button><button class="lbx" aria-label="${t("cancel")}">✕</button></span></div><img src="${esc(p.url)}" alt="">`;
     el.querySelector(".lbx:not(.lbm)").onclick=()=>el.remove();
     el.querySelector(".lbm").onclick=ev=>{ev.stopPropagation();vib(8);
@@ -10016,7 +10019,22 @@ function lightbox(Lst,i,ctx){const el=document.createElement("div");el.className
         if(k==="sv"){savePhoto(p.url);return}
         if(k==="rp"){el.remove();report({target:"photo",chat:ctx.g?"group":"drop",code:ctx.code,photoId:p.id,messageId:p.msg?p.id:undefined,authorId:p.authorId,text:p.msg?"📷":undefined});return}
         if(k==="dl"){try{if(p.msg){await ctx.delMsg(p.id)}else{await deleteDoc(doc(ctx.ref,"photos",p.id));delImg("drops/"+ctx.code+"/"+p.id+".jpg")}}catch{return toast(t("err"))}el.remove();vib(20);toast(t("alDeleted"))}})}};
-  let sx=null,sy=null;el.onpointerdown=e=>{sx=e.clientX;sy=e.clientY};el.onpointerup=e=>{if(sx==null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(dy>90&&Math.abs(dy)>Math.abs(dx)){vib(8);el.remove();return}if(Math.abs(dx)>50&&Lst.length>1){i=(i+(dx<0?1:-1)+Lst.length)%Lst.length;vib(6);draw()}};draw()}
+  el.style.touchAction="none";
+  const im=()=>el.querySelector("img"),ap=(a)=>{const m=im();if(!m)return;const w=m.clientWidth||1,h=m.clientHeight||1,mx=Math.max(0,(sc-1)*w/2),my=Math.max(0,(sc-1)*h/2);tx=Math.max(-mx,Math.min(mx,tx));ty=Math.max(-my,Math.min(my,ty));m.style.transition=a?"transform .22s cubic-bezier(.2,.8,.3,1)":"none";m.style.transform=sc===1&&!tx&&!ty?"":`translate(${tx}px,${ty}px) scale(${sc})`};
+  const pts=new Map();let sx=null,sy=null,pd=0,ps=1,pm=null,pt0=null,t0=0,lastTap=0,multi=false;
+  const mid=()=>{const v=[...pts.values()];return{x:(v[0].x+v[1].x)/2,y:(v[0].y+v[1].y)/2,d:Math.hypot(v[0].x-v[1].x,v[0].y-v[1].y)}};
+  el.addEventListener("pointerdown",e=>{if(e.target.closest(".lbt"))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pts.size===2){const m=mid();pd=m.d||1;ps=sc;pm={x:m.x,y:m.y,tx,ty};multi=true;sx=null}else if(pts.size===1){sx=e.clientX;sy=e.clientY;pt0={tx,ty};t0=Date.now();multi=false}});
+  el.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pts.size===2&&pm){const m=mid();sc=Math.max(1,Math.min(5,ps*m.d/pd));tx=pm.tx+(m.x-pm.x);ty=pm.ty+(m.y-pm.y);ap()}else if(pts.size===1&&sc>1&&sx!=null){tx=pt0.tx+(e.clientX-sx);ty=pt0.ty+(e.clientY-sy);ap()}});
+  const end=e=>{if(!pts.has(e.pointerId))return;const was=pts.size;pts.delete(e.pointerId);
+    if(was===2){if(sc<1.05){sc=1;tx=0;ty=0;ap(1)}sx=null;return}
+    if(multi){if(!pts.size)multi=false;sx=null;return}
+    if(sx==null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;const tap=Math.abs(dx)<10&&Math.abs(dy)<10&&Date.now()-t0<300;
+    if(tap&&e.target.closest&&e.target.closest("img")){if(Date.now()-lastTap<320){lastTap=0;if(sc>1){sc=1;tx=0;ty=0}else{const m=im(),r=m.getBoundingClientRect();sc=2.6;tx=(r.left+r.width/2-e.clientX)*(sc-1);ty=(r.top+r.height/2-e.clientY)*(sc-1)}ap(1);vib(6)}else lastTap=Date.now();return}
+    if(sc>1)return;
+    if(dy>90&&Math.abs(dy)>Math.abs(dx)){vib(8);el.remove();return}if(Math.abs(dx)>50&&Lst.length>1){i=(i+(dx<0?1:-1)+Lst.length)%Lst.length;vib(6);draw()}};
+  el.addEventListener("pointerup",end);el.addEventListener("pointercancel",end);
+  el.addEventListener("wheel",e=>{if(!e.ctrlKey&&Math.abs(e.deltaY)<1)return;e.preventDefault();sc=Math.max(1,Math.min(5,sc*(e.deltaY<0?1.15:1/1.15)));if(sc===1){tx=0;ty=0}ap()},{passive:false});
+  draw()}
 /* zapis zdjęcia na telefonie: arkusz udostępniania systemu (iOS: „Zapisz obraz”), a gdzie go nie ma – zwykłe pobranie */
 async function savePhoto(url){try{let b;if(url.indexOf("data:")===0){const m=/^data:([^;,]+);base64,(.*)$/.exec(url),bin=atob(m[2]),u=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);b=new Blob([u],{type:m[1]})}else b=await (await fetch(url)).blob();
   const f=new File([b],"squad-"+Date.now()+".jpg",{type:b.type||"image/jpeg"});
