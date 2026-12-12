@@ -3955,7 +3955,7 @@ html body #app .scr.dv.gv .hv,html body #app .scr.dv.gv .dtop,html body #app .sc
 </style>
 <style id="pmcbig">/* karta dropa na mapie: szkło jak pole wiadomości, wysokość +25%, zdjęcia osób */
 html:not([data-theme="light"]) body #app .scr.pmx .pmcard .pc{padding:12px!important;border-radius:46px!important;background:linear-gradient(160deg,rgba(40,40,46,.6),rgba(10,10,14,.78) 70%)!important;-webkit-backdrop-filter:blur(34px) saturate(1.4)!important;backdrop-filter:blur(34px) saturate(1.4)!important;box-shadow:0 18px 44px rgba(0,0,0,.4),inset 0 0 40px rgba(255,255,255,.04),inset 0 1px 0 rgba(255,255,255,.34),inset 0 -1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.06)!important}
-html:not([data-theme="light"]) body #app .scr.pmx .pmcard .pc .pcm,html:not([data-theme="light"]) body #app .scr.pmx .pmcard .pc .pfr{min-height:148px!important;padding:40px 8px 4px 162px!important}
+html:not([data-theme="light"]) body #app .scr.pmx .pmcard .pc .pcm,html:not([data-theme="light"]) body #app .scr.pmx .pmcard .pc .pfr{min-height:189px!important;box-sizing:border-box!important;padding:40px 8px 4px 162px!important}
 html:not([data-theme="light"]) body #app .scr.pmx .pmcard .pc .pcm::before,html:not([data-theme="light"]) body #app .scr.pmx .pmcard .pc .pfr::before{width:148px!important;height:148px!important;border-radius:36px!important}
 html:not([data-theme="light"]) body #app .scr.pmx .pmcard .pc :is(.pphx,.pph,.pcut,.pem,.pfr>img){width:148px!important;height:148px!important;border-radius:36px!important}
 html:not([data-theme="light"]) body #app .scr.pmx .pmcard .pc .pch{left:174px!important;top:24px!important}
@@ -3967,6 +3967,8 @@ html:not([data-theme="light"]) body #app .scr.pmx .pmcard .pc .pmav{display:flex
 html:not([data-theme="light"]) body #app .scr.pmx .pmcard .pc .pmav .av{width:30px!important;height:30px!important;margin-left:-9px;border:2px solid #1b1b1f;box-sizing:border-box;border-radius:50%;overflow:hidden;flex:none}
 html:not([data-theme="light"]) body #app .scr.pmx .pmcard .pc .pmav>:first-child{margin-left:0}
 html:not([data-theme="light"]) body #app .scr.pmx .pmcard .pc .pmav em{font-style:normal;min-width:30px;height:30px;padding:0 7px;border-radius:15px;background:rgba(255,255,255,.16);color:#fff;font:700 12px -apple-system,sans-serif;display:grid;place-items:center;margin-left:-9px;border:2px solid #1b1b1f;box-sizing:border-box}
+/* stala wielkosc karty: tytul zawsze w polu 2 linii (krotki przy dolnej linii, dlugi ucinany wielokropkiem) */
+html:not([data-theme="light"]) body #app .scr.pmx .pmcard .pc .pcm h3,html:not([data-theme="light"]) body #app .scr.pmx .pmcard .pc .pfr h3{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden!important;-webkit-box-pack:end;height:63px!important;min-height:63px!important;max-height:63px!important}
 </style>
 <style id="r46">/* większe zaokrąglenie dropów (46 px) i ikony odsunięte od krawędzi */
 html body #app .cx,html body #app .cxn,html body #app .scr .cx{border-radius:46px!important}
