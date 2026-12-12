@@ -4045,6 +4045,7 @@ html:root:not([data-theme="light"]) body #app .bell.bell.bell,html:root:not([dat
 :root:not([data-theme="light"]) .tldr{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
 :root[data-theme="light"] .scr.prf.pf .srow .pcv{color:rgba(14,16,24,.36)!important}
 .nzsb .nzcl{flex:none;width:26px;height:26px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;background:rgba(255,255,255,.14);color:rgba(255,255,255,.8);cursor:pointer}.nzsb .nzcl svg{width:12px;height:12px}.nzsb input:placeholder-shown~.nzcl{display:none}:root[data-theme="light"] .nzsb .nzcl{background:rgba(20,30,60,.1);color:rgba(14,16,24,.7)}
+.shs .nzcl{flex:none;width:24px;height:24px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;background:rgba(255,255,255,.14);color:rgba(255,255,255,.8);cursor:pointer}.shs .nzcl svg{width:11px;height:11px}.shs input:placeholder-shown~.nzcl{display:none}:root[data-theme="light"] .shs .nzcl{background:rgba(20,30,60,.1);color:rgba(14,16,24,.7)}
 </style>
 </head>
 <body style="background:#000;margin:0">
@@ -8464,7 +8465,7 @@ function pickContacts(kind,code,title,inSet){vib(10);const u=auth.currentUser;if
   const C=conList().filter(p=>!inSet.has(p.id));
   if(!C.length){const s=sheet(`<div class="shn"><h2>${t("kPick")}</h2><p class="mut shem">${t("kEmpty")}</p><button class="cta shsb" id="kgo" style="margin-top:14px">${t("kGoCon")}</button></div>`);s.querySelector("#kgo").onclick=()=>{s.close();go("/k")};return}
   const sel=new Set();
-  const s=sheet(`<div class="shn"><h2>${t("kPick")}</h2><label class="shs">${sv('<circle cx="11" cy="11" r="6.500"/><path d="m16 16 4 4"/>')}<input id="kq" type="search" placeholder="${t("kSrch")}" autocomplete="off" autocapitalize="off"></label><div class="shg">${C.map(p=>`<button class="sht" data-u="${esc(p.id)}" data-q="${esc(String(p.nickname||"").toLowerCase())}"><span class="shav">${avc("mini",avIdx(p))}<i class="shck">✓</i></span><span class="shn1">${esc(p.nickname||"?")}</span></button>`).join("")}</div><button class="cta shsb" id="ksd" disabled>${t("kSend",0)}</button></div>`);
+  const s=sheet(`<div class="shn"><h2>${t("kPick")}</h2><label class="shs">${sv('<circle cx="11" cy="11" r="6.500"/><path d="m16 16 4 4"/>')}<input id="kq" type="search" placeholder="${t("kSrch")}" autocomplete="off" autocapitalize="off"><button type="button" class="nzcl" aria-label="${t("cancel")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></button></label><div class="shg">${C.map(p=>`<button class="sht" data-u="${esc(p.id)}" data-q="${esc(String(p.nickname||"").toLowerCase())}"><span class="shav">${avc("mini",avIdx(p))}<i class="shck">✓</i></span><span class="shn1">${esc(p.nickname||"?")}</span></button>`).join("")}</div><button class="cta shsb" id="ksd" disabled>${t("kSend",0)}</button></div>`);
   const sb=s.querySelector("#ksd");
   s.querySelectorAll(".sht").forEach(b=>b.onclick=()=>{vib(6);const id=b.dataset.u;sel.has(id)?sel.delete(id):sel.add(id);b.classList.toggle("on",sel.has(id));sb.disabled=!sel.size;sb.textContent=t("kSend",sel.size)});
   const si=s.querySelector("#kq");si.oninput=()=>{const q=si.value.trim().toLowerCase();s.querySelectorAll(".sht").forEach(b=>b.hidden=!!q&&!(b.dataset.q||"").includes(q))};
@@ -8915,6 +8916,8 @@ function avEditor(done){let o=kDec(avCode(myAv()));
 
 /* ---------- CZATY: grupy ogólne + czaty dropów ---------- */
 window.wlOpen=()=>{vib(8);go("/w")};
+if(!window.__nzcl){window.__nzcl=1;document.addEventListener("mousedown",e=>{if(e.target.closest&&e.target.closest(".nzcl"))e.preventDefault()});document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".nzcl");if(!b)return;const i=b.parentElement.querySelector("input");if(!i)return;vib(6);i.value="";i.dispatchEvent(new Event("input",{bubbles:true}));i.focus()})}
+
 window.wlTour=()=>{vib(8);go("/chats");setTimeout(()=>runTour([["#newd","tw1"],["#newg","tw2"],["nav.nv5 [data-k=h]","tw3"]],()=>{if(auth.currentUser?.isAnonymous)return guestUp("/new");go("/new")},"wlGo"),450)};
 function wlView(){const u=authed();if(!u)return;sset("wlR","1");try{badges()}catch{}
   const bb=(h)=>`<div class="wlm"><span class="wlma"><img src="/icon-192.png" alt=""></span><div class="wlb">${h}</div></div>`;
@@ -9184,7 +9187,6 @@ function newView(){
   const nzWho=()=>{const C=conList(),G=[...S.groups.values()];const row=(k,id,nm,av)=>`<button type="button" class="nzpp" data-k="${k}" data-i="${esc(id)}">${av}<b>${esc(clean(nm)||"?")}</b><span class="nzck${(k==="g"?selG:selC).has(id)?" on":""}"></span></button>`;
     $("#nzwho").innerHTML=(G.length?`<div class="nzsec">${t("nzGr")}</div><div class="nzl">${G.map(g=>row("g",g.id,g.name,'<span class="nzgi"><img src="/e/grupa-o.webp" alt=""></span>')).join("")}</div>`:"")+(C.length?`<div class="nzsec">${t("nzCo")}</div><div class="nzl">${C.map(p=>row("c",p.id,p.nickname,avc("mini",avIdx(p)))).join("")}</div>`:"")+(!G.length&&!C.length?`<p class="mut nzem">${t("nzNoCon")}</p>`:"");
     document.querySelectorAll("#nzwho .nzpp").forEach(b=>b.onclick=()=>{vib(8);const S2=b.dataset.k==="g"?selG:selC,id=b.dataset.i;S2.has(id)?S2.delete(id):S2.add(id);b.querySelector(".nzck").classList.toggle("on",S2.has(id));$("#nzn").textContent=nzNextLab()})};
-  if(!window.__nzcl){window.__nzcl=1;document.addEventListener("mousedown",e=>{if(e.target.closest&&e.target.closest(".nzcl"))e.preventDefault()});document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".nzcl");if(!b)return;const i=b.parentElement.querySelector("input");if(!i)return;vib(6);i.value="";i.dispatchEvent(new Event("input",{bubbles:true}));i.focus()})}
   const nzCard=()=>{setTimeout(()=>nzPh(document.querySelector("#nzcard .nzdz")),0);const ti=($("#ti").value.trim()||"…"),pl=$("#pl").value.trim(),C=conList().filter(p=>selC.has(p.id)),av2=`<span class="dzv">${[avc("mini",meAv()),...C.slice(0,1).map(p=>avc("mini",avIdx(p)))].join("")}${C.length>1?`<em>+${C.length-1}</em>`:""}</span>`;
     $("#nzcard").innerHTML=`<div class="dz f nzdz"><div class="dzt"><span class="dzd">${DZCAL}${fit?esc(t("fitS2")):dzChip(calcTm().getTime())}</span></div><h3>${esc(ti)}</h3><p>${sur?"🎁 "+esc(t("sur")):esc(pl)}</p><div class="dzb"><span class="dzp">${1+C.length} IN</span><span class="dzr h">★ ${(x=>x.charAt(0).toUpperCase()+x.slice(1))(t("pcOrg"))}</span>${av2}<button type="button" class="dzg" tabindex="-1">${DZAR}</button></div></div>`};
   const nzIW=()=>{if(!nzWheel){nzWheel=true;wheel($("#hh"),t0.getHours());wheel($("#mm"),Math.min(11,Math.round(t0.getMinutes()/5)))}};
