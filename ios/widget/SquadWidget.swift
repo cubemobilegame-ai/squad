@@ -280,14 +280,40 @@ struct TimeChip: View {
     var hPad: CGFloat = 9.3
     var vPad: CGFloat = 2.7
     var dayOnly: Bool = false
-    var body: some View {
+    /// Tekst z datą/licznikiem w WidgetKit zajmuje całą dostępną szerokość – dlatego pastylkę
+    /// wymiaruje niewidoczny wzorzec o typowej długości, a żywy napis leży na nim wyśrodkowany.
+    private var isLive: Bool { d.start > now && d.start.timeIntervalSince(now) < 24 * 3600 }
+    private var sample: String {
+        let f = DateComponentsFormatter()
+        f.unitsStyle = .short
+        f.allowedUnits = [.minute, .second]
+        var cal = Calendar.current
+        cal.locale = loc
+        f.calendar = cal
+        let mid = f.string(from: 59 * 60 + 59) ?? "59 min 59 sek."
+        let post = tr("post")
+        return tr("pre") + " " + mid + (post.isEmpty ? "" : " " + post)
+    }
+    private var chipText: some View {
         RelText(d: d, now: now, dayOnly: dayOnly)
             .font(.system(size: size, weight: .bold)).foregroundColor(.white)
             .lineLimit(1).minimumScaleFactor(0.5).allowsTightening(true)
-            .fixedSize(horizontal: false, vertical: true)
-            .padding(.horizontal, hPad).padding(.vertical, vPad)
-            .background(Capsule().fill(Color.black.opacity(0.32)))
-            .overlay(Capsule().stroke(Color.white.opacity(0.25), lineWidth: 1))
+            .multilineTextAlignment(.center)
+    }
+    var body: some View {
+        Group {
+            if isLive {
+                Text(sample)
+                    .font(.system(size: size, weight: .bold))
+                    .lineLimit(1).fixedSize().opacity(0)
+                    .overlay(chipText)
+            } else {
+                chipText.fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .padding(.horizontal, hPad).padding(.vertical, vPad)
+        .background(Capsule().fill(Color.black.opacity(0.32)))
+        .overlay(Capsule().stroke(Color.white.opacity(0.25), lineWidth: 1))
     }
 }
 
