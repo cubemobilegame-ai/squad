@@ -401,11 +401,11 @@ struct PhotoBG: View {
     var body: some View {
         ZStack {
             DropPhoto(d: d, photos: photos)
-            RadialGradient(gradient: Gradient(colors: [Color(red: 0.024, green: 0.024, blue: 0.047).opacity(0.72), Color(red: 0.024, green: 0.024, blue: 0.047).opacity(0.25)]),
+            RadialGradient(gradient: Gradient(colors: [Color(red: 0.024, green: 0.024, blue: 0.047).opacity(0.5), Color(red: 0.024, green: 0.024, blue: 0.047).opacity(0.12)]),
                            center: UnitPoint(x: 0.5, y: 0.46), startRadius: 0, endRadius: endR)
             LinearGradient(gradient: Gradient(stops: [
                 .init(color: Color.black.opacity(0), location: 0.45),
-                .init(color: Color.black.opacity(0.5), location: 1.0),
+                .init(color: Color.black.opacity(0.36), location: 1.0),
             ]), startPoint: .top, endPoint: .bottom)
         }
     }
