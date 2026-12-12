@@ -4037,7 +4037,7 @@ html:root[data-theme="light"] body .xpn .xsg button.on{background:linear-gradien
 html:root:not(.kb) body .sk #mf:not(.xo){margin-bottom:-3px!important}
 html:root:not([data-theme="light"]) body #app .bell.bell.bell.rng,html:root:not([data-theme="light"]) body #app #newd#newd.rng,html:root:not([data-theme="light"]) body #app .scr.chl #newg.ngb,html:root:not([data-theme="light"]) body #app .scr.chl .ngb.ngb{box-shadow:inset 0 1px 0 rgba(255,255,255,.29),inset 0 -1px 0 rgba(255,255,255,.21),inset 0 0 0 1px rgba(255,255,255,.05)!important;border-color:transparent!important}
 html:root:not([data-theme="light"]) body #app .bell.bell.bell,html:root:not([data-theme="light"]) body #app #nd#nd,html:root:not([data-theme="light"]) body #app #bel#bel,html:root:not([data-theme="light"]) body #app #mav#mav,html:root:not([data-theme="light"]) body #app .cxq.cxq.cxq,html:root:not([data-theme="light"]) body #app .cxq.cxq.cxq.rng{box-shadow:inset 0 1px 0 rgba(255,255,255,.29),inset 0 -1px 0 rgba(255,255,255,.21),inset 0 0 0 1px rgba(255,255,255,.05)!important;border-color:transparent!important}
-.lb img{touch-action:none;will-change:transform;transform-origin:50% 50%}
+.lb img{touch-action:none;will-change:transform;transform-origin:50% 50%;-webkit-touch-callout:none;-webkit-user-select:none}
 .lb{touch-action:none}
 
 .sk .cpan>.grt:not([hidden]){margin-bottom:104px;position:relative;z-index:7}
@@ -10029,19 +10029,28 @@ function lightbox(Lst,i,ctx){const el=document.createElement("div");el.className
         if(k==="rp"){el.remove();report({target:"photo",chat:ctx.g?"group":"drop",code:ctx.code,photoId:p.id,messageId:p.msg?p.id:undefined,authorId:p.authorId,text:p.msg?"📷":undefined});return}
         if(k==="dl"){try{if(p.msg){await ctx.delMsg(p.id)}else{await deleteDoc(doc(ctx.ref,"photos",p.id));delImg("drops/"+ctx.code+"/"+p.id+".jpg")}}catch{return toast(t("err"))}el.remove();vib(20);toast(t("alDeleted"))}})}};
   el.style.touchAction="none";
-  const im=()=>el.querySelector("img"),ap=(a)=>{const m=im();if(!m)return;const w=m.clientWidth||1,h=m.clientHeight||1,mx=Math.max(0,(sc-1)*w/2),my=Math.max(0,(sc-1)*h/2);tx=Math.max(-mx,Math.min(mx,tx));ty=Math.max(-my,Math.min(my,ty));m.style.transition=a?"transform .22s cubic-bezier(.2,.8,.3,1)":"none";m.style.transform=sc===1&&!tx&&!ty?"":`translate(${tx}px,${ty}px) scale(${sc})`};
+  const im=()=>el.querySelector(":scope>img"),ap=(a)=>{const m=im();if(!m)return;const w=m.clientWidth||1,h=m.clientHeight||1,mx=Math.max(0,(sc-1)*w/2),my=Math.max(0,(sc-1)*h/2);tx=Math.max(-mx,Math.min(mx,tx));ty=Math.max(-my,Math.min(my,ty));m.style.transition=a?"transform .22s cubic-bezier(.2,.8,.3,1)":"none";m.style.transform=sc===1&&!tx&&!ty?"":`translate(${tx}px,${ty}px) scale(${sc})`};
   const pts=new Map();let sx=null,sy=null,pd=0,ps=1,pm=null,pt0=null,t0=0,lastTap=0,multi=false;
   const mid=()=>{const v=[...pts.values()];return{x:(v[0].x+v[1].x)/2,y:(v[0].y+v[1].y)/2,d:Math.hypot(v[0].x-v[1].x,v[0].y-v[1].y)}};
-  el.addEventListener("pointerdown",e=>{if(e.target.closest(".lbt"))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pts.size===2){const m=mid();pd=m.d||1;ps=sc;pm={x:m.x,y:m.y,tx,ty};multi=true;sx=null}else if(pts.size===1){sx=e.clientX;sy=e.clientY;pt0={tx,ty};t0=Date.now();multi=false}});
-  el.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pts.size===2&&pm){const m=mid();sc=Math.max(1,Math.min(5,ps*m.d/pd));tx=pm.tx+(m.x-pm.x);ty=pm.ty+(m.y-pm.y);ap()}else if(pts.size===1&&sc>1&&sx!=null){tx=pt0.tx+(e.clientX-sx);ty=pt0.ty+(e.clientY-sy);ap()}});
-  const end=e=>{if(!pts.has(e.pointerId))return;const was=pts.size;pts.delete(e.pointerId);
+  const dn=(id,x,y,tg)=>{if(tg&&tg.closest&&tg.closest(".lbt"))return;pts.set(id,{x,y});if(pts.size===2){const m=mid();pd=m.d||1;ps=sc;pm={x:m.x,y:m.y,tx,ty};multi=true;sx=null}else if(pts.size===1){sx=x;sy=y;pt0={tx,ty};t0=Date.now();multi=false}};
+  const mv=(id,x,y)=>{if(!pts.has(id))return;pts.set(id,{x,y});if(pts.size===2&&pm){const m=mid();sc=Math.max(1,Math.min(5,ps*m.d/pd));tx=pm.tx+(m.x-pm.x);ty=pm.ty+(m.y-pm.y);ap()}else if(pts.size===1&&sc>1&&sx!=null){tx=pt0.tx+(x-sx);ty=pt0.ty+(y-sy);ap()}};
+  const up=(id,x,y,tg)=>{if(!pts.has(id))return;const was=pts.size;pts.delete(id);
     if(was===2){if(sc<1.05){sc=1;tx=0;ty=0;ap(1)}sx=null;return}
     if(multi){if(!pts.size)multi=false;sx=null;return}
-    if(sx==null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;const tap=Math.abs(dx)<10&&Math.abs(dy)<10&&Date.now()-t0<300;
-    if(tap&&e.target.closest&&e.target.closest("img")){if(Date.now()-lastTap<320){lastTap=0;if(sc>1){sc=1;tx=0;ty=0}else{const m=im(),r=m.getBoundingClientRect();sc=2.6;tx=(r.left+r.width/2-e.clientX)*(sc-1);ty=(r.top+r.height/2-e.clientY)*(sc-1)}ap(1);vib(6)}else lastTap=Date.now();return}
+    if(sx==null)return;const dx=x-sx,dy=y-sy;sx=null;const tap=Math.abs(dx)<10&&Math.abs(dy)<10&&Date.now()-t0<300;
+    if(tap&&tg&&tg.closest&&tg.closest("img")){if(Date.now()-lastTap<320){lastTap=0;if(sc>1){sc=1;tx=0;ty=0}else{const m=im(),r=m.getBoundingClientRect();sc=2.6;tx=(r.left+r.width/2-x)*(sc-1);ty=(r.top+r.height/2-y)*(sc-1)}ap(1);vib(6)}else lastTap=Date.now();return}
     if(sc>1)return;
     if(dy>90&&Math.abs(dy)>Math.abs(dx)){vib(8);el.remove();return}if(Math.abs(dx)>50&&Lst.length>1){i=(i+(dx<0?1:-1)+Lst.length)%Lst.length;vib(6);draw()}};
-  el.addEventListener("pointerup",end);el.addEventListener("pointercancel",end);
+  /* dotyk: zdarzenia touch (pewniejsze w WKWebView przy dwóch palcach), mysz: pointer */
+  const TC=e=>[...e.changedTouches];
+  el.addEventListener("touchstart",e=>{TC(e).forEach(t=>dn("t"+t.identifier,t.clientX,t.clientY,e.target))},{passive:true});
+  el.addEventListener("touchmove",e=>{if(e.cancelable&&!(e.target.closest&&e.target.closest(".lbt")))e.preventDefault();TC(e).forEach(t=>mv("t"+t.identifier,t.clientX,t.clientY))},{passive:false});
+  const tend=e=>{TC(e).forEach(t=>up("t"+t.identifier,t.clientX,t.clientY,e.target))};
+  el.addEventListener("touchend",tend);el.addEventListener("touchcancel",tend);
+  el.addEventListener("pointerdown",e=>{if(e.pointerType==="touch")return;dn(e.pointerId,e.clientX,e.clientY,e.target)});
+  el.addEventListener("pointermove",e=>{if(e.pointerType==="touch")return;mv(e.pointerId,e.clientX,e.clientY)});
+  const pend=e=>{if(e.pointerType==="touch")return;up(e.pointerId,e.clientX,e.clientY,e.target)};
+  el.addEventListener("pointerup",pend);el.addEventListener("pointercancel",pend);
   el.addEventListener("wheel",e=>{if(!e.ctrlKey&&Math.abs(e.deltaY)<1)return;e.preventDefault();sc=Math.max(1,Math.min(5,sc*(e.deltaY<0?1.15:1/1.15)));if(sc===1){tx=0;ty=0}ap()},{passive:false});
   draw()}
 /* zapis zdjęcia na telefonie: arkusz udostępniania systemu (iOS: „Zapisz obraz”), a gdzie go nie ma – zwykłe pobranie */
