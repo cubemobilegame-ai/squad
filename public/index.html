@@ -4264,6 +4264,8 @@ html.dsk body.nsmode nav.nv5:not(#x),html.dsk body.nsmode #dsknav:not(#x){opacit
 html.dsk body.nsmode .scr:not(#x){padding-bottom:40px}
 /* kontakty na WWW: QR i link sa pod przyciskiem udostepniania u gory – bez osobnych sekcji */
 html.dsk body #app .scr.prf.kn2>#kqr:not(#x),html.dsk body #app .scr.prf.kn2>#ksh:not(#x){display:none!important}
+/* kontakty na WWW: usuwanie tylko w podgladzie po prawej */
+html.dsk body #app .scr.prf.kn2 .kx[data-rm]:not(#x){display:none!important}
 </style>
 <script>(function(){try{var c=window.Capacitor,n=c&&c.isNativePlatform&&c.isNativePlatform(),f=function(){document.documentElement.classList.toggle("dsk",!n&&innerWidth>=1000&&!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)&&!(navigator.maxTouchPoints>1))};f();addEventListener("resize",f)}catch(e){}})()</script>
 </head>
