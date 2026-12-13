@@ -4316,6 +4316,8 @@ html.dsk nav.nv5 #dsklo:not(#x):hover{background:rgba(255,255,255,.08);color:#ff
 html.dsk nav.nv5 #dsklo:not(#x) svg{width:17px;height:17px}
 html.dsk nav.nv5 #dsklo:not(#x):active{transform:scale(.94)}
 html:not(.dsk) #dsklo{display:none!important}
+/* ukryj 'Zaloguj przez telefon' poza WWW (reguly .lgc>.cta wymuszaly display:flex) */
+html:not(.dsk) body #app .scr.stn .lgc>#qrl,html:not(.dsk) .sheet .lgc>#qrl{display:none!important}
 </style>
 <script>(function(){try{var c=window.Capacitor,n=c&&c.isNativePlatform&&c.isNativePlatform(),f=function(){document.documentElement.classList.toggle("dsk",!n&&innerWidth>=1000&&!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)&&!(navigator.maxTouchPoints>1))};f();addEventListener("resize",f)}catch(e){}})()</script>
 </head>
