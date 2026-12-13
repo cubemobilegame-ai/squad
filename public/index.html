@@ -4368,6 +4368,18 @@ html.dsk[data-cbg="rf"]{--cbgv:url(/e/bg/d/rfale.jpg)!important}html.dsk .cbp[da
 html.dsk[data-cbg="zr"]{--cbgv:url(/e/bg/d/zar.jpg)!important}html.dsk .cbp[data-s="zr"]{--cbgv:url(/e/bg/d/zar.jpg)!important}
 html.dsk[data-cbg="gs"]{--cbgv:url(/e/bg/d/gory2.jpg)!important}html.dsk .cbp[data-s="gs"]{--cbgv:url(/e/bg/d/gory2.jpg)!important}
 html.dsk[data-cbg="mg"]{--cbgv:url(/e/bg/d/mgla.jpg)!important}html.dsk .cbp[data-s="mg"]{--cbgv:url(/e/bg/d/mgla.jpg)!important}
+/* WWW: czat w trybie bialym – pole pisania i prawy panel w jasnych barwach */
+html.dsk[data-cwh] body .sk #mf .mfp.mfp:not(#x):not(#y){background:linear-gradient(180deg,rgba(255,255,255,.82),rgba(244,246,251,.9))!important;-webkit-backdrop-filter:blur(24px) saturate(1.5)!important;backdrop-filter:blur(24px) saturate(1.5)!important;border:0!important;box-shadow:inset 0 0 0 1px rgba(20,30,60,.12),0 10px 30px rgba(20,30,60,.12)!important}
+html.dsk[data-cwh] body .sk #mf .mfp.mfp::before:not(#x){display:none!important}
+html.dsk[data-cwh] body .sk #mf .mfp:not(#x) #mpl,html.dsk[data-cwh] body .sk #mf .mfp:not(#x) #pho,html.dsk[data-cwh] body .sk #mf .mfp:not(#x) #mic{background:transparent!important;box-shadow:none!important;border:0!important;border-radius:50%!important;color:#0e1016!important}
+html.dsk[data-cwh] body .sk #mf .mfp:not(#x) #mpl svg,html.dsk[data-cwh] body .sk #mf .mfp:not(#x) #pho svg,html.dsk[data-cwh] body .sk #mf .mfp:not(#x) #mic svg{color:#0e1016!important;stroke:#0e1016!important}
+html.dsk[data-cwh] body .sk #mf .mfp:not(#x) #mpl:hover,html.dsk[data-cwh] body .sk #mf .mfp:not(#x) #pho:hover,html.dsk[data-cwh] body .sk #mf .mfp:not(#x) #mic:hover{background:rgba(20,30,60,.07)!important}
+html.dsk[data-cwh] body .sk #mf .mfp:not(#x) textarea,html.dsk[data-cwh] body .sk #mf .mfp:not(#x) #mi{color:#0e1016!important;caret-color:#0e1016}
+html.dsk[data-cwh] body .sk #mf .mfp:not(#x) textarea::placeholder,html.dsk[data-cwh] body .sk #mf .mfp:not(#x) #mi::placeholder{color:rgba(14,16,24,.5)!important}
+html.dsk[data-cwh] #dskp .dkb:not(#x){background:rgba(255,255,255,.82)!important;box-shadow:inset 0 0 0 1px rgba(20,30,60,.1),0 8px 26px rgba(20,30,60,.1)!important}
+html.dsk[data-cwh] #dskp .dkb *:not(.av):not(img):not(button):not(svg),html.dsk[data-cwh] #dskp .dkb,html.dsk[data-cwh] #dskp .dkr,html.dsk[data-cwh] #dskp .dkq,html.dsk[data-cwh] #dskp .dkb b,html.dsk[data-cwh] #dskp .dkb h3,html.dsk[data-cwh] #dskp .dkb span:not(.av){color:#0e1016!important}
+html.dsk[data-cwh] #dskp .dkr:not(#x){border-bottom-color:rgba(20,30,60,.09)}
+html.dsk[data-cwh] #dskp .dkg:not(#x){background:#0e1016!important;color:#fff!important}
 </style>
 <script>(function(){try{var c=window.Capacitor,n=c&&c.isNativePlatform&&c.isNativePlatform(),f=function(){document.documentElement.classList.toggle("dsk",!n&&innerWidth>=1000&&!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)&&!(navigator.maxTouchPoints>1))};f();addEventListener("resize",f)}catch(e){}})()</script>
 </head>
