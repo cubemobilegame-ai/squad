@@ -4239,6 +4239,9 @@ html.dsk body #app .scr.prf.kn2>#kpn[hidden]:not(#x){display:none!important}
 #kpn .kpb.p{background:#fff;color:#000}
 #kpn .kpb.r{color:#ff6b7a;margin-top:14px}
 #kpn .kpb.r.arm{background:#ff453a;color:#fff}
+/* WWW: raczka na wszystkim co klikalne */
+html.dsk button:not(:disabled),html.dsk [role=button],html.dsk a[href],html.dsk label[for],html.dsk summary,html.dsk select,html.dsk input[type=checkbox],html.dsk input[type=radio],html.dsk input[type=range],html.dsk .tg,html.dsk .chip,html.dsk .mrow,html.dsk .srow,html.dsk .sht,html.dsk .kr[data-pu],html.dsk .chrow,html.dsk .hdm button,html.dsk .hmn button,html.dsk .pmm2 button,html.dsk .cal button,html.dsk .sheet [onclick]{cursor:pointer}
+html.dsk button:disabled{cursor:not-allowed}
 </style>
 <script>(function(){try{var c=window.Capacitor,n=c&&c.isNativePlatform&&c.isNativePlatform(),f=function(){document.documentElement.classList.toggle("dsk",!n&&innerWidth>=1000&&!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)&&!(navigator.maxTouchPoints>1))};f();addEventListener("resize",f)}catch(e){}})()</script>
 </head>
@@ -11724,6 +11727,8 @@ document.addEventListener("click",e=>{if(!H.classList.contains("dsk"))return;con
 const side=()=>{const own=document.querySelector("nav.nv5:not(#dsknav)"),u=auth.currentUser,ok=u&&!u.isAnonymous&&!document.querySelector(".scr.stn");
  if(!ok||own){if(nv){nv.remove();nv=null}return}
  if(!nv){try{const w=document.createElement("div");w.innerHTML=nav(/^\/(c|gc)\//.test(gp())?"c":/^\/k/.test(gp())?"k":"h");nv=w.firstElementChild;nv.id="dsknav";nv.querySelectorAll(".gl").forEach(x=>x.remove());document.body.appendChild(nv)}catch(e){}}};
+/* WWW: lapka dla elementow z handlerem onclick (ustawianym w JS) */
+document.addEventListener("mouseover",e=>{if(!document.documentElement.classList.contains("dsk"))return;let n=e.target,i=0;while(n&&n.nodeType===1&&i++<6){if(n.style&&!n.style.cursor&&typeof n.onclick==="function"&&!n.disabled){n.style.cursor="pointer";return}n=n.parentElement}},true);
 const PF_ACC=[["nhd","nbd"],["prh","prb"],["ghd","gbd"],["thh","thb"],["bhd","bgr"]];
 const pfClear=()=>{const pn=document.getElementById("pfd");if(!pn)return;pn.querySelectorAll(".pds").forEach(x=>x.hidden=true);pn.querySelectorAll(".pfemb,.pfif").forEach(x=>x.remove());document.querySelectorAll(".scr.prf.pf .srow.sel2").forEach(x=>x.classList.remove("sel2"))};
 const pfSel=id=>{const pn=document.getElementById("pfd");if(!pn)return;pfClear();pn.querySelectorAll(".pds").forEach(x=>{if(x.dataset.h===id)x.hidden=false});const h=document.getElementById(id);if(h)h.classList.add("sel2")};
