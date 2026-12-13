@@ -4197,6 +4197,10 @@ html.dsk body #app .scr.stn.stn:not(#x) .stsh .legal{text-align:center;margin:14
 #pfd .pfemb .sheet:not(#x){position:static!important;transform:none!important;animation:none!important;width:100%!important;max-width:none!important;max-height:none!important;background:none!important;box-shadow:none!important;border:0!important;padding:0!important;margin:0!important;border-radius:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;overflow:visible!important}
 #pfd .pfemb .grab{display:none!important}
 #pfd .pfemb h2:not(#x){text-align:left!important;font-size:30px!important;margin:6px 0 20px!important;letter-spacing:-.02em}
+html.dsk body .sheetbg.popbg .sheet:not(:has(.conpop)):not(:has(.qrpop)):not(:has(.qtk)):not(#x){width:300px!important;max-width:300px!important;min-width:0!important;left:auto!important;margin:0!important;transform-origin:top right}
+html.dsk:root:has(.xpn:not([hidden])) body .scr.chs:not(#x),html.dsk:root:has(.rxbg) body .scr.chs:not(#x){transform:none!important}
+html.dsk body #app .scr.prf.pf>#pfd:not(#x){max-height:calc(100vh - 48px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent}
+#pfd .pfif{height:calc(100vh - 60px)}
 </style>
 <script>(function(){try{var c=window.Capacitor,n=c&&c.isNativePlatform&&c.isNativePlatform(),f=function(){document.documentElement.classList.toggle("dsk",!n&&innerWidth>=1000&&!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)&&!(navigator.maxTouchPoints>1))};f();addEventListener("resize",f)}catch(e){}})()</script>
 </head>
