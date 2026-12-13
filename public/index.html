@@ -4336,6 +4336,11 @@ html.dsk .mmo.on .mmp:not(#x){transform:none!important;opacity:1}
 html.dsk .mmo .mmg0:not(#x){display:none}
 html.dsk .mmp .mmg:not(#x){grid-template-columns:repeat(4,1fr)}
 html.dsk body #app .scr.dv.n2 .dbxw:not(#x){background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+/* WWW: okna zawsze w pelni zaokraglone (bez kwadratowego dolu) + Usun drop jak reszta szklanych kart */
+html.dsk body .sheetbg:not(.popbg) .sheet:not(#x):not(#y){border-radius:36px!important;padding-bottom:22px!important}
+html.dsk body #app .scr.dv.n2 #dbx:not(#x):not(#y){height:56px!important;border-radius:26px!important;border:0!important;background:rgba(255,255,255,.08)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.11)!important;-webkit-backdrop-filter:blur(26px) saturate(1.3);backdrop-filter:blur(26px) saturate(1.3);color:#ff6b62!important;justify-content:center;gap:10px;font-weight:700;transition:background .18s}
+html.dsk body #app .scr.dv.n2 #dbx:not(#x):not(#y):hover{background:rgba(255,69,58,.2)!important}
+html.dsk body #app .scr.dv.n2 #dbx:not(#x):not(#y) svg{width:20px;height:20px;color:#ff6b62}
 </style>
 <script>(function(){try{var c=window.Capacitor,n=c&&c.isNativePlatform&&c.isNativePlatform(),f=function(){document.documentElement.classList.toggle("dsk",!n&&innerWidth>=1000&&!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)&&!(navigator.maxTouchPoints>1))};f();addEventListener("resize",f)}catch(e){}})()</script>
 </head>
