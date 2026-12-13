@@ -4203,6 +4203,19 @@ html.dsk body #app .scr.prf.pf>#pfd:not(#x){max-height:calc(100vh - 48px);overfl
 #pfd .pfif{height:calc(100vh - 60px)}
 html.dsk body .sheetbg .sheet:has(#dsh):not(#x){width:min(640px,calc(100% - 40px))!important;max-width:640px!important}
 html.dsk body .sheetbg #dsh.shap:not(#x){grid-template-columns:repeat(6,minmax(0,1fr))!important}
+/* nowy drop na WWW: karta na srodku ekranu, przycisk na dole karty */
+html.dsk nav.nv5:not(#x){background:linear-gradient(180deg,#131318 0%,#0e0e12 55%,#221230 100%)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.dsk body #app .scr.nwz:not(#x){left:calc(240px + (100vw - 240px)/2)!important;top:32px!important;bottom:32px!important;height:auto!important;width:min(720px,calc(100vw - 320px))!important;max-width:none!important;transform:translateX(-50%)!important;border-radius:36px!important;background:rgba(255,255,255,.04)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 30px 80px rgba(0,0,0,.5);padding:24px 44px 30px!important}
+html.dsk body #app .scr.nwz .nzh:not(#x){text-align:center}
+html.dsk body #app .scr.nwz .nzfoot:not(#x){display:flex!important;flex-direction:column;align-items:center;gap:6px;padding:18px 0 0!important}
+html.dsk body #app .scr.nwz .nzfoot .cta:not(#x){width:100%!important;max-width:420px;height:56px;margin:0 auto!important}
+html.dsk body #app .scr.nwz .nzl:not(#x){background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important}
+html.dsk body #app .scr.nwz .nzhr:not(#x),html.dsk body #app .scr.nwz .nzro:not(#x){background:none!important;border-radius:0!important;border-bottom:1px solid rgba(255,255,255,.08)!important;min-height:64px;padding-left:6px!important;padding-right:6px!important}
+html.dsk body #app .scr.nwz .nzhr+.nzhr:not(#x):before{display:none!important}
+html.dsk body #app .scr.nwz .nzl>.nzhr:last-of-type:not(#x),html.dsk body #app .scr.nwz .nzl>.nzro:last-child:not(#x){border-bottom:0!important}
+html.dsk body #app .scr.nwz .nzs.on:not(#x){-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 26px),transparent);padding-bottom:26px}
+/* okna na WWW bez uchwytu do wysuwania */
+html.dsk .sheet .grab{display:none!important}
 </style>
 <script>(function(){try{var c=window.Capacitor,n=c&&c.isNativePlatform&&c.isNativePlatform(),f=function(){document.documentElement.classList.toggle("dsk",!n&&innerWidth>=1000&&!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)&&!(navigator.maxTouchPoints>1))};f();addEventListener("resize",f)}catch(e){}})()</script>
 </head>
