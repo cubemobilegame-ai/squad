@@ -4242,6 +4242,10 @@ html.dsk body #app .scr.prf.kn2>#kpn[hidden]:not(#x){display:none!important}
 /* WWW: raczka na wszystkim co klikalne */
 html.dsk button:not(:disabled),html.dsk [role=button],html.dsk a[href],html.dsk label[for],html.dsk summary,html.dsk select,html.dsk input[type=checkbox],html.dsk input[type=radio],html.dsk input[type=range],html.dsk .tg,html.dsk .chip,html.dsk .mrow,html.dsk .srow,html.dsk .sht,html.dsk .kr[data-pu],html.dsk .chrow,html.dsk .hdm button,html.dsk .hmn button,html.dsk .pmm2 button,html.dsk .cal button,html.dsk .sheet [onclick]{cursor:pointer}
 html.dsk button:disabled{cursor:not-allowed}
+/* WWW: pasek pisania stoi w miejscu (bez skoku przy focusie – tryb .kb dotyczy tylko telefonow) */
+html.dsk body .scr.chs #mf:not(#x),html.dsk.kb body .scr.chs #mf:not(#x){transform:none!important;margin-bottom:14px!important;transition:none!important}
+html.dsk body .scr.chs:not(#x),html.dsk.kb body .scr.chs:not(#x){transition:none!important;padding-bottom:0!important}
+html.dsk body .scr.chs .cpan:not(#x),html.dsk.kb body .scr.chs .cpan:not(#x){margin-top:0!important;padding-top:6px!important;border-radius:0!important;transition:none!important}
 </style>
 <script>(function(){try{var c=window.Capacitor,n=c&&c.isNativePlatform&&c.isNativePlatform(),f=function(){document.documentElement.classList.toggle("dsk",!n&&innerWidth>=1000&&!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)&&!(navigator.maxTouchPoints>1))};f();addEventListener("resize",f)}catch(e){}})()</script>
 </head>
