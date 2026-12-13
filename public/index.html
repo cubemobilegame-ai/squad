@@ -4246,6 +4246,13 @@ html.dsk button:disabled{cursor:not-allowed}
 html.dsk body .scr.chs #mf:not(#x),html.dsk.kb body .scr.chs #mf:not(#x){transform:none!important;margin-bottom:14px!important;transition:none!important}
 html.dsk body .scr.chs:not(#x),html.dsk.kb body .scr.chs:not(#x){transition:none!important;padding-bottom:0!important}
 html.dsk body .scr.chs .cpan:not(#x),html.dsk.kb body .scr.chs .cpan:not(#x){margin-top:0!important;padding-top:6px!important;border-radius:0!important;transition:none!important}
+/* nowy drop, ostatni krok: podglad po lewej, wszystkie opcje po prawej – bez przewijania */
+html.dsk body #app .scr.nwz:has(.nzs.on #nzcard):not(#x){width:min(1040px,calc(100vw - 320px))!important}
+html.dsk body #app .scr.nwz .nzs.on:has(#nzcard):not(#x){display:block!important;overflow:hidden!important;columns:2;column-gap:56px;column-fill:auto;-webkit-mask-image:none;mask-image:none;padding-bottom:0}
+html.dsk body #app .scr.nwz .nzs.on #nzcard:not(#x){break-after:column;break-inside:avoid}
+html.dsk body #app .scr.nwz .nzs.on:has(#nzcard)>*:not(#x){break-inside:avoid}
+html.dsk body #app .scr.nwz .nzs.on:has(#nzcard) .nzh:not(#x){text-align:left;margin:8px 0 22px!important}
+html.dsk body #app .scr.nwz .nzs.on:has(#nzcard) .nzhr:not(#x),html.dsk body #app .scr.nwz .nzs.on:has(#nzcard) .nzro:not(#x){min-height:56px}
 </style>
 <script>(function(){try{var c=window.Capacitor,n=c&&c.isNativePlatform&&c.isNativePlatform(),f=function(){document.documentElement.classList.toggle("dsk",!n&&innerWidth>=1000&&!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)&&!(navigator.maxTouchPoints>1))};f();addEventListener("resize",f)}catch(e){}})()</script>
 </head>
