@@ -4344,6 +4344,14 @@ html.dsk body #app .scr.dv.n2 #dbx:not(#x):not(#y) svg{width:20px;height:20px;co
 /* WWW: czat lekko rozciagniety w lewo, pole pisania nizej */
 html.dsk body.dskc .scr.chs:not(#x){padding-left:max(24px,calc((100vw - 1340px)/2 - 80px))!important}
 html.dsk body .scr.chs #mf:not(#x),html.dsk.kb body .scr.chs #mf:not(#x){margin-bottom:4px!important}
+/* WWW: tlo czatu na calym obszarze (takze pod prawym panelem), przezroczysty naglowek, ciemniejszy pasek pisania, podglad tla w obszarze tresci */
+html.dsk[data-cbg] body.dskc .scr.chs.sk:not(#x){width:calc(100% - 240px)!important;padding-right:calc(420px + max(24px,calc((100vw - 1340px)/2)))!important}
+html.dsk[data-cbg] body .scr.chs.sk .cbar:not(#x){background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;box-shadow:none!important;padding-top:16px!important;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+html.dsk[data-cbg]:not([data-theme="light"]) body .sk #mf .mfp.mfp:not(#x){background:rgba(16,16,20,.74)!important;-webkit-backdrop-filter:blur(18px)!important;backdrop-filter:blur(18px)!important}
+html.dsk .cbp:not(#x){left:240px}
+html.dsk .cbp .cpm:not(#x){width:min(760px,calc(100% - 48px));margin:0 auto;box-sizing:border-box}
+html.dsk .cbp .cpb:not(#x){width:min(760px,calc(100% - 48px));margin:0 auto;padding:0 0 28px;box-sizing:border-box}
+html.dsk .cbp .cph2:not(#x){padding-top:18px}
 </style>
 <script>(function(){try{var c=window.Capacitor,n=c&&c.isNativePlatform&&c.isNativePlatform(),f=function(){document.documentElement.classList.toggle("dsk",!n&&innerWidth>=1000&&!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)&&!(navigator.maxTouchPoints>1))};f();addEventListener("resize",f)}catch(e){}})()</script>
 </head>
