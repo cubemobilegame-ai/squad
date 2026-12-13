@@ -4259,6 +4259,9 @@ html.dsk body #app .scr.prf.kn2 .kx:not(.arm):not(#x){width:auto!important;min-w
 html.dsk body #app .scr.prf.kn2 .kx:not(.arm):hover:not(#x){background:rgba(255,255,255,.17)!important}
 html.dsk body #app .scr.prf.kn2 .kx .kxi:not(#x){display:none}
 html.dsk body #app .scr.prf.kn2 .kx .kxt:not(#x){display:inline;font-style:normal}
+/* WWW: menu boczne zawsze widoczne (tryb wyszukiwania/zaznaczania dotyczy tylko dolnego paska telefonu) */
+html.dsk body.nsmode nav.nv5:not(#x),html.dsk body.nsmode #dsknav:not(#x){opacity:1!important;pointer-events:auto!important}
+html.dsk body.nsmode .scr:not(#x){padding-bottom:40px}
 </style>
 <script>(function(){try{var c=window.Capacitor,n=c&&c.isNativePlatform&&c.isNativePlatform(),f=function(){document.documentElement.classList.toggle("dsk",!n&&innerWidth>=1000&&!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)&&!(navigator.maxTouchPoints>1))};f();addEventListener("resize",f)}catch(e){}})()</script>
 </head>
