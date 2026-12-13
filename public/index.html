@@ -4066,6 +4066,7 @@ html.dsk body #app .scr.prf.pf>.sgrp.s-set{grid-column:2;grid-row:4/span 2}
 html.dsk body #app .scr.prf.pf>.sgrp.s-of{grid-column:1/-1;grid-row:6}
 html.dsk body #app .scr.prf.pf>.sgrp.s-inf{grid-column:1/-1;grid-row:7}
 #dsknd{position:fixed;inset:0;z-index:200}
+#dsknd.pre{visibility:hidden;pointer-events:none}
 #dsknd .dnx{position:absolute;inset:0;background:rgba(0,0,0,.4);opacity:0;transition:opacity .22s}
 #dsknd .dnp{position:absolute;top:14px;right:14px;bottom:14px;width:410px;max-width:calc(100vw - 28px);border-radius:30px;overflow:hidden;background:#000;box-shadow:0 24px 70px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.1);transform:translateX(40px);opacity:0;transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .2s}
 #dsknd.on .dnx{opacity:1}#dsknd.on .dnp{transform:none;opacity:1}
@@ -11796,9 +11797,12 @@ const isD=()=>document.documentElement.classList.contains("dsk");
 {const q0=window.qrGroup;window.qrGroup=async(c,name)=>{if(!isD())return q0(c,name);const url=base()+"/g/"+c;let tx=url;try{tx=t("shTxtG",name,url)}catch{}dskShare(url,clean(name||""),tx)}}
 {const q0=window.qrContact;window.qrContact=async()=>{if(!isD())return q0();const u=auth.currentUser;if(!u)return;if(u.isAnonymous)return q0();const url=base()+"/k/"+u.uid+"?n="+encodeURIComponent(sget("nick")||"")+"&a="+myAv();dskShare(url,sget("nick")||t("kLink"),url)}}
 /* WWW: dzwonek wysuwa wąską listę powiadomień z prawej (osadzony widok /n), reszta strony zostaje widoczna */
-{const H=document.documentElement;const nclose=()=>{const d=document.getElementById("dsknd");if(d){d.classList.remove("on");setTimeout(()=>d.remove(),240)}};window.dskNClose=nclose;
- document.addEventListener("click",e=>{if(!H.classList.contains("dsk"))return;const b=e.target.closest&&e.target.closest("#bel");if(!b)return;e.preventDefault();e.stopPropagation();if(document.getElementById("dsknd"))return nclose();
-  const d=document.createElement("div");d.id="dsknd";d.innerHTML='<div class="dnx"></div><div class="dnp"><iframe src="/n'+(DEMO?"?demo":"")+'" title="" allow=""></iframe></div>';document.body.appendChild(d);d.querySelector(".dnx").onclick=nclose;requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add("on")))},true);
+{const H=document.documentElement;const mk=()=>{let d=document.getElementById("dsknd");if(d)return d;d=document.createElement("div");d.id="dsknd";d.className="pre";d.innerHTML='<div class="dnx"></div><div class="dnp"><iframe src="/n'+(DEMO?"?demo":"")+'" title="" allow=""></iframe></div>';document.body.appendChild(d);d.querySelector(".dnx").onclick=nclose;return d};
+ const nclose=()=>{const d=document.getElementById("dsknd");if(d){d.classList.remove("on");setTimeout(()=>d.classList.add("pre"),240)}};window.dskNClose=nclose;
+ /* rozgrzewka: widok powiadomien laduje sie w tle, wiec dzwonek otwiera go od razu */
+ if(window.top===window){let tries=0;const warm=()=>{if(!H.classList.contains("dsk")||document.getElementById("dsknd")||document.hidden)return;if(auth.currentUser&&!auth.currentUser.isAnonymous)mk();else if(tries++<6)setTimeout(warm,4000)};setTimeout(warm,4500)}
+ document.addEventListener("click",e=>{if(!H.classList.contains("dsk"))return;const b=e.target.closest&&e.target.closest("#bel");if(!b)return;e.preventDefault();e.stopPropagation();const ex=document.getElementById("dsknd");if(ex&&ex.classList.contains("on"))return nclose();
+  const d=mk();d.classList.remove("pre");requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add("on")))},true);
  document.addEventListener("keydown",e=>{if(e.key==="Escape")nclose()});
  if(window.top!==window){try{H.classList.add("emb");const g0=window.go;const P0=location.pathname.replace(/\/$/,"");window.go=p=>{if(typeof p==="string"&&p.replace(/\/$/,"")!==P0){try{window.top.go(p);window.top.dskNClose&&window.top.dskNClose();return}catch{}}return g0(p)}}catch{}}}
 setInterval(tick,700)})();
