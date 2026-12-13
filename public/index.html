@@ -11868,6 +11868,21 @@ Object.assign(L.uk,{"n2st": "Старт через", "n2st2": "Старт", "n2t
   new MutationObserver(q).observe(document.documentElement,{childList:true,subtree:true});
   q();window.addEventListener("load",q);
 }catch(e){}})();
+/* haptyka przy przewijaniu: lekkie tyknięcie, gdy zmienia się karta w karuzeli (główna, publiczne) albo wartość kołowrotka godziny */
+(function(){try{
+  const st=new WeakMap();let lt=0;
+  document.addEventListener("scroll",e=>{
+    const el=e.target;if(!el||el.nodeType!==1||document.documentElement.classList.contains("dsk"))return;
+    let k=null;
+    if(el.matches("#list.crl,#list.pubt,.pgt")){const c=el.firstElementChild;if(!c||!c.offsetWidth)return;k=Math.round(el.scrollLeft/(c.offsetWidth+12))}
+    else if(el.classList.contains("wh")){k=Math.round(el.scrollTop/40)}
+    else return;
+    const p=st.get(el);st.set(el,k);
+    if(p===undefined||p===k)return;
+    const n=Date.now();if(n-lt<35)return;lt=n;
+    try{vib(6)}catch{}
+  },{capture:true,passive:true});
+}catch(e){}})();
 
 /* ---------- WIDOK KOMPUTEROWY: prawa kolumna ze szczegółami wybranego dropa (tylko html.dsk) ---------- */
 (()=>{let key="",pan=null,nv=null;const H=document.documentElement;
