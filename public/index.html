@@ -4201,6 +4201,8 @@ html.dsk body .sheetbg.popbg .sheet:not(:has(.conpop)):not(:has(.qrpop)):not(:ha
 html.dsk:root:has(.xpn:not([hidden])) body .scr.chs:not(#x),html.dsk:root:has(.rxbg) body .scr.chs:not(#x){transform:none!important}
 html.dsk body #app .scr.prf.pf>#pfd:not(#x){max-height:calc(100vh - 48px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent}
 #pfd .pfif{height:calc(100vh - 60px)}
+html.dsk body .sheetbg .sheet:has(#dsh):not(#x){width:min(640px,calc(100% - 40px))!important;max-width:640px!important}
+html.dsk body .sheetbg #dsh.shap:not(#x){grid-template-columns:repeat(6,minmax(0,1fr))!important}
 </style>
 <script>(function(){try{var c=window.Capacitor,n=c&&c.isNativePlatform&&c.isNativePlatform(),f=function(){document.documentElement.classList.toggle("dsk",!n&&innerWidth>=1000&&!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)&&!(navigator.maxTouchPoints>1))};f();addEventListener("resize",f)}catch(e){}})()</script>
 </head>
@@ -11700,12 +11702,13 @@ const dskShare=(url,title,txt)=>{vib(10);const ic=(p)=>`<i style="--bc:#202020">
  const s=sheet(`<div class="shn"><div class="shh"><h2>${esc(title)}</h2></div><div class="shap shx" id="dsh">
  <button class="app" data-a="fb"><i class="bi"><img src="/share/fb.png" alt="" draggable="false"></i>Facebook</button>
  <button class="app" data-a="ms"><i class="bi"><img src="/share/ms.png" alt="" draggable="false"></i>Messenger</button>
+ <button class="app" data-a="ig"><i style="--bc:linear-gradient(45deg,#feda75,#fa7e1e 25%,#d62976 50%,#962fbf 75%,#4f5bd5)">${sv('<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><path d="M16.8 7.2h.01" stroke-width="2.6"/>')}</i>Instagram</button>
  <button class="app" data-a="wa"><i style="--bc:#25d366">${sv(wa)}</i>WhatsApp</button>
  <button class="app" data-a="mail">${ic('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>')}Mail</button>
  <button class="app" data-a="copy">${ic('<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>')}${esc(t("shCopy"))}</button></div></div>`);
  const cp=()=>{try{navigator.clipboard.writeText(url)}catch{}toast(t("copied"))},op=u=>window.open(u,"_blank","noopener");
- const A={fb:()=>op("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(url)),ms:()=>{cp();op("https://www.messenger.com/")},wa:()=>op("https://wa.me/?text="+encodeURIComponent(txt||url)),mail:()=>{location.href="mailto:?subject="+encodeURIComponent(title)+"&body="+encodeURIComponent(txt||url)},copy:cp};
- s.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{vib(8);try{A[b.dataset.a]()}catch{}if(b.dataset.a!=="copy"&&b.dataset.a!=="ms")setTimeout(()=>{try{s.close()}catch{}},300)})};
+ const A={fb:()=>op("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(url)),ms:()=>{cp();op("https://www.messenger.com/")},ig:()=>{cp();op("https://www.instagram.com/direct/inbox/")},wa:()=>op("https://wa.me/?text="+encodeURIComponent(txt||url)),mail:()=>{location.href="mailto:?subject="+encodeURIComponent(title)+"&body="+encodeURIComponent(txt||url)},copy:cp};
+ s.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{vib(8);try{A[b.dataset.a]()}catch{}if(b.dataset.a!=="copy"&&b.dataset.a!=="ms"&&b.dataset.a!=="ig")setTimeout(()=>{try{s.close()}catch{}},300)})};
 const isD=()=>document.documentElement.classList.contains("dsk");
 {const q0=window.qrDrop;window.qrDrop=async(c,title)=>{if(!isD())return q0(c,title);const d=S.items.get(c)||(typeof PUB!=="undefined"&&((PUB.items&&PUB.items.get&&PUB.items.get(c))||(PUB.list||[]).find(x=>x.id===c)))||{},url=base()+"/d/"+c;if(dStarted(d)){vib([30,30]);return toast(t("invClosed"))}
   let tx=url;try{tx=t("shTxt",d.title,d.surprise?t("surP").toLowerCase():d.place,when(d.startsAt.toMillis()),url,d.hostNick||sget("nick"))}catch{}dskShare(url,clean(d.title||title||""),tx)}}
