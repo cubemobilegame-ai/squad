@@ -4059,6 +4059,9 @@ html body .qst .qsc.qsc{border-radius:48px;padding:16px;gap:18px}html body .qst 
 .ofb{display:inline-flex;vertical-align:-3px;margin-left:5px;width:16px;height:16px;flex:none}.pnm .ofb{width:22px;height:22px;margin-left:7px;vertical-align:-4px}.ofb svg{width:100%;height:100%;display:block}
 </style>
 <style id="dsk">
+html.dsk #dskp .dkgr{background:linear-gradient(135deg,#3d6bff,#a03cff 60%,#ff5fa2)!important;height:200px}
+html.dsk #dskp .dkm{display:flex;flex-direction:column;gap:2px;max-height:52vh;overflow:auto}
+html.dsk #dskp .dkr{display:flex;align-items:center;gap:12px;padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.07);font:600 15px -apple-system,BlinkMacSystemFont,Roboto,sans-serif;color:#fff}html.dsk #dskp .dkr:last-child{border-bottom:0}
 html.dsk body #app .scr.prf.kn2{display:grid!important;grid-template-columns:360px minmax(0,1fr);gap:14px 40px;align-items:start;max-width:1120px;margin-left:auto!important;margin-right:auto!important;padding-top:34px}
 html.dsk body #app .scr.prf.kn2>*{margin:0!important;min-width:0;grid-column:1}
 html.dsk body #app .scr.prf.kn2>.pfh{grid-column:1/-1}
@@ -4121,7 +4124,7 @@ html.dsk nav.nv5 button.on .ni{background:none!important}
 html.dsk nav.nv5 .ni{width:36px;height:36px}
 html.dsk body nav.nv5 .nl{font-size:15px;font-weight:600;letter-spacing:0;opacity:.95}
 html.dsk nav.nv5 .bd{position:static!important;margin-left:auto;transform:none}
-html body.nsd nav.nv5 button[data-k="p"]{display:none!important}html.dsk body nav.nv5 button[data-k="p"]{display:flex!important;margin-top:auto}html.dsk nav.nv5 button[data-k="p"]::after{content:attr(aria-label);font-size:15px;font-weight:600;opacity:.95}html.dsk nav.nv5 button[data-k="p"] .ni{width:36px;height:36px}
+html body.nsd nav.nv5 button[data-k="p"]{display:none!important}html.dsk body nav.nv5 button[data-k="p"]{display:flex!important;margin-top:auto}html.dsk nav.nv5 button[data-k="p"]::after{content:attr(data-nick);font-size:15px;font-weight:600;opacity:.95;position:relative;top:1px;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}html.dsk nav.nv5 button[data-k="p"] .ni{width:36px;height:36px}
 html.dsk body.dskp #app{padding-right:420px}
 #dskp{display:none}html.dsk #dskp{display:flex;flex-direction:column;position:fixed;right:0;top:0;bottom:0;width:420px;padding:24px 24px 24px 4px;gap:14px;z-index:40;overflow:auto}
 html.dsk #dskp .dkc{position:relative;flex:none;height:300px;border-radius:30px;background-size:cover;background-position:center 25%;overflow:hidden}
@@ -11615,7 +11618,12 @@ const side=()=>{const own=document.querySelector("nav.nv5:not(#dsknav)"),u=auth.
  if(!ok||own){if(nv){nv.remove();nv=null}return}
  if(!nv){try{const w=document.createElement("div");w.innerHTML=nav(/^\/(c|gc)\//.test(gp())?"c":/^\/k/.test(gp())?"k":"h");nv=w.firstElementChild;nv.id="dsknav";nv.querySelectorAll(".gl").forEach(x=>x.remove());document.body.appendChild(nv)}catch(e){}}};
 let nbg=null;const nb=()=>{const on=gp()==="/n";if(!on){if(nbg){nbg.remove();nbg=null}return}if(nbg)return;nbg=document.createElement("div");nbg.id="dsknb";nbg.onclick=()=>go("/");document.body.insertBefore(nbg,document.body.firstChild)};
-const tick=()=>{if(!H.classList.contains("dsk")){if(pan)off();if(nv){nv.remove();nv=null}if(nbg){nbg.remove();nbg=null}return}side();nb();document.querySelectorAll(".cxq:not([data-s]),#qrh:not([data-s])").forEach(b=>{b.dataset.s="1";const o=b.querySelector("svg");if(o){const w=o.getAttribute("width");b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"'+(w?' width="'+w+'" height="'+w+'"':"")+'><path d="M12 15V4M8 8l4-4 4 4M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>'}});
+const tick=()=>{if(!H.classList.contains("dsk")){if(pan)off();if(nv){nv.remove();nv=null}if(nbg){nbg.remove();nbg=null}return}side();nb();document.querySelectorAll('nav.nv5 button[data-k="p"]').forEach(b=>{const n=(sget("nick")||"").trim()||b.getAttribute("aria-label")||"";if(b.dataset.nick!==n)b.dataset.nick=n});document.querySelectorAll(".cxq:not([data-s]),#qrh:not([data-s])").forEach(b=>{b.dataset.s="1";const o=b.querySelector("svg");if(o){const w=o.getAttribute("width");b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"'+(w?' width="'+w+'" height="'+w+'"':"")+'><path d="M12 15V4M8 8l4-4 4 4M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>'}});
+ const gmm=gp().match(/^\/gc\/([\w-]+)/);
+ if(gmm){const g=S.groups.get(gmm[1])||S.groups.get(gmm[1].toUpperCase());if(!g){if(pan)off();return}const M=S.gm[g.id]||[],k="g"+g.id+":"+M.length;
+  if(!pan||key!==k){try{if(!pan){pan=document.createElement("aside");pan.id="dskp";document.body.appendChild(pan)}document.body.classList.remove("dskp");document.body.classList.add("dskc");key=k;
+   pan.innerHTML=`<div class="dkc dkgr"><i></i><div class="dkt"><h2>${esc(clean(g.name||""))}</h2><p>${M.length} ${esc(t("grWho").toLowerCase())}</p></div></div><div class="dkb"><div class="dkn">${esc(t("grWho"))} <b>${M.length}</b></div><div class="dkm">${M.slice(0,40).map(x=>`<div class="dkr">${avc("mini",avIdx(x))}<span>${esc(clean(x.nickname||"?"))}${x.id===g.ownerId?" ★":""}</span></div>`).join("")}</div><button class="dkg s" id="dkd">${esc(t("kSee"))}</button></div>`;
+   pan.querySelector("#dkd").onclick=()=>go("/g/"+g.id)}catch(e){console.warn("dskg",e)}}return}
  const cm=gp().match(/^\/c\/(\w+)/);
  if(cm){const id=cm[1].toUpperCase(),d=S.items.get(id);if(!d){if(pan)off();return}if(!pan||!key.startsWith("c"+id+":")||key!=="c"+id+":"+(S.ppl[id]||[]).length)draw(id,true);return}
  const hm=document.querySelector(".scr.hm #list .cx");if(!hm){if(pan)off();return}
