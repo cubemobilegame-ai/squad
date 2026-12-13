@@ -4071,7 +4071,7 @@ html.dsk body #app .scr.prf.pf>.sgrp.s-inf{grid-column:1/-1;grid-row:7}
 #dsknd.on .dnx{opacity:1}#dsknd.on .dnp{transform:none;opacity:1}
 #dsknd iframe{display:block;width:100%;height:100%;border:0;background:#000}
 html.emb nav,html.emb .bk,html.emb #edg{display:none!important}
-html.dsk #dskp .dkgr{background:linear-gradient(135deg,#3d6bff,#a03cff 60%,#ff5fa2)!important;height:200px}
+html.dsk #dskp .dkgr{height:300px}
 html.dsk #dskp .dkm{display:flex;flex-direction:column;gap:2px;max-height:52vh;overflow:auto}
 html.dsk #dskp .dkr{display:flex;align-items:center;gap:12px;padding:8px 4px;border-bottom:1px solid rgba(255,255,255,.07);font:600 15px -apple-system,BlinkMacSystemFont,Roboto,sans-serif;color:#fff}html.dsk #dskp .dkr:last-child{border-bottom:0}
 html.dsk body #app .scr.prf.kn2{display:grid!important;grid-template-columns:360px minmax(0,1fr);gap:14px 40px;align-items:start;max-width:1120px;margin-left:auto!important;margin-right:auto!important;padding-top:34px}
@@ -11634,7 +11634,8 @@ const tick=()=>{if(!H.classList.contains("dsk")){if(pan)off();if(nv){nv.remove()
  const gmm=gp().match(/^\/gc\/([\w-]+)/);
  if(gmm){const g=S.groups.get(gmm[1])||S.groups.get(gmm[1].toUpperCase());if(!g){if(pan)off();return}const M=S.gm[g.id]||[],k="g"+g.id+":"+M.length;
   if(!pan||key!==k){try{if(!pan){pan=document.createElement("aside");pan.id="dskp";document.body.appendChild(pan)}document.body.classList.remove("dskp");document.body.classList.add("dskc");key=k;
-   pan.innerHTML=`<div class="dkc dkgr"><i></i><div class="dkt"><h2>${esc(clean(g.name||""))}</h2><p>${M.length} ${esc(t("grWho").toLowerCase())}</p></div></div><div class="dkb"><div class="dkn">${esc(t("grWho"))} <b>${M.length}</b></div><div class="dkm">${M.slice(0,40).map(x=>`<div class="dkr">${avc("mini",avIdx(x))}<span>${esc(clean(x.nickname||"?"))}${x.id===g.ownerId?" ★":""}</span></div>`).join("")}</div><button class="dkg s" id="dkd">${esc(t("kSee"))}</button></div>`;
+   let bg="";try{const [c1,c2]=gth(g,g.id);bg=/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(g.ph||"")?`background-image:url('${g.ph}')`:`background-image:linear-gradient(135deg,${c1},${c2})`}catch{}
+   pan.innerHTML=`<div class="dkc dkgr" style="${bg}"><i></i><div class="dkt"><h2>${esc(clean(g.name||""))}</h2><p>${esc(t("tagG"))} · ${M.length}</p></div></div><div class="dkb"><div class="dkn">${esc(t("grWho"))} <b>${M.length}</b></div><div class="dkm">${M.slice(0,40).map(x=>`<div class="dkr">${avc("mini",avIdx(x))}<span>${esc(clean(x.nickname||"?"))}${x.id===g.ownerId?" ★":""}</span></div>`).join("")}</div><button class="dkg s" id="dkd">${esc(t("kSee"))}</button></div>`;
    pan.querySelector("#dkd").onclick=()=>go("/g/"+g.id)}catch(e){console.warn("dskg",e)}}return}
  const cm=gp().match(/^\/c\/(\w+)/);
  if(cm){const id=cm[1].toUpperCase(),d=S.items.get(id);if(!d){if(pan)off();return}if(!pan||!key.startsWith("c"+id+":")||key!=="c"+id+":"+(S.ppl[id]||[]).length)draw(id,true);return}
