@@ -4059,6 +4059,10 @@ html body .qst .qsc.qsc{border-radius:48px;padding:16px;gap:18px}html body .qst 
 .ofb{display:inline-flex;vertical-align:-3px;margin-left:5px;width:16px;height:16px;flex:none}.pnm .ofb{width:22px;height:22px;margin-left:7px;vertical-align:-4px}.ofb svg{width:100%;height:100%;display:block}
 </style>
 <style id="dsk">
+html.dsk body #app .scr.prf.kn2{display:grid!important;grid-template-columns:360px minmax(0,1fr);gap:14px 40px;align-items:start;max-width:1120px;margin-left:auto!important;margin-right:auto!important;padding-top:34px}
+html.dsk body #app .scr.prf.kn2>*{margin:0!important;min-width:0;grid-column:1}
+html.dsk body #app .scr.prf.kn2>.pfh{grid-column:1/-1}
+html.dsk body #app .scr.prf.kn2>#kl,html.dsk body #app .scr.prf.kn2>#ksg{grid-column:2;grid-row:2/span 6}
 html.dsk body .scr.chs{top:0!important;height:100dvh!important;transform:none!important;transition:none!important;animation:none!important}
 html.dsk body .scr.chs #mf,html.dsk body .scr.chs .mfp,html.dsk body .scr.chs #msgs{transition:none!important;animation:none!important}
 html.dsk #dskp .dkb{flex:none!important}
@@ -4077,9 +4081,9 @@ html.dsk body #app .scr.prf.pf>#mo,html.dsk body #app .scr.prf.pf>#mx{grid-colum
 html.dsk body #app .scr.prf.pf .slist{border-radius:26px}
 html body .pfr.pfp h3{color:#fff;width:72%;text-shadow:0 2px 14px rgba(0,0,0,.45)}html body .pfr.pfp:before{display:none}
 html.dsk body #app .scr.chl{max-width:860px;margin-left:auto!important;margin-right:auto!important;padding-top:34px}
-html.dsk body #app .scr.chl #cl,html.dsk body #app .scr.chl .chlist{display:flex;flex-direction:column;gap:8px}
-html.dsk body #app .scr.chl .chrow{padding:14px 20px!important;border-radius:24px;background:rgba(255,255,255,.055);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);border-bottom:0!important;transition:background .18s,transform .18s}
-html.dsk body #app .scr.chl .chrow:hover{background:rgba(255,255,255,.11);transform:translateY(-1px)}
+html.dsk body #app .scr.chl .chrow{padding:14px 14px!important;border-radius:0;background:none!important;box-shadow:none!important;border-bottom:1px solid rgba(255,255,255,.08)!important;transition:background .18s}
+html.dsk body #app .scr.chl .chrow:hover{background:rgba(255,255,255,.05)!important;border-radius:14px}
+html.dsk body #app .scr.chl .chrow:last-child{border-bottom:0!important}
 html.dsk body #app .scr.chl .chrow .cav{width:60px;height:60px}
 html.dsk #dskp .dkx{position:absolute;right:14px;top:14px;z-index:2;width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;font:600 15px -apple-system,Roboto,sans-serif;cursor:pointer}
 html.dsk nav.nv5 button[data-k="p"]::after{margin-left:10px}
@@ -8855,7 +8859,7 @@ function pmScanStop(P){try{const e=P.me&&P.me.getElement&&P.me.getElement(),w=e&
 function pmScanAgain(P){try{if(!P.me)return;if(P.map&&[...P.mk.values()].some(k=>P.map.getBounds().contains(k.getLatLng())))return;const e=P.me.getElement&&P.me.getElement(),w=e&&e.querySelector(".pmmw");if(w){w.classList.remove("scan");void w.offsetWidth;w.classList.add("scan")}}catch{}}
 function pmFit(P,p){const m=P.map;if(!m)return;pmMe(P);const sz=m.getSize(),px=Math.max(Math.min(sz.x,sz.y),200),mpp=60000/px,z=Math.log2(156543.03*Math.cos(p.la*Math.PI/180)/mpp),zz=Math.max(8,Math.min(17,z));
   /* ikona lokalizacji w środku widocznego obszaru (mapa sięga pod dolne menu) */
-  let off=0;try{if(!(P.wrap&&P.wrap.classList.contains("fs"))){const nv=document.querySelector("nav");if(nv)off=Math.round(nv.getBoundingClientRect().height/2)}}catch{}
+  let off=0;try{if(!(P.wrap&&P.wrap.classList.contains("fs"))){const nv=document.documentElement.classList.contains("dsk")?null:document.querySelector("nav");if(nv)off=Math.round(nv.getBoundingClientRect().height/2)}}catch{}
   if(off){const pt=m.project([p.la,p.lo],zz).add([0,off]);m.setView(m.unproject(pt,zz),zz,{animate:true})}else m.setView([p.la,p.lo],zz,{animate:true})}
 async function pubMapLoad(P,hint){try{await pubMapLoad0(P,hint)}catch(e){console.warn("map",e)}}
 /* pobranie dropów dla komórek geohash do wspólnego magazynu P.items (mapa i lista czytają z tego samego) */
