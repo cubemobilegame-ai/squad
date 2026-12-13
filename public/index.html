@@ -4059,6 +4059,9 @@ html body .qst .qsc.qsc{border-radius:48px;padding:16px;gap:18px}html body .qst 
 .ofb{display:inline-flex;vertical-align:-3px;margin-left:5px;width:16px;height:16px;flex:none}.pnm .ofb{width:22px;height:22px;margin-left:7px;vertical-align:-4px}.ofb svg{width:100%;height:100%;display:block}
 </style>
 <style id="dsk">
+html.dsk body #app .scr.hm #amb .ap{display:none!important}
+html.dsk body #app .scr.hm #amb{background:radial-gradient(900px 620px at 82% -8%,rgba(62,98,220,.38),transparent 62%),radial-gradient(820px 620px at 4% 108%,rgba(160,54,150,.32),transparent 62%),#07070d!important}
+html.dsk body #app .scr.hm #amb::after{display:none}
 html.dsk body .scr.chs #mf,html.dsk body .scr.chs .mfp{margin-bottom:28px!important}
 html.dsk body .sheetbg.popbg .sheet:has(.conpop){left:calc(240px + (100vw - 240px)/2)!important;right:auto!important;transform:translateX(-50%)!important;width:min(440px,calc(100vw - 320px))!important;bottom:40px!important;border-radius:32px!important}
 html.dsk body .sheetbg.popbg .sheet:has(.qrpop){left:calc(240px + (100vw - 240px)/2)!important;right:auto!important;margin:0!important;transform:translateX(-50%)!important}
@@ -11583,7 +11586,7 @@ const tick=()=>{if(!H.classList.contains("dsk")){if(pan)off();if(nv){nv.remove()
  if(cm){const id=cm[1].toUpperCase(),d=S.items.get(id);if(!d){if(pan)off();return}if(!pan||!key.startsWith("c"+id+":")||key!=="c"+id+":"+(S.ppl[id]||[]).length)draw(id,true);return}
  const hm=document.querySelector(".scr.hm #list .cx");if(!hm){if(pan)off();return}
  const cur=key.startsWith("h")?key.slice(1).split(":")[0]:null;
- if(!pan||!cur||!S.items.get(cur)||!document.querySelector('.cx[data-id="'+cur+'"]')){const f=document.querySelector(".scr.hm #list .cx");if(f)draw(f.dataset.id,false)}else if(!document.querySelector(".cx.dks")){draw(cur,false)}};
+ if(!pan||!cur||!S.items.get(cur)||!document.querySelector('.cx[data-id="'+cur+'"]')){const f=document.querySelector(".scr.hm #list .cx");if(f)draw(f.dataset.id,false)}else if(!document.querySelector(".cx.dks")){const c=document.querySelector('.cx[data-id="'+cur+'"]');if(c)c.classList.add("dks")}};
 setInterval(tick,700)})();
 </script>
 <script>
