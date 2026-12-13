@@ -467,8 +467,57 @@ async function askAct(env, tokStr, a) {
   return { ok: false, error: "act" };
 }
 
+// ---------- logowanie kodem QR (komputer pokazuje kod, telefon z zalogowaną appką go zatwierdza) ----------
+// dokument qrlogin/{id} (tylko konto usługi): sh = SHA-256 sekretu komputera, st = w|a, uid, exp, ua, pl
+const QA = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+const rid = (n) => [...crypto.getRandomValues(new Uint8Array(n))].map((x) => QA[x % 32]).join("");
+const sha256 = async (s) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)))].map((x) => x.toString(16).padStart(2, "0")).join("");
+const QRL = new Map();
+function qrRate(ip, max) { const now = Date.now(), a = (QRL.get(ip) || []).filter((t) => now - t < 60000); if (a.length >= max) { QRL.set(ip, a); return false; } a.push(now); QRL.set(ip, a); if (QRL.size > 3000) QRL.clear(); return true; }
+const qrBase = (env) => `https://firestore.googleapis.com/v1/projects/${env.PID}/databases/(default)/documents/qrlogin/`;
+async function qrGet(env, id) { const r = await fetch(qrBase(env) + id, { headers: { Authorization: "Bearer " + (await access(env.SA)) } }); if (!r.ok) return null; return obj((await r.json()).fields); }
+async function qrPut(env, id, o) { const f = {}; for (const k in o) f[k] = typeof o[k] === "number" ? { integerValue: String(o[k]) } : { stringValue: String(o[k]) }; const r = await fetch(qrBase(env) + id, { method: "PATCH", headers: { Authorization: "Bearer " + (await access(env.SA)), "Content-Type": "application/json" }, body: JSON.stringify({ fields: f }) }); return r.ok; }
+async function qrDel(env, id) { await fetch(qrBase(env) + id, { method: "DELETE", headers: { Authorization: "Bearer " + (await access(env.SA)) } }).catch(() => {}); }
+async function customToken(sa, uid) {
+  const now = Math.floor(Date.now() / 1000);
+  const head = b64uStr(JSON.stringify({ alg: "RS256", typ: "JWT" }));
+  const claim = b64uStr(JSON.stringify({ iss: sa.client_email, sub: sa.client_email, aud: "https://identitytoolkit.googleapis.com/google.identity.identitytoolkit.v1.IdentityToolkit", iat: now, exp: now + 600, uid }));
+  const pem = sa.private_key.replace(/-----[^-]+-----/g, "").replace(/\s+/g, "");
+  const key = await crypto.subtle.importKey("pkcs8", Uint8Array.from(atob(pem), (c) => c.charCodeAt(0)), { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["sign"]);
+  return head + "." + claim + "." + b64u(await crypto.subtle.sign("RSASSA-PKCS1-v1_5", key, new TextEncoder().encode(head + "." + claim)));
+}
+const qrUa = (ua) => { ua = String(ua || ""); const b = /Edg\//.test(ua) ? "Edge" : /OPR\//.test(ua) ? "Opera" : /Chrome\//.test(ua) ? "Chrome" : /Firefox\//.test(ua) ? "Firefox" : /Safari\//.test(ua) ? "Safari" : "Przeglądarka"; const o = /Windows/.test(ua) ? "Windows" : /Mac OS X|Macintosh/.test(ua) ? "macOS" : /Linux/.test(ua) ? "Linux" : /CrOS/.test(ua) ? "ChromeOS" : ""; return o ? b + " · " + o : b; };
+const qrId = (s) => String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+async function qrApi(env, path, req, cors) {
+  const b = await req.json().catch(() => ({})), ip = req.headers.get("CF-Connecting-IP") || "x";
+  if (path === "/qr/new") {
+    if (!qrRate(ip, 12)) return json({ error: "rate" }, 429, cors);
+    const id = rid(8), s = rid(24), exp = Date.now() + 120000, c = req.cf || {};
+    const pl = [c.city, c.country].filter(Boolean).join(", ");
+    if (!(await qrPut(env, id, { sh: await sha256(s), st: "w", exp, ua: qrUa(req.headers.get("User-Agent")), pl }))) return json({ error: "store" }, 500, cors);
+    return json({ id, s, exp }, 200, cors);
+  }
+  if (path === "/qr/poll") {
+    if (!qrRate(ip + "p", 90)) return json({ error: "rate" }, 429, cors);
+    const id = qrId(b.id); if (id.length !== 8) return json({ st: "x" }, 200, cors);
+    const d = await qrGet(env, id); if (!d || d.exp < Date.now()) { if (d) qrDel(env, id); return json({ st: "x" }, 200, cors); }
+    if (d.st !== "a" || d.sh !== await sha256(String(b.s || ""))) return json({ st: "w" }, 200, cors);
+    await qrDel(env, id);
+    return json({ st: "ok", token: await customToken(env.SA, d.uid) }, 200, cors);
+  }
+  // info / approve: tylko zalogowany użytkownik telefonu
+  let uid; try { uid = await verifyIdToken((req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, ""), env.PID); } catch { return json({ error: "auth" }, 401, cors); }
+  if (!qrRate("u" + uid, 20)) return json({ error: "rate" }, 429, cors);
+  const id = qrId(b.id); if (id.length !== 8) return json({ error: "code" }, 400, cors);
+  const d = await qrGet(env, id); if (!d || d.exp < Date.now() || d.st !== "w") return json({ error: "code" }, 404, cors);
+  if (path === "/qr/info") return json({ ua: d.ua || "", pl: d.pl || "" }, 200, cors);
+  if (path === "/qr/approve") { if (!(await qrPut(env, id, { ...d, st: "a", uid }))) return json({ error: "store" }, 500, cors); return json({ ok: true }, 200, cors); }
+  return json({ error: "not found" }, 404, cors);
+}
+async function qrClean(envRaw) { const SA = JSON.parse(envRaw.FIREBASE_SA), env = { SA, PID: SA.project_id }; const r = await fetch(qrBase(env) + "?pageSize=100", { headers: { Authorization: "Bearer " + (await access(SA)) } }); if (!r.ok) return; for (const x of (await r.json()).documents || []) { const o = obj(x.fields); if (!(o.exp > Date.now())) await qrDel(env, x.name.split("/").pop()); } }
+
 export default {
-  async scheduled(ev, envRaw, ctx) { ctx.waitUntil(launchMail(envRaw).catch(() => {})); ctx.waitUntil(liveStart(envRaw).catch((e) => logEv({ SA: JSON.parse(envRaw.FIREBASE_SA), PID: JSON.parse(envRaw.FIREBASE_SA).project_id }, { kind: "live", err: String(e.message || e).slice(0, 120) }))); ctx.waitUntil(reminders(envRaw).catch((e) => logEv({ SA: JSON.parse(envRaw.FIREBASE_SA), PID: JSON.parse(envRaw.FIREBASE_SA).project_id }, { kind: "rem", err: e.message }))); },
+  async scheduled(ev, envRaw, ctx) { ctx.waitUntil(qrClean(envRaw).catch(() => {})); ctx.waitUntil(launchMail(envRaw).catch(() => {})); ctx.waitUntil(liveStart(envRaw).catch((e) => logEv({ SA: JSON.parse(envRaw.FIREBASE_SA), PID: JSON.parse(envRaw.FIREBASE_SA).project_id }, { kind: "live", err: String(e.message || e).slice(0, 120) }))); ctx.waitUntil(reminders(envRaw).catch((e) => logEv({ SA: JSON.parse(envRaw.FIREBASE_SA), PID: JSON.parse(envRaw.FIREBASE_SA).project_id }, { kind: "rem", err: e.message }))); },
   async fetch(req, envRaw, ctx) {
     const origin = req.headers.get("Origin") || "", allow = ORIGINS.includes(origin) || /^https:\/\/[a-z0-9-]+\.squad-64cd5\.web\.app$/.test(origin);
     const cors = { "Access-Control-Allow-Origin": allow ? origin : ORIGINS[0], "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Authorization, Content-Type", "Access-Control-Max-Age": "86400" };
@@ -482,6 +531,10 @@ export default {
     if (req.method === "POST" && url.pathname === "/ask") {
       let env0; try { const SA = JSON.parse(envRaw.FIREBASE_SA); env0 = { SA, PID: SA.project_id }; } catch { return json({ error: "config" }, 500, cors); }
       try { const b = await req.json(), r = await askAct(env0, b.t, String(b.a || "")); return json(r, r.ok ? 200 : 400, cors); } catch (e) { return json({ ok: false, error: String(e.message || e).slice(0, 80) }, 500, cors); }
+    }
+    if (req.method === "POST" && url.pathname.startsWith("/qr/")) {
+      let envq; try { const SA = JSON.parse(envRaw.FIREBASE_SA); envq = { SA, PID: SA.project_id }; } catch { return json({ error: "config" }, 500, cors); }
+      try { return await qrApi(envq, url.pathname, req, cors); } catch (e) { return json({ error: String(e.message || e).slice(0, 80) }, 500, cors); }
     }
     if (req.method !== "POST" || url.pathname !== "/notify") return json({ error: "not found" }, 404, cors);
     let env;
