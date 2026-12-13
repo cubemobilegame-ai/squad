@@ -4059,6 +4059,13 @@ html body .qst .qsc.qsc{border-radius:48px;padding:16px;gap:18px}html body .qst 
 .ofb{display:inline-flex;vertical-align:-3px;margin-left:5px;width:16px;height:16px;flex:none}.pnm .ofb{width:22px;height:22px;margin-left:7px;vertical-align:-4px}.ofb svg{width:100%;height:100%;display:block}
 </style>
 <style id="dsk">
+html.dsk #dskp .dkx{position:absolute;right:14px;top:14px;z-index:2;width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;font:600 15px -apple-system,Roboto,sans-serif;cursor:pointer}
+html.dsk nav.nv5 button[data-k="p"]::after{margin-left:10px}
+@keyframes dskpop{from{opacity:0;transform:translateY(-10px) scale(.94)}to{opacity:1;transform:none}}
+html.dsk #dsknb{position:fixed;inset:0 0 0 240px;z-index:30;background:rgba(5,5,10,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);overflow:hidden}
+html.dsk #dsknb .dnb-in{position:absolute;inset:0;opacity:.5;pointer-events:none;filter:blur(2px)}
+html.dsk body #app .scr:has(>#nl){position:fixed!important;z-index:60;top:76px;right:28px;left:auto!important;bottom:auto!important;width:440px!important;max-width:calc(100vw - 300px)!important;max-height:calc(100vh - 110px);overflow:auto;padding:16px 16px 20px!important;margin:0!important;border-radius:28px;background:rgba(26,26,38,.9);-webkit-backdrop-filter:blur(28px);backdrop-filter:blur(28px);box-shadow:0 24px 70px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.1);transform-origin:top right;animation:dskpop .26s cubic-bezier(.2,.8,.2,1)}
+html.dsk body #app .scr:has(>#nl) .logo{font-size:24px!important;margin:6px 4px 10px!important}
 html.dsk body #app .scr.hm #amb .ap{display:none!important}
 html.dsk body #app .scr.hm #amb{background:radial-gradient(900px 620px at 82% -8%,rgba(62,98,220,.38),transparent 62%),radial-gradient(820px 620px at 4% 108%,rgba(160,54,150,.32),transparent 62%),#07070d!important}
 html.dsk body #app .scr.hm #amb::after{display:none}
@@ -11571,22 +11578,23 @@ Object.assign(L.uk,{"n2st": "Старт через", "n2st2": "Старт", "n2t
 const off=()=>{if(pan){pan.remove();pan=null}key="";document.body.classList.remove("dskp","dskc")};
 const draw=(id,chat)=>{try{const d=S.items.get(id);if(!d||!d.startsAt)return;if(!pan){pan=document.createElement("aside");pan.id="dskp";document.body.appendChild(pan)}document.body.classList.toggle("dskp",!chat);document.body.classList.toggle("dskc",!!chat);
  const st=d.startsAt.toMillis(),P=S.ppl[id]||[],ins=P.filter(x=>x.status==="in"),lat=P.filter(x=>x.status==="late"),ph=(PHM&&PHM.get(id))||cardPhoto(d),w=when(st),pl=plc(d);key=(chat?"c":"h")+id+":"+P.length;
- pan.innerHTML=`<div class="dkc" style="background-image:url('${esc(ph)}')"><i></i><div class="dkt"><h2>${esc(clean(d.title))}${d.official===true?ofb(d.hostId,1):""}</h2><p>${esc(w)}${pl?` · ${esc(pl)}`:""}</p></div></div>
+ pan.innerHTML=`<div class="dkc" style="background-image:url('${esc(ph)}')"><i></i>${chat?"":'<button class="dkx" id="dkx" aria-label="✕">✕</button>'}<div class="dkt"><h2>${esc(clean(d.title))}${d.official===true?ofb(d.hostId,1):""}</h2><p>${esc(w)}${pl?` · ${esc(pl)}`:""}</p></div></div>
  <div class="dkb"><div class="dkn"><b>${ins.length}</b> IN${lat.length?` · <b>${lat.length}</b> LATE`:""}</div><div class="dkv">${P.filter(x=>x.status==="in"||x.status==="late").slice(0,12).map(x=>avc("mini",avIdx(x))).join("")}</div>
  ${d.note?`<p class="dkq">${esc(d.note)}</p>`:""}${chat?"":`<button class="dkg" id="dkc">${esc(t("nCh"))}</button>`}<button class="dkg${chat?"":" s"}" id="dkd">${esc(t("dsFull"))}</button></div>`;
- if(!chat)pan.querySelector("#dkc").onclick=()=>go("/c/"+id);pan.querySelector("#dkd").onclick=()=>go("/d/"+id);
+ if(!chat){pan.querySelector("#dkc").onclick=()=>go("/c/"+id);pan.querySelector("#dkx").onclick=()=>{document.querySelectorAll(".cx.dks").forEach(e=>e.classList.remove("dks"));off()}}pan.querySelector("#dkd").onclick=()=>go("/d/"+id);
  document.querySelectorAll(".cx.dks").forEach(e=>e.classList.remove("dks"));if(!chat){const c=document.querySelector('.cx[data-id="'+(window.CSS&&CSS.escape?CSS.escape(id):id)+'"]');if(c)c.classList.add("dks")}}catch(e){console.warn("dsk",e)}};
 document.addEventListener("click",e=>{if(!H.classList.contains("dsk"))return;const c=e.target.closest&&e.target.closest(".cx");if(!c||e.target.closest("button"))return;e.preventDefault();e.stopPropagation();draw(c.dataset.id,false)},true);
 /* boczne menu także w widokach, które same go nie mają (czat, drop, profil...) */
 const side=()=>{const own=document.querySelector("nav.nv5:not(#dsknav)"),u=auth.currentUser,ok=u&&!u.isAnonymous&&!document.querySelector(".scr.stn");
  if(!ok||own){if(nv){nv.remove();nv=null}return}
  if(!nv){try{const w=document.createElement("div");w.innerHTML=nav(/^\/(c|gc)\//.test(gp())?"c":/^\/k/.test(gp())?"k":"h");nv=w.firstElementChild;nv.id="dsknav";nv.querySelectorAll(".gl").forEach(x=>x.remove());document.body.appendChild(nv)}catch(e){}}};
-const tick=()=>{if(!H.classList.contains("dsk")){if(pan)off();if(nv){nv.remove();nv=null}return}side();
+let nbg=null;const nb=()=>{const on=gp()==="/n";if(!on){if(nbg){nbg.remove();nbg=null}return}if(nbg)return;nbg=document.createElement("div");nbg.id="dsknb";nbg.onclick=()=>go("/");document.body.insertBefore(nbg,document.body.firstChild)};
+const tick=()=>{if(!H.classList.contains("dsk")){if(pan)off();if(nv){nv.remove();nv=null}if(nbg){nbg.remove();nbg=null}return}side();nb();
  const cm=gp().match(/^\/c\/(\w+)/);
  if(cm){const id=cm[1].toUpperCase(),d=S.items.get(id);if(!d){if(pan)off();return}if(!pan||!key.startsWith("c"+id+":")||key!=="c"+id+":"+(S.ppl[id]||[]).length)draw(id,true);return}
  const hm=document.querySelector(".scr.hm #list .cx");if(!hm){if(pan)off();return}
  const cur=key.startsWith("h")?key.slice(1).split(":")[0]:null;
- if(!pan||!cur||!S.items.get(cur)||!document.querySelector('.cx[data-id="'+cur+'"]')){const f=document.querySelector(".scr.hm #list .cx");if(f)draw(f.dataset.id,false)}else if(!document.querySelector(".cx.dks")){const c=document.querySelector('.cx[data-id="'+cur+'"]');if(c)c.classList.add("dks")}};
+ if(!pan||!cur||!S.items.get(cur)||!document.querySelector('.cx[data-id="'+cur+'"]')){if(pan)off()}else if(!document.querySelector(".cx.dks")){const c=document.querySelector('.cx[data-id="'+cur+'"]');if(c)c.classList.add("dks")}};
 setInterval(tick,700)})();
 </script>
 <script>
