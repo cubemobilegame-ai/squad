@@ -4058,6 +4058,28 @@ html:root:not([data-theme="light"]) body #app .bell.bell.bell,html:root:not([dat
 html body .qst .qsc.qsc{border-radius:48px;padding:16px;gap:18px}html body .qst .dqr.dqr{width:140px!important;max-width:140px!important;height:140px!important;padding:12px!important;border-radius:32px!important}
 .ofb{display:inline-flex;vertical-align:-3px;margin-left:5px;width:16px;height:16px;flex:none}.pnm .ofb{width:22px;height:22px;margin-left:7px;vertical-align:-4px}.ofb svg{width:100%;height:100%;display:block}
 </style>
+<style id="dsk">
+/* WIDOK KOMPUTEROWY (tylko przeglądarka, szeroki ekran; iOS/Android bez zmian – klasa dsk nie włącza się w aplikacjach) */
+html.dsk body{zoom:1!important}
+html.dsk #app{max-width:none!important;margin:0!important;padding-left:240px}
+html.dsk nav.nv5{position:fixed!important;left:0!important;top:0!important;bottom:0!important;right:auto!important;transform:none!important;width:240px!important;max-width:none!important;height:auto!important;border-radius:0!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:6px;padding:28px 14px!important;box-shadow:inset -1px 0 0 rgba(255,255,255,.08)!important;z-index:50}
+html.dsk nav.nv5::before,html.dsk nav.nv5 .gl{display:none!important}
+html.dsk nav.nv5 button{flex:none!important;flex-direction:row!important;justify-content:flex-start!important;gap:12px;width:100%;height:52px;padding:0 10px!important;border-radius:18px!important}
+html.dsk nav.nv5 button.on{background:rgba(255,255,255,.16)!important}
+html.dsk nav.nv5 button.on .ni{background:none!important}
+html.dsk nav.nv5 .ni{width:36px;height:36px}
+html.dsk body nav.nv5 .nl{font-size:15px;font-weight:600;letter-spacing:0;opacity:.95}
+html.dsk nav.nv5 .bd{position:static!important;margin-left:auto;transform:none}
+html body.nsd nav.nv5 button[data-k="p"]{display:none!important}html.dsk body nav.nv5 button[data-k="p"]{display:flex!important;margin-top:auto}html.dsk nav.nv5 button[data-k="p"]::after{content:attr(aria-label);font-size:15px;font-weight:600;opacity:.95}html.dsk nav.nv5 button[data-k="p"] .ni{width:36px;height:36px}
+html.dsk:has(.scr.hm #list .cx),html.dsk body:has(.scr.hm #list .cx){overflow:auto!important;height:auto!important;overscroll-behavior:auto!important}
+html.dsk body #app .scr.hm:has(#list .cx){height:auto!important;min-height:100dvh!important;overflow:visible!important;touch-action:auto!important;padding-bottom:40px!important}
+html.dsk body #app .scr.hm{max-width:1240px;margin:0 auto}
+html.dsk body #app>.scr:not(.hm):not(.chs){max-width:860px;margin:0 auto}
+html.dsk body #app .scr.hm #list.crl{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;overflow:visible;scroll-snap-type:none;margin:26px 0 0!important;padding:0!important;width:100%!important}
+html.dsk body #app .scr.hm .cx{width:auto;max-width:none;height:400px}
+html.dsk body #app .scr.hm #crd,html.dsk body #app .scr.hm .cdots,html.dsk body #app .scr.hm .crdots{display:none!important}
+</style>
+<script>(function(){try{var c=window.Capacitor,n=c&&c.isNativePlatform&&c.isNativePlatform(),f=function(){document.documentElement.classList.toggle("dsk",!n&&innerWidth>=1000&&!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)&&!(navigator.maxTouchPoints>1))};f();addEventListener("resize",f)}catch(e){}})()</script>
 </head>
 <body style="background:#000;margin:0">
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="ng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4F86"/><stop offset="1" stop-color="#38BDF8"/></linearGradient></defs></svg>
