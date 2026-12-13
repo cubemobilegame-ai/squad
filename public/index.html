@@ -11450,11 +11450,11 @@ function peopleSheet(d,code){vib(8);const host=d.hostId===me(),ps=window.__cP||[
   let tab="all";const s=sheet(`<div class="dsh"><h2>${t("dsPT")}</h2><p class="hint" style="margin:0">${nIn} IN${nLa?` · ${nLa} LATE`:""}${pend.length?` · ${pend.length} ${t("dsWait")}`:""}</p><div class="dst" id="dst"></div><div class="dpl" id="dpl"></div><div id="dpf"></div></div>`);s
   const pill=x=>x==="in"?'<span class="dpp i">IN</span>':x==="late"?'<span class="dpp l">LATE</span>':x==="out"?'<span class="dpp">OUT</span>':`<span class="dpp">${t("dsWait")}</span>`;
   const left=()=>Math.max(0,(+d.remAt||0)+12*36e5-Date.now());
-  const draw=()=>{s.querySelector("#dst").innerHTML=TB.map(([k,l,n])=>`<button data-k="${k}" class="${k===tab?"on":""}">${l} ${n}</button>`).join("");
-    const L2=tab==="all"?all:tab==="wait"?pend:all.filter(p=>p.status===tab);
+  const draw=()=>{s.querySelector("#dst").style.display="none";
+    const L2=[...all,...pend];
     s.querySelector("#dpl").innerHTML=L2.map(p=>`<div class="dpr"><span class="avw" data-pu="${esc(p.id)}">${avc("",avIdx(p))}</span><div><b>${esc(p.nickname||"?")}</b>${p.id===d.hostId?`<small>★ ${t("pcOrg")}</small>`:""}</div>${pill(p.status)}</div>`).join("")||`<p class="dhn">${t("dsNone")}</p>`;onlineDots(s.querySelector("#dpl"),".avw[data-pu]");
     const f=s.querySelector("#dpf");f.innerHTML="";
-    if(tab==="wait"&&pend.length){if(left()>0)f.innerHTML=`<p class="dhn">${t("dsRemSent",Math.ceil(left()/36e5))}</p>`;else{f.innerHTML=`<div class="dsb"><button class="dsx a" id="dsr">${t("dsRem")}</button></div><p class="dhn">${t("dsRem12")}</p>`;
+    if(pend.length){if(left()>0)f.innerHTML=`<p class="dhn">${t("dsRemSent",Math.ceil(left()/36e5))}</p>`;else{f.innerHTML=`<div class="dsb"><button class="dsx a" id="dsr">${t("dsRem")}</button></div><p class="dhn">${t("dsRem12")}</p>`;
       f.querySelector("#dsr").onclick=async()=>{if(left()>0)return;const b=f.querySelector("#dsr");b.disabled=true;try{if(!DEMO)await updateDoc(doc(db,"drops",code),{remAt:Date.now()});d.remAt=Date.now();pushNow({kind:"inv",to:pend.map(p=>p.id),k:"d",code});sfx("send");vib([20,30,20])}catch{b.disabled=false;return toast(t("err"))}draw()}}}};
   s.querySelector("#dst").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;tab=b.dataset.k;vib(5);draw()};draw()}
 /* ---------- DODAJ DO KALENDARZA ---------- */
