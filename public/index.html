@@ -4059,6 +4059,7 @@ html body .qst .qsc.qsc{border-radius:48px;padding:16px;gap:18px}html body .qst 
 .ofb{display:inline-flex;vertical-align:-3px;margin-left:5px;width:16px;height:16px;flex:none}.pnm .ofb{width:22px;height:22px;margin-left:7px;vertical-align:-4px}.ofb svg{width:100%;height:100%;display:block}
 </style>
 <style id="dsk">
+html.dsk #dsh{grid-template-columns:repeat(5,1fr)!important}
 html.dsk body #app .scr.prf.pf{display:grid!important;grid-template-columns:320px minmax(0,1fr) minmax(0,1fr);gap:20px 22px;align-items:start;max-width:1180px;margin-left:auto!important;margin-right:auto!important;padding-top:34px}
 html.dsk body #app .scr.prf.pf>*{margin:0!important;min-width:0}
 html.dsk body #app .scr.prf.pf>.pfh{grid-column:1/-1}
@@ -10245,7 +10246,7 @@ const SH=[["ms","Messenger","linear-gradient(135deg,#0a7cff,#a033ff)",BUB+'<path
 const STY=["neon","poster","retro","light"],PACKS={none:[],hype:["🔥","⚡","💥","🚀"],chill:["✨","🌙","🫶","☁️"],party:["🎉","🥳","🪩","🎈"]};
 const CATE={grill:"🍖",pizza:"🍕",bike:"🚲",basket:"🏀",cinema:"🍿",gaming:"🎮",coffee:"☕",gallery:"🎨",skate:"🛹",pub:"🍻",sport:"⚽",house:"🏠",club:"🪩",walk:"🚶",food:"🍽️",trip:"🧳",biz:"🤝",other:"⭐"};
 const OPT_STY={k:"sty",def:"neon",ch:()=>STY.map(v=>[v,t("sty_"+v)])},OPT_PK={k:"pack",def:"hype",ch:()=>Object.keys(PACKS).map(v=>[v,t("pk_"+v)])};
-const QRI='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>';
+const QRI=document.documentElement.classList.contains("dsk")?'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 8l4-4 4 4M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>':'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>';
 let qrLib=null;const loadQR=()=>qrLib||(qrLib=new Promise((ok,no)=>{if(window.qrcode)return ok(window.qrcode);const sc=document.createElement("script");sc.src="/js/qrcode.js";sc.onload=()=>ok(window.qrcode);sc.onerror=no;document.head.append(sc)}));
 const SHI='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 8l4-4 4 4M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>';
 const qtk=(svg,title,sub,cap)=>`<div class="dsh popm qtk"><div class="qth"><div class="qtt"><b>${esc(clean(title||""))}</b>${sub?`<span>${esc(sub)}</span>`:""}</div><button type="button" class="qts" id="qsh" aria-label="${esc(t("kLink"))}">${SHI}</button></div><i class="qtp"></i><div class="dqr">${svg}</div><p class="qtc">${cap}</p></div>`;
@@ -11606,12 +11607,28 @@ const side=()=>{const own=document.querySelector("nav.nv5:not(#dsknav)"),u=auth.
  if(!ok||own){if(nv){nv.remove();nv=null}return}
  if(!nv){try{const w=document.createElement("div");w.innerHTML=nav(/^\/(c|gc)\//.test(gp())?"c":/^\/k/.test(gp())?"k":"h");nv=w.firstElementChild;nv.id="dsknav";nv.querySelectorAll(".gl").forEach(x=>x.remove());document.body.appendChild(nv)}catch(e){}}};
 let nbg=null;const nb=()=>{const on=gp()==="/n";if(!on){if(nbg){nbg.remove();nbg=null}return}if(nbg)return;nbg=document.createElement("div");nbg.id="dsknb";nbg.onclick=()=>go("/");document.body.insertBefore(nbg,document.body.firstChild)};
-const tick=()=>{if(!H.classList.contains("dsk")){if(pan)off();if(nv){nv.remove();nv=null}if(nbg){nbg.remove();nbg=null}return}side();nb();
+const tick=()=>{if(!H.classList.contains("dsk")){if(pan)off();if(nv){nv.remove();nv=null}if(nbg){nbg.remove();nbg=null}return}side();nb();document.querySelectorAll(".cxq:not([data-s]),#qrh:not([data-s])").forEach(b=>{b.dataset.s="1";const o=b.querySelector("svg");if(o){const w=o.getAttribute("width");b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"'+(w?' width="'+w+'" height="'+w+'"':"")+'><path d="M12 15V4M8 8l4-4 4 4M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>'}});
  const cm=gp().match(/^\/c\/(\w+)/);
  if(cm){const id=cm[1].toUpperCase(),d=S.items.get(id);if(!d){if(pan)off();return}if(!pan||!key.startsWith("c"+id+":")||key!=="c"+id+":"+(S.ppl[id]||[]).length)draw(id,true);return}
  const hm=document.querySelector(".scr.hm #list .cx");if(!hm){if(pan)off();return}
  const cur=key.startsWith("h")?key.slice(1).split(":")[0]:null;
  if(!pan||!cur||!S.items.get(cur)||!document.querySelector('.cx[data-id="'+cur+'"]')){if(pan)off()}else if(!document.querySelector(".cx.dks")){const c=document.querySelector('.cx[data-id="'+cur+'"]');if(c)c.classList.add("dks")}};
+/* WWW: zamiast kodu QR — udostępnianie (Facebook, Messenger, WhatsApp, Mail, kopiuj link) */
+const dskShare=(url,title,txt)=>{vib(10);const ic=(p)=>`<i style="--bc:#202020">${sv(p)}</i>`,wa=SH.find(y=>y[0]==="wa")[3];
+ const s=sheet(`<div class="shn"><div class="shh"><h2>${esc(title)}</h2></div><div class="shap shx" id="dsh">
+ <button class="app" data-a="fb"><i class="bi"><img src="/share/fb.png" alt="" draggable="false"></i>Facebook</button>
+ <button class="app" data-a="ms"><i class="bi"><img src="/share/ms.png" alt="" draggable="false"></i>Messenger</button>
+ <button class="app" data-a="wa"><i style="--bc:#25d366">${sv(wa)}</i>WhatsApp</button>
+ <button class="app" data-a="mail">${ic('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>')}Mail</button>
+ <button class="app" data-a="copy">${ic('<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>')}${esc(t("shCopy"))}</button></div></div>`);
+ const cp=()=>{try{navigator.clipboard.writeText(url)}catch{}toast(t("copied"))},op=u=>window.open(u,"_blank","noopener");
+ const A={fb:()=>op("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(url)),ms:()=>{cp();op("https://www.messenger.com/")},wa:()=>op("https://wa.me/?text="+encodeURIComponent(txt||url)),mail:()=>{location.href="mailto:?subject="+encodeURIComponent(title)+"&body="+encodeURIComponent(txt||url)},copy:cp};
+ s.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{vib(8);try{A[b.dataset.a]()}catch{}if(b.dataset.a!=="copy"&&b.dataset.a!=="ms")setTimeout(()=>{try{s.close()}catch{}},300)})};
+const isD=()=>document.documentElement.classList.contains("dsk");
+{const q0=window.qrDrop;window.qrDrop=async(c,title)=>{if(!isD())return q0(c,title);const d=S.items.get(c)||(typeof PUB!=="undefined"&&((PUB.items&&PUB.items.get&&PUB.items.get(c))||(PUB.list||[]).find(x=>x.id===c)))||{},url=base()+"/d/"+c;if(dStarted(d)){vib([30,30]);return toast(t("invClosed"))}
+  let tx=url;try{tx=t("shTxt",d.title,d.surprise?t("surP").toLowerCase():d.place,when(d.startsAt.toMillis()),url,d.hostNick||sget("nick"))}catch{}dskShare(url,clean(d.title||title||""),tx)}}
+{const q0=window.qrGroup;window.qrGroup=async(c,name)=>{if(!isD())return q0(c,name);const url=base()+"/g/"+c;let tx=url;try{tx=t("shTxtG",name,url)}catch{}dskShare(url,clean(name||""),tx)}}
+{const q0=window.qrContact;window.qrContact=async()=>{if(!isD())return q0();const u=auth.currentUser;if(!u)return;if(u.isAnonymous)return q0();const url=base()+"/k/"+u.uid+"?n="+encodeURIComponent(sget("nick")||"")+"&a="+myAv();dskShare(url,sget("nick")||t("kLink"),url)}}
 setInterval(tick,700)})();
 </script>
 <script>
