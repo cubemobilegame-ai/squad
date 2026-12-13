@@ -4321,6 +4321,21 @@ html:not(.dsk) body #app .scr.stn .lgc>#qrl,html:not(.dsk) .sheet .lgc>#qrl{disp
 /* Apple: czarny przycisk z bialym napisem i logo */
 html body #app .scr.stn .lgc>#apl:not(#x),html body .sheet .lgc>#apl:not(#x){background:#000!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)!important}
 html body #app .scr.stn .lgc>#apl:not(#x) svg path{fill:#fff!important}
+/* WWW: mapa wieksza (z adresem i przyblizaniem), Multimedia jako okno na srodku, bez ramki wokol Usun drop */
+html.dsk body .sheetbg:not(.popbg) .sheet:has(.dmm):not(#x){max-width:780px!important;width:calc(100% - 80px)!important}
+html.dsk body .sheetbg .sheet .dmm:not(#x){height:min(440px,54vh)!important;margin:14px 0}
+html.dsk body .sheetbg .sheet .dsh:has(.dmm) h2:not(#x){font-size:26px;text-align:center;margin:6px 0 4px}
+html.dsk .dmm .leaflet-control-zoom:not(#x){border:0!important;border-radius:16px;overflow:hidden;margin:0 14px 14px 0;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+html.dsk .dmm .leaflet-control-zoom a:not(#x){width:40px;height:40px;line-height:40px;font-size:22px;font-weight:600;color:#fff;background:rgba(24,24,28,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:0;border-bottom:1px solid rgba(255,255,255,.1)}
+html.dsk .dmm .leaflet-control-zoom a:last-child:not(#x){border-bottom:0}
+html.dsk .dmm .leaflet-control-zoom a:hover:not(#x){background:rgba(255,255,255,.18);color:#fff}
+html.dsk .dmm:not(#x){cursor:grab}
+html.dsk .mmo:not(#x){left:240px;align-items:center}
+html.dsk .mmo .mmp:not(#x){max-width:660px!important;width:calc(100% - 64px)!important;height:min(640px,82vh)!important;border-radius:36px!important;transform:scale(.96)!important;opacity:0;transition:transform .25s,opacity .25s!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 30px 80px rgba(0,0,0,.6)}
+html.dsk .mmo.on .mmp:not(#x){transform:none!important;opacity:1}
+html.dsk .mmo .mmg0:not(#x){display:none}
+html.dsk .mmp .mmg:not(#x){grid-template-columns:repeat(4,1fr)}
+html.dsk body #app .scr.dv.n2 .dbxw:not(#x){background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
 </style>
 <script>(function(){try{var c=window.Capacitor,n=c&&c.isNativePlatform&&c.isNativePlatform(),f=function(){document.documentElement.classList.toggle("dsk",!n&&innerWidth>=1000&&!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)&&!(navigator.maxTouchPoints>1))};f();addEventListener("resize",f)}catch(e){}})()</script>
 </head>
@@ -11365,9 +11380,9 @@ async function mapSheet(d){vib(8);const ios=/iPhone|iPad|iPod|Macintosh/.test(na
   let pt=null;try{pt=DEMO?{la:52.2297,lo:21.0122}:(d.pt&&isFinite(+d.pt.la)&&isFinite(+d.pt.lo)?{la:+d.pt.la,lo:+d.pt.lo}:await placeGeo(d.place,wxPt(d)||PUB.pos))}catch{}
   const q=pt?pt.la+","+pt.lo:encodeURIComponent(d.place||""),o=s.querySelector("#dso");o.href=ios?"https://maps.apple.com/?q="+q:"https://www.google.com/maps/search/?api=1&query="+q;o.onclick=e=>{if(NATAPP){e.preventDefault();location.href=o.href}};
   const box=s.querySelector("#dsmm");if(!pt){box.style.display="none";return}
-  try{await loadLeaflet();if(!box.isConnected)return;const m=window.L.map(box,{center:[pt.la,pt.lo],zoom:15,zoomControl:false,attributionControl:false,scrollWheelZoom:false,dragging:false,touchZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,tap:false});window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19}).addTo(m);
+  const DK=document.documentElement.classList.contains("dsk");try{await loadLeaflet();if(!box.isConnected)return;const m=window.L.map(box,{center:[pt.la,pt.lo],zoom:DK?16:15,zoomControl:DK,attributionControl:false,scrollWheelZoom:DK,dragging:DK,touchZoom:DK,doubleClickZoom:DK,boxZoom:false,keyboard:false,tap:false});window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19}).addTo(m);try{if(DK&&m.zoomControl)m.zoomControl.setPosition("bottomright")}catch{}
     const ac=getComputedStyle(document.documentElement).getPropertyValue("--acc").trim()||"#FF4F86";window.L.circleMarker([pt.la,pt.lo],{radius:16,color:ac,weight:0,fillColor:ac,fillOpacity:.25}).addTo(m);window.L.circleMarker([pt.la,pt.lo],{radius:7,color:"#fff",weight:3,fillColor:ac,fillOpacity:1}).addTo(m);
-    const fx=()=>{try{m.invalidateSize(false);m.setView([pt.la,pt.lo],15,{animate:false})}catch{}};fx();setTimeout(fx,80);setTimeout(fx,450)}catch{box.style.display="none"}}
+    const fx=()=>{try{m.invalidateSize(false);m.setView([pt.la,pt.lo],DK?16:15,{animate:false})}catch{}};fx();setTimeout(fx,80);setTimeout(fx,450)}catch{box.style.display="none"}}
 function peopleSheet(d,code){vib(8);const host=d.hostId===me(),ps=window.__cP||[],pids=new Set(ps.map(p=>p.id)),pend=host?(d.invd||[]).filter(u=>!pids.has(u)&&u!==d.hostId).map(u=>{const c=S.con.get(u)||{};return{id:u,nickname:c.nickname||"?",av:c.av,ph:c.ph,status:"wait"}}):[];
   const ord={in:0,late:1,out:2},all=[...ps].sort((a,b)=>(a.id===d.hostId?-1:b.id===d.hostId?1:0)||(ord[a.status]??3)-(ord[b.status]??3)),nIn=ps.filter(p=>p.status==="in").length,nLa=ps.filter(p=>p.status==="late").length;
   const TB=[["all",t("dsAll"),all.length]];if(nIn)TB.push(["in","IN",nIn]);if(nLa)TB.push(["late","LATE",nLa]);if(pend.length)TB.push(["wait",t("dsWait"),pend.length]);
