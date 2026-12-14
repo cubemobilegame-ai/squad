@@ -4004,6 +4004,8 @@ html.dsk .chrow{position:relative}html.dsk .chdots{display:flex;position:absolut
 :root[data-theme="light"] html.dsk .chdots,html.dsk:root[data-theme="light"] .chdots{background:rgba(20,30,60,.08);color:#0e1016}
 html .chrow.pnlc{position:fixed!important}html .chrow.pnlc .chdots{display:none!important}html .chrow.pnlc time{opacity:1!important}
 html:not(.dsk) .chrow.pnlc{padding:11px 10px!important}html.dsk .chrow.pnlc{padding:0 16px!important}
+html body #app .scr.pmx .pmcard{left:0!important;right:0!important;bottom:calc(var(--nvt,90px) + 16px)!important}
+html body #app .scr.pmx .pmcard .wdc{width:var(--nvw,calc(100vw - 40px))!important;max-width:none!important}
 /* zaokraglona czcionka tylko na tytule i godzinie dropa */
 html body #app .dz h3,html body #app .dz .dzd,html body #app .scr.dv .hv h1,html body #app .scr.dv .dhero .tm,html body #app .scr.dv .hv .tm,html body #app .scr.hm .cx h2{font-family:Nun,Rbt,Roboto,system-ui,sans-serif!important}
 .hv .hs:empty{display:none!important}
@@ -11383,6 +11385,7 @@ Object.assign(L.hu,{"lpPin": "Kitűzés felülre", "lpUnpin": "Kitűzés megszü
 const clrMap=()=>{try{return JSON.parse(sget("clrc")||"{}")}catch{return{}}},clrAt=k=>+clrMap()[k]||0,isMuted=k=>sget("mut_"+k)==="1";
 const visM=(k,arr)=>{const c=clrAt(k);return c?arr.filter(m=>(m.createdAt?.toMillis?.()||Date.now())>c):arr};
 const hidMap=()=>{try{return JSON.parse(sget("hidc")||"{}")}catch{return{}}};
+setInterval(()=>{try{const n=document.querySelector("nav.nv5");if(!n)return;const r=n.getBoundingClientRect();if(r.width>0&&r.top>0){const d=document.documentElement.style;d.setProperty("--nvw",r.width+"px");d.setProperty("--nvt",(innerHeight-r.top)+"px")}}catch{}},600);
 const hideChat=(g,id)=>{const k=(g?"g_":"")+id,H=hidMap(),n=Date.now();H[k]=n;sset("hidc",JSON.stringify(H));sset("seen_"+k,n);changed()};
 const pinMap=()=>{try{return JSON.parse(sget("pinc")||"{}")}catch{return{}}};
 const syncUserDoc=o=>{try{if(!DEMO&&auth.currentUser&&!auth.currentUser.isAnonymous)setDoc(doc(db,"users",me()),o,{merge:true}).catch(()=>{})}catch{}};
