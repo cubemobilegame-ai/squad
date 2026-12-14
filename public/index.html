@@ -4034,6 +4034,8 @@ html.dsk body #app .scr.dv.n2:not(.gv)>.dvL>#ddsc:not(#x),html.dsk body #app .sc
 html.dsk body #app .scr.dv.n2:not(.gv)>.dvL>#ddsc p:not(#x),html.dsk body #app .scr.dv.n2:not(.gv)>.dvR>#ddsc p:not(#x){font-size:16px;line-height:1.5}
 :root[data-theme="light"] html.dsk body #app .scr.dv.n2:not(.gv)>.dvL>#ddsc:not(#x),:root[data-theme="light"] html.dsk body #app .scr.dv.n2:not(.gv)>.dvR>#ddsc:not(#x){background:rgba(255,255,255,.7)!important;border:.5px solid rgba(20,30,60,.08)!important;box-shadow:0 8px 22px rgba(20,30,60,.06)!important}
 html.dsk body #app .scr.dv.n2:not(.gv)>.dvL>#ddsc:not(#x){order:7!important}
+html.dsk #dskp .dkb.dkds:not(#x){flex:none;padding:16px 20px}
+html.dsk #dskp .dkds p{margin:0;font:500 15px/1.5 -apple-system,BlinkMacSystemFont,'SF Pro Text',Roboto,sans-serif;color:rgba(255,255,255,.88);white-space:pre-wrap;overflow-wrap:anywhere}
 /* zaokraglona czcionka tylko na tytule i godzinie dropa */
 html body #app .dz h3,html body #app .dz .dzd,html body #app .scr.dv .hv h1,html body #app .scr.dv .dhero .tm,html body #app .scr.dv .hv .tm,html body #app .scr.hm .cx h2{font-family:Nun,Rbt,Roboto,system-ui,sans-serif!important}
 .hv .hs:empty{display:none!important}
@@ -12248,7 +12250,7 @@ const off=()=>{if(pan){pan.remove();pan=null}key="";document.body.classList.remo
 const draw=(id,chat)=>{try{const d=S.items.get(id);if(!d||!d.startsAt)return;if(!pan){pan=document.createElement("aside");pan.id="dskp";document.body.appendChild(pan)}document.body.classList.toggle("dskp",!chat);document.body.classList.toggle("dskc",!!chat);
  const st=d.startsAt.toMillis(),P=withHost(d,S.ppl[id]||[]),ins=P.filter(x=>x.status==="in"),lat=P.filter(x=>x.status==="late"),ph=(PHM&&PHM.get(id))||cardPhoto(d),w=when(st),pl=plc(d);key=(chat?"c":"h")+id+":"+P.length;
  pan.innerHTML=`<div class="dkc" style="background-image:url('${esc(ph)}')"><i></i>${chat?"":'<button class="dkx" id="dkx" aria-label="✕">✕</button>'}<div class="dkt"><h2>${esc(clean(d.title))}</h2><p>${esc(w)}${pl?` · ${esc(pl)}`:""}</p></div></div>
- <div class="dkb"><div class="dkn"><b>${ins.length}</b> IN${lat.length?` · <b>${lat.length}</b> LATE`:""}</div><div class="dkv">${P.filter(x=>x.status==="in"||x.status==="late").slice(0,12).map(x=>d.official===true&&x.id===d.hostId?`<span class="ofw">${avc("mini",avIdx(x))}${ofb(d.hostId,1)}</span>`:avc("mini",avIdx(x))).join("")}</div>
+ ${d.desc?`<div class="dkb dkds"><p>${esc(d.desc)}</p></div>`:""}<div class="dkb"><div class="dkn"><b>${ins.length}</b> IN${lat.length?` · <b>${lat.length}</b> LATE`:""}</div><div class="dkv">${P.filter(x=>x.status==="in"||x.status==="late").slice(0,12).map(x=>d.official===true&&x.id===d.hostId?`<span class="ofw">${avc("mini",avIdx(x))}${ofb(d.hostId,1)}</span>`:avc("mini",avIdx(x))).join("")}</div>
  ${d.note?`<p class="dkq">${esc(d.note)}</p>`:""}${chat?"":`<button class="dkg" id="dkc">${esc(t("nCh"))}</button>`}<button class="dkg${chat?"":" s"}" id="dkd">${esc(t("dsFull"))}</button></div>`;
  if(!chat){pan.querySelector("#dkc").onclick=()=>go("/c/"+id);pan.querySelector("#dkx").onclick=()=>{document.querySelectorAll(".cx.dks").forEach(e=>e.classList.remove("dks"));off()}}pan.querySelector("#dkd").onclick=()=>go("/d/"+id);
  document.querySelectorAll(".cx.dks").forEach(e=>e.classList.remove("dks"));if(!chat){const c=document.querySelector('.cx[data-id="'+(window.CSS&&CSS.escape?CSS.escape(id):id)+'"]');if(c)c.classList.add("dks")}}catch(e){console.warn("dsk",e)}};
