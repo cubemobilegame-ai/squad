@@ -4006,6 +4006,16 @@ html .chrow.pnlc{position:fixed!important}html .chrow.pnlc .chdots{display:none!
 html:not(.dsk) .chrow.pnlc{padding:11px 10px!important}html.dsk .chrow.pnlc{padding:0 16px!important}
 html body #app .scr.pmx .pmcard{left:0!important;right:0!important;bottom:calc(var(--nvt,90px) + 16px)!important}
 html body #app .scr.pmx .pmcard .wdc{width:var(--nvw,calc(100vw - 40px))!important;max-width:none!important}
+html body .pnlm{padding:10px!important;border-radius:32px!important;background:rgba(27,27,31,.55)!important;-webkit-backdrop-filter:blur(30px) saturate(1.5)!important;backdrop-filter:blur(30px) saturate(1.5)!important;border:.5px solid rgba(255,255,255,.14)!important;box-shadow:inset 0 .5px 0 rgba(255,255,255,.18),0 20px 50px rgba(0,0,0,.6)!important;overflow:visible!important;box-sizing:border-box}
+html body .pnlm .pnlr{gap:14px!important;height:54px!important;padding:0 18px!important;border:0!important;border-radius:26px!important;font:400 17px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Roboto,sans-serif!important;letter-spacing:-.2px}
+html body .pnlm .pnlr svg{width:22px!important;height:22px!important;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html body .pnlm .pnlr.red{color:#ff6b7a!important}
+html body .pnlm .pnlr:active{background:rgba(255,255,255,.12)!important}
+html body .pnlm .pnlr.red:last-child{position:relative;margin-top:6px}
+html body .pnlm .pnlr.red:last-child:before{content:"";position:absolute;left:-10px;right:-10px;top:-6px;border-top:.5px solid rgba(255,255,255,.16)}
+:root[data-theme="light"] body .pnlm{background:rgba(246,246,250,.7)!important;border:.5px solid rgba(255,255,255,.6)!important;box-shadow:inset 0 .5px 0 rgba(255,255,255,.85),0 18px 48px rgba(0,0,0,.25)!important}
+:root[data-theme="light"] body .pnlm .pnlr{color:#0a0a0c!important}:root[data-theme="light"] body .pnlm .pnlr.red{color:#ff3b30!important}:root[data-theme="light"] body .pnlm .pnlr:active{background:rgba(20,30,60,.08)!important}
+:root[data-theme="light"] body .pnlm .pnlr.red:last-child:before{border-top-color:rgba(60,60,67,.25)}
 /* zaokraglona czcionka tylko na tytule i godzinie dropa */
 html body #app .dz h3,html body #app .dz .dzd,html body #app .scr.dv .hv h1,html body #app .scr.dv .dhero .tm,html body #app .scr.dv .hv .tm,html body #app .scr.hm .cx h2{font-family:Nun,Rbt,Roboto,system-ui,sans-serif!important}
 .hv .hs:empty{display:none!important}
@@ -9251,7 +9261,7 @@ async function loadPub1(){try{
   await Promise.all(L.map(async d=>{try{d.P=await pubPs(d.id)}catch{d.P=[]}}));
   PUB.list=L.sort((a,b)=>a.startsAt.toMillis()-b.startsAt.toMillis())}
   /* własnych dropów nie pokazujemy w Publicznych – są w Moich dropach */
-  PUB.list=(PUB.list||[]).filter(d=>d.hostId!==me()||d.official===true);
+  PUB.list=(PUB.list||[]).filter(d=>d.hostId!==me());
   PUB.err=null;PUB.at=Date.now()}catch(e){console.warn("pub",e);PUB.em=String(e?.code||e?.message||e).slice(0,80);PUB.err=e?.code===1||/denied/i.test(e?.message||"")?"deny":"err"}}
 const PR=["pr1","pr2","pr3","pr4","pr5","pr6"],PRI=["👀","🔒","📣","🚫","🆘","⛔"];
 const pubRulesHtml=()=>`<div class="pubr"><img src="/e/lock.webp" alt=""><h3>${t("prT")}</h3><p class="prl">${t("prLead")}</p>
@@ -9371,7 +9381,7 @@ async function pubFetch(P,cs){const m=P.map,now=Date.now(),need=cs.filter(c=>!(P
     rs.forEach(q=>q.docs.forEach(x=>{const d={...x.data(),id:x.id};if(d.geo&&!isHid(d.id))P.items.set(d.id,d)}))}}
 const pubBoxCells=m=>{const b=m.getBounds();let cs=cellsBox(b.getSouth(),b.getWest(),b.getNorth(),b.getEast());return cs.length>120?cs.slice(0,120):cs};
 /* lista = to, co widać na mapie (jej bieżący obszar) */
-const pubBoxList=()=>{const P=PUB.M,b=P.map.getBounds(),now=Date.now();return[...P.items.values()].filter(d=>d.startsAt?.toMillis?.()>now&&d.geo&&(d.hostId!==me()||d.official===true)&&!isBlk(d.hostId)&&b.contains(dmp(d))).sort((a,c)=>a.startsAt.toMillis()-c.startsAt.toMillis())};
+const pubBoxList=()=>{const P=PUB.M,b=P.map.getBounds(),now=Date.now();return[...P.items.values()].filter(d=>d.startsAt?.toMillis?.()>now&&d.geo&&d.hostId!==me()&&!isBlk(d.hostId)&&b.contains(dmp(d))).sort((a,c)=>a.startsAt.toMillis()-c.startsAt.toMillis())};
 const pubBoxKey=()=>{const b=PUB.M.map.getBounds(),f=v=>v.toFixed(3);return[b.getSouth(),b.getWest(),b.getNorth(),b.getEast()].map(f).join(",")};
 async function pubBoxLoad(){const P=PUB.M;if(!P||!P.map)return;try{await pubFetch(P,pubBoxCells(P.map));const L=pubBoxList().slice(0,40);
   await Promise.all(L.map(async d=>{if(d.P)return;try{if(DEMO)d.P=d.P||[];else d.P=await pubPs(d.id)}catch{d.P=[]}}));
