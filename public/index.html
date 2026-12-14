@@ -3778,6 +3778,23 @@ html body #app .scr.dv.n2:not(.gv) .alc4 .ahint,html body #app .scr.dv.n2:not(.g
 /* kreator: zdjecie karty nie jest przykrywane niebieskim gradientem */
 html body #app .scr.nwz .dz.f.nzdz.nzph:not(.nzlive):not(#_){background:linear-gradient(90deg,rgba(8,8,10,.78) 0%,rgba(8,8,10,.46) 55%,rgba(8,8,10,.1) 100%),var(--nzp) center/cover no-repeat!important;color:#fff!important;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.16)!important}
 html body #app .scr.nwz .dz.f.nzdz.nzph:not(.nzlive):not(#_) h3,html body #app .scr.nwz .dz.f.nzdz.nzph:not(.nzlive):not(#_) p{color:#fff!important}
+/* kreator dropa – karta-edytor (wariant C): duża karta, zdjęcie podstawia się samo po wpisaniu nazwy */
+html body #app .scr.nwz .nzdz:not(#_):not(#_){position:relative;overflow:hidden;isolation:isolate;display:flex!important;flex-direction:column;justify-content:flex-end!important;border-radius:38px!important;padding:22px!important;margin:0!important;color:#fff!important;background:linear-gradient(165deg,#212128,#0e0e12)!important;box-shadow:0 30px 60px -26px rgba(0,0,0,.75),inset 0 0 0 1px rgba(255,255,255,.09)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body #app .scr.nwz #nzc1.nzdz:not(#_):not(#_){height:clamp(230px,calc(var(--vvh,100dvh) - 300px),540px)}
+html body #app .scr.nwz #nzcard .nzdz:not(#_):not(#_){min-height:min(400px,52dvh)}
+html body #app .scr.nwz .nzdz:not(#_):not(#_)::before{display:block!important;content:"";position:absolute;inset:0;z-index:-2;background:var(--nzp) center/cover no-repeat;opacity:0;transform:scale(1.06);transition:opacity .6s ease,transform 1.1s ease}
+html body #app .scr.nwz .nzdz:not(#_):not(#_).nzph::before{opacity:1;transform:scale(1)}
+html body #app .scr.nwz .nzdz:not(#_):not(#_)::after{display:block!important;content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(8,8,12,.28) 0%,rgba(8,8,12,.06) 34%,rgba(8,8,12,.84) 100%)}
+html body #app .scr.nwz .nzdz:not(#_):not(#_).nzph{background:#0e0e12!important}
+html body #app .scr.nwz .nzdz:not(#_):not(#_) .dzt{position:absolute;left:20px;top:20px;min-height:0}
+html body #app .scr.nwz .nzdz:not(#_):not(#_) h3,html body #app .scr.nwz .nzdz:not(#_):not(#_) h3 input{color:#fff!important;font:800 36px/1.06 -apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text',Rbt,Roboto,sans-serif!important;letter-spacing:-.03em!important;margin:0 0 10px!important;caret-color:#fff}
+html body #app .scr.nwz .nzdz:not(#_):not(#_) h3 input::placeholder{color:rgba(255,255,255,.34)!important;font-weight:800}
+html body #app .scr.nwz .nzdz:not(#_):not(#_) p{color:rgba(255,255,255,.78)!important;opacity:1!important;font-size:15px!important;margin:0 0 6px!important}
+html body #app .scr.nwz .nzdz:not(#_):not(#_) .dzd,html body #app .scr.nwz .nzdz:not(#_):not(#_) .dzp,html body #app .scr.nwz .nzdz:not(#_):not(#_) .dzr,html body #app .scr.nwz .nzdz:not(#_):not(#_) .dzc{background:rgba(255,255,255,.16)!important;color:#fff!important;border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+html body #app .scr.nwz .nzdz:not(#_):not(#_) .dzr.h{background:rgba(255,255,255,.9)!important;color:#0b0b12!important}
+html body #app .scr.nwz .nzdz:not(#_):not(#_) .dzb{margin:6px 0 0!important}
+html body #app .scr.nwz .nzdz:not(#_):not(#_) .dzg{background:#fff!important;color:#0b0b12!important;width:46px;height:46px}
+html body #app .scr.nwz #nzc1.nzdz:not(#_):not(#_) .nzcnt{position:absolute;right:22px;top:22px;margin:0;color:rgba(255,255,255,.5)}
 /* zaokraglona czcionka tylko na tytule i godzinie dropa */
 html body #app .dz h3,html body #app .dz .dzd,html body #app .scr.dv .hv h1,html body #app .scr.dv .dhero .tm,html body #app .scr.dv .hv .tm,html body #app .scr.hm .cx h2{font-family:Nun,Rbt,Roboto,system-ui,sans-serif!important}
 .hv .hs:empty{display:none!important}
@@ -9635,14 +9652,14 @@ function newView(){
   const nzIW=()=>{if(!nzWheel){nzWheel=true;wheel($("#hh"),t0.getHours());wheel($("#mm"),Math.min(11,Math.round(t0.getMinutes()/5)))}};
   const nzHub=()=>{const w=$("#nzhv2"),p=$("#nzhv3"),c=$("#nzhv4");if(w)w.textContent=nzWhen();if(p){const v=$("#pl").value.trim();p.textContent=v||t("nzNeedP");p.classList.toggle("mt",!v)}if(c){const n=selC.size+selG.size;c.textContent=n?String(n):t("nzLater");c.classList.toggle("mt",!n)}const d5=$("#nzhv5");if(d5){const dv=$("#dsc").value.trim().replace(/\s+/g," ");d5.textContent=dv||"+";d5.classList.toggle("mt",!dv)}};
   const nzPhU=()=>{const v=$("#ti").value.trim();if(!v)return"";try{const u=cardPhoto({title:v,id:"nzpv",category:cat});CPU.delete(u.slice(4,-5));return u}catch{return""}};
-  const nzPh=el=>{if(!el)return;const u=nzPhU();el.classList.toggle("nzph",!!u);if(u)el.style.setProperty("--nzp",'url("'+u+'")');else el.style.removeProperty("--nzp")};
+  const nzPh=el=>{if(!el)return;const u=nzPhU();if(!u){el.classList.remove("nzph");el.style.removeProperty("--nzp");return}const v='url("'+u+'")',ap=()=>{el.classList.add("nzph");el.style.setProperty("--nzp",v)};if(el.style.getPropertyValue("--nzp")===v){ap();return}const im=new Image();im.onload=ap;im.onerror=ap;im.src=u};
   const nzC1=()=>{const d=$("#nzc1d");if(d)d.innerHTML=DZCAL+(fit?esc(t("fitS2")):dzChip((nzWheel?calcTm():t0).getTime()))};
   const nzShow=n=>{const rt=document.querySelector(".scr.nwz");if(rt)rt.classList.toggle("nzbk",n<nzStep);nzStep=n;document.querySelectorAll(".nzs").forEach(x=>x.classList.toggle("on",+x.dataset.s===n));document.querySelectorAll("#nzp i").forEach((x,i)=>x.classList.toggle("on",i<n));
     $("#nzl").hidden=n!==4;$("#nzn").textContent=nzNextLab();{const xb=$("#nzx");if(xb){xb.style.visibility=n===1?"hidden":"";xb.style.pointerEvents=n===1?"none":""}}
     if(n===2){$("#nzsub").textContent="";{const bx=$("#nzb2"),u=nzPhU();bx.firstChild.textContent=$("#ti").value.trim();bx.style.backgroundImage=u?'linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.62)),url("'+u+'")':"";bx.hidden=!u}if(nzWheel){setTimeout(()=>{$("#hh").scrollTop=wv($("#hh"))*40;$("#mm").scrollTop=wv($("#mm"))*40},0)}if(!nzWheel){nzWheel=true;wheel($("#hh"),t0.getHours());wheel($("#mm"),Math.min(11,Math.round(t0.getMinutes()/5)))}}
     if(n===3){if(!cmM)cmShow(cmMe?[cmMe.la,cmMe.lo]:[52,19.4],cmMe?14:6);else setTimeout(()=>cmM&&cmM.invalidateSize(),30)}
     if(n===4)nzWho();if(n===5){nzIW();nzCard();nzHub();if($("#rptw"))$("#rptw").hidden=fit}
-    if(n===1){nzC1();setTimeout(()=>{try{$("#ti").focus()}catch{}},250)}else{try{document.activeElement&&document.activeElement.blur()}catch{}}};
+    if(n===1){nzC1();nzPh($("#nzc1"));setTimeout(()=>{try{$("#ti").focus()}catch{}},250)}else{try{document.activeElement&&document.activeElement.blur()}catch{}}};
   const nzNext=()=>{if(nzStep===1){if(!$("#ti").value.trim()){vib([50,30,50]);return toast(t("nzNeed"))}if(isBad($("#ti").value)||isBad($("#dsc").value)){vib([50,30,50]);return toast(t("noBad"))}}
     if(nzStep===3&&!$("#pl").value.trim()&&!cmPt){vib([50,30,50]);return toast(t("nzNeedP"))}
     vib(8);if(nzStep===1)return nzShow(5);if(nzEdit&&nzStep>=2&&nzStep<=4){nzEdit=false;return nzShow(5)}if(nzStep===5){if(isBad($("#dsc").value)){vib([50,30,50]);return toast(t("noBad"))}if(!$("#pl").value.trim()&&!cmPt){vib([50,30,50]);toast(t("nzNeedP"));nzEdit=true;return nzShow(3)}if(!selC.size&&!selG.size&&!nzLtr){const sh=sheet("");const box=sh.firstChild;box.innerHTML=`<div class="grab"></div><h2 class="arh">${t("nzAskT")}</h2><p class="arp">${t("nzAskD")}</p><div class="arr two nzds"><button class="arb" id="nzak">${t("nzAskN")}</button><button class="arb on" id="nzay">${t("nzAskY")}</button></div>`;box.querySelector("#nzak").onclick=()=>{vib(8);sh.close();nzEdit=true;nzShow(4)};box.querySelector("#nzay").onclick=()=>{vib(10);sh.close();nzLtr=true;nzRun()};return}return nzRun()}nzShow(nzStep+1)};
@@ -9654,7 +9671,7 @@ function newView(){
   $("#nzc1g").onclick=e=>{e.preventDefault();e.stopPropagation();nzNext()};
   document.querySelectorAll(".nzhr[data-go]").forEach(b=>b.onclick=()=>{vib(8);nzEdit=true;nzShow(+b.dataset.go)});
   $("#nzds").onclick=()=>{vib(8);const x=$("#nzdx"),o=!x.classList.contains("open");x.classList.toggle("open",o);$("#nzdc").classList.toggle("op",o);if(o)setTimeout(()=>{try{$("#dsc").focus()}catch{}},340)};
-  let nzPT=0;$("#ti").addEventListener("input",()=>{$("#tic").textContent=$("#ti").value.length+" / 40";});$("#dsc").addEventListener("input",()=>{$("#dsn").textContent=$("#dsc").value.length+" / 200"});
+  let nzPT=0;$("#ti").addEventListener("input",()=>{$("#tic").textContent=$("#ti").value.length+" / 40";clearTimeout(nzPT);nzPT=setTimeout(()=>nzPh($("#nzc1")),280)});$("#dsc").addEventListener("input",()=>{$("#dsn").textContent=$("#dsc").value.length+" / 200"});
   $("#ti").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();nzNext()}});
   document.querySelectorAll(".nzf").forEach(f=>f.addEventListener("focusin",()=>{document.querySelectorAll(".nzf").forEach(x=>x.classList.toggle("on",x===f))}));
   $("#rptw").onclick=e=>{if(!e.target.closest("#rp"))$("#rpt").onclick()};$("#rpt").onclick=(e)=>{if(e&&e.stopPropagation)e.stopPropagation();vib(10);const on=$("#rp").hidden;$("#rpt").classList.toggle("on",on);$("#rp").hidden=!on;if(on){const c=document.querySelector("#rp .chip.on")||document.querySelector("#rp .chip");rep=c.dataset.r;document.querySelectorAll("#rp .chip").forEach(x=>x.classList.toggle("on",x===c))}else rep="no"};
