@@ -11880,6 +11880,9 @@ Object.assign(L.uk,{"n2st": "Старт через", "n2st2": "Старт", "n2t
 /* haptyka przy przewijaniu: lekkie tyknięcie, gdy zmienia się karta w karuzeli (główna, publiczne) albo wartość kołowrotka godziny */
 (function(){try{
   const st=new WeakMap();let lt=0;
+  let sel=0,selT=0;
+  /* natywne 'tykniecie wyboru' (jak w kolowrotku iOS) – wyraznie wyczuwalne; zapas: srednie uderzenie */
+  const tick=()=>{if(sget("n_snd")==="0")return;try{const H=NP("Haptics");if(H&&H.selectionChanged){if(!sel){H.selectionStart();sel=1}H.selectionChanged();clearTimeout(selT);selT=setTimeout(()=>{try{H.selectionEnd()}catch{}sel=0},500);return}if(H&&H.impact){H.impact({style:"MEDIUM"});return}}catch{}try{vib(14)}catch{}};
   document.addEventListener("scroll",e=>{
     const el=e.target;if(!el||el.nodeType!==1||document.documentElement.classList.contains("dsk"))return;
     let k=null;
@@ -11888,8 +11891,8 @@ Object.assign(L.uk,{"n2st": "Старт через", "n2st2": "Старт", "n2t
     else return;
     const p=st.get(el);st.set(el,k);
     if(p===undefined||p===k)return;
-    const n=Date.now();if(n-lt<35)return;lt=n;
-    try{vib(6)}catch{}
+    const n=Date.now();if(n-lt<25)return;lt=n;
+    tick();
   },{capture:true,passive:true});
 }catch(e){}})();
 
