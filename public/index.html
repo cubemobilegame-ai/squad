@@ -9251,7 +9251,7 @@ async function loadPub1(){try{
   await Promise.all(L.map(async d=>{try{d.P=await pubPs(d.id)}catch{d.P=[]}}));
   PUB.list=L.sort((a,b)=>a.startsAt.toMillis()-b.startsAt.toMillis())}
   /* własnych dropów nie pokazujemy w Publicznych – są w Moich dropach */
-  PUB.list=(PUB.list||[]).filter(d=>d.hostId!==me());
+  PUB.list=(PUB.list||[]).filter(d=>d.hostId!==me()||d.official===true);
   PUB.err=null;PUB.at=Date.now()}catch(e){console.warn("pub",e);PUB.em=String(e?.code||e?.message||e).slice(0,80);PUB.err=e?.code===1||/denied/i.test(e?.message||"")?"deny":"err"}}
 const PR=["pr1","pr2","pr3","pr4","pr5","pr6"],PRI=["👀","🔒","📣","🚫","🆘","⛔"];
 const pubRulesHtml=()=>`<div class="pubr"><img src="/e/lock.webp" alt=""><h3>${t("prT")}</h3><p class="prl">${t("prLead")}</p>
@@ -9371,7 +9371,7 @@ async function pubFetch(P,cs){const m=P.map,now=Date.now(),need=cs.filter(c=>!(P
     rs.forEach(q=>q.docs.forEach(x=>{const d={...x.data(),id:x.id};if(d.geo&&!isHid(d.id))P.items.set(d.id,d)}))}}
 const pubBoxCells=m=>{const b=m.getBounds();let cs=cellsBox(b.getSouth(),b.getWest(),b.getNorth(),b.getEast());return cs.length>120?cs.slice(0,120):cs};
 /* lista = to, co widać na mapie (jej bieżący obszar) */
-const pubBoxList=()=>{const P=PUB.M,b=P.map.getBounds(),now=Date.now();return[...P.items.values()].filter(d=>d.startsAt?.toMillis?.()>now&&d.geo&&d.hostId!==me()&&!isBlk(d.hostId)&&b.contains(dmp(d))).sort((a,c)=>a.startsAt.toMillis()-c.startsAt.toMillis())};
+const pubBoxList=()=>{const P=PUB.M,b=P.map.getBounds(),now=Date.now();return[...P.items.values()].filter(d=>d.startsAt?.toMillis?.()>now&&d.geo&&(d.hostId!==me()||d.official===true)&&!isBlk(d.hostId)&&b.contains(dmp(d))).sort((a,c)=>a.startsAt.toMillis()-c.startsAt.toMillis())};
 const pubBoxKey=()=>{const b=PUB.M.map.getBounds(),f=v=>v.toFixed(3);return[b.getSouth(),b.getWest(),b.getNorth(),b.getEast()].map(f).join(",")};
 async function pubBoxLoad(){const P=PUB.M;if(!P||!P.map)return;try{await pubFetch(P,pubBoxCells(P.map));const L=pubBoxList().slice(0,40);
   await Promise.all(L.map(async d=>{if(d.P)return;try{if(DEMO)d.P=d.P||[];else d.P=await pubPs(d.id)}catch{d.P=[]}}));
@@ -9388,7 +9388,7 @@ async function pubMapLoad0(P,hint){pmMe(P);const m=P.map;if(!m)return;
       if(pt)C.set(d.id,{...(P.items.get(d.id)||{}),...d,pt:{la:pt.la,lo:pt.lo},id:d.id});else if(d.place&&!(P.gc&&P.gc.has(d.id)))need.push(d)});
     vis=[...C.values()];
     if(need.length&&!DEMO){P.gc=P.gc||new Map();need.slice(0,12).forEach(async d=>{P.gc.set(d.id,null);try{const g=await placeGeo(clean(d.place),PUB.pos||null);if(g){P.gc.set(d.id,{la:g.la,lo:g.lo});if(sget("mflt")==="mine")pubMapLoad(P,hint)}}catch{}})}}
-  else vis=[...P.items.values()].filter(d=>d.startsAt?.toMillis?.()>now&&d.geo&&d.hostId!==me()&&!isBlk(d.hostId));
+  else vis=[...P.items.values()].filter(d=>d.startsAt?.toMillis?.()>now&&d.geo&&(d.hostId!==me()||d.official===true)&&!isBlk(d.hostId));
   P.vis=vis;
   if(vis.some(d=>m.getBounds().contains(dmp(d)))){P.scanEnd=0;pmScanStop(P)}
   {let n=0;const wt=Math.max(0,(P.scanEnd||0)-Date.now()-500);vis.forEach(d=>{if(P.mk.has(d.id))return;const k=window.L.marker(dmp(d),{icon:pubMapIcon(d)});k.on("click",()=>pubMapCard(P,d));P.mk.set(d.id,k);if(wt>0){const dl=wt+(n++)*80;setTimeout(()=>{if(P.mk.get(d.id)===k)P.cl.addLayer(k)},dl)}else P.cl.addLayer(k)})}
