@@ -1385,7 +1385,7 @@ body:has(.scr.prf) .sheet,body:has(.pscr) .sheet{background:#0b0b0b}body:has(.sc
 .scr.chl .gbadge{display:block;margin:8px 0 18px 2px;padding:0;border-radius:0;background:none;font:500 16px -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Rbt,Roboto,sans-serif;letter-spacing:0;text-transform:none;color:#8e8e8e}
 .scr.chl .chf{display:flex;gap:0;margin:0 0 8px;padding:4px;border-radius:99px;background:#0d0d0d}
 .scr.chl .chf button{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 6px;white-space:nowrap;font-size:15px!important;border:0;border-radius:99px;background:none;color:#8e8e8e;font:700 16px -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Rbt,Roboto,sans-serif;position:relative}
-.chf button[data-f="h"]{gap:9px!important;justify-content:flex-start}.chf button[data-f="h"] .cfb{margin-left:auto}.hvl{display:inline-flex;align-items:center;gap:9px;opacity:.6}.hvl svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}.hvl .hvd{opacity:1}.chf button[data-f="h"] .cfb{opacity:.35!important}.hvd{width:8px;height:8px;border-radius:50%;background:#4f86ff;flex:none;display:inline-block}.scr.chl .chf button[hidden]{display:none!important}.scr.chl .chf button.on{background:var(--acc);color:#fff}
+.chf button[data-f="h"]{gap:9px!important;justify-content:flex-start}.chf button[data-f="h"] .cfb{margin-left:auto}.hvn{text-align:center;font-size:13.5px;line-height:1.45;padding:18px 28px 8px;color:rgba(255,255,255,.4)}:root[data-theme="light"] .hvn{color:rgba(14,16,24,.45)}.hvl{display:inline-flex;align-items:center;gap:9px;opacity:.6}.hvl svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}.hvl .hvd{opacity:1}.chf button[data-f="h"] .cfb{opacity:.35!important}.hvd{width:8px;height:8px;border-radius:50%;background:#4f86ff;flex:none;display:inline-block}.scr.chl .chf button[hidden]{display:none!important}.scr.chl .chf button.on{background:var(--acc);color:#fff}
 .scr.chl .cfb{position:static;display:inline-grid;margin:0;min-width:19px;height:19px;padding:0 5px;background:rgba(255,255,255,.14);color:#fff;box-shadow:none;font:700 12.5px -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Rbt,Roboto,sans-serif}
 .scr.chl .chf button.on .cfb{background:rgba(255,255,255,.24);color:#fff}
 .scr.chl .chrow{position:relative;gap:16px;padding:14px 4px;border-bottom:0}
@@ -9730,6 +9730,7 @@ function chatsView(){
     const PM=pinMap(),kk=x=>(x.g?"g_":"")+x.id,PA=A.filter(x=>PM[kk(x)]).sort((a,b)=>PM[kk(a)]-PM[kk(b)]),RA=A.filter(x=>!PM[kk(x)]);const ld=!A.length&&(joined().length+joinedG().length>0||performance.now()<2500)&&performance.now()<8000;
     const wl=!A.length&&F==="all"&&!ld;const A00=A;
     $("#gl").innerHTML=((PA.length?`<div class="chsec">${t("lpPinned")}</div>${PA.map(row).join("")}<div class="chsec">${t("lpAll")}</div>`:"")+RA.map(row).join(""))||(wl?wlRow():ld?skel():F==="d"?`<p class="mut emp">${EMPI}${t("emptyDc")}</p>`:F==="h"?`<p class="mut emp">${EMPI}${t("hvEmpty")}</p>`:`<p class="mut emp">${EMPI}${t("emptyG")}</p>`);
+    if(F==="h"){const g=$("#gl");if(g)g.insertAdjacentHTML("beforeend",`<p class="mut hvn">${t("hvNote")}</p>`)}
     lpInit($("#gl"));
     /* czerwona kropka z liczbą nieprzeczytanych także na zakładkach Wszystkie / Grupy / Czaty dropów */
     const sum=L=>L.reduce((x,y)=>x+(HV[(y.g?"g_":"")+y.id]?0:(y.n||0)),0),cnt=L=>L.filter(x=>{const k=(x.g?"g_":"")+x.id;return !HV[k]&&!((HD[k]||0)>=x.at)}).length,NB={all:cnt(G)+cnt(D),g:cnt(G),d:cnt(D),h:AH.length},LB={all:t("chAll"),g:t("grT"),d:t("chDr"),h:t("hvF")};
@@ -11531,6 +11532,17 @@ Object.assign(L.uk,{"hvEmpty": "Немає прихованих чатів. Ут
 Object.assign(L.pt,{"hvEmpty": "Sem conversas ocultas. Mantém premida uma conversa para a ocultar."});
 Object.assign(L.ru,{"hvEmpty": "Нет скрытых чатов. Удерживай чат, чтобы скрыть его."});
 Object.assign(L.hu,{"hvEmpty": "Nincs elrejtett csevegés. Tartsd nyomva a csevegést az elrejtéshez."});
+Object.assign(L.pl,{"hvNote": "Powiadomienia z ukrytych czatów są domyślnie wyłączone. Możesz to zmienić w Ustawieniach, w sekcji Powiadomienia."});
+Object.assign(L.en,{"hvNote": "Notifications from hidden chats are off by default. You can change this in Settings, under Notifications."});
+Object.assign(L.es,{"hvNote": "Las notificaciones de los chats ocultos están desactivadas por defecto. Puedes cambiarlo en Ajustes, en Notificaciones."});
+Object.assign(L.de,{"hvNote": "Benachrichtigungen aus ausgeblendeten Chats sind standardmäßig aus. Du kannst das in den Einstellungen unter Benachrichtigungen ändern."});
+Object.assign(L.fr,{"hvNote": "Les notifications des chats masqués sont désactivées par défaut. Tu peux les activer dans Réglages, rubrique Notifications."});
+Object.assign(L.it,{"hvNote": "Le notifiche delle chat nascoste sono disattivate per impostazione predefinita. Puoi cambiarlo in Impostazioni, nella sezione Notifiche."});
+Object.assign(L.cs,{"hvNote": "Oznámení ze skrytých chatů jsou ve výchozím stavu vypnutá. Změníš to v Nastavení v části Oznámení."});
+Object.assign(L.uk,{"hvNote": "Сповіщення з прихованих чатів за замовчуванням вимкнені. Змінити це можна в Налаштуваннях, у розділі Сповіщення."});
+Object.assign(L.pt,{"hvNote": "As notificações das conversas ocultas estão desativadas por defeito. Podes alterar isto em Definições, em Notificações."});
+Object.assign(L.ru,{"hvNote": "Уведомления из скрытых чатов по умолчанию выключены. Это можно изменить в Настройках, в разделе Уведомления."});
+Object.assign(L.hu,{"hvNote": "A rejtett csevegések értesítései alapból ki vannak kapcsolva. Ezt a Beállításokban, az Értesítések alatt módosíthatod."});
 /* ---------- opuść grupę / usuń czat u siebie ---------- */
 const clrMap=()=>{try{return JSON.parse(sget("clrc")||"{}")}catch{return{}}},clrAt=k=>+clrMap()[k]||0,isMuted=k=>sget("mut_"+k)==="1";
 const visM=(k,arr)=>{const c=clrAt(k);return c?arr.filter(m=>(m.createdAt?.toMillis?.()||Date.now())>c):arr};
