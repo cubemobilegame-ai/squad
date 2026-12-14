@@ -9105,6 +9105,7 @@ async function freeLoad(force){try{
   const rs=await Promise.all(ids.map(id=>getDoc(doc(db,"free",id)).then(x=>x.exists()?{id,u:x.data().until?.toMillis?.()||0,b:!!x.data().busy,g:x.data().g||""}:null).catch(()=>null)));
   FREE.list=rs.filter(r=>r&&r.u>now&&!r.b).map(r=>({...S.con.get(r.id),id:r.id,until:r.u}));FREE.busy=rs.filter(r=>r&&r.u>now&&r.b).map(r=>({...S.con.get(r.id),id:r.id,until:r.u}));rs.forEach(r=>{if(r&&r.g)FREE.g[r.id]=r.g});
   const m=await getDoc(doc(db,"free",u.uid)).catch(()=>null);FREE.mine=m&&m.exists()?(m.data().until?.toMillis?.()||0):0;FREE.mineB=m&&m.exists()&&m.data().busy?1:0;
+  try{const gv=sget("gender");if(m&&m.exists()&&(gv==="m"||gv==="f")&&FREE.mine>now){FREE.g[u.uid]=gv;if(m.data().g!==gv)setDoc(doc(db,"free",u.uid),{until:m.data().until,at:serverTimestamp(),busy:!!m.data().busy,g:gv}).catch(()=>{})}}catch{}
   stPaint();FREE.fn&&FREE.fn()}catch{}}
 async function freeSet(k){try{const u=auth.currentUser;if(!u||u.isAnonymous)return;
   if(k==="n"){if(!DEMO)await deleteDoc(doc(db,"free",u.uid));FREE.mine=0;FREE.mineB=0}
