@@ -2841,6 +2841,7 @@ html:root .chrow .cav img.gphc,html:root .chrow .cav img.dph,html:root:not([data
 .sk #mf #pho{width:44px!important;height:44px!important;min-width:44px!important;border-radius:50%!important;background:rgba(58,58,62,.4)!important;-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.2),inset 0 1px 0 rgba(255,255,255,.14)!important;color:#fff!important;display:grid!important;place-items:center;padding:0;order:0!important;margin:0!important}
 .sk #mf #pho svg{width:22px;height:22px}
 #mf.nopho #pho{display:none!important}
+html:root body .sk #mf.nopho .mfp.mfp #pho.mpl{display:none!important}
 #mf:not(.hastx):not(.nomic) #msb{display:none!important}
 .sk #mf .mfp #mic{flex:none;width:44px!important;height:44px!important;min-width:44px!important;border-radius:50%!important;background:rgba(255,255,255,.12)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;color:#fff!important;display:grid;place-items:center;padding:0;margin:0!important;order:4!important}
 .sk #mf .mfp #mic svg{width:22px;height:22px}
@@ -10206,7 +10207,7 @@ async function dropView(code){window.__askOn=0;
     el.innerHTML=`<span class="chi">${sv('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>')}</span><div class="cht"><b>${t("chpT")}</b><small>${lm?(isMe(lm.authorId)?"":`<em>${esc(lp.nickname||lm.nickname||"")}:</em> `)+pvH(lm):t("chpEmpty")}</small></div>${un?`<span class="bd bdi">${un}</span>`:""}<i class="chv">›</i>`;el.onclick=()=>{vib(8);go("/c/"+code)}};
   /* album wypadu: otwiera się na starcie, każdy 1 zdjęcie, znika razem z dropem */
   const drawAlbum=()=>{const el=$("#alb");if(!el)return;
-    if(!closed()){el.innerHTML="";return}
+    if(!closed()||d.public){el.innerHTML="";return}
     const my=PH.filter(p=>p.authorId===me()),can=!!mine&&my.length<1;
     const CAMI=sv(SI.cam),MAXT=can?4:5,shown=PH.length>MAXT?MAXT-1:Math.min(PH.length,MAXT),extra=PH.length-shown,
       ph=(p,i)=>`<button class="aph${i===0?" big":""}" data-i="${i}"><i style="background-image:url('${esc(p.url)}')"></i><span>${esc(p.nickname)}</span></button>`,
