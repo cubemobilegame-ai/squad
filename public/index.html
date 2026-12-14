@@ -1969,7 +1969,7 @@ html:has(.scr.pmx) nav.nv5{background:#000!important;-webkit-backdrop-filter:non
 .fre .a{position:relative}.fre .a .onl{position:absolute;right:0;bottom:0;width:16px;height:16px;border-radius:50%;background:#34d27b;border:3px solid #000;box-sizing:border-box}
 .fch .st .avw{position:relative;display:block;width:26px;height:26px;margin-left:-8px}.fch .st .avw:first-child{margin-left:0}.fch .st .avw .av{margin-left:0!important}.fch .st .avw .onl{z-index:2;width:10px;height:10px;border-width:2px;right:-1px;bottom:-1px}
 .stb{position:absolute;left:0;bottom:0;width:16px;height:16px;border-radius:50%;border:3px solid #000;box-sizing:border-box;background:rgba(255,255,255,.3);z-index:2}.stb.f{background:#46d36c}.stb.z{background:#ff6b5b}.shav{position:relative}:root[data-theme="light"] .stb{border-color:#fff}
-.fbd{display:inline-flex;align-items:center;gap:6px;height:24px;box-sizing:border-box;padding:2px 10px 0 9px;margin-left:8px;border-radius:99px;background:rgba(255,255,255,.08);color:#e9ebf0;font:600 12.5px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Rbt,Roboto,sans-serif;font-style:normal;white-space:nowrap;vertical-align:middle;flex:none}.fbd .std{width:8px;height:8px}.nzpp .fbd{margin-left:10px}:root[data-theme="light"] .fbd{color:#2b3040;background:rgba(14,16,24,.07)}
+.fbd[hidden],.stb[hidden]{display:none!important}.onl,.stb{border:0!important}.stb{width:14px;height:14px}.fbd{display:inline-flex;align-items:center;gap:6px;height:24px;box-sizing:border-box;padding:2px 10px 0 9px;margin-left:8px;border-radius:99px;background:rgba(255,255,255,.08);color:#e9ebf0;font:600 12.5px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Rbt,Roboto,sans-serif;font-style:normal;white-space:nowrap;vertical-align:middle;flex:none}.fbd .std{width:8px;height:8px}.nzpp .fbd{margin-left:10px}:root[data-theme="light"] .fbd{color:#2b3040;background:rgba(14,16,24,.07)}
 .hvf .cav{background:rgba(255,255,255,.07)!important;display:grid;place-items:center;color:rgba(255,255,255,.75)}.hvf .cav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.hvf .cnm{color:rgba(255,255,255,.88)}.hvf time{display:flex!important;align-items:center;gap:6px;color:rgba(255,255,255,.6)!important}.hvf small{color:rgba(255,255,255,.55)!important}:root[data-theme="light"] .hvf .cav{background:rgba(14,16,24,.07)!important;color:#4a5062}:root[data-theme="light"] .hvf .cnm{color:#2b3040}:root[data-theme="light"] .hvf time,:root[data-theme="light"] .hvf small{color:rgba(14,16,24,.5)!important}
 .std{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none;background:rgba(255,255,255,.3);vertical-align:middle}.std.f{background:#46d36c}.std.z{background:#ff6b5b}
 #fmv{display:inline-flex;align-items:center;gap:8px;font-style:normal}#fmv .std{width:9px;height:9px}
@@ -9092,18 +9092,19 @@ const freeOn=()=>FREE.mine>Date.now()&&!FREE.mineB;
 const busyOn=()=>FREE.mine>Date.now()&&!!FREE.mineB;
 const stKey=()=>freeOn()?"f":busyOn()?"z":"n";
 const stK=id=>FREE.list.some(x=>x.id===id)?"f":FREE.busy.some(x=>x.id===id)?"z":"";
-const stDot=id=>{const k=stK(id);return k?`<i class="stb ${k}"></i>`:""};
-const stBd=id=>{const k=stK(id);return k?`<i class="fbd" data-k="${k}"><i class="std ${k}"></i>${stLbl(k,id)}</i>`:""};
+const stDot=id=>{if(!FREE.at)freeLoad();const k=stK(id);return `<i class="stb ${k}" data-sid="${esc(id)}"${k?"":" hidden"}></i>`};
+const stBd=id=>{if(!FREE.at)freeLoad();const k=stK(id);return `<i class="fbd" data-sid="${esc(id)}" data-k="${k}"${k?"":" hidden"}>${k?`<i class="std ${k}"></i>${stLbl(k,id)}`:""}</i>`};
+const stPaint=()=>{try{document.querySelectorAll("[data-sid]").forEach(e=>{const k=stK(e.dataset.sid);if(e.classList.contains("stb")){e.className="stb "+k;e.hidden=!k}else{e.dataset.k=k;e.hidden=!k;e.innerHTML=k?`<i class="std ${k}"></i>${stLbl(k,e.dataset.sid)}`:""}})}catch{}};
 const stLbl=(k,id)=>{const g=id?(FREE.g||{})[id]:sget("gender"),f=g==="f";return k==="f"?t(f?"stFf":"stF"):k==="z"?t(f?"stZf":"stZ"):t("stN")};
 const freeCan=()=>{const u=auth.currentUser;return !!u&&!u.isAnonymous};
 async function freeLoad(force){try{
-  if(DEMO){if(!FREE.at){FREE.at=1;FREE.list=[{id:"d1",nickname:"Mati",av:1},{id:"d2",nickname:"Ola",av:2},{id:"d3",nickname:"Piotr",av:3},{id:"d4",nickname:"Zosia",av:4}];FREE.busy=[{id:"d5",nickname:"Tymek",av:5}];FREE.fn&&FREE.fn()}return}
+  if(DEMO){if(!FREE.at){FREE.at=1;FREE.list=[{id:"d1",nickname:"Mati",av:1},{id:"d2",nickname:"Ola",av:2},{id:"d3",nickname:"Piotr",av:3},{id:"d4",nickname:"Zosia",av:4}];FREE.busy=[{id:"d5",nickname:"Tymek",av:5}];stPaint();FREE.fn&&FREE.fn()}return}
   const u=auth.currentUser;if(!u||u.isAnonymous)return;if(!force&&Date.now()-FREE.at<6e4)return;FREE.at=Date.now();
   const ids=[...S.con.keys()].slice(0,40),now=Date.now();
   const rs=await Promise.all(ids.map(id=>getDoc(doc(db,"free",id)).then(x=>x.exists()?{id,u:x.data().until?.toMillis?.()||0,b:!!x.data().busy,g:x.data().g||""}:null).catch(()=>null)));
   FREE.list=rs.filter(r=>r&&r.u>now&&!r.b).map(r=>({...S.con.get(r.id),id:r.id,until:r.u}));FREE.busy=rs.filter(r=>r&&r.u>now&&r.b).map(r=>({...S.con.get(r.id),id:r.id,until:r.u}));rs.forEach(r=>{if(r&&r.g)FREE.g[r.id]=r.g});
   const m=await getDoc(doc(db,"free",u.uid)).catch(()=>null);FREE.mine=m&&m.exists()?(m.data().until?.toMillis?.()||0):0;FREE.mineB=m&&m.exists()&&m.data().busy?1:0;
-  FREE.fn&&FREE.fn()}catch{}}
+  stPaint();FREE.fn&&FREE.fn()}catch{}}
 async function freeSet(k){try{const u=auth.currentUser;if(!u||u.isAnonymous)return;
   if(k==="n"){if(!DEMO)await deleteDoc(doc(db,"free",u.uid));FREE.mine=0;FREE.mineB=0}
   else{const bz=k==="z",gv=sget("gender"),dt={until:Timestamp.fromMillis(freeEnd()),at:serverTimestamp(),busy:bz};if(gv==="m"||gv==="f")dt.g=gv;
