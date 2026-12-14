@@ -9782,7 +9782,7 @@ async function dropView(code){window.__askOn=0;
   const R=fast?{ref:doc(db,"drops",code),d:pc0}:await loadDrop(code);if(!R)return gone();
   if(fast&&Array.isArray(S.ppl[code]))window.__preP={code,list:[...S.ppl[code]]};
   const {ref,d}=R,start=d.startsAt.toMillis(),url=base()+"/d/"+code,me0=auth.currentUser,logged=me0&&!me0.isAnonymous,isHost=me0?.uid===d.hostId;let mine=null,P=[],PH=[];(window.__gown=window.__gown||{})[code]=d.hostId;
-  if(code==="DEMO1"&&!logged)sset("fopen","1");if(!(d&&d.public&&!isHost)){remember(code);if(logged&&!isHost&&!S.items.has(code))S.addItem?.(code,d)}
+  if(code==="DEMO1"&&!logged)sset("fopen","1");if(isHost||code==="DEMO1"||(S.ppl[code]||[]).some(p=>p.id===me())){remember(code);if(logged&&!isHost&&!S.items.has(code))S.addItem?.(code,d)}
   const closed=()=>Date.now()>=start,hAv=d.hostPh||(d.hostAv!=null?+d.hostAv:avIdx({id:d.hostId}));let wasC=closed();
   view(`<div class="scr dv n2${logged?"":" ivt"}">${logged?"":'<canvas class="stw ivw" id="stw" width="480" height="262" aria-hidden="true"></canvas>'}<div id="cb"></div>
   ${isHost?"":`<div class="inv" id="invb">${avc("l",hAv)}<span>${t("inv",esc(d.hostNick||"?"))}</span></div>`}
