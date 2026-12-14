@@ -3885,6 +3885,15 @@ html:not(.dsk) body #app .scr.nwz .nzwq input:not(#_){font:500 16px -apple-syste
 html:not(.dsk) body #app .scr.nwz .nzlkb .nzht.blu:not(#_){background:#0a84ff!important;box-shadow:none!important;width:42px;height:42px;border-radius:13px}
 html:not(.dsk) body #app .scr.nwz .nzlkb .nzhc{margin-left:auto;font-style:normal;font-size:24px;color:rgba(255,255,255,.5)}
 html:not(.dsk) body #app .scr.nwz .nzl[hidden],html:not(.dsk) body #app .scr.nwz .nzsec[hidden],html:not(.dsk) body #app .scr.nwz .nzpp[hidden]{display:none!important}
+html:not(.dsk) body #app .scr.nwz .nzinf:not(#_){display:flex;flex-direction:column;gap:16px;margin:20px 0 0;padding:0 16px 0 23px}
+html:not(.dsk) body #app .scr.nwz .nzir:not(#_){display:flex;align-items:flex-start;gap:12px;opacity:.62}
+html:not(.dsk) body #app .scr.nwz .nzit:not(#_){flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.14)!important}
+html:not(.dsk) body #app .scr.nwz .nzit.gn:not(#_){color:#7fe3a0}
+html:not(.dsk) body #app .scr.nwz .nzit.or:not(#_){color:#ffc470}
+html:not(.dsk) body #app .scr.nwz .nzit.bl:not(#_){color:#7ab8ff}
+html:not(.dsk) body #app .scr.nwz .nzir b:not(#_){display:block;font:600 14px/1.25 -apple-system,BlinkMacSystemFont,Roboto,sans-serif;color:#fff}
+html:not(.dsk) body #app .scr.nwz .nzir small:not(#_){display:block;font:400 12.5px/1.3 -apple-system,BlinkMacSystemFont,Roboto,sans-serif;color:rgba(255,255,255,.72);margin-top:1px}
+html.dsk .nzinf{display:none}
 /* zaokraglona czcionka tylko na tytule i godzinie dropa */
 html body #app .dz h3,html body #app .dz .dzd,html body #app .scr.dv .hv h1,html body #app .scr.dv .dhero .tm,html body #app .scr.dv .hv .tm,html body #app .scr.hm .cx h2{font-family:Nun,Rbt,Roboto,system-ui,sans-serif!important}
 .hv .hs:empty{display:none!important}
@@ -9714,6 +9723,7 @@ function newView(){
   <div class="nzs on" data-s="1"><div class="nzh"><h1>${t("nzQ1")}</h1><p>${t("nzS1")}</p></div>
     <label class="dz f nzdz nzlive" id="nzc1"><h3><input id="ti" maxlength="40" placeholder="${t("nzNP")}" aria-label="${t("nzNm")}" autocomplete="off" enterkeyhint="next"></h3><div class="dzb"><span class="dzv">${avc("mini",meAv())}</span><button type="button" class="dzg" id="nzc1g" aria-label="${t("nzNext")}">${DZAR}</button></div><em id="tic" class="nzcnt">0 / 40</em></label>
     <div class="nzl nzhub nzk1w"><button type="button" class="nzhr nzk1" id="nzk1"><span class="nzht red">${NZI.cal}</span><b>${t("nzRW")}</b><em id="nzk1v"></em><i class="nzhc">›</i></button></div>
+    <div class="nzinf">${[["gn","<svg viewBox='0 0 24 24' width='15' height='15' fill='currentColor'><path d='M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z'/></svg>","nzI1"],["or","<svg viewBox='0 0 24 24' width='15' height='15' fill='currentColor'><circle cx='12' cy='13.5' r='8'/><rect x='9' y='2' width='6' height='2.6' rx='1.3'/></svg>","nzI2"],["bl","<svg viewBox='0 0 24 24' width='15' height='15' fill='currentColor'><path d='M3 11.5L21 4l-5 17-4-6.5z'/></svg>","nzI3"]].map(i=>`<div class="nzir"><span class="nzit ${i[0]}">${i[1]}</span><div><b>${t(i[2]+"t")}</b><small>${t(i[2]+"d")}</small></div></div>`).join("")}</div>
     <input id="cu" hidden></div>
   <div class="nzs" data-s="2"><div class="nzh"><h1>${t("nzQ2")}</h1><p id="nzsub"></p></div><div id="nzb2" class="nzb2"><b></b></div>
     <div class="fseg" id="fseg"><button type="button" class="on" data-f="0">${t("fitS1")}</button><button type="button" data-f="1">${t("fitS2")}</button></div><p class="hint s" id="fith" hidden>${t("fitHint")}</p>
@@ -11236,6 +11246,17 @@ Object.assign(L.uk,{nzSrC:"Пошук серед контактів",nzLnk:"За
 Object.assign(L.pt,{nzSrC:"Pesquisar contactos",nzLnk:"Convidar com link"});
 Object.assign(L.ru,{nzSrC:"Поиск по контактам",nzLnk:"Пригласить по ссылке"});
 Object.assign(L.hu,{nzSrC:"Keresés a névjegyek között",nzLnk:"Meghívás linkkel"});
+Object.assign(L.pl,{"nzI1t": "Czat powstaje sam", "nzI1d": "Wszyscy, którzy dołączą, trafiają do czatu dropa.", "nzI2t": "Znika po 24 godzinach", "nzI2d": "Drop i czat kończą się 24 h po starcie.", "nzI3t": "Ekipę zaprosisz dalej", "nzI3d": "Z kontaktów, grup albo linkiem."});
+Object.assign(L.en,{"nzI1t": "Chat is created for you", "nzI1d": "Everyone who joins lands in the drop's chat.", "nzI2t": "Gone after 24 hours", "nzI2d": "The drop and chat end 24 h after the start.", "nzI3t": "Invite the crew next", "nzI3d": "From contacts, groups or with a link."});
+Object.assign(L.es,{"nzI1t": "El chat se crea solo", "nzI1d": "Todos los que se unan entran al chat del drop.", "nzI2t": "Desaparece en 24 horas", "nzI2d": "El drop y el chat terminan 24 h después del inicio.", "nzI3t": "Invitas al grupo después", "nzI3d": "Desde contactos, grupos o con un enlace."});
+Object.assign(L.de,{"nzI1t": "Der Chat entsteht von selbst", "nzI1d": "Alle, die beitreten, landen im Chat des Drops.", "nzI2t": "Weg nach 24 Stunden", "nzI2d": "Drop und Chat enden 24 Std. nach dem Start.", "nzI3t": "Die Crew lädst du danach ein", "nzI3d": "Aus Kontakten, Gruppen oder per Link."});
+Object.assign(L.fr,{"nzI1t": "Le chat se crée tout seul", "nzI1d": "Tous ceux qui rejoignent arrivent dans le chat du drop.", "nzI2t": "Disparaît après 24 heures", "nzI2d": "Le drop et le chat se terminent 24 h après le début.", "nzI3t": "Tu invites la bande ensuite", "nzI3d": "Depuis les contacts, les groupes ou par lien."});
+Object.assign(L.it,{"nzI1t": "La chat nasce da sola", "nzI1d": "Chi si unisce entra nella chat del drop.", "nzI2t": "Sparisce dopo 24 ore", "nzI2d": "Drop e chat finiscono 24 ore dopo l’inizio.", "nzI3t": "Inviti la squadra dopo", "nzI3d": "Da contatti, gruppi o con un link."});
+Object.assign(L.cs,{"nzI1t": "Chat vznikne sám", "nzI1d": "Každý, kdo se připojí, skončí v chatu dropu.", "nzI2t": "Zmizí po 24 hodinách", "nzI2d": "Drop i chat skončí 24 h po začátku.", "nzI3t": "Partu pozveš dál", "nzI3d": "Z kontaktů, skupin nebo odkazem."});
+Object.assign(L.uk,{"nzI1t": "Чат створюється сам", "nzI1d": "Усі, хто долучиться, потрапляють у чат дропу.", "nzI2t": "Зникає за 24 години", "nzI2d": "Дроп і чат закінчуються через 24 год після початку.", "nzI3t": "Компанію запросиш далі", "nzI3d": "З контактів, груп або посиланням."});
+Object.assign(L.pt,{"nzI1t": "O chat surge sozinho", "nzI1d": "Todos os que entrarem vão para o chat do drop.", "nzI2t": "Desaparece após 24 horas", "nzI2d": "O drop e o chat terminam 24 h após o início.", "nzI3t": "Convidas o grupo a seguir", "nzI3d": "Dos contactos, grupos ou por link."});
+Object.assign(L.ru,{"nzI1t": "Чат создаётся сам", "nzI1d": "Все, кто присоединится, попадают в чат дропа.", "nzI2t": "Исчезает через 24 часа", "nzI2d": "Дроп и чат заканчиваются через 24 ч после начала.", "nzI3t": "Компанию пригласишь дальше", "nzI3d": "Из контактов, групп или по ссылке."});
+Object.assign(L.hu,{"nzI1t": "A csevegés magától létrejön", "nzI1d": "Aki csatlakozik, a drop csevegésébe kerül.", "nzI2t": "24 óra múlva eltűnik", "nzI2d": "A drop és a csevegés a kezdés után 24 órával véget ér.", "nzI3t": "A csapatot ezután hívod meg", "nzI3d": "Kapcsolatokból, csoportokból vagy linkkel."});
 /* ---------- opuść grupę / usuń czat u siebie ---------- */
 const clrMap=()=>{try{return JSON.parse(sget("clrc")||"{}")}catch{return{}}},clrAt=k=>+clrMap()[k]||0,isMuted=k=>sget("mut_"+k)==="1";
 const visM=(k,arr)=>{const c=clrAt(k);return c?arr.filter(m=>(m.createdAt?.toMillis?.()||Date.now())>c):arr};
