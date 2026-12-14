@@ -274,7 +274,9 @@ service cloud.firestore {
     // WOLNY DZIŚ: status „mam dziś czas”; zapis tylko własny (do 30 h w przód), odczyt: ja oraz osoby z moich kontaktów
     match /free/{uid} {
       allow create, update: if signedIn() && !isGuest() && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['until', 'at'])
+        && request.resource.data.keys().hasOnly(['until', 'at', 'busy', 'g'])
+        && (!('busy' in request.resource.data) || request.resource.data.busy is bool)
+        && (!('g' in request.resource.data) || request.resource.data.g in ['m', 'f'])
         && request.resource.data.until is timestamp
         && request.resource.data.until > request.time
         && request.resource.data.until <= request.time + duration.value(30, 'h')
