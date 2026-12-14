@@ -11110,7 +11110,7 @@ window.chatMenu=(g,id)=>{vib(10);MI.cbg||(MI.cbg='<rect x="3" y="4" width="18" h
     ${(g?owner:canInvD)&&G&&!auth.currentUser?.isAnonymous?rw("cmI","user",t("cmInv")):""}
     ${rw("cmM",isMuted(k)?"belloff":"bell",isMuted(k)?t("cmUnmute"):t("cmMute"),isMuted(k)?t("mYes"):t("mNo"))}
     ${rw("cmW",document.documentElement.hasAttribute("data-cwh")?"moon":"sun",document.documentElement.hasAttribute("data-cwh")?t("cmDark"):t("cmLight"))}
-    ${rw("cmB","cbg",t("cbTC"),t(cbgCur()[1]))}
+    ${rw("cmB","cbg",t("cbT"),t(cbgCur()[1]))}
     ${rw("cmC","trash",t("cmClr"))}
     ${owner?"":rw("cmR","flag",t("cmRep"))}
     </div>${(g&&!owner)||(g&&owner)||(!g&&owner&&G)?`<div class="mlist">${g&&!owner?rw("cmL","exit",t("grLeave"),0,1):""}${g&&owner?rw("cmD","trash",t("grDel"),0,1):""}${!g&&owner&&G?rw("cmDD","trash",t("del"),0,1):""}</div>`:""}</div>`);
