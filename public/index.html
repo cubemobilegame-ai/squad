@@ -3829,14 +3829,24 @@ html:not(.dsk) body #app .scr.nwz #nzcard .nzdz h3:not(#_):not(#_){margin:34px 0
 html:not(.dsk) body #app .scr.nwz #nzcard .nzdz .dzt:not(#_){position:static;order:2;margin-top:12px}
 html:not(.dsk) body #app .scr.nwz #nzcard .nzdz .dzt .dzc:not(#_):not(#_){padding:6px 12px;font-size:13px;font-weight:600}
 html:not(.dsk) body #app .scr.nwz .nzhub:not(#_){background:rgba(28,28,30,.78)!important;-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);border:0!important;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.14)!important;border-radius:24px!important;margin-bottom:12px!important}
-html:not(.dsk) body #app .scr.nwz .nzhr:not(#_){display:grid!important;grid-template-columns:42px 1fr auto;grid-template-areas:"t l c" "t v c";grid-template-rows:auto auto;row-gap:1px;column-gap:14px;align-content:center;align-items:center;padding:11px 16px!important;height:auto;min-height:0}
+html:not(.dsk) body #app .scr.nwz .nzhr:not(#_){display:flex!important;align-items:center;gap:14px;padding:0 16px!important;height:62px;min-height:0}
 html:not(.dsk) body #app .scr.nwz .nzhr+.nzhr:before{left:72px}
-html:not(.dsk) body #app .scr.nwz .nzhr .nzht{grid-area:t;width:42px;height:42px}
-html:not(.dsk) body #app .scr.nwz .nzhr b:not(#_){grid-area:l;font:500 12.5px/1.2 -apple-system,BlinkMacSystemFont,'SF Pro Text',Roboto,sans-serif;color:#8e8e93;margin:0;align-self:end}
-html:not(.dsk) body #app .scr.nwz .nzhr em:not(#_){grid-area:v;font:700 18px/1.2 Nun,-apple-system,BlinkMacSystemFont,Roboto,sans-serif;font-style:normal;color:#fff;align-self:start;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;margin:0}
-html:not(.dsk) body #app .scr.nwz .nzhr em.mt:not(#_){color:#8e8e93}
-html:not(.dsk) body #app .scr.nwz .nzhr .nzhc{grid-area:c}
-html:not(.dsk) body #app .scr.nwz .nzhr .nzht.gry{background:linear-gradient(160deg,#9aa3b5,#6b7388)}
+html:not(.dsk) body #app .scr.nwz .nzhr .nzht{width:42px;height:42px;border-radius:13px}
+html:not(.dsk) body #app .scr.nwz .nzhr b:not(#_){flex:none;font:600 17px/1.2 -apple-system,BlinkMacSystemFont,'SF Pro Text',Roboto,sans-serif;color:#fff;margin:0}
+html:not(.dsk) body #app .scr.nwz .nzhr em:not(#_){flex:1;min-width:0;text-align:right;font:500 16px/1.2 -apple-system,BlinkMacSystemFont,'SF Pro Text',Roboto,sans-serif;font-style:normal;color:rgba(255,255,255,.62);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}
+html:not(.dsk) body #app .scr.nwz .nzhr em.mt:not(#_){color:rgba(255,255,255,.4)}
+html:not(.dsk) body #app .scr.nwz .nzhr .nzhc{flex:none;font-size:24px;line-height:1;color:rgba(255,255,255,.5)}
+html:not(.dsk) body #app .scr.nwz .nzhr .nzht.gry:not(#_){background:#8e8e93}
+html:not(.dsk) body #app .scr.nwz .nzhr .nzht:not(#_),html:not(.dsk) body #app .scr.nwz .nzs[data-s="5"] .nzro .nzic:not(#_){box-shadow:none!important}
+html:not(.dsk) body #app .scr.nwz .nzht.red:not(#_){background:#ff453a}html:not(.dsk) body #app .scr.nwz .nzht.org:not(#_){background:#ff9f0a}html:not(.dsk) body #app .scr.nwz .nzht.grn:not(#_){background:#30d158}
+html:not(.dsk) body #app .scr.nwz #pubw .nzic:not(#_){background:#ff375f!important}html:not(.dsk) body #app .scr.nwz #rptw .nzic:not(#_){background:#0a84ff!important}
+html:not(.dsk) body #app .scr.nwz .nzs[data-s="5"] .nzl .nzro:not(#_){position:relative}
+html:not(.dsk) body #app .scr.nwz .nzs[data-s="5"] .nzl .nzhr+.nzro:not(#_):before,html:not(.dsk) body #app .scr.nwz .nzs[data-s="5"] .nzl .nzdsx+.nzro:not(#_):before,html:not(.dsk) body #app .scr.nwz .nzs[data-s="5"] .nzl .nzro+.nzro:not(#_):before{content:"";position:absolute;top:0;left:72px;right:16px;height:.5px;background:rgba(255,255,255,.12)}
+html:not(.dsk) body #app .scr.nwz .nzhr+.nzhr:before{right:16px}
+html:not(.dsk) body #app .scr.nwz .nzs[data-s="5"] .nzro:not(#_){height:62px}
+html:not(.dsk) body #app .scr.nwz #nzcard .nzdz .dzt:not(#_){order:-1;margin:0}
+html:not(.dsk) body #app .scr.nwz #nzcard .nzdz h3:not(#_):not(#_){margin:12px 0 0!important}
+html:not(.dsk) body #app .scr.nwz #nzcard .nzdz .dzt .dzc:not(#_):not(#_){background:rgba(255,255,255,.18)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 .5px 0 rgba(255,255,255,.4);color:#fff}
 html:not(.dsk) body #app .scr.nwz .nzs[data-s="5"] .nzl:not(.nzhub):not(#_){background:rgba(28,28,30,.78)!important;-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);border:0!important;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.14)!important;border-radius:24px!important}
 html:not(.dsk) body #app .scr.nwz .nzs[data-s="5"] .nzro:not(#_){height:64px}
 html:not(.dsk) body #app .scr.nwz .nzs[data-s="5"] .nzro .nzic:not(#_){width:42px;height:42px;border-radius:13px;color:#fff;box-shadow:inset 0 .5px 0 rgba(255,255,255,.35)}
@@ -9687,6 +9697,7 @@ function newView(){
     <div id="seatw" hidden><div class="chips nzch" id="seats">${[4,6,8,10,15,20,30].map(n=>`<button type="button" class="chip ${n===8?"on":""}" data-n="${n}">${n}</button>`).join("")}</div></div><p class="nzend"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>${t("nzEnd")}</span></p></div>
   <div class="nzfoot"><button class="nzlt" id="nzl" type="button" hidden>${t("nzLater")}</button><button class="cta" id="nzn" type="button">${t("nzNext")}</button></div></div>`);
   /* ===== kreator: kroki ===== */
+  if(!document.documentElement.classList.contains("dsk")){const g2=$("#pubw")&&$("#pubw").parentNode,d=$("#nzds"),x=$("#nzdx");if(g2&&d&&x){g2.insertBefore(x,g2.firstChild);g2.insertBefore(d,x)}}
   let nzStep=1,nzEdit=false,nzLtr=false;const selC=new Set(),selG=new Set(),nzFree=(()=>{try{const f=JSON.parse(sessionStorage.getItem("freeInv")||"null");return f&&Date.now()-f.t<20*6e4?f.ids||[]:[]}catch{return[]}})();nzFree.forEach(id=>selC.add(id));
   let nzWheel=false;
   const calcTm=()=>{const tm=dsel&&!fit?new Date(dsel+"T00:00"):new Date();tm.setHours(wv($("#hh")),wv($("#mm"))*5,0,0);if(dsel&&!fit){}else if(fit)tm.setDate(tm.getDate()+20);else if(day)tm.setDate(tm.getDate()+1);else if(tm<=Date.now())tm.setDate(tm.getDate()+1);return tm};
