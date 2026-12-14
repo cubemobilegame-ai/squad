@@ -9576,7 +9576,7 @@ const saveProfile=async()=>{const u=auth.currentUser;if(!u||u.isAnonymous)return
 /* Google: zawsze pokazuj wybór konta (po wylogowaniu można wejść na inne) */
 const gProv=()=>{const p=new GoogleAuthProvider();try{p.setCustomParameters({prompt:"select_account"})}catch{}return p};
 /* dane profilu w telefonie należą do jednego konta – przy zmianie konta czyścimy je, żeby nie przeszły na nowe */
-const wipeUser=()=>{const keep=/^(instId|oldUids|lang|twa|locAsk|pnAsk|appV|appFcm|natTok|fopen|rxHint|ins_|firebase|pushTok|pushUid|pub16|pubU18|pubRules|age13)/;try{Object.keys(localStorage).forEach(k=>{if(!keep.test(k))localStorage.removeItem(k)})}catch{}};
+const wipeUser=()=>{const keep=/^(instId|oldUids|lang|twa|locAsk|pnAsk|appV|appFcm|natTok|fopen|rxHint|ins_|firebase|pushTok|pushUid|pub16|pubU18|pubRules|age13|ib_|nx_|ar_|nr_|dn_|seen_)/;try{Object.keys(localStorage).forEach(k=>{if(!keep.test(k))localStorage.removeItem(k)})}catch{}};
 /* po wylogowaniu: zdejmij plakietkę z ikony i powiadomienia poprzedniego konta */
 const clearBadge=async()=>{try{if(navigator.clearAppBadge)await navigator.clearAppBadge()}catch{}try{const r=await navigator.serviceWorker?.getRegistration();(r?await r.getNotifications():[]).forEach(n=>n.close())}catch{}try{await NP("FirebaseMessaging")?.removeAllDeliveredNotifications?.()}catch{}};
 /* zmiana ksywki / awatara / zdjęcia: popraw je też w moich aktualnych dropach, grupach i dropach, które organizuję */
