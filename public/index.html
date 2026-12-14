@@ -3817,9 +3817,32 @@ html:not(.dsk) body #app .scr.nwz .nzci svg{width:23px;height:23px}
 html:not(.dsk) body #app .scr.nwz .nzci.on{width:66px;height:66px;background:#fff;color:#0b0b12;box-shadow:0 0 0 6px rgba(255,255,255,.14)}
 html:not(.dsk) body #app .scr.nwz .nzck2{position:absolute;right:-2px;bottom:-2px;width:22px;height:22px;border-radius:50%;background:#fff;color:#0b0b12;display:grid;place-items:center;box-shadow:0 0 0 2.5px #0a0a0e}
 html:not(.dsk) body #app .scr.nwz .nzck2 svg{width:13px;height:13px}
-html:not(.dsk) body #app .scr.nwz .nzhub .nzhr:not(#_){display:none!important}
-html:not(.dsk) body #app .scr.nwz .nzhub:not(#_){background:none!important;border:0!important;box-shadow:none!important;margin:0!important}
 html.dsk .nzgr,html.dsk .nzcir{display:none!important}
+html:not(.dsk) body #app .scr.nwz .nzgr,html:not(.dsk) body #app .scr.nwz .nzcir{display:none!important}
+/* kreator krok 5 – wariant J: zdjecie w tle ekranu, tytul na nim, szklane listy z kolorowymi ikonami (tylko telefon) */
+html:not(.dsk) body #app .scr.nwz.nz5:not(#_)::before{content:"";position:absolute;left:0;right:0;top:0;height:min(480px,58%);z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.42) 0%,rgba(0,0,0,.1) 30%,rgba(0,0,0,.72) 68%,#000 100%),var(--nzbg) center/cover no-repeat;opacity:0;transition:opacity .6s ease}
+html:not(.dsk) body #app .scr.nwz.nz5.nzph5:not(#_)::before{opacity:1}
+html:not(.dsk) body #app .scr.nwz.nz5 .nzt,html:not(.dsk) body #app .scr.nwz.nz5 .nzs,html:not(.dsk) body #app .scr.nwz.nz5 .nzfoot{position:relative;z-index:1}
+html:not(.dsk) body #app .scr.nwz #nzcard .nzdz:not(#_):not(#_){min-height:0;height:140px;padding:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;overflow:visible;justify-content:flex-start!important;align-items:flex-start;cursor:pointer}
+html:not(.dsk) body #app .scr.nwz #nzcard .nzdz:not(#_):not(#_)::before,html:not(.dsk) body #app .scr.nwz #nzcard .nzdz:not(#_):not(#_)::after{display:none!important}
+html:not(.dsk) body #app .scr.nwz #nzcard .nzdz h3:not(#_):not(#_){margin:34px 0 0!important;font:800 38px/1.05 Nun,-apple-system,BlinkMacSystemFont,'SF Pro Display',Roboto,sans-serif!important;letter-spacing:-.02em!important}
+html:not(.dsk) body #app .scr.nwz #nzcard .nzdz .dzt:not(#_){position:static;order:2;margin-top:12px}
+html:not(.dsk) body #app .scr.nwz #nzcard .nzdz .dzt .dzc:not(#_):not(#_){padding:6px 12px;font-size:13px;font-weight:600}
+html:not(.dsk) body #app .scr.nwz .nzhub:not(#_){background:rgba(28,28,30,.78)!important;-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);border:0!important;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.14)!important;border-radius:24px!important;margin-bottom:12px!important}
+html:not(.dsk) body #app .scr.nwz .nzhr:not(#_){display:grid!important;grid-template-columns:42px 1fr auto;grid-template-areas:"t l c" "t v c";grid-template-rows:auto auto;row-gap:1px;column-gap:14px;align-content:center;align-items:center;padding:11px 16px!important;height:auto;min-height:0}
+html:not(.dsk) body #app .scr.nwz .nzhr+.nzhr:before{left:72px}
+html:not(.dsk) body #app .scr.nwz .nzhr .nzht{grid-area:t;width:42px;height:42px}
+html:not(.dsk) body #app .scr.nwz .nzhr b:not(#_){grid-area:l;font:500 12.5px/1.2 -apple-system,BlinkMacSystemFont,'SF Pro Text',Roboto,sans-serif;color:#8e8e93;margin:0;align-self:end}
+html:not(.dsk) body #app .scr.nwz .nzhr em:not(#_){grid-area:v;font:700 18px/1.2 Nun,-apple-system,BlinkMacSystemFont,Roboto,sans-serif;font-style:normal;color:#fff;align-self:start;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;margin:0}
+html:not(.dsk) body #app .scr.nwz .nzhr em.mt:not(#_){color:#8e8e93}
+html:not(.dsk) body #app .scr.nwz .nzhr .nzhc{grid-area:c}
+html:not(.dsk) body #app .scr.nwz .nzhr .nzht.gry{background:linear-gradient(160deg,#9aa3b5,#6b7388)}
+html:not(.dsk) body #app .scr.nwz .nzs[data-s="5"] .nzl:not(.nzhub):not(#_){background:rgba(28,28,30,.78)!important;-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);border:0!important;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.14)!important;border-radius:24px!important}
+html:not(.dsk) body #app .scr.nwz .nzs[data-s="5"] .nzro:not(#_){height:64px}
+html:not(.dsk) body #app .scr.nwz .nzs[data-s="5"] .nzro .nzic:not(#_){width:42px;height:42px;border-radius:13px;color:#fff;box-shadow:inset 0 .5px 0 rgba(255,255,255,.35)}
+html:not(.dsk) body #app .scr.nwz .nzs[data-s="5"] .nzro .nzic svg{width:21px;height:21px}
+html:not(.dsk) body #app .scr.nwz #pubw .nzic:not(#_){background:linear-gradient(160deg,#ff5c93,#d6246a)}
+html:not(.dsk) body #app .scr.nwz #rptw .nzic:not(#_){background:linear-gradient(160deg,#5ac8fa,#0a84ff)}
 /* zaokraglona czcionka tylko na tytule i godzinie dropa */
 html body #app .dz h3,html body #app .dz .dzd,html body #app .scr.dv .hv h1,html body #app .scr.dv .dhero .tm,html body #app .scr.dv .hv .tm,html body #app .scr.hm .cx h2{font-family:Nun,Rbt,Roboto,system-ui,sans-serif!important}
 .hv .hs:empty{display:none!important}
@@ -9675,16 +9698,16 @@ function newView(){
   const nzCard=()=>{setTimeout(()=>nzPh(document.querySelector("#nzcard .nzdz")),0);const ti=($("#ti").value.trim()||"…"),pl=$("#pl").value.trim(),n=selC.size+selG.size,hasP=!!(pl||cmPt),dv=$("#dsc").value.trim(),CK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="22" height="22">',CLK=CK+'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',PEN=CK+'<path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 013 3L8 19l-4 1z"/></svg>';
     const gr=(g,ic,tx,mt)=>`<button type="button" class="nzgr${mt?" mt":""}" data-go="${g}"><span class="nzg2">${ic}</span><b>${esc(tx)}</b><i>›</i></button>`;
     $("#nzcard").innerHTML=`<div class="dz f nzdz"><div class="dzt">${cat!=="other"?`<span class="dzc">${esc(catLab({category:cat,occK}))}</span>`:""}</div><h3>${esc(ti)}</h3>${gr(2,CLK,nzWhen(),0)}${gr(3,NZI.pin,sur?"🎁 "+t("sur"):(pl||t("nzNeedP")),!(pl||sur||cmPt))}${gr(4,NZI.who,n?t("nzNextN",n):t("nzQ4"),!n)}</div>`;
-    document.querySelectorAll("#nzcard .nzgr").forEach(b=>b.onclick=()=>{vib(8);nzEdit=true;nzShow(+b.dataset.go)});
+    document.querySelectorAll("#nzcard .nzgr").forEach(b=>b.onclick=()=>{vib(8);nzEdit=true;nzShow(+b.dataset.go)});{const h3=document.querySelector("#nzcard .nzdz h3");if(h3)h3.onclick=()=>{vib(8);nzEdit=false;nzShow(1)}}
     const D=[[PEN,!!$("#ti").value.trim(),()=>{nzEdit=false;nzShow(1)}],[CLK,true,()=>{nzEdit=true;nzShow(2)}],[NZI.pin,hasP,()=>{nzEdit=true;nzShow(3)}],[NZI.lines,!!dv,()=>{const b=$("#nzds");if(b)b.click()}],[NZI.who,n>0,()=>{nzEdit=true;nzShow(4)}]],act=[2,4].find(k=>!D[k][1]);
     $("#nzcir").innerHTML=D.map((d,k)=>`<button type="button" class="nzci${k===act?" on":""}">${d[0]}${d[1]?'<span class="nzck2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>':""}</button>`).join("");
     document.querySelectorAll("#nzcir .nzci").forEach((b,k)=>b.onclick=()=>{vib(8);D[k][2]()})};
   const nzIW=()=>{if(!nzWheel){nzWheel=true;wheel($("#hh"),t0.getHours());wheel($("#mm"),Math.min(11,Math.round(t0.getMinutes()/5)))}};
   const nzHub=()=>{const w=$("#nzhv2"),p=$("#nzhv3"),c=$("#nzhv4");if(w)w.textContent=nzWhen();if(p){const v=$("#pl").value.trim();p.textContent=v||t("nzNeedP");p.classList.toggle("mt",!v)}if(c){const n=selC.size+selG.size;c.textContent=n?String(n):t("nzLater");c.classList.toggle("mt",!n)}const d5=$("#nzhv5");if(d5){const dv=$("#dsc").value.trim().replace(/\s+/g," ");d5.textContent=dv||"+";d5.classList.toggle("mt",!dv)}};
   const nzPhU=()=>{const v=$("#ti").value.trim();if(!v)return"";try{const u=cardPhoto({title:v,id:"nzpv",category:cat});CPU.delete(u.slice(4,-5));return u}catch{return""}};
-  const nzPh=el=>{if(!el)return;const u=nzPhU();if(!u){el.classList.remove("nzph");el.style.removeProperty("--nzp");return}const v='url("'+u+'")',ap=()=>{el.classList.add("nzph");el.style.setProperty("--nzp",v)};if(el.style.getPropertyValue("--nzp")===v){ap();return}const im=new Image();im.onload=ap;im.onerror=ap;im.src=u};
+  const nzPh=el=>{if(!el)return;const u=nzPhU();if(!u){el.classList.remove("nzph");el.style.removeProperty("--nzp");return}const v='url("'+u+'")',ap=()=>{el.classList.add("nzph");el.style.setProperty("--nzp",v);const rt=document.querySelector(".scr.nwz");if(rt&&el.closest("#nzcard")){rt.style.setProperty("--nzbg",v);rt.classList.add("nzph5")}};if(el.style.getPropertyValue("--nzp")===v){ap();return}const im=new Image();im.onload=ap;im.onerror=ap;im.src=u};
   const nzC1=()=>{const d=$("#nzc1d");if(d)d.innerHTML=DZCAL+(fit?esc(t("fitS2")):dzChip((nzWheel?calcTm():t0).getTime()))};
-  const nzShow=n=>{const rt=document.querySelector(".scr.nwz");if(rt)rt.classList.toggle("nzbk",n<nzStep);nzStep=n;document.querySelectorAll(".nzs").forEach(x=>x.classList.toggle("on",+x.dataset.s===n));document.querySelectorAll("#nzp i").forEach((x,i)=>x.classList.toggle("on",i<n));
+  const nzShow=n=>{const rt=document.querySelector(".scr.nwz");if(rt){rt.classList.toggle("nzbk",n<nzStep);rt.classList.toggle("nz5",n===5)}nzStep=n;document.querySelectorAll(".nzs").forEach(x=>x.classList.toggle("on",+x.dataset.s===n));document.querySelectorAll("#nzp i").forEach((x,i)=>x.classList.toggle("on",i<n));
     $("#nzl").hidden=n!==4;$("#nzn").textContent=nzNextLab();{const xb=$("#nzx");if(xb){xb.style.visibility=n===1?"hidden":"";xb.style.pointerEvents=n===1?"none":""}}
     if(n===2){$("#nzsub").textContent="";{const bx=$("#nzb2"),u=nzPhU();bx.firstChild.textContent=$("#ti").value.trim();bx.style.backgroundImage=u?'linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.62)),url("'+u+'")':"";bx.hidden=!u}if(nzWheel){setTimeout(()=>{$("#hh").scrollTop=wv($("#hh"))*40;$("#mm").scrollTop=wv($("#mm"))*40},0)}if(!nzWheel){nzWheel=true;wheel($("#hh"),t0.getHours());wheel($("#mm"),Math.min(11,Math.round(t0.getMinutes()/5)))}}
     if(n===3){if(!cmM)cmShow(cmMe?[cmMe.la,cmMe.lo]:[52,19.4],cmMe?14:6);else setTimeout(()=>cmM&&cmM.invalidateSize(),30)}
