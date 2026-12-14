@@ -3880,6 +3880,11 @@ html:not(.dsk) body #app .scr.nwz .nzs[data-s="4"] .nzl:not(#_){background:rgba(
 html:not(.dsk) body #app .scr.nwz .nzs[data-s="4"] .nzck.on:not(#_){background:#30d158!important;border-color:#30d158!important}html:not(.dsk) body #app .scr.nwz .nzs[data-s="4"] .nzck.on:not(#_):after{border-color:#fff!important}
 html:not(.dsk) body #app .scr.nwz .nzfoot .nzlt:not(#_){order:2;height:44px;background:none!important;border:0!important;box-shadow:none!important;color:rgba(255,255,255,.72);font:600 15px -apple-system,BlinkMacSystemFont,'SF Pro Text',Roboto,sans-serif}
 html:not(.dsk) body #app .scr.nwz .nzfoot{gap:2px}
+html:not(.dsk) body #app .scr.nwz .nzwq:not(#_){flex:none;position:relative;z-index:1}
+html:not(.dsk) body #app .scr.nwz .nzwq input:not(#_){font:500 16px -apple-system,BlinkMacSystemFont,'SF Pro Text',Roboto,sans-serif}
+html:not(.dsk) body #app .scr.nwz .nzlkb .nzht.blu:not(#_){background:#0a84ff!important;box-shadow:none!important;width:42px;height:42px;border-radius:13px}
+html:not(.dsk) body #app .scr.nwz .nzlkb .nzhc{margin-left:auto;font-style:normal;font-size:24px;color:rgba(255,255,255,.5)}
+html:not(.dsk) body #app .scr.nwz .nzl[hidden],html:not(.dsk) body #app .scr.nwz .nzsec[hidden],html:not(.dsk) body #app .scr.nwz .nzpp[hidden]{display:none!important}
 /* zaokraglona czcionka tylko na tytule i godzinie dropa */
 html body #app .dz h3,html body #app .dz .dzd,html body #app .scr.dv .hv h1,html body #app .scr.dv .dhero .tm,html body #app .scr.dv .hv .tm,html body #app .scr.hm .cx h2{font-family:Nun,Rbt,Roboto,system-ui,sans-serif!important}
 .hv .hs:empty{display:none!important}
@@ -9732,8 +9737,10 @@ function newView(){
   const nzWhen=()=>{if(fit)return t("fitS2");const tm=calcTm(),d0=new Date();d0.setHours(0,0,0,0);const dd=Math.round((new Date(tm).setHours(0,0,0,0)-d0.getTime())/864e5),hm=pad(tm.getHours())+":"+pad(tm.getMinutes());const w=dd<=0?t("today"):dd===1?t("tomorrow"):tm.toLocaleDateString(LANG,{weekday:"short",day:"numeric",month:"short"});return w+" · "+hm};
   const nzNextLab=()=>{const n=selC.size+selG.size;if(nzFrom1&&nzStep===2)return t("nzDn");if(nzEdit&&nzStep>=2&&nzStep<=4)return nzStep===4&&n?t("nzNextN",n):t("nzDn");return nzStep===5?t("send"):nzStep===4&&n?t("nzNextN",n):t("nzNext")};
   const nzWho=()=>{const C=conList(),G=[...S.groups.values()];const row=(k,id,nm,av)=>`<button type="button" class="nzpp" data-k="${k}" data-i="${esc(id)}">${av}<b>${esc(clean(nm)||"?")}</b><span class="nzck${(k==="g"?selG:selC).has(id)?" on":""}"></span></button>`;
-    $("#nzwho").innerHTML=(G.length?`<div class="nzsec">${t("nzGr")}</div><div class="nzl">${G.map(g=>row("g",g.id,g.name,'<span class="nzgi"><img src="/e/grupa-o.webp" alt=""></span>')).join("")}</div>`:"")+(C.length?`<div class="nzsec">${t("nzCo")}</div><div class="nzl">${C.map(p=>row("c",p.id,p.nickname,avc("mini",avIdx(p)))).join("")}</div>`:"")+(!G.length&&!C.length?`<p class="mut nzem">${t("nzNoCon")}</p>`:"");
-    document.querySelectorAll("#nzwho .nzpp").forEach(b=>b.onclick=()=>{vib(8);const S2=b.dataset.k==="g"?selG:selC,id=b.dataset.i;S2.has(id)?S2.delete(id):S2.add(id);b.querySelector(".nzck").classList.toggle("on",S2.has(id));$("#nzn").textContent=nzNextLab()})};
+    $("#nzwho").innerHTML=((G.length||C.length)?`<label class="nzsb nzwq">${NZI.srch}<input id="nzwq" placeholder="${t("nzSrC")}" maxlength="40" autocomplete="off" autocapitalize="off"></label>`:"")+(G.length?`<div class="nzsec">${t("nzGr")}</div><div class="nzl">${G.map(g=>row("g",g.id,g.name,'<span class="nzgi"><img src="/e/grupa-o.webp" alt=""></span>')).join("")}</div>`:"")+(C.length?`<div class="nzsec">${t("nzCo")}</div><div class="nzl">${C.map(p=>row("c",p.id,p.nickname,avc("mini",avIdx(p)))).join("")}</div>`:"")+(!G.length&&!C.length?`<p class="mut nzem">${t("nzNoCon")}</p>`:"")+`<div class="nzl nzlk"><button type="button" class="nzpp nzlkb" id="nzlk"><span class="nzht blu">${NZI.glob}</span><b>${t("nzLnk")}</b><i class="nzhc">›</i></button></div>`;
+    {const q=$("#nzwq");if(q)q.oninput=()=>{const v=q.value.trim().toLowerCase();document.querySelectorAll("#nzwho .nzpp[data-k]").forEach(b=>{b.hidden=!!v&&!b.textContent.toLowerCase().includes(v)});document.querySelectorAll("#nzwho > .nzl:not(.nzlk)").forEach(l=>{const any=[...l.children].some(c=>!c.hidden);l.hidden=!any;const p=l.previousElementSibling;if(p&&p.classList.contains("nzsec"))p.hidden=!any})}}
+    {const lk=$("#nzlk");if(lk)lk.onclick=()=>{vib(8);selC.clear();selG.clear();nzEdit=false;nzLtr=true;nzShow(5)}}
+    document.querySelectorAll("#nzwho .nzpp[data-k]").forEach(b=>b.onclick=()=>{vib(8);const S2=b.dataset.k==="g"?selG:selC,id=b.dataset.i;S2.has(id)?S2.delete(id):S2.add(id);b.querySelector(".nzck").classList.toggle("on",S2.has(id));$("#nzn").textContent=nzNextLab()})};
   const nzCard=()=>{setTimeout(()=>nzPh(document.querySelector("#nzcard .nzdz")),0);const ti=($("#ti").value.trim()||"…"),pl=$("#pl").value.trim(),n=selC.size+selG.size,hasP=!!(pl||cmPt),dv=$("#dsc").value.trim(),CK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="22" height="22">',CLK=CK+'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',PEN=CK+'<path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 013 3L8 19l-4 1z"/></svg>';
     const gr=(g,ic,tx,mt)=>`<button type="button" class="nzgr${mt?" mt":""}" data-go="${g}"><span class="nzg2">${ic}</span><b>${esc(tx)}</b><i>›</i></button>`;
     $("#nzcard").innerHTML=`<div class="dz f nzdz"><div class="dzt">${cat!=="other"?`<span class="dzc">${esc(catLab({category:cat,occK}))}</span>`:""}</div><h3>${esc(ti)}</h3>${gr(2,CLK,nzWhen(),0)}${gr(3,NZI.pin,sur?"🎁 "+t("sur"):(pl||t("nzNeedP")),!(pl||sur||cmPt))}${gr(4,NZI.who,n?t("nzNextN",n):t("nzQ4"),!n)}</div>`;
@@ -11218,6 +11225,17 @@ Object.assign(L.uk,{invRej:"Відхилити запрошення",invRejD:"З
 Object.assign(L.pt,{invRej:"Recusar convite",invRejD:"Convite recusado"});
 Object.assign(L.ru,{invRej:"Отклонить приглашение",invRejD:"Приглашение отклонено"});
 Object.assign(L.hu,{invRej:"Meghívó elutasítása",invRejD:"Meghívó elutasítva"});
+Object.assign(L.pl,{nzSrC:"Szukaj w kontaktach",nzLnk:"Zaproś linkiem"});
+Object.assign(L.en,{nzSrC:"Search contacts",nzLnk:"Invite with a link"});
+Object.assign(L.es,{nzSrC:"Buscar contactos",nzLnk:"Invitar con un enlace"});
+Object.assign(L.de,{nzSrC:"Kontakte suchen",nzLnk:"Per Link einladen"});
+Object.assign(L.fr,{nzSrC:"Rechercher un contact",nzLnk:"Inviter par lien"});
+Object.assign(L.it,{nzSrC:"Cerca nei contatti",nzLnk:"Invita con un link"});
+Object.assign(L.cs,{nzSrC:"Hledat v kontaktech",nzLnk:"Pozvat odkazem"});
+Object.assign(L.uk,{nzSrC:"Пошук серед контактів",nzLnk:"Запросити за посиланням"});
+Object.assign(L.pt,{nzSrC:"Pesquisar contactos",nzLnk:"Convidar com link"});
+Object.assign(L.ru,{nzSrC:"Поиск по контактам",nzLnk:"Пригласить по ссылке"});
+Object.assign(L.hu,{nzSrC:"Keresés a névjegyek között",nzLnk:"Meghívás linkkel"});
 /* ---------- opuść grupę / usuń czat u siebie ---------- */
 const clrMap=()=>{try{return JSON.parse(sget("clrc")||"{}")}catch{return{}}},clrAt=k=>+clrMap()[k]||0,isMuted=k=>sget("mut_"+k)==="1";
 const visM=(k,arr)=>{const c=clrAt(k);return c?arr.filter(m=>(m.createdAt?.toMillis?.()||Date.now())>c):arr};
