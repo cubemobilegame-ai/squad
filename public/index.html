@@ -4026,6 +4026,10 @@ html body .toast .ti svg{width:19px;height:19px;fill:none;stroke:currentColor;st
 html body .toast.warn .ti{color:#ffb020}html body .toast.ok .ti{color:#34c759}html body .toast.inf .ti{color:#4c9cff}
 :root[data-theme="light"] body .toast{color:#0a0a0c!important;background:rgba(250,250,253,.6)!important;box-shadow:0 10px 28px rgba(20,30,60,.16)!important}
 :root[data-theme="light"] body .toast::before{background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.3) 55%,rgba(20,30,60,.1))}
+html body .rxbg .rxdel,html body .rxbg .rxed{background:rgba(72,72,80,.36)!important;-webkit-backdrop-filter:blur(26px) saturate(1.6)!important;backdrop-filter:blur(26px) saturate(1.6)!important;border:0!important;box-shadow:0 10px 30px rgba(0,0,0,.35)!important;border-radius:999px!important}
+html body .rxbg .rxdel::before,html body .rxbg .rxed::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:.5px;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.04) 55%,rgba(0,0,0,.22));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask-composite:exclude;pointer-events:none}
+:root[data-theme="light"] body .rxbg .rxdel,:root[data-theme="light"] body .rxbg .rxed{background:rgba(250,250,253,.6)!important;box-shadow:0 10px 28px rgba(20,30,60,.16)!important}
+:root[data-theme="light"] body .rxbg .rxdel::before,:root[data-theme="light"] body .rxbg .rxed::before{background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.3) 55%,rgba(20,30,60,.1))}
 /* zaokraglona czcionka tylko na tytule i godzinie dropa */
 html body #app .dz h3,html body #app .dz .dzd,html body #app .scr.dv .hv h1,html body #app .scr.dv .dhero .tm,html body #app .scr.dv .hv .tm,html body #app .scr.hm .cx h2{font-family:Nun,Rbt,Roboto,system-ui,sans-serif!important}
 .hv .hs:empty{display:none!important}
