@@ -11759,7 +11759,7 @@ function wxCard(){const el=document.getElementById("wxc");if(!el)return;const w=
 let WXT0=0;async function loadWx(d,code,isHost,ref){clearTimeout(WXT0);WXT0=setTimeout(()=>{if(location.pathname==="/d/"+code)loadWx(d,code,isHost,ref)},36e5);WXS=null;wxApply();if(hidden(d))return;
   const st=d.startsAt.toMillis(),now=Date.now();if((d.expiresAt&&d.expiresAt.toMillis?d.expiresAt.toMillis():st+24*36e5)<now)return;
   const X=WXT[LANG]||WXT.en;
-  if(st-now>7*864e5){WXS={fx:"",em:"🌤️",t:null,lab:X.soon};wxApply();return}
+  if(st-now>15*864e5){WXS={fx:"",em:"🌤️",t:null,lab:X.soon};wxApply();return}
   const gp=wxPt(d);let c=gp||(d.wx&&d.wx.p===d.place?{la:d.wx.la,lo:d.wx.lo}:null);
   if(!c){const pl=String(d.place||"").trim(),parts=pl.split(/[,;|–—]|\s-\s/).map(x=>x.trim()).filter(Boolean);
     for(const q of [pl,...parts.slice().reverse()]){if(!q||c)continue;c=await wxGeo(q)}
@@ -11771,11 +11771,11 @@ let WXT0=0;async function loadWx(d,code,isHost,ref){clearTimeout(WXT0);WXT0=setT
   if(!c)return;
   try{const key="wx_"+code+"_"+st;let j=null;
     try{const o=JSON.parse(sessionStorage.getItem(key)||"null");if(o&&Date.now()-o.t<36e5)j=o.j}catch{}
-    if(!j){const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${c.la}&longitude=${c.lo}&hourly=temperature_2m,weather_code,precipitation_probability,wind_speed_10m,is_day&timezone=auto&forecast_days=9`);j=await r.json();try{sessionStorage.setItem(key,JSON.stringify({t:Date.now(),j}))}catch{}}
+    if(!j){const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${c.la}&longitude=${c.lo}&hourly=temperature_2m,weather_code,precipitation_probability,wind_speed_10m,is_day&timezone=auto&forecast_days=16`);j=await r.json();try{sessionStorage.setItem(key,JSON.stringify({t:Date.now(),j}))}catch{}}
     const at=Math.max(st,now),loc=new Date(at+(j.utc_offset_seconds||0)*1000).toISOString().slice(0,13)+":00",i=j.hourly.time.indexOf(loc);if(i<0)return;
     const wsp=Math.round((j.hourly.wind_speed_10m||[])[i]||0),T=Math.round(j.hourly.temperature_2m[i]),k=wxKind(j.hourly.weather_code[i]),pp=j.hourly.precipitation_probability&&j.hourly.precipitation_probability[i],h=+loc.slice(11,13),night=h>=20||h<6;
     const isd=(j.hourly.is_day||[])[i],nt=isd!=null?isd===0:night,NK={c:"cn",p:"pn",o:"on"};WXS={fx:"fx-"+(nt&&NK[k]?NK[k]:k)+(nt&&!NK[k]?" nt":""),em:nt?(k==="c"?"🌙":NK[k]?"☁️":WXE[k]):WXE[k],t:T,lab:(pp>=20?"💧"+pp+"%":"")+(wsp>=30?(pp>=20?" ":"")+"💨"+wsp:""),w:wsp>=30||k==="t",fz:T<=-10};
-    {const hp=j.hourly.precipitation_probability||[],s0=Math.max(0,Math.min(i-1,j.hourly.time.length-5)),H=[];for(let q=s0;q<s0+5&&q<j.hourly.time.length;q++){const hh=+String(j.hourly.time[q]).slice(11,13),dd=(j.hourly.is_day||[])[q];H.push({h:hh,k:wxKind(j.hourly.weather_code[q]),T:Math.round(j.hourly.temperature_2m[q]),pp:hp[q]||0,nt:dd!=null?dd===0:(hh>=20||hh<6),on:q===i})}WXS.card={k,T,wsp,pp:pp||0,nt,H}}
+    {const hp=j.hourly.precipitation_probability||[],s0=Math.max(0,Math.min(i-1,j.hourly.time.length-5)),H=[];for(let q=s0;q<s0+5&&q<j.hourly.time.length;q++){const hh=new Date(Date.parse(j.hourly.time[q]+"Z")-(j.utc_offset_seconds||0)*1000).getHours(),dd=(j.hourly.is_day||[])[q];H.push({h:hh,k:wxKind(j.hourly.weather_code[q]),T:Math.round(j.hourly.temperature_2m[q]),pp:hp[q]||0,nt:dd!=null?dd===0:(hh>=20||hh<6),on:q===i})}WXS.card={k,T,wsp,pp:pp||0,nt,H}}
     wxApply()}catch{}}
 /* prywatny drop -> publiczny (jednokierunkowo, do startu) */
 function makePublic(code,ref,d,P){vib(10);
