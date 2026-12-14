@@ -4855,8 +4855,15 @@ setTimeout(function(){window.__splDone()},20000);})();
 </script>
 <script>(function(){var S=document.getElementById("spl"),cv=document.getElementById("spc");if(!S||!cv)return;
 /* napis „squad” pisany po kresce (ten sam efekt co na ekranie logowania): czas odsłaniania z mapy squad-t.png, kształt z squad-w.png */
-var W=cv.width,H=cv.height,x=cv.getContext("2d"),A=null,Tm=null,ts=0,raf=0,D=2300;
+var W=cv.width,H=cv.height,A=null,Tm=null,ts=0,raf=0,D=2300,wk=null,off=null;
 var red=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+/* rysowanie w osobnym wątku (OffscreenCanvas) – start aplikacji na głównym wątku nie przycina animacji */
+if(!red&&cv.transferControlToOffscreen&&window.Worker&&window.Blob&&window.URL){try{
+var src='var O,bins,Tp=-1,x,W,H,A,Tm;function prep(){O=x.createImageData(W,H);var d=O.data,c=new Int32Array(257),i,b;for(i=0;i<W*H;i++)if(A[i*4+3]){c[Tm[i*4]+1]++;d[i*4]=d[i*4+1]=d[i*4+2]=255}for(b=0;b<256;b++)c[b+1]+=c[b];var st=c.slice(),L=new Int32Array(c[256]);for(i=0;i<W*H;i++)if(A[i*4+3])L[st[Tm[i*4]]++]=i;bins={c:c,L:L}}'+
+'function draw(T){if(!O)prep();var d=O.data,fe=.03,lo=Math.max(0,Math.floor((Tp-fe)*255)),hi=Math.min(255,Math.floor(T*255));if(Tp<0)lo=0;Tp=T;for(var b=lo;b<=hi;b++)for(var j=bins.c[b],e=bins.c[b+1];j<e;j++){var i=bins.L[j],r=(T-b/255)/fe;r=r<0?0:r>1?1:r;d[i*4+3]=A[i*4+3]*r}x.putImageData(O,0,0)}'+
+'onmessage=function(m){m=m.data;x=m.cv.getContext("2d");W=m.W;H=m.H;A=new Uint8ClampedArray(m.A);Tm=new Uint8ClampedArray(m.T);var D=m.D,t0=performance.now();(function f(){var k=Math.min(1,(performance.now()-t0)/D),e=k*k*(3-2*k)*.35+k*.65;draw(e*1.03);if(k<1)setTimeout(f,10)})()};';
+wk=new Worker(URL.createObjectURL(new Blob([src],{type:"text/javascript"})));off=cv.transferControlToOffscreen()}catch(e){wk=null;off=null}}
+var x=off?null:cv.getContext("2d");
 var O=null,bins=null,Tp=-1;
 function prep(){O=x.createImageData(W,H);var d=O.data,c=new Int32Array(257),i,b;for(i=0;i<W*H;i++)if(A[i*4+3]){c[Tm[i*4]+1]++;d[i*4]=d[i*4+1]=d[i*4+2]=255}
  for(b=0;b<256;b++)c[b+1]+=c[b];var st=c.slice(),L=new Int32Array(c[256]);for(i=0;i<W*H;i++)if(A[i*4+3])L[st[Tm[i*4]]++]=i;bins={c:c,L:L}}
@@ -4865,7 +4872,7 @@ function draw(T){if(!O)prep();var d=O.data,fe=.03,lo=Math.max(0,Math.floor((Tp-f
  x.putImageData(O,0,0)}
 function frame(n){if(!S.isConnected)return;var k=Math.min(1,(n-ts)/D),e=k*k*(3-2*k)*.35+k*.65;draw(e*1.03);if(k<1)raf=requestAnimationFrame(frame)}
 function rd(u,cb){var im=new Image();im.onload=function(){var c=document.createElement("canvas");c.width=W;c.height=H;var g=c.getContext("2d");g.drawImage(im,0,0,W,H);cb(g.getImageData(0,0,W,H).data)};im.src=u}
-rd("/e/squad-w.png",function(a){rd("/e/squad-t.png",function(b){A=a;Tm=b;ts=performance.now();if(red)draw(2);else raf=requestAnimationFrame(frame)})});
+rd("/e/squad-w.png",function(a){rd("/e/squad-t.png",function(b){A=a;Tm=b;ts=performance.now();if(red)draw(2);else if(wk){var ab=A.buffer.slice(0),tb=Tm.buffer.slice(0);wk.postMessage({cv:off,W:W,H:H,A:ab,T:tb,D:D},[off,ab,tb])}else raf=requestAnimationFrame(frame)})});
 var orig=window.__splDone,go=false,deep=(location.pathname!=="/"&&location.pathname!==""),quick=false;try{var q=+localStorage.actT||0;quick=q>0&&Date.now()-q<30*60e3}catch(e){}
 window.__splDone=function(){if(go)return;go=true;
  if(deep||quick||red||!A){orig();return}
