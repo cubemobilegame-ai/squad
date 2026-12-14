@@ -4864,7 +4864,7 @@ rd("/e/squad-w.png",function(a){rd("/e/squad-t.png",function(b){A=a;Tm=b;ts=perf
 var orig=window.__splDone,go=false,deep=(location.pathname!=="/"&&location.pathname!==""),quick=false;try{var q=+localStorage.actT||0;quick=q>0&&Date.now()-q<30*60e3}catch(e){}
 window.__splDone=function(){if(go)return;go=true;
  if(deep||quick||red||!A){orig();return}
- setTimeout(orig,Math.max(0,D+200-(performance.now()-ts)))};
+ setTimeout(orig,Math.max(0,D+550-(performance.now()-ts)))};
 new MutationObserver(function(m,o){if(!S.isConnected){cancelAnimationFrame(raf);o.disconnect()}}).observe(document.body,{childList:true});
 })();</script>
 <script>
