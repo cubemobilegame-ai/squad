@@ -186,7 +186,8 @@ service cloud.firestore {
     match /pubprof/{uid} {
       allow read: if signedIn() && request.auth.token.firebase.sign_in_provider != 'anonymous';
       allow create, update: if signedIn() && request.auth.uid == uid && request.auth.token.firebase.sign_in_provider != 'anonymous'
-        && request.resource.data.keys().hasOnly(['nick', 'av', 'ph', 'h'])
+        && request.resource.data.keys().hasOnly(['nick', 'av', 'ph', 'h', 'b'])
+        && (!('b' in request.resource.data) || (request.resource.data.b is string && request.resource.data.b.size() <= 70))
         && (!('h' in request.resource.data) || (okHandle(request.resource.data.h) && hOwner(request.resource.data.h)))
         && request.resource.data.nick is string && request.resource.data.nick.size() <= 30
         && (request.resource.data.av is int || request.resource.data.av is float)
