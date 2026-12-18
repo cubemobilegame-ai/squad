@@ -10257,7 +10257,168 @@ function newView(){
 
 /* ---------- „Jedno zdanie”: opis dropa jednym zdaniem → kreator do zatwierdzenia ---------- */
 const AIB="https://sprawdzik2.vercel.app/api/squad";let aiAv=null;
-const AI_OFF=true;const aiOk=async()=>{if(AI_OFF)return false;if(DEMO)return true;if(aiAv&&Date.now()-aiAv.t<6e5)return aiAv.v;let v=false;try{const j=await (await fetch(AIB)).json();v=!!(j&&j.ok)}catch{}aiAv={v,t:Date.now()};return v};
+const AI_LOCAL=true;const aiOk=async()=>{if(AI_LOCAL||DEMO)return true;if(aiAv&&Date.now()-aiAv.t<6e5)return aiAv.v;let v=false;try{const j=await (await fetch(AIB)).json();v=!!(j&&j.ok)}catch{}aiAv={v,t:Date.now()};return v};
+/* ---------- "Jedno zdanie": rozbiór zdania lokalnie (bez AI, po polsku) ---------- */
+const sayNz=s=>String(s).toLowerCase().replace(/[ąćęłńóśźż]/g,c=>"acelnoszz"["ąćęłńóśźż".indexOf(c)]);
+const sayLocal=(txt,names,now)=>{
+  now=now||new Date();
+  const Y=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  const addD=n=>{const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+n,12);return d};
+  const dow=now.getDay();
+  const T=[...String(txt).matchAll(/[^\s,;!?]+/g)].map(m=>{const o=m[0].replace(/^["„”'(]+|["„”')]+$/g,"");return{o,n:sayNz(o).replace(/[.,;:]+$/,""),u:false}});
+  const N=T.length;let date=null,h=null,mi=0,hadExplicit=false,qual="";
+  const use=(...ix)=>ix.forEach(i=>{if(T[i])T[i].u=true});
+  const nx=i=>T[i]?T[i].n:"";
+  /* --- godziny słownie --- */
+  const HRS=[["pierwsz",1],["drug",2],["trzeci",3],["czwart",4],["piat",5],["szost",6],["siodm",7],["osm",8],["dziewiat",9],["dziesiat",10],["jedenast",11],["dwunast",12],["trzynast",13],["czternast",14],["pietnast",15],["szesnast",16],["siedemnast",17],["osiemnast",18],["dziewietnast",19],["dwudziest",20]];
+  const hw=n=>{for(const[s,v]of HRS)if(n.startsWith(s)&&["a","ej","iej","ia"].includes(n.slice(s.length)))return v;return 0};
+  const MW={piec:5,dziesiec:10,pietnascie:15,kwadrans:15,dwadziescia:20,trzydziesci:30,czterdziesci:40,piecdziesiat:50};
+  const PRE=new Set(["o","na","okolo","ok","kolo","godz","godzinie","od","po"]);
+  /* --- określenia pory dnia (dwuwyrazowe najpierw) --- */
+  for(let i=0;i<N;i++){const a=nx(i),b=nx(i+1);
+    if(a==="po"&&/^poludni(u|e)$/.test(b)){qual="pm";use(i,i+1);i++;continue}
+    if(a==="przed"&&/^poludni(em|e)$/.test(b)){qual="am";if(!hadExplicit){h=10;}use(i,i+1);i++;continue}
+    if(/^(w|o)$/.test(a)&&/^poludni(e|u)$/.test(b)){if(h==null){h=12;mi=0;hadExplicit=true}use(i,i+1);i++;continue}
+    if(/^(w|o)$/.test(a)&&/^(polnoc|polnocy)$/.test(b)){if(h==null){h=0;mi=0;hadExplicit=true}use(i,i+1);i++;continue}
+    if(a==="w"&&/^nocy$/.test(b)){qual="pm";use(i,i+1);i++;continue}
+    if(/^(popoludniu|popoludnie)$/.test(a)){qual="pm";use(i);continue}
+    if(/^(rano|raniutko|ranem)$/.test(a)){qual="am";use(i);continue}
+    if(/^(wieczorem|wieczor|wieczorkiem)$/.test(a)){qual="pm";use(i);continue}
+  }
+  /* --- godzina: cyfry --- */
+  for(let i=0;i<N&&h==null;i++){const t=T[i];if(t.u)continue;
+    let m=/^(\d{1,2}):(\d{2})$/.exec(t.n);
+    if(m&&+m[1]<=24&&+m[2]<60){h=+m[1]%24;mi=+m[2];hadExplicit=true;use(i);if(PRE.has(nx(i-1)))use(i-1);break}
+    m=/^(\d{1,2})\.(\d{2})$/.exec(t.n);
+    if(m&&+m[1]<=24&&+m[2]<60&&PRE.has(nx(i-1))){h=+m[1]%24;mi=+m[2];hadExplicit=true;use(i,i-1);break}
+    m=/^(\d{1,2})$/.exec(t.n);
+    if(m&&+m[1]<=24&&PRE.has(nx(i-1))&&nx(i-1)!=="po"){h=+m[1]%24;use(i,i-1);const q=nx(i+1);let mm=/^\d{2}$/.test(q)&&+q<60?+q:(MW[q]!=null?MW[q]:-1);if(mm>=0&&!/^(dni|dzien|osob|osoby|osobach|min)/.test(nx(i+2))){mi=mm;use(i+1)}
+      h=h===24?0:h;hadExplicit=false;h={v:h,bare:true};break}
+  }
+  if(h&&typeof h==="object"){var bare=true;h=h.v}else var bare=false;
+  /* --- godzina: słownie (o piętnastej, wpół do ósmej) --- */
+  if(h==null)for(let i=0;i<N;i++){const t=T[i];if(t.u)continue;
+    if((t.n==="wpol"&&nx(i+1)==="do")||(t.n==="w"&&nx(i+1)==="pol"&&nx(i+2)==="do")){const k=t.n==="wpol"?i+2:i+3,v=hw(nx(k));if(v){h=(v+23)%24;mi=30;bare=true;use(i,i+1,k);if(k===i+3)use(i+2);break}}
+    const v=hw(t.n);if(!v||!PRE.has(nx(i-1)))continue;
+    let hv=v,used=[i,i-1],k=i+1;
+    if(v===20){const w2=hw(nx(i+1));if(w2>=1&&w2<=3){hv=20+w2;used.push(i+1);k=i+2}}
+    h=hv;bare=hv<=12;
+    const q=nx(k),q2=nx(k+1);
+    if(MW[q]!=null&&q!=="kwadrans"){let mm=MW[q];used.push(k);if(q==="dwadziescia"&&nx(k+1)==="piec"){mm=25;used.push(k+1)}if(q==="trzydziesci"&&nx(k+1)==="piec"){mm=35;used.push(k+1)}if(q==="czterdziesci"&&nx(k+1)==="piec"){mm=45;used.push(k+1)}mi=mm}
+    used.forEach(x=>use(x));break}
+  /* --- data --- */
+  const MON={stycznia:1,lutego:2,marca:3,kwietnia:4,maja:5,czerwca:6,lipca:7,sierpnia:8,wrzesnia:9,pazdziernika:10,listopada:11,grudnia:12};
+  const wd=n=>{if(/^niedziel(a|e|i|ie)$/.test(n)||/^(niedz|ndz)$/.test(n))return 0;if(/^poniedzial(ek|ku|kiem)$/.test(n)||n==="pon")return 1;if(/^wtor(ek|ku|kiem)$/.test(n)||n==="wt")return 2;if(/^(sroda|srode|srody|srodzie)$/.test(n))return 3;if(/^czwart(ek|ku|kiem)$/.test(n)||n==="czw")return 4;if(/^piat(ek|ku|kiem)$/.test(n)||n==="pt")return 5;if(/^(sobot(a|e|y)|sobocie)$/.test(n)||n==="sob")return 6;return-1};
+  const MOD=new Set(["w","we","na","ten","ta","to","tego","tym","nastepny","nastepna","nastepnego","nastepna","przyszly","przyszla","przyszlego","przyszla","najblizszy","najblizsza","najblizszego"]);
+  const NUMW={dwa:2,dwie:2,trzy:3,cztery:4,piec:5,szesc:6,siedem:7,osiem:8,dziewiec:9,dziesiec:10};
+  for(let i=0;i<N&&!date;i++){const t=T[i];if(t.u)continue;const n=t.n;
+    if(/^(dzis|dzisiaj|dzisiejszego|dzisiejszy)$/.test(n)){date=addD(0);use(i);if(nx(i-1)==="na")use(i-1);break}
+    if(/^(jutro|jutra|jutrzejszy|jutrzejszego)$/.test(n)){date=addD(1);use(i);if(nx(i-1)==="na")use(i-1);break}
+    if(n==="pojutrze"){date=addD(2);use(i);break}
+    if(n==="popojutrze"){date=addD(3);use(i);break}
+    if(n==="za"&&/^tydzien$/.test(nx(i+1))){date=addD(7);use(i,i+1);break}
+    if(n==="za"&&(NUMW[nx(i+1)]||/^\d+$/.test(nx(i+1)))&&/^(dni|dzien|dnie)$/.test(nx(i+2))){date=addD(NUMW[nx(i+1)]||+nx(i+1));use(i,i+1,i+2);break}
+    if(n==="za"&&(NUMW[nx(i+1)]||/^\d+$/.test(nx(i+1)))&&/^(tygodnie|tygodni|tydzien)$/.test(nx(i+2))){date=addD(7*(NUMW[nx(i+1)]||+nx(i+1)));use(i,i+1,i+2);break}
+    if(/^(weekend|weekendu|weekendzie|weekendem)$/.test(n)){date=addD(dow===0?0:(6-dow+7)%7);use(i);for(let k=i-1;k>=0&&k>=i-2&&MOD.has(nx(k));k--)use(k);break}
+    const w=wd(n);
+    if(w>=0&&!(n==="pt"&&!(T[i-1]&&MOD.has(nx(i-1))))&&!(n==="sob"&&0)){let diff=(w-dow+7)%7;let nextMod=false;use(i);for(let k=i-1;k>=0&&k>=i-2&&MOD.has(nx(k));k--){if(/^(nastepn|przyszl)/.test(nx(k)))nextMod=true;use(k)}if(nextMod&&diff===0)diff=7;date=addD(diff);break}
+    let m=/^(\d{1,2})[./](\d{1,2})(?:[./](\d{2,4}))?$/.exec(n);
+    if(m&&+m[1]>=1&&+m[1]<=31&&+m[2]>=1&&+m[2]<=12&&!PRE.has(nx(i-1))){let y=m[3]?+m[3]:now.getFullYear();if(y<100)y+=2000;let d=new Date(y,+m[2]-1,+m[1],12);if(!m[3]&&d<addD(0))d=new Date(y+1,+m[2]-1,+m[1],12);date=d;use(i);if(nx(i-1)==="na"||nx(i-1)==="w")use(i-1);break}
+    if(/^\d{1,2}$/.test(n)&&MON[nx(i+1)]&&+n>=1&&+n<=31){let d=new Date(now.getFullYear(),MON[nx(i+1)]-1,+n,12);if(d<addD(0))d=new Date(now.getFullYear()+1,MON[nx(i+1)]-1,+n,12);date=d;use(i,i+1);if(nx(i-1)==="na"||nx(i-1)==="w")use(i-1);break}
+  }
+  /* --- czas końcowy --- */
+  const ACTS=[
+    [/^kin(o|a|u|em|ie)$/,"Kino"],[/^(film|filmy|filmu|filmie|filmem|seans|seansu)$/,"Film"],[/^(serial|serialu|seriale|maraton|maratonu)$/,"Serial"],
+    [/^grill(a|u|em|e|owanie|owania|owaniu|ować)?$/,"Grill"],[/^(ognisk(o|a|u|iem)|ognisko)$/,"Ognisko"],
+    [/^(impreza|imprezy|imprezie|imprezke|imprezka|impreze|imprezowac|domowka|domowke|domowki|domowce)$/,"Impreza"],
+    [/^(piwo|piwa|piwie|piwko|piwka|piwku|browar|browarek|browarku|browarem)$/,"Piwo"],
+    [/^(kaw(a|e|y|ie|ka|ke|ki|ce|usia|usie|usi)|kawiarni(a|e|i))$/,"Kawa"],[/^(herbat(a|e|y|ie|ka|ke|ki)|herbatke)$/,"Herbata"],
+    [/^(obiad|obiadu|obiadem|obiadek|obiadku|obiady)$/,"Obiad"],[/^(kolacj(a|e|i|ie)|kolacje)$/,"Kolacja"],[/^(sniadani(e|a|u|em)|brunch|brunchu)$/,"Śniadanie",1],
+    [/^(lunch|lunchu|lunchem|lunche)$/,"Lunch"],[/^(pizz(a|e|y|a)|pizzeri(a|e|i))$/,"Pizza"],[/^(sushi)$/,"Sushi"],[/^(burger|burgery|burgera|burgerze|burgerow)$/,"Burger"],[/^(kebab|kebaba|kebabie|kebaby)$/,"Kebab"],
+    [/^(lody|lodow|lodach|lodziarni(a|e)|lodziarnie)$/,"Lody"],[/^(wino|wina|winka|winko|winie)$/,"Wino"],[/^(drink(i|ow|a|ach)?|drinka|koktajl(e|i|ow)?|bar|baru|barze)$/,"Drinki"],
+    [/^(pub|pubu|pubie|pubem)$/,"Pub"],[/^(klub|klubu|klubie|klubem|dyskotek(a|e|i|ach)|disco)$/,"Klub"],[/^karaoke$/,"Karaoke"],
+    [/^(spacer|spaceru|spacerem|spacerek|spacerku|spacery|spacerowac|pospacerowac)$/,"Spacer"],
+    [/^(bieganie|biegania|bieganiu|biegac|pobiegac|pobiegamy|biegu|bieg|jogging|joggingu|biegiem)$/,"Bieganie",1],
+    [/^(rower|rowery|rowerze|rowerem|rowerach|rowerowa|rowerowy|przejazdzk(a|e|i))$/,"Rower"],[/^(basen|basenu|basenie|basenem|plywanie|plywac|poplywac)$/,"Basen"],
+    [/^(silowni(a|e|i)|silownie)$/,"Siłownia"],[/^(trening|treningu|treningiem|trenowac|potrenowac|cwiczyc|cwiczenia|fitness|crossfit)$/,"Trening"],
+    [/^(joga|jogi|jodze|yoga|pilates|zumba|zumby)$/,"Joga",1],[/^(taniec|tance|tancow|tanczyc|potanczyc)$/,"Taniec"],
+    [/^(siatkow(ka|ke|ki|ce)|siatkowke)$/,"Siatkówka"],[/^(koszykowk(a|e|i)|kosza)$/,"Koszykówka"],[/^(tenis|tenisa|tenisie|tenisem|squash|squasha|badminton|padel|padla)$/,"Tenis"],
+    [/^(mecz|meczu|meczem|mecze|meczyk)$/,"Mecz"],[/^(pilk(a|e|i|ka|ke|ki)|pilka|futbol|football|kopac|kopanie|pokopac|pogranie)$/,"Piłka nożna"],
+    [/^(kregle|kreglach|kregli|kreglarnia|kreglarni)$/,"Kręgle"],[/^(bilard|bilardu|bilardzie|bilardem)$/,"Bilard"],
+    [/^(planszowk(i|ach|e|ek)|plansz(owe|owek|owych))$/,"Planszówki"],[/^(gry|gier|grach|granie|gramy|pograc|pogramy|zagrac|zagramy|konsol(a|e|i|ie)|fifa|playstation|ps5|ps)$/,"Gry"],
+    [/^(koncert|koncertu|koncercie|koncertem|koncerty|festiwal|festiwalu|festiwalem|festiwale)$/,"Koncert"],[/^(wystaw(a|y|e|ie)|muzeum|muzea|muzeach|galeri(a|e|i)sztuki)$/,"Muzeum"],[/^(teatr|teatru|teatrze|teatrem|spektakl|spektaklu)$/,"Teatr"],
+    [/^(zakup(y|ow|ach)|shopping|shoppingu|zakupow|zakupach)$/,"Zakupy"],[/^(escape|escapeu|escape-room|pokoj|zagadek)$/,"Escape room"],[/^(paintball|paintballa|paintballu|laser|lasertag)$/,"Paintball"],
+    [/^(narty|nart|nartach|narcie|snowboard|snowboardzie|snowboardu)$/,"Narty"],[/^(lyzw(y|ach|ami)|lyzwy|lyzew|ślizgawka|slizgawka|slizgawke)$/,"Łyżwy"],[/^(sanki|sanek|sankach|sankowac)$/,"Sanki"],
+    [/^(wycieczk(a|e|i|ie)|wypad|wypadu|wyjazd|wyjazdu|szlak|szlaku|trekking|trekkingu|gorach|gory)$/,"Wycieczka"],[/^(piknik|pikniku|piknikiem|piknikow)$/,"Piknik"],
+    [/^(urodzin(y|ach|ami|owa)|urodzinki|urodzinach)$/,"Urodziny"],[/^(nauk(a|i|e|ke|ka)|uczyc|pouczyc|poucz|korepetycj(e|i|a))$/,"Nauka"],[/^(projekt|projektu|projektem|projekty|prezentacj(a|e|i))$/,"Projekt"],
+    [/^(randk(a|i|e)|randka|randke)$/,"Randka"],[/^(zwiedzani(e|a|u)|zwiedzac|zwiedzamy)$/,"Zwiedzanie"],[/^(sauna|saun(e|y|ie)|spa|saunie)$/,"Sauna"],
+    [/^(wedk(i|owanie|arstwo|arstwa|ach)|wedkowac|wedkowanie)$/,"Wędkowanie"],[/^(sylwester|sylwestra|sylwestrze|sylwestrem)$/,"Sylwester"],
+    [/^(plaz(a|e|y|ach)|plazowanie|plazowac)$/,"Plaża"],[/^(jezior(o|a|ze|em))$/,"Jezioro"],
+    [/^(spotkani(e|a|u|em)|spotkac|spotkamy|spotkajmy|spotkanko|wyjsc|wyjsciu|wyjsciem|wyjscie|wyjdziemy)$/,"Spotkanie"]
+  ];
+  let title="",morning=false;
+  /* tytuł: pierwsze wystąpienie czynności, ale spotkanie ma najniższy priorytet */
+  let weak=null;
+  for(let i=0;i<N;i++){const t=T[i];if(t.u)continue;
+    for(const a of ACTS){if(a[0].test(t.n)){if(a[1]==="Spotkanie"){if(!weak)weak=[i,a];break}if(!title){title=a[1];morning=!!a[2];if(!/^(drink|bar)/.test(t.n)||true)use(i)}break}}
+    if(title)break}
+  if(!title&&weak){title=weak[1][1];use(weak[0])}
+  /* --- uzupełnienie godziny wg pory dnia --- */
+  if(h!=null&&bare){
+    if(qual==="am"){}
+    else if(qual==="pm"){if(h<12)h+=12}
+    else if(h>=1&&h<=6)h+=12;
+    else if(h>=7&&h<=8&&!morning)h+=12;
+    else if(h>=9&&h<=11&&!morning&&/^(Kino|Film|Serial|Piwo|Drinki|Impreza|Kolacja|Klub|Pub|Karaoke|Koncert|Grill|Ognisko|Wino|Sylwester|Randka|Teatr)$/.test(title))h+=12;
+  }else if(h==null&&qual){h=qual==="am"?9:16;if(qual==="pm"){h=19;if(false)h=16}mi=0}
+  if(h==null&&/^(po)$/.test("")){}
+  /* godzinę „po południu” bez godziny: 16:00; „wieczorem”: 19:00 – rozróżnienie przez tokeny */
+  if(h===19&&!hadExplicit&&!bare){const tx=T.map(x=>x.n).join(" ");if(/\bpo poludniu\b|\bpopoludniu\b/.test(tx)&&!/wieczor/.test(tx))h=16;if(/\bw nocy\b/.test(tx))h=22}
+  /* --- data domyślna, jeśli podano tylko godzinę --- */
+  if(!date&&h!=null){const nowMin=now.getHours()*60+now.getMinutes();date=addD((h*60+mi)>nowMin+10?0:1)}
+  /* --- osoby --- */
+  const SM={t:"cie",d:"dzie",k:"ce",g:"dze",r:"rze",l:"le",m:"mie",n:"nie",p:"pie",b:"bie",w:"wie",s:"sie",z:"zie",f:"fie"};
+  const forms=nick=>{const n=sayNz(nick).replace(/[^a-z0-9 ]/g,"").trim().split(/\s+/)[0]||"";const S=new Set([n]);if(!n)return{n,S,base:""};
+    if(n.endsWith("a")){const st=n.slice(0,-1);["a","y","i","e","u","ie","ia","ia"].forEach(x=>S.add(st+x));S.add(st);if(SM[st.slice(-1)])S.add(st.slice(0,-1)+SM[st.slice(-1)]);}
+    else if(n.endsWith("ek")){const st=n.slice(0,-2)+"k";["","a","owi","iem","u","iem"].forEach(x=>S.add(st+x))}
+    else if(n.endsWith("el")&&n.length>4){const st=n.slice(0,-2)+"l";["a","owi","em","e","u"].forEach(x=>S.add(st+x));["a","owi","em","u","ie","e","ze"].forEach(x=>S.add(n+x))}
+    else if(/[^aeiouy]$/.test(n)){["a","owi","em","u","ie","e","ze","y","owi","iem"].forEach(x=>S.add(n+x))}
+    else {["","m","ego","emu","a"].forEach(x=>S.add(n+x))}
+    return{n,S,base:n.replace(/[aeiouy]$/,"")}};
+  const lev1=(a,b)=>{if(Math.abs(a.length-b.length)>1)return false;let i=0;while(i<a.length&&i<b.length&&a[i]===b[i])i++;if(a.length===b.length)return a.slice(i+1)===b.slice(i+1);return a.length>b.length?a.slice(i+1)===b.slice(i):b.slice(i+1)===a.slice(i)};
+  const NF=names.map(x=>({name:x,f:forms(x)})).filter(x=>x.f.n);
+  const people=[];const place0=[];
+  for(let i=0;i<N;i++){const t=T[i];if(t.u||t.n.length<3)continue;
+    if(nx(i-1)==="u"&&!T[i-1].u){continue}
+    let hit=NF.filter(c=>c.f.S.has(t.n));
+    if(!hit.length)hit=NF.filter(c=>c.f.base.length>=4&&t.n.startsWith(c.f.base)&&t.n.length<=c.f.n.length+4);
+    if(!hit.length&&t.n.length>=5)hit=NF.filter(c=>c.f.n.length>=5&&[...c.f.S].some(f=>f.length>=5&&f[0]===t.n[0]&&lev1(f,t.n)));
+    if(hit.length){hit.forEach(c=>{if(!people.includes(c.name))people.push(c.name)});use(i);if(/^(z|ze)$/.test(nx(i-1)))use(i-1);else if(/^(i|oraz)$/.test(nx(i-1))){use(i-1)}}}
+  /* --- miejsce --- */
+  let place="";
+  const VEN=[["cinema city","Cinema City"],["multikino","Multikino"],["helios","Helios"],["manufaktura","Manufaktura"],["zlote tarasy","Złote Tarasy"],["arkadia","Arkadia"],["westfield","Westfield"],["sky tower","Sky Tower"],["stadion narodowy","Stadion Narodowy"],["rynek glowny","Rynek Główny"],["krupowki","Krupówki"],["starbucks","Starbucks"],["mcdonald","McDonald's"],["mcdonalds","McDonald's"],["kfc","KFC"],["burger king","Burger King"],["pizza hut","Pizza Hut"],["subway","Subway"],["ikea","IKEA"],["biedronka","Biedronka"],["lidl","Lidl"],["costa coffee","Costa Coffee"],["pijalnia","Pijalnia"],["aquapark","Aquapark"],["rynek","Rynek"],["stare miasto","Stare Miasto"],["dworzec","Dworzec"],["lotnisko","Lotnisko"]];
+  const un=T.map((x,i)=>x.u?"\u0001":x.n);
+  /* 1) „u Tomka”, „u mnie” */
+  for(let i=0;i<N-1&&!place;i++){if(T[i].n==="u"&&!T[i].u&&!T[i+1].u){const nm=T[i+1].n;if(/^(mnie|nas|siebie)$/.test(nm)){place="U mnie";use(i,i+1)}else if(/^[a-z]/.test(nm)&&!/^(\d)/.test(nm)){place="U "+T[i+1].o.replace(/^./,c=>c.toUpperCase());use(i,i+1)}}}
+  /* 2) znane miejsca */
+  if(!place)for(let i=0;i<N&&!place;i++){if(T[i].u)continue;for(const[k,lab]of VEN){const ks=k.split(" ");if(ks.every((w,j)=>T[i+j]&&!T[i+j].u&&T[i+j].n===w)){place=lab;ks.forEach((_,j)=>use(i+j));for(let q=i-1;q>=0&&q>=i-1;q--)if(/^(w|we|na|do|przy|pod)$/.test(nx(q)))use(q);break}}}
+  /* 3) wyrazy z wielkiej litery (nie na początku zdania, nie imiona) */
+  const NAMEHINT=/^(ada|adam|agat|agnieszk|ala|alek|alicj|aleksandr|ani|andrzej|anna|antek|asi|basi|bartek|bartosz|beat|dawid|dominik|ewa|ewel|filip|gosi|grzegorz|hania|ignac|iga|jan|jak|jul|kacper|kamil|karol|kasi|kub|lena|lukasz|maci|magd|maj|marc|marek|mari|mark|marta|martyn|mateusz|michal|mikolaj|monik|nat|olga|ola|olek|pawel|piotr|rafal|robert|sebastian|stas|tomasz|tomek|wojtek|zosi|zuz)/;
+  if(!place){let run=[];const flush=()=>{if(run.length&&!place)place=run.map(i=>T[i].o).join(" ");run=[]};
+    for(let i=1;i<N;i++){const t=T[i];const cap=/^[A-ZĄĆĘŁŃÓŚŹŻ]/.test(t.o)&&!t.u&&!/^\d/.test(t.o)&&!(wd(t.n)>=0)&&!MON[t.n]&&!NAMEHINT.test(t.n)&&!/^(z|ze|i)$/.test(t.n)&&!/^(z|ze|i|oraz|dla|od|a|razem)$/.test(nx(i-1));
+      if(cap)run.push(i);else{if(run.length)break}}
+    flush();if(place){/* zaznacz użyte */T.forEach((t,i)=>{if(!t.u&&place.split(" ").includes(t.o))t.u=true})}}
+  /* 4) „w parku”, „na rynku” – nazwa ogólna */
+  const GEN=[[/^park(u|iem|i)?$/,"Park"],[/^las(u|em|ie)$/,"Las"],[/^rynk(u|iem)$/,"Rynek"],[/^(centrum|centrze)$/,"Centrum"],[/^plaz(y|a|e|ach)$/,"Plaża"],[/^jezior(ze|o|em|a)$/,"Jezioro"],[/^boisk(u|o|iem)$/,"Boisko"],[/^orlik(u|iem|a)$/,"Orlik"],[/^(gorach|gory)$/,"Góry"],[/^(stadionie|stadion|stadionu)$/,"Stadion"],[/^(dworcu|dworzec|dworca)$/,"Dworzec"],[/^(lotnisku|lotnisko|lotniska)$/,"Lotnisko"],[/^(osiedlu|osiedle)$/,"Osiedle"],[/^(szkole|szkola)$/,"Szkoła"],[/^(uczelni|uczelnia)$/,"Uczelnia"],[/^(galerii|galeria|galerie)$/,"Galeria handlowa"],[/^(restauracj(i|a|e)|knajpie|knajpa|knajpe)$/,"Restauracja"],[/^(kawiarni|kawiarnia|kawiarnie)$/,"Kawiarnia"],[/^(pubie|pub|pubu)$/,"Pub"],[/^(barze|bar|baru)$/,"Bar"],[/^(klubie|klub|klubu)$/,"Klub"],[/^(basenie|basen|basenu)$/,"Basen"],[/^(silowni|silownia)$/,"Siłownia"],[/^(kinie|kino|kina)$/,"Kino"],[/^(teatrze|teatr|teatru)$/,"Teatr"],[/^(muzeum)$/,"Muzeum"],[/^(plac|placu)$/,"Plac"],[/^(mie(scie|sto|jscu))$/,"Miasto"],[/^(pizzerii|pizzeria)$/,"Pizzeria"],[/^(kregielni|kregielnia)$/,"Kręgielnia"]];
+  if(!place)for(let i=0;i<N-1&&!place;i++){if(!/^(w|we|na|przy|pod|nad|kolo|obok)$/.test(T[i].n)||T[i].u)continue;const nm=T[i+1].n;for(const[re,lab]of GEN)if(re.test(nm)){place=lab;use(i,i+1);break}}
+  if(place&&title&&sayNz(place)===sayNz(title))place="";
+  /* --- tytuł awaryjny --- */
+  if(!title){const STOP=new Set("robimy robic robi chce chcialbym chcialabym chcialabym chcemy chcialbym moze mozemy mozna by bym bysmy byc isc ide idziemy idzie pojsc pojdziemy pojdz pojdzmy wyjsc wyjdziemy zrobic zrobimy zrobmy zorganizowac zorganizujmy umowic umowmy sie z ze i oraz a ale bo czy zeby zebysmy ja ty my wy on ona ono oni to ta ten tam tu tutaj razem wspolnie na w we do od po przy pod nad przed za u o ok okolo kolo dla jakis jakies jakas cos fajnie fajny fajna ekipa ekipe znajomi znajomymi znajomych kumple kumplami kumpli ziomki ziomkami ludzie ludzi wszyscy wszystkimi wszystkich nasz nasza nasze dzis dzisiaj jutro pojutrze wieczorem rano mi nam bardzo chetnie koniecznie wlasnie tez rowniez jeszcze juz cos zrobmy pomyslalem pomyslalam mysle myslalem planuje planujemy planowalem proponuje zaproponuj zapros zaprosic zapraszam dodaj stworz utworz drop".split(" "));
+    const w=T.filter(x=>!x.u&&x.n.length>2&&!STOP.has(x.n)&&!/^\d/.test(x.n)&&!/^(chci|chce|chcial|ide|idzi|poj|zrob|zorgan|umow|spotk|zapro|stwor|utwor|dodaj)/.test(x.n));
+    title=w.length?w.slice(0,2).map(x=>x.o).join(" ").replace(/^./,c=>c.toUpperCase()):"Spotkanie"}
+  const hh=h==null?null:String(h).padStart(2,"0")+":"+String(mi).padStart(2,"0");
+  return{ok:true,title:title.slice(0,40),date:date?Y(date):null,time:hh,place:place.slice(0,80),people};
+};
 function sayView(){
   const u=authed();if(!u)return;if(u.isAnonymous){go("/");setTimeout(()=>guestUp("/new"),200);return}
   view(`<div class="scr say sk" id="say"><button class="bk ic bkb sayx" id="sayx" type="button" aria-label="${t("cancel")}">${sv('<path d="M6 6l12 12M18 6L6 18"/>')}</button>
@@ -10274,7 +10435,7 @@ function sayView(){
   const run=async()=>{const txt=mi.value.trim();if(!txt||busy)return;busy=true;vib(10);mi.blur();root.classList.add("think");$("#sayh").textContent=t("sayWait");$("#sayp").textContent="";
     try{
       const C=conList().filter(p=>clean(p.nickname)),names=C.map(p=>clean(p.nickname));let r;
-      if(DEMO){await new Promise(x=>setTimeout(x,1200));const tw=ymd(new Date(Date.now()+864e5));r={ok:true,title:"Kino",date:tw,time:"20:00",place:"Cinema City",people:names.slice(0,2)}}
+      if(AI_LOCAL){await new Promise(x=>setTimeout(x,700));r=sayLocal(txt,names,new Date())}
       else{const tk=await u.getIdToken(),resp=await fetch(AIB,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+tk},body:JSON.stringify({text:txt,names,today:ymd(new Date())})});if(resp.status===429)return fail("sayLim");r=await resp.json().catch(()=>null);if(!r||!r.ok||!r.title)return fail("sayErr",resp.status+(r&&r.error?" "+r.error:""))}
       const low=new Map(C.map(p=>[clean(p.nickname).toLowerCase(),p.id])),ids=(r.people||[]).map(n=>low.get(String(n).toLowerCase())).filter(Boolean);
       const hm=/^(\d\d):(\d\d)$/.exec(r.time||"");
@@ -10325,7 +10486,7 @@ function sayRes(D,txt){
   const toW=(st,run)=>{sessionStorage.setItem("aiDrop",JSON.stringify({t:Date.now(),ti:D.ti,d:D.d,h:D.h,m:D.m,pl:D.pl,ids:D.ids,step:st||0,run:run?1:0}));window.__from="/say";go("/new")};
   $("#sayx").onclick=()=>{vib(8);go("/")};
   document.querySelectorAll(".sayt").forEach(b=>b.onclick=()=>{vib(8);toW(+b.dataset.st,false)});
-  $("#saygo").onclick=()=>{vib(12);D.pl?toW(0,true):toW(3,false)};
+  $("#saygo").onclick=async()=>{vib(12);if(!D.pl)return toW(3,false);const b=$("#saygo");b.disabled=true;let ok=!!DEMO;if(!ok){try{const pt=await Promise.race([placeGeo(D.pl,lastPos()||null),new Promise(x=>setTimeout(()=>x(null),5000))]);ok=!!(pt&&pt.la!=null)}catch{ok=false}}if(!$("#saygo"))return;if(ok)toW(0,true);else{toast(t("sayNoMap"));toW(3,false)}};
 }
 
 /* ---------- DROP / ZAPROSZENIE ---------- */
@@ -11863,6 +12024,7 @@ Object.assign(L.uk,{"sayLis": "Слухаю…", "sayTap": "Торкнись к�
 Object.assign(L.pt,{"sayLis": "A ouvir…", "sayTap": "Toca na esfera quando acabares", "sayNoV": "Não ouvi nada. Tenta outra vez."});
 Object.assign(L.ru,{"sayLis": "Слушаю…", "sayTap": "Коснись шара, когда закончишь", "sayNoV": "Ничего не услышал. Попробуй ещё раз."});
 Object.assign(L.hu,{"sayLis": "Hallgatlak…", "sayTap": "Koppints a gömbre, ha végeztél", "sayNoV": "Nem hallottam semmit. Próbáld újra."});
+Object.assign(L.pl,{sayNoMap:"Nie znalazłem tego miejsca na mapie. Wskaż je ręcznie."});Object.assign(L.en,{sayNoMap:"I couldn't find that place on the map. Pin it manually."});Object.assign(L.es,{sayNoMap:"No encontré ese lugar en el mapa. Márcalo a mano."});Object.assign(L.de,{sayNoMap:"Ich habe den Ort nicht auf der Karte gefunden. Markiere ihn selbst."});Object.assign(L.fr,{sayNoMap:"Je n'ai pas trouvé ce lieu sur la carte. Place-le à la main."});Object.assign(L.it,{sayNoMap:"Non ho trovato questo posto sulla mappa. Indicalo a mano."});Object.assign(L.cs,{sayNoMap:"Toto místo jsem na mapě nenašel. Označ ho ručně."});Object.assign(L.uk,{sayNoMap:"Не знайшов це місце на мапі. Познач його вручну."});Object.assign(L.pt,{sayNoMap:"Não encontrei esse local no mapa. Marque-o manualmente."});Object.assign(L.ru,{sayNoMap:"Не нашёл это место на карте. Отметь его вручную."});Object.assign(L.hu,{sayNoMap:"Nem találtam meg a helyet a térképen. Jelöld meg kézzel."});
 /* ---------- opuść grupę / usuń czat u siebie ---------- */
 const clrMap=()=>{try{return JSON.parse(sget("clrc")||"{}")}catch{return{}}},clrAt=k=>+clrMap()[k]||0,isMuted=k=>sget("mut_"+k)==="1";
 const visM=(k,arr)=>{const c=clrAt(k);return c?arr.filter(m=>(m.createdAt?.toMillis?.()||Date.now())>c):arr};
