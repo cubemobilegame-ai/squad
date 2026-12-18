@@ -10552,7 +10552,7 @@ const unres=!D.pt&&!D.pk;
     <div class="sayrw"><div class="sayo"><div class="sayb"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="sayg"></i></div></div>
       <div class="saytk"><span class="sayd2">${t("sayDo")}</span><div class="sayln">${tk("k",D.ti,1)}${when?tk("w",when,2):tk("m",t("sayWhen"),2)}</div><div class="sayln">${D.nm.length?D.nm.map(n=>tk("g",n,4)).join(""):tk("m",t("sayPpl"),4)}</div><div class="sayln">${D.pl?tk("p",D.pl,3):tk("m",t("sayWhere"),3)}</div></div></div>
     ${unres?`<div class="sayas" id="sayas"><div class="sayab">${esc(t("sayAsk"))}</div><div class="sysg" id="sayl"></div></div>
-    <form id="mf" class="sayf"><div class="mfp"><textarea id="mi" rows="1" placeholder="${esc(t("sayPlq"))}" maxlength="80" autocomplete="off" enterkeyhint="search"></textarea><button id="msb" type="submit" aria-label="${t("send2")}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 12 20 4l-5 16-3.5-6.5z"/><path d="M11.5 13.5 20 4"/></svg></button></div></form>`:`<p class="sayhn">${t("sayHint")}</p>
+    <form id="mf" class="sayf"><div class="mfp"><textarea id="mi" rows="1" placeholder="${esc(t("sayPlq"))}" maxlength="80" autocomplete="off" enterkeyhint="search"></textarea><button id="msb" type="submit" aria-label="${t("send2")}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 12 20 4l-5 16-3.5-6.5z"/><path d="M11.5 13.5 20 4"/></svg></button></div></form>`:`${D.cf&&D.pl?`<div class="sayas"><div class="sayub">${esc(D.pl)}</div><div class="sayab">${esc(t("sayOk"))}</div></div>`:`<p class="sayhn">${t("sayHint")}</p>`}
     <div class="sayft"><button type="button" class="cta" id="saygo">${t(D.pl?(D.ids.length?"sayGo2":"sayGo"):"sayAddP")}</button></div>`}</div>`);
   const toW=(st,run)=>{sessionStorage.setItem("aiDrop",JSON.stringify({t:Date.now(),ti:D.ti,d:D.d,h:D.h,m:D.m,pl:D.pl,ids:D.ids,pt:D.pt||null,step:st||0,run:run?1:0}));try{sessionStorage.setItem("aiSay",JSON.stringify({D:{ti:D.ti,d:D.d,h:D.h,m:D.m,pl:D.pl,ids:D.ids,nm:D.nm,pt:D.pt||null},txt}))}catch{}window.__from="/say";document.documentElement.classList.add("nosl");setTimeout(()=>document.documentElement.classList.remove("nosl"),900);go("/new")};
   $("#sayx").onclick=()=>{vib(8);go("/")};
@@ -10569,13 +10569,13 @@ const unres=!D.pt&&!D.pk;
     const ps0=()=>!!lastPos();const mapBtn=()=>{lst.innerHTML=`<button type="button" class="sayq" id="saymp">${sv('<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.400-6.500 11-6.500 11z"/><circle cx="12" cy="10" r="2.300"/>')}${t("sayPin")}</button>`;$("#saymp").onclick=()=>{vib(8);showMap()}};
     const showMap=async()=>{if(lst.querySelector(".saymap"))return;sq++;$("#say").classList.add("mpm");const pos=D.pt?{la:D.pt.la,lo:D.pt.lo}:lastPos()||{la:52.23,lo:21.01};lst.innerHTML=`<div class="saymw"><div class="saymap" id="saymap"></div><div class="saymp"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.400-6.500 11-6.500 11z"/><circle cx="12" cy="10" r="2.300" fill="currentColor"/></svg></div></div><button type="button" class="cta sayok" id="sayok">${t("nzDn")}</button>`;
       try{await loadLeaflet();const el=$("#saymap");if(!el)return;const M=window.L.map(el,{center:[pos.la,pos.lo],zoom:16,zoomControl:false,attributionControl:false,scrollWheelZoom:false,dragging:true,touchZoom:true,doubleClickZoom:false,boxZoom:false,keyboard:false,tap:true});window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19}).addTo(M);setTimeout(()=>M.invalidateSize(),60);
-        $("#sayok").onclick=async()=>{vib(12);const c=M.getCenter(),b=$("#sayok");b.disabled=true;D.pt={la:c.lat,lo:c.lng};let nm="";try{nm=await Promise.race([revGeo({la:c.lat,lo:c.lng}),new Promise(x=>setTimeout(()=>x(""),3500))])}catch{}D.pl=(nm||t("pinPlace")).slice(0,80);sayRes(D,txt)}}catch{$("#say").classList.remove("mpm");mapBtn()}};
+        $("#sayok").onclick=async()=>{vib(12);const c=M.getCenter(),b=$("#sayok");b.disabled=true;D.pt={la:c.lat,lo:c.lng};let nm="";try{nm=await Promise.race([revGeo({la:c.lat,lo:c.lng}),new Promise(x=>setTimeout(()=>x(""),3500))])}catch{}D.pl=(nm||t("pinPlace")).slice(0,80);D.cf=1;sayRes(D,txt)}}catch{$("#say").classList.remove("mpm");mapBtn()}};
     const show=async(q,usr)=>{const my=++sq;$("#say").classList.remove("mpm");if(usr){let ub=$("#sayub");if(!ub){ub=document.createElement("div");ub.id="sayub";ub.className="sayub";as.insertBefore(ub,lst)}ub.textContent=q}
       lst.innerHTML=`<div class="sayld"><i></i><i></i><i></i></div>`;const L=q.length>=2?await sayPlaces(q).catch(()=>[]):[];if(my!==sq||!lst.isConnected)return;const L5=L.slice(0,5);
       if(!L5.length){mapBtn();lst.insertAdjacentHTML("beforeend",`<p class="sysn">${esc((ps0()?"gps ok · ":"brak gps · ")+(window.__plDbg||[]).join(" "))}</p>`);return}
       lst.innerHTML=L5.map((x,k)=>`<button type="button" class="sysr" data-k="${k}"><b>${esc(x.nm)}</b>${x.sub?`<small>${esc(x.sub)}</small>`:""}</button>`).join("")+`<button type="button" class="sysr sysu"><b>${esc(t("sayUse"))} „${esc(q.slice(0,40))}”</b></button>`;
-      lst.querySelectorAll(".sysr[data-k]").forEach(b=>b.onclick=()=>{const x=L5[+b.dataset.k];vib(10);D.pl=(x.nm+(x.ct&&!x.nm.includes(x.ct)?", "+x.ct:"")).slice(0,80);D.pt={la:x.la,lo:x.lo};sayRes(D,txt)});
-      const u=lst.querySelector(".sysu");if(u)u.onclick=()=>{vib(8);D.pl=q;D.pt=null;D.pk=1;sayRes(D,txt)}};
+      lst.querySelectorAll(".sysr[data-k]").forEach(b=>b.onclick=()=>{const x=L5[+b.dataset.k];vib(10);D.pl=(x.nm+(x.ct&&!x.nm.includes(x.ct)?", "+x.ct:"")).slice(0,80);D.pt={la:x.la,lo:x.lo};D.cf=1;sayRes(D,txt)});
+      const u=lst.querySelector(".sysu");if(u)u.onclick=()=>{vib(8);D.pl=q;D.pt=null;D.pk=1;D.cf=1;sayRes(D,txt)}};
     show(D.pl||"",false);
     const go2=()=>{const q=mi.value.trim();if(!q)return;mi.blur();mi.value="";mf.classList.remove("hastx");show(q,true)};
     mf.onsubmit=e=>{e.preventDefault();go2()};mi.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();go2()}});
@@ -12134,6 +12134,17 @@ Object.assign(L.uk,{"sayAsk":"Де саме? Обери зі списку, на�
 Object.assign(L.pt,{"sayAsk":"Onde exatamente? Escolhe da lista, escreve o nome do local ou marca no mapa.","sayUse":"Usar"});
 Object.assign(L.ru,{"sayAsk":"Где именно? Выбери из списка, напиши название места или отметь на карте.","sayUse":"Выбрать"});
 Object.assign(L.hu,{"sayAsk":"Hol pontosan? Válassz a listából, írd be a hely nevét, vagy jelöld meg a térképen.","sayUse":"Használd"});
+Object.assign(L.pl,{"sayOk":"Czy wszystko się zgadza? Jeśli tak, utworzę drop."});
+Object.assign(L.en,{"sayOk":"Does everything look right? If so, I'll create the drop."});
+Object.assign(L.es,{"sayOk":"¿Todo correcto? Si es así, creo el drop."});
+Object.assign(L.de,{"sayOk":"Stimmt alles? Dann erstelle ich den Drop."});
+Object.assign(L.fr,{"sayOk":"Tout est bon ? Si oui, je crée le drop."});
+Object.assign(L.it,{"sayOk":"È tutto giusto? Se sì, creo il drop."});
+Object.assign(L.cs,{"sayOk":"Je všechno v pořádku? Pokud ano, vytvořím drop."});
+Object.assign(L.uk,{"sayOk":"Усе гаразд? Якщо так, створю дроп."});
+Object.assign(L.pt,{"sayOk":"Está tudo certo? Se sim, crio o drop."});
+Object.assign(L.ru,{"sayOk":"Всё верно? Если да, создам дроп."});
+Object.assign(L.hu,{"sayOk":"Minden rendben? Ha igen, létrehozom a dropot."});
 /* ---------- opuść grupę / usuń czat u siebie ---------- */
 const clrMap=()=>{try{return JSON.parse(sget("clrc")||"{}")}catch{return{}}},clrAt=k=>+clrMap()[k]||0,isMuted=k=>sget("mut_"+k)==="1";
 const visM=(k,arr)=>{const c=clrAt(k);return c?arr.filter(m=>(m.createdAt?.toMillis?.()||Date.now())>c):arr};
