@@ -10368,11 +10368,11 @@ async function dropView(code){window.__askOn=0;
     if(going>=5&&!sget("cf_"+code)){sset("cf_"+code,"1");setTimeout(()=>{confetti();sfx("party");vib([30,40,30,40,60]);toast(t("crew5"))},300)}
     if(isHost&&going>=5&&!sget("mg_"+code)){sset("mg_"+code,"1");bump("magnet")}
   },()=>{}));
-  if(!d.public&&logged&&(isHost||d.pot))unsubs.push(onSnapshot(collection(ref,"paid"),sn=>{PD={};sn.docs.forEach(x=>{PD[x.id]=1});try{n2draw()}catch{}try{window.__pzDraw&&window.__pzDraw()}catch{}},()=>{}));
+  let paidOn=0;const subPaid=()=>{if(paidOn||d.public||!logged||!(isHost||d.pot))return;paidOn=1;unsubs.push(onSnapshot(collection(ref,"paid"),sn=>{PD={};sn.docs.forEach(x=>{PD[x.id]=1});try{n2draw()}catch{}try{window.__pzDraw&&window.__pzDraw()}catch{}},()=>{}))};subPaid();
   unsubs.push(onSnapshot(collection(ref,"photos"),s=>{PH=s.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>(a.createdAt?.toMillis?.()||0)-(b.createdAt?.toMillis?.()||0));drawAlbum()},()=>{}));
   if(d.fit||(d.fitDone&&d.fitDone.f))fitCardMount(code,ref,d,d.hostId);
   const sig=x=>[x.title,x.place,x.startsAt?.toMillis?.(),!!x.surprise,x.pot?x.pot.a+x.pot.c:""].join("|"),sig0=sig(d);
-  unsubs.push(onSnapshot(ref,x=>{if(!x.exists())return gone();if(sig(x.data())!==sig0){/* najpierw aktualizujemy lokalną kopię dropa – inaczej ponowne rysowanie bierze starą godzinę, widzi „zmianę” jeszcze raz i pętla miga ekranem oraz mnoży komunikaty */try{S.items.set(code,{...(S.items.get(code)||{}),...x.data(),id:code})}catch{}if(!isHost&&Date.now()-(window.__dcT||0)>4000){window.__dcT=Date.now();toast(t("dropChanged"))}dropView(code)}},()=>{}));
+  unsubs.push(onSnapshot(ref,x=>{if(!x.exists())return gone();try{const xp=x.data().pot||null;if(JSON.stringify(xp)!==JSON.stringify(d.pot||null)){if(xp)d.pot=xp;else delete d.pot;subPaid();n2draw()}}catch{}if(sig(x.data())!==sig0){/* najpierw aktualizujemy lokalną kopię dropa – inaczej ponowne rysowanie bierze starą godzinę, widzi „zmianę” jeszcze raz i pętla miga ekranem oraz mnoży komunikaty */try{S.items.set(code,{...(S.items.get(code)||{}),...x.data(),id:code})}catch{}if(!isHost&&Date.now()-(window.__dcT||0)>4000){window.__dcT=Date.now();toast(t("dropChanged"))}dropView(code)}},()=>{}));
   if(!isHost&&d.surprise){const ms=d.startsAt.toMillis()-36e5-Date.now();if(ms>0&&ms<2e9){const TT=setTimeout(()=>{if(gp()==="/d/"+code){dropView(code)}},ms+500);unsubs.push(()=>clearTimeout(TT))}}
   drawAlbum();
   if(SAFE&&logged&&(isHost||mine)&&Date.now()>=start)safeBtn(d,code,P);
