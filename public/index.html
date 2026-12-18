@@ -10436,7 +10436,7 @@ function sayView(){
   const root=$("#say"),mi=$("#mi");let busy=false;
   const grow=()=>{mi.style.height="auto";mi.style.height=Math.min(mi.scrollHeight,120)+"px"};mi.addEventListener("input",()=>{grow();$("#mf").classList.toggle("hastx",!!mi.value.trim())});
   $("#sayx").onclick=()=>{vib(8);const f=window.__from||"";go(f==="/new"?"/new":/^\/(chats|k|me|w|n)$/.test(f)?f:"/")};
-  document.querySelectorAll(".sayq").forEach(b=>b.onclick=()=>{vib(6);mi.value=b.textContent;grow();mi.focus()});
+  document.querySelectorAll(".sayq").forEach(b=>b.onclick=()=>{vib(6);mi.value=b.textContent;grow();mi.dispatchEvent(new Event("input"));run()});
   mi.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();run()}});
   $("#mf").onsubmit=e=>{e.preventDefault();run()};
   const fail=(k,c)=>{vib([50,30,50]);toast(t(k)+(c?" ("+c+")":""));busy=false;root.classList.remove("think");$("#sayh").textContent=t("sayT");$("#sayp").textContent=t("sayS")};
