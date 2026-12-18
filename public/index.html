@@ -10205,7 +10205,7 @@ function newView(){
     cmPt={la:pt.la,lo:pt.lo,q,ap:pt.ap?1:0};try{await loadLeaflet()}catch{st.textContent="";return}if(my!==cmSeq||!$("#cmw"))return;const w=$("#cmw"),ll=[pt.la,pt.lo];
     cmShow(ll);st.textContent=""};
 
-  const cmBt=setInterval(()=>{const w=$("#cmw");if(!w){clearInterval(cmBt);return}const b=$("#cmb"),v=$("#pl").value.trim(),show=nzStep===3&&!!v&&!!cmPt&&document.activeElement!==$("#pl");if(b){b.hidden=!show;if(show&&b.textContent!==v)b.textContent=v}},300);
+  const cmBt=setInterval(()=>{const w=$("#cmw");if(!w){clearInterval(cmBt);return}const b=$("#cmb"),v=$("#pl").value.trim(),show=nzStep===3&&!!v&&!!cmPt&&document.activeElement!==$("#pl");if(b){b.hidden=!show;if(show&&b.textContent!==v)b.textContent=v}try{const wr=w.getBoundingClientRect();if(b&&show){const pb=$("#pl").closest(".nzsb")||$("#pl"),pr=pb.getBoundingClientRect();if(pr.height)b.style.top=Math.round(pr.bottom-wr.top+10)+"px"}const st=$("#cmst"),sw=$("#surw"),cd=sw&&(sw.closest(".nzl")||sw);if(st&&cd){const cr=cd.getBoundingClientRect();if(cr.height){st.style.left="50%";st.style.transform="translateX(-50%)";st.style.bottom=Math.round(wr.bottom-cr.top+8)+"px"}}}catch{}},300);
   let sgT=0,sgSeq=0,sgBusy=0;const sgBox=$("#sug");
   const sgFind=async q=>{const my=++sgSeq;if(DEMO||q.length<3){sgBox.innerHTML="";return}
     try{warmPos();let sp=typeof PUB!=="undefined"&&PUB.pos?PUB.pos:cmMe||lastPos();if(!sp&&!sgBusy){sgBusy=1;try{sp=await Promise.race([getPos(),new Promise((_,no)=>setTimeout(no,1500))]);cmMe=sp;if(typeof PUB!=="undefined")PUB.pos=PUB.pos||sp}catch{}sgBusy=0}if(my!==sgSeq||!sgBox.isConnected)return;let u="https://photon.komoot.io/api/?limit=15&q="+encodeURIComponent(q);const BB={pl:[14.1,49,24.2,54.9],cs:[12,48.5,18.9,51.1],de:[5.8,45.8,17.2,55.1],fr:[-5.2,41.3,9.6,51.1],it:[6.6,35.5,18.6,47.1],es:[-9.4,35.9,4.4,43.9],uk:[22.1,44.3,40.3,52.4]};
@@ -10535,7 +10535,7 @@ function sayView(){
 }
 
 function sayRes(D,txt,open){
-  const td=ymd(new Date()),tw=ymd(new Date(Date.now()+864e5)),a=D.d?(D.d===td?t("today"):D.d===tw?t("tomorrow"):new Date(D.d+"T12:00").toLocaleDateString(LANG,{weekday:"short",day:"numeric",month:"short"})):"",
+  const td=ymd(new Date()),tw=ymd(new Date(Date.now()+864e5)),a=D.d?(D.d===td?String(t("today")).toLocaleLowerCase(LANG):D.d===tw?String(t("tomorrow")).toLocaleLowerCase(LANG):new Date(D.d+"T12:00").toLocaleDateString(LANG,{weekday:"short",day:"numeric",month:"short"})):"",
     when=(a+(D.h!=null?(a?" · ":"")+pad(D.h)+":"+pad(D.m):"")).trim();
   const tk=(c,x,st)=>`<button type="button" class="sayt ${c}" data-st="${st}">${esc(x)}</button>`;
   view(`<div class="scr say sk res" id="say"><button class="bk ic bkb sayx" id="sayx" type="button" aria-label="${t("cancel")}">${sv('<path d="M6 6l12 12M18 6L6 18"/>')}</button>
