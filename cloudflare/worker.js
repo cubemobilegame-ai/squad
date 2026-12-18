@@ -565,11 +565,11 @@ async function stt(envRaw, req, cors) {
   try {
     const tok = await accessCP(SA);
     const r = await fetch("https://speech.googleapis.com/v1/speech:recognize", {
-      method: "POST", headers: { Authorization: "Bearer " + tok, "Content-Type": "application/json", "x-goog-user-project": SA.project_id },
+      method: "POST", headers: { Authorization: "Bearer " + tok, "Content-Type": "application/json" },
       body: JSON.stringify({ config: { encoding: "LINEAR16", sampleRateHertz: 16000, languageCode: STT_LANG[b.lang] || "pl-PL", enableAutomaticPunctuation: true, ...(names.length ? { speechContexts: [{ phrases: names, boost: 10 }] } : {}) }, audio: { content: audio } }),
     });
     const j = await r.json().catch(() => ({}));
-    if (!r.ok) return json({ ok: false, error: "stt " + r.status + " " + String((j.error && (j.error.status || j.error.message)) || "").slice(0, 60) }, 502, cors);
+    if (!r.ok) return json({ ok: false, error: "stt " + r.status + " " + String((j.error && j.error.message) || "").replace(/\s+/g, " ").slice(0, 90) }, 502, cors);
     const text = (j.results || []).map((x) => (x.alternatives && x.alternatives[0] && x.alternatives[0].transcript) || "").join(" ").trim().slice(0, 300);
     return json({ ok: true, text }, 200, cors);
   } catch (e) { return json({ ok: false, error: "net " + String(e.message || e).slice(0, 40) }, 502, cors); }
