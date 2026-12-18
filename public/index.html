@@ -10579,7 +10579,7 @@ const unres=!D.pt&&!D.pk;
     show(D.pl||"",false);
     const go2=()=>{const q=mi.value.trim();if(!q)return;mi.blur();mi.value="";mf.classList.remove("hastx");show(q,true)};
     mf.onsubmit=e=>{e.preventDefault();go2()};mi.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();go2()}});
-    mi.addEventListener("input",()=>mf.classList.toggle("hastx",!!mi.value.trim()));
+    let lt=0;mi.addEventListener("input",()=>{mf.classList.toggle("hastx",!!mi.value.trim());clearTimeout(lt);const v=mi.value.trim();if(v.length<2)return;lt=setTimeout(()=>{if(mi.isConnected&&mi.value.trim()===v&&!lst.querySelector(".saymap"))show(v,false)},500)});
     $("#mf .mfp").addEventListener("click",e=>{if(e.target.closest("#msb"))return;mi.focus()})}
   if($("#saygo"))$("#saygo").onclick=async()=>{vib(12);if(!D.pl)return toW(3,false);const b=$("#saygo");b.disabled=true;let ok=!!DEMO||!!D.pt;if(!ok){try{const pt=await Promise.race([placeGeo(D.pl,lastPos()||null),new Promise(x=>setTimeout(()=>x(null),5000))]);ok=!!(pt&&pt.la!=null)}catch{ok=false}}if(!$("#saygo"))return;if(ok)toW(0,true);else{toast(t("sayNoMap"));toW(3,false)}};
 }
