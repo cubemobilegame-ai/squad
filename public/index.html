@@ -10257,7 +10257,7 @@ function newView(){
 
 /* ---------- „Jedno zdanie”: opis dropa jednym zdaniem → kreator do zatwierdzenia ---------- */
 const AIB="https://sprawdzik2.vercel.app/api/squad";let aiAv=null;
-const aiOk=async()=>{if(DEMO)return true;if(aiAv&&Date.now()-aiAv.t<6e5)return aiAv.v;let v=false;try{const j=await (await fetch(AIB)).json();v=!!(j&&j.ok)}catch{}aiAv={v,t:Date.now()};return v};
+const AI_OFF=true;const aiOk=async()=>{if(AI_OFF)return false;if(DEMO)return true;if(aiAv&&Date.now()-aiAv.t<6e5)return aiAv.v;let v=false;try{const j=await (await fetch(AIB)).json();v=!!(j&&j.ok)}catch{}aiAv={v,t:Date.now()};return v};
 function sayView(){
   const u=authed();if(!u)return;if(u.isAnonymous){go("/");setTimeout(()=>guestUp("/new"),200);return}
   view(`<div class="scr say sk" id="say"><button class="bk ic bkb sayx" id="sayx" type="button" aria-label="${t("cancel")}">${sv('<path d="M6 6l12 12M18 6L6 18"/>')}</button>
