@@ -536,6 +536,45 @@ async function qrApi(env, path, req, cors) {
 }
 async function qrClean(envRaw) { const SA = JSON.parse(envRaw.FIREBASE_SA), env = { SA, PID: SA.project_id }; const r = await fetch(qrBase(env) + "?pageSize=100", { headers: { Authorization: "Bearer " + (await access(SA)) } }); if (!r.ok) return; for (const x of (await r.json()).documents || []) { const o = obj(x.fields); if (!(o.exp > Date.now())) await qrDel(env, x.name.split("/").pop()); } }
 
+// ---------- „Jedno zdanie”: mowa -> tekst (Google Speech-to-Text w tym samym projekcie) ----------
+let ACC_CP = null, ACC_CP_EXP = 0;
+async function accessCP(sa) {
+  if (ACC_CP && Date.now() < ACC_CP_EXP) return ACC_CP;
+  const now = Math.floor(Date.now() / 1000);
+  const head = b64uStr(JSON.stringify({ alg: "RS256", typ: "JWT" }));
+  const claim = b64uStr(JSON.stringify({ iss: sa.client_email, scope: "https://www.googleapis.com/auth/cloud-platform", aud: "https://oauth2.googleapis.com/token", iat: now, exp: now + 3600 }));
+  const pem = sa.private_key.replace(/-----[^-]+-----/g, "").replace(/\s+/g, "");
+  const key = await crypto.subtle.importKey("pkcs8", Uint8Array.from(atob(pem), (c) => c.charCodeAt(0)), { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["sign"]);
+  const sig = b64u(await crypto.subtle.sign("RSASSA-PKCS1-v1_5", key, new TextEncoder().encode(head + "." + claim)));
+  const r = await (await fetch("https://oauth2.googleapis.com/token", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: `grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Ajwt-bearer&assertion=${head}.${claim}.${sig}` })).json();
+  if (!r.access_token) throw new Error("oauth");
+  ACC_CP = r.access_token; ACC_CP_EXP = Date.now() + 50 * 60e3; return ACC_CP;
+}
+const STT_LANG = { pl: "pl-PL", en: "en-US", es: "es-ES", de: "de-DE", fr: "fr-FR", it: "it-IT", cs: "cs-CZ", uk: "uk-UA", pt: "pt-PT", ru: "ru-RU", hu: "hu-HU" };
+const STT_HITS = new Map();
+async function stt(envRaw, req, cors) {
+  let SA; try { SA = JSON.parse(envRaw.FIREBASE_SA); } catch { return json({ ok: false, error: "config" }, 500, cors); }
+  let uid; try { uid = await verifyIdToken((req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, ""), SA.project_id); } catch { return json({ ok: false, error: "auth" }, 401, cors); }
+  const now = Date.now(), h = (STT_HITS.get(uid) || []).filter((x) => now - x < 36e5);
+  if (h.length >= 40) return json({ ok: false, error: "limit" }, 429, cors);
+  h.push(now); STT_HITS.set(uid, h); if (STT_HITS.size > 5000) STT_HITS.clear();
+  let b; try { b = await req.json(); } catch { return json({ ok: false, error: "bad" }, 400, cors); }
+  const audio = String(b.audio || "");
+  if (!audio || audio.length > 1200000 || !/^[A-Za-z0-9+/=]+$/.test(audio)) return json({ ok: false, error: "audio" }, 400, cors);
+  const names = (Array.isArray(b.names) ? b.names : []).slice(0, 60).map((x) => String(x).slice(0, 30)).filter(Boolean);
+  try {
+    const tok = await accessCP(SA);
+    const r = await fetch("https://speech.googleapis.com/v1/speech:recognize", {
+      method: "POST", headers: { Authorization: "Bearer " + tok, "Content-Type": "application/json", "x-goog-user-project": SA.project_id },
+      body: JSON.stringify({ config: { encoding: "LINEAR16", sampleRateHertz: 16000, languageCode: STT_LANG[b.lang] || "pl-PL", enableAutomaticPunctuation: true, ...(names.length ? { speechContexts: [{ phrases: names, boost: 10 }] } : {}) }, audio: { content: audio } }),
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) return json({ ok: false, error: "stt " + r.status + " " + String((j.error && (j.error.status || j.error.message)) || "").slice(0, 60) }, 502, cors);
+    const text = (j.results || []).map((x) => (x.alternatives && x.alternatives[0] && x.alternatives[0].transcript) || "").join(" ").trim().slice(0, 300);
+    return json({ ok: true, text }, 200, cors);
+  } catch (e) { return json({ ok: false, error: "net " + String(e.message || e).slice(0, 40) }, 502, cors); }
+}
+
 export default {
   async scheduled(ev, envRaw, ctx) { ctx.waitUntil(qrClean(envRaw).catch(() => {})); ctx.waitUntil(launchMail(envRaw).catch(() => {})); ctx.waitUntil(liveStart(envRaw).catch((e) => logEv({ SA: JSON.parse(envRaw.FIREBASE_SA), PID: JSON.parse(envRaw.FIREBASE_SA).project_id }, { kind: "live", err: String(e.message || e).slice(0, 120) }))); ctx.waitUntil(reminders(envRaw).catch((e) => logEv({ SA: JSON.parse(envRaw.FIREBASE_SA), PID: JSON.parse(envRaw.FIREBASE_SA).project_id }, { kind: "rem", err: e.message }))); },
   async fetch(req, envRaw, ctx) {
@@ -556,6 +595,7 @@ export default {
       let envq; try { const SA = JSON.parse(envRaw.FIREBASE_SA); envq = { SA, PID: SA.project_id }; } catch { return json({ error: "config" }, 500, cors); }
       try { return await qrApi(envq, url.pathname, req, cors); } catch (e) { return json({ error: String(e.message || e).slice(0, 80) }, 500, cors); }
     }
+    if (req.method === "POST" && url.pathname === "/stt") return stt(envRaw, req, cors);
     if (req.method !== "POST" || url.pathname !== "/notify") return json({ error: "not found" }, 404, cors);
     let env;
     try { const SA = JSON.parse(envRaw.FIREBASE_SA); env = { SA, PID: SA.project_id, SELF: url.origin }; } catch { return json({ error: "config" }, 500, cors); }
