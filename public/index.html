@@ -10427,11 +10427,26 @@ const sayLocal=(txt,names,now)=>{
   const hh=h==null?null:String(h).padStart(2,"0")+":"+String(mi).padStart(2,"0");
   return{ok:true,title:title.slice(0,40),date:date?Y(date):null,time:hh,place:place.slice(0,80),people};
 };
+/* podpowiedzi „Jedno zdanie” z prawdziwych kontaktów i okolicy (tylko po polsku; inne języki mają stałe przykłady) */
+const SAYCITY=[["Warszawa","w Warszawie",52.23,21.01],["Kraków","w Krakowie",50.06,19.94],["Łódź","w Łodzi",51.76,19.46],["Wrocław","we Wrocławiu",51.11,17.04],["Poznań","w Poznaniu",52.41,16.93],["Gdańsk","w Gdańsku",54.35,18.65],["Szczecin","w Szczecinie",53.43,14.55],["Bydgoszcz","w Bydgoszczy",53.12,18.01],["Lublin","w Lublinie",51.25,22.57],["Białystok","w Białymstoku",53.13,23.16],["Katowice","w Katowicach",50.26,19.02],["Gdynia","w Gdyni",54.52,18.53],["Częstochowa","w Częstochowie",50.81,19.12],["Radom","w Radomiu",51.40,21.15],["Toruń","w Toruniu",53.01,18.60],["Rzeszów","w Rzeszowie",50.04,21.99],["Kielce","w Kielcach",50.87,20.63],["Gliwice","w Gliwicach",50.29,18.67],["Olsztyn","w Olsztynie",53.78,20.49],["Opole","w Opolu",50.67,17.93],["Sopot","w Sopocie",54.44,18.56],["Zakopane","w Zakopanem",49.30,19.95],["Tarnów","w Tarnowie",50.01,20.99],["Płock","w Płocku",52.55,19.70],["Elbląg","w Elblągu",54.16,19.40],["Kalisz","w Kaliszu",51.76,18.09],["Koszalin","w Koszalinie",54.19,16.17],["Słupsk","w Słupsku",54.46,17.03],["Bielsko-Biała","w Bielsku-Białej",49.82,19.06],["Zielona Góra","w Zielonej Górze",51.94,15.51],["Legnica","w Legnicy",51.21,16.16],["Nowy Sącz","w Nowym Sączu",49.62,20.70],["Rybnik","w Rybniku",50.10,18.55],["Sosnowiec","w Sosnowcu",50.29,19.13],["Bytom","w Bytomiu",50.35,18.92],["Zabrze","w Zabrzu",50.32,18.79]];
+const sayIns=n=>{n=String(n||"").trim().split(/\s+/)[0];if(!/^[\p{L}-]{2,14}$/u.test(n))return"";if(/ek$/i.test(n))return n.slice(0,-2)+"kiem";if(/eł$/i.test(n))return n.slice(0,-2)+"łem";if(/a$/i.test(n))return n.slice(0,-1)+"ą";if(/[kg]$/i.test(n))return n+"iem";if(/[bcdfhjlłmnprstwzżźśćńvxq]$/i.test(n))return n+"em";return n};
+const saySugg=()=>{try{
+  const F=[t("sayE1"),t("sayE2"),t("sayE3")];if(LANG!=="pl")return F;
+  const N=conList().map(p=>clean(p.nickname)).filter(Boolean).map(n=>({n,i:sayIns(n)})).filter(x=>x.i);
+  for(let i=N.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[N[i],N[j]]=[N[j],N[i]]}
+  let city=null;const ps=lastPos();if(ps){let bd=1e9;for(const c of SAYCITY){const dx=(c[3]-ps.lo)*Math.cos(ps.la*Math.PI/180)*111.3,dy=(c[2]-ps.la)*111.3,d=Math.hypot(dx,dy);if(d<bd){bd=d;city=c}}if(bd>35)city=null}
+  const DW=["w niedzielę","w poniedziałek","we wtorek","w środę","w czwartek","w piątek","w sobotę"],now=new Date(),dw=k=>DW[(now.getDay()+k)%7];
+  const cap=x=>x.charAt(0).toUpperCase()+x.slice(1),w=(a,b)=>a.length?" z "+a.map(x=>x.i).join(" i "):"";
+  const o=[];
+  o.push(cap("jutro o 19 kino"+w(N.slice(0,1))));
+  o.push(cap(dw(2)+" o 18 "+(["piątek","sobotę"].some(d=>dw(2).includes(d))?"piwo":"kawa")+w(N.slice(1,3))+(city?" "+city[1]:"")));
+  o.push(N.length>3?cap("w niedzielę rano bieganie"+w(N.slice(3,4))):cap("w sobotę rano bieganie"));
+  return o}catch{return[t("sayE1"),t("sayE2"),t("sayE3")]}};
 function sayView(){
   const u=authed();if(!u)return;if(u.isAnonymous){go("/");setTimeout(()=>guestUp("/new"),200);return}
   view(`<div class="scr say sk" id="say"><button class="bk ic bkb sayx" id="sayx" type="button" aria-label="${t("cancel")}">${sv('<path d="M6 6l12 12M18 6L6 18"/>')}</button>
     <div class="sayo"><div class="sayb"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="sayg"></i></div></div>
-    <div class="sayh"><h2 id="sayh">${t("sayT")}</h2><p id="sayp">${t("sayS")}</p><div class="sayc" id="sayc">${[1,2,3].map(i=>`<button type="button" class="sayq">${esc(t("sayE"+i))}</button>`).join("")}</div></div>
+    <div class="sayh"><h2 id="sayh">${t("sayT")}</h2><p id="sayp">${t("sayS")}</p><div class="sayc" id="sayc">${saySugg().map(x=>`<button type="button" class="sayq">${esc(x)}</button>`).join("")}</div></div>
     <form id="mf" class="sayf"><div class="mfp"><textarea id="mi" rows="1" placeholder="${esc(t("sayP"))}" maxlength="300" autocomplete="off" enterkeyhint="send"></textarea><button id="msb" type="submit" aria-label="${t("send2")}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 12 20 4l-5 16-3.5-6.5z"/><path d="M11.5 13.5 20 4"/></svg></button></div></form></div>`);
   const root=$("#say"),mi=$("#mi");let busy=false;
   const grow=()=>{mi.style.height="auto";mi.style.height=Math.min(mi.scrollHeight,120)+"px"};mi.addEventListener("input",()=>{grow();$("#mf").classList.toggle("hastx",!!mi.value.trim())});
