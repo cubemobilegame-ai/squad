@@ -10249,17 +10249,17 @@ function sayView(){
   document.querySelectorAll(".sayq").forEach(b=>b.onclick=()=>{vib(6);mi.value=b.textContent;grow();mi.focus()});
   mi.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();run()}});
   $("#mf").onsubmit=e=>{e.preventDefault();run()};
-  const fail=k=>{vib([50,30,50]);toast(t(k));busy=false;root.classList.remove("think");$("#sayh").textContent=t("sayT");$("#sayp").textContent=t("sayS")};
+  const fail=(k,c)=>{vib([50,30,50]);toast(t(k)+(c?" ("+c+")":""));busy=false;root.classList.remove("think");$("#sayh").textContent=t("sayT");$("#sayp").textContent=t("sayS")};
   const run=async()=>{const txt=mi.value.trim();if(!txt||busy)return;busy=true;vib(10);mi.blur();root.classList.add("think");$("#sayh").textContent=t("sayWait");$("#sayp").textContent="";
     try{
       const C=conList().filter(p=>clean(p.nickname)),names=C.map(p=>clean(p.nickname));let r;
       if(DEMO){await new Promise(x=>setTimeout(x,1200));const tw=ymd(new Date(Date.now()+864e5));r={ok:true,title:"Kino",date:tw,time:"20:00",place:"Cinema City",people:names.slice(0,2)}}
-      else{const tk=await u.getIdToken(),resp=await fetch(AIB,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+tk},body:JSON.stringify({text:txt,names,today:ymd(new Date())})});if(resp.status===429)return fail("sayLim");r=await resp.json();if(!r||!r.ok||!r.title)return fail("sayErr")}
+      else{const tk=await u.getIdToken(),resp=await fetch(AIB,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+tk},body:JSON.stringify({text:txt,names,today:ymd(new Date())})});if(resp.status===429)return fail("sayLim");r=await resp.json().catch(()=>null);if(!r||!r.ok||!r.title)return fail("sayErr",resp.status+(r&&r.error?" "+r.error:""))}
       const low=new Map(C.map(p=>[clean(p.nickname).toLowerCase(),p.id])),ids=(r.people||[]).map(n=>low.get(String(n).toLowerCase())).filter(Boolean);
       const hm=/^(\d\d):(\d\d)$/.exec(r.time||"");
       sessionStorage.setItem("aiDrop",JSON.stringify({t:Date.now(),ti:r.title,d:r.date||null,h:hm?+hm[1]:null,m:hm?+hm[2]:null,pl:r.place||"",ids}));
       window.__from="/say";go("/new");
-    }catch(e){fail("sayErr")}};
+    }catch(e){fail("sayErr",String(e&&e.message||e).slice(0,40))}};
   setTimeout(()=>{try{mi.focus()}catch{}},350);
 }
 
