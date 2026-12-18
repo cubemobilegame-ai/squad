@@ -10361,7 +10361,7 @@ const sayLocal=(txt,names,now)=>{
   /* tytuł: pierwsze wystąpienie czynności, ale spotkanie ma najniższy priorytet */
   let weak=null;
   for(let i=0;i<N;i++){const t=T[i];if(t.u)continue;
-    for(const a of ACTS){if(a[0].test(t.n)){if(a[1]==="Spotkanie"){if(!weak)weak=[i,a];break}if(!title){title=a[1];morning=!!a[2];if(!/^(drink|bar)/.test(t.n)||true)use(i)}break}}
+    for(const a of ACTS){if(a[0].test(t.n)){if(a[1]==="Spotkanie"||a[1]==="Wycieczka"){if(!weak)weak=[i,a];break}if(!title){title=a[1];morning=!!a[2];if(!/^(drink|bar)/.test(t.n)||true)use(i)}break}}
     if(title)break}
   if(!title&&weak){title=weak[1][1];use(weak[0])}
   /* --- uzupełnienie godziny wg pory dnia --- */
