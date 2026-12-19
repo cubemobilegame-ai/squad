@@ -4817,7 +4817,8 @@ html body #app .scr.dv .hv .hpill:not(#x):not(#y){display:block!important;width:
 <script>(function(){try{var c=window.Capacitor,n=c&&c.isNativePlatform&&c.isNativePlatform(),f=function(){document.documentElement.classList.toggle("dsk",!n&&innerWidth>=1000&&!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)&&!(navigator.maxTouchPoints>1))};f();addEventListener("resize",f)}catch(e){}})()</script>
 <style id="rnd">html[data-hv]:not(.dsk) body #app .scr.hm #list.crl{flex-direction:column!important;align-items:center!important;overflow:visible!important;scroll-snap-type:none!important;margin:20px 0 0!important;padding:0 0 12px!important;gap:14px;width:100%!important}
 html[data-hv]:not(.dsk) body #app .scr.hm .cx{scroll-snap-align:center;scroll-snap-stop:always}
-html[data-hv]:not(.dsk) body #app .scr.hm:has(#list .cx){scroll-snap-type:y mandatory;scroll-padding:70px 0 96px;overscroll-behavior-y:none}
+html[data-hv]:not(.dsk) body #app .scr.hm:has(#list .cx){scroll-snap-type:y mandatory;scroll-padding:130px 0 96px;overscroll-behavior-y:none}
+html[data-hv]:not(.dsk) body #app .scr.hm .top.hd2{position:sticky!important;top:6px;z-index:30}
 html[data-hv]:not(.dsk) body #app .scr.hm #list.crl{padding-right:12px!important}
 html[data-hv]:not(.dsk) body #app .scr.hm:has(#list .cx){overflow-y:auto!important;overflow-x:hidden!important;touch-action:pan-y!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none}
 html[data-hv]:not(.dsk) body #app .scr.hm::-webkit-scrollbar{display:none}
@@ -13151,7 +13152,7 @@ Object.assign(L.uk,{"n2st": "Старт через", "n2st2": "Старт", "n2t
     const vw=window.innerWidth,vh=window.innerHeight,hv=document.documentElement.hasAttribute("data-hv");
     L.querySelectorAll(".cx").forEach(c=>{
       const r=c.getBoundingClientRect();if(!r.width)return;
-      const vis=hv?Math.max(0,Math.min(r.bottom,vh-96)-Math.max(r.top,70))/r.height:Math.max(0,Math.min(r.right,vw)-Math.max(r.left,0))/r.width;
+      const vis=hv?Math.max(0,Math.min(r.bottom,vh-96)-Math.max(r.top,125))/r.height:Math.max(0,Math.min(r.right,vw)-Math.max(r.left,0))/r.width;
       const b=vis>=.97?0:Math.min(10,(1-vis)*11);
       c.classList.toggle("cxon",vis>.72);
       const v=b<.25?0:+b.toFixed(2);
