@@ -13148,10 +13148,10 @@ Object.assign(L.uk,{"n2st": "Старт через", "n2st2": "Старт", "n2t
   let raf=0;
   function run(){raf=0;
     const L=document.querySelector("#list.crl");if(!L)return;
-    const vw=window.innerWidth;
+    const vw=window.innerWidth,vh=window.innerHeight,hv=document.documentElement.hasAttribute("data-hv");
     L.querySelectorAll(".cx").forEach(c=>{
       const r=c.getBoundingClientRect();if(!r.width)return;
-      const vis=Math.max(0,Math.min(r.right,vw)-Math.max(r.left,0))/r.width;
+      const vis=hv?Math.max(0,Math.min(r.bottom,vh-96)-Math.max(r.top,70))/r.height:Math.max(0,Math.min(r.right,vw)-Math.max(r.left,0))/r.width;
       const b=vis>=.97?0:Math.min(10,(1-vis)*11);
       c.classList.toggle("cxon",vis>.72);
       const v=b<.25?0:+b.toFixed(2);
@@ -13159,7 +13159,7 @@ Object.assign(L.uk,{"n2st": "Старт через", "n2st2": "Старт", "n2t
     });
   }
   function q(){if(!raf)raf=requestAnimationFrame(run)}
-  document.addEventListener("scroll",e=>{if(e.target&&e.target.id==="list")q()},{capture:true,passive:true});
+  document.addEventListener("scroll",e=>{if(e.target&&(e.target.id==="list"||(e.target.classList&&e.target.classList.contains("hm"))))q()},{capture:true,passive:true});
   window.addEventListener("resize",q);
   new MutationObserver(q).observe(document.documentElement,{childList:true,subtree:true});
   q();window.addEventListener("load",q);
