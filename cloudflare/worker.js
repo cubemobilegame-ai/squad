@@ -606,6 +606,20 @@ async function places(envRaw, req, cors) {
   return json({ ok: true, r: (j.results || []).slice(0, 15).map((x) => ({ la: x.coordinate && x.coordinate.latitude, lo: x.coordinate && x.coordinate.longitude, nm: x.name, ad: (x.formattedAddressLines || []).slice(0, 2).join(", "), ct: x.structuredAddress && x.structuredAddress.locality || "" })) }, 200, cors);
 }
 
+async function mapkitToken(envRaw, req, cors) {
+  if (!envRaw.APPLE_P8 || !envRaw.APPLE_TEAM_ID || !envRaw.APPLE_KEY_ID) return json({ ok: false, error: "nokey" }, 200, cors);
+  const SA = JSON.parse(envRaw.FIREBASE_SA);
+  try { await verifyIdToken((req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, ""), SA.project_id); } catch { return json({ error: "auth" }, 401, cors); }
+  const origin = req.headers.get("Origin") || "", ok = ORIGINS.includes(origin) || /^https:\/\/[a-z0-9-]+\.squad-64cd5\.web\.app$/.test(origin);
+  const now = Math.floor(Date.now() / 1000);
+  const head = b64uStr(JSON.stringify({ alg: "ES256", kid: envRaw.APPLE_KEY_ID, typ: "JWT" }));
+  const claim = b64uStr(JSON.stringify({ iss: envRaw.APPLE_TEAM_ID, iat: now, exp: now + 3600, origin: ok ? origin : ORIGINS[0] }));
+  const pem = String(envRaw.APPLE_P8).replace(/-----[^-]+-----/g, "").replace(/\s+/g, "");
+  const key = await crypto.subtle.importKey("pkcs8", Uint8Array.from(atob(pem), (c) => c.charCodeAt(0)), { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]);
+  const sig = b64u(await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, key, new TextEncoder().encode(head + "." + claim)));
+  return json({ ok: true, token: `${head}.${claim}.${sig}` }, 200, cors);
+}
+
 export default {
   async scheduled(ev, envRaw, ctx) { ctx.waitUntil(qrClean(envRaw).catch(() => {})); ctx.waitUntil(launchMail(envRaw).catch(() => {})); ctx.waitUntil(liveStart(envRaw).catch((e) => logEv({ SA: JSON.parse(envRaw.FIREBASE_SA), PID: JSON.parse(envRaw.FIREBASE_SA).project_id }, { kind: "live", err: String(e.message || e).slice(0, 120) }))); ctx.waitUntil(reminders(envRaw).catch((e) => logEv({ SA: JSON.parse(envRaw.FIREBASE_SA), PID: JSON.parse(envRaw.FIREBASE_SA).project_id }, { kind: "rem", err: e.message }))); },
   async fetch(req, envRaw, ctx) {
@@ -626,6 +640,7 @@ export default {
       let envq; try { const SA = JSON.parse(envRaw.FIREBASE_SA); envq = { SA, PID: SA.project_id }; } catch { return json({ error: "config" }, 500, cors); }
       try { return await qrApi(envq, url.pathname, req, cors); } catch (e) { return json({ error: String(e.message || e).slice(0, 80) }, 500, cors); }
     }
+    if (req.method === "POST" && url.pathname === "/mapkit") { try { return await mapkitToken(envRaw, req, cors); } catch (e) { return json({ ok: false, error: String(e.message || e).slice(0, 60) }, 200, cors); } }
     if (req.method === "POST" && url.pathname === "/places") { try { return await places(envRaw, req, cors); } catch (e) { return json({ ok: false, error: String(e.message || e).slice(0, 60) }, 200, cors); } }
     if (req.method === "POST" && url.pathname === "/stt") return stt(envRaw, req, cors);
     if (req.method !== "POST" || url.pathname !== "/notify") return json({ error: "not found" }, 404, cors);
