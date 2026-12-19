@@ -11412,7 +11412,9 @@ window.actOpen=function(){
 .acv .acr{display:grid;grid-template-columns:128px 1fr 34px;align-items:center;gap:10px;font-size:15px;color:var(--acm)}.acv .acr u{display:block;height:8px;border-radius:4px;background:var(--acl);position:relative;overflow:hidden}.acv .acr u i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}.acv .acr span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.acv .acr b{text-align:right;color:var(--acf);font-weight:600}
 html.dsk .acv>*{max-width:520px;margin-left:auto;margin-right:auto}`;document.head.append(st)}
   const hs=hist(),ht=jget("histT",{}),now=Date.now(),D=864e5;
-  const ev=Object.keys(hs).map(c=>{let ts=+ht[c]||0;if(!ts){try{const d=S.items.get(c);ts=d&&d.startsAt&&d.startsAt.toMillis?d.startsAt.toMillis():0}catch{}}return{s:hs[c],ts}}).filter(e=>e.ts&&e.ts<=now+D);
+  const ev=[],seen=new Set();
+  try{S.items.forEach((d,c)=>{if(!d||!d.startsAt||!d.startsAt.toMillis)return;const ts=d.startsAt.toMillis();if(ts>now)return;let r="";try{r=roleOf(d)}catch{}if(r==="host")r="in";if(!["in","late","out"].includes(r))return;seen.add(d.id||c);ev.push({s:r,ts})})}catch{}
+  Object.keys(hs).forEach(c=>{if(seen.has(c))return;const ts=+ht[c]||0;if(ts&&ts<=now)ev.push({s:hs[c],ts})});
   const s0=jget("st",{});
   const cfg={w:{n:7,span:7*D,cap:"acCW"},m:{n:4,span:30*D,cap:"acCM"},y:{n:12,span:365*D,cap:"acCY"}};
   let per="m";
@@ -11428,15 +11430,15 @@ html.dsk .acv>*{max-width:520px;margin-left:auto;margin-right:auto}`;document.he
     const mx=Math.max(1,...pts),W=330,Hh=120,xs=pts.map((_,i)=>pts.length>1?i/(pts.length-1)*W:W/2),ys=pts.map(v=>104-v/mx*80);
     let d=`M${xs[0]} ${ys[0]}`;for(let i=0;i<pts.length-1;i++){const x0=xs[i],x1=xs[i+1],mx2=(x0+x1)/2;d+=` C${mx2} ${ys[i]} ${mx2} ${ys[i+1]} ${x1} ${ys[i+1]}`}
     const last=pts.length-1,lx=xs[last]/W*100;
-    const meetB=row("#34d399",t("acIn"),[inn,Math.max(1,tot)])+row("#FFD84D",t("acLate"),[lat,Math.max(1,tot)])+row("#FF4F86",t("acOut"),[out,Math.max(1,tot)])+row("#38BDF8",t("acHost"),[+s0.hosted||0,Math.max(1,tot,+s0.hosted||0)]);
+    const meetB=row("#4DA3FF",t("acIn"),[inn,Math.max(1,tot)])+row("#4DA3FF",t("acLate"),[lat,Math.max(1,tot)])+row("#4DA3FF",t("acOut"),[out,Math.max(1,tot)])+row("#4DA3FF",t("acHost"),[+s0.hosted||0,Math.max(1,tot,+s0.hosted||0)]);
     const open=[...ov.querySelectorAll(".aci.op .ach")].map(x=>x.dataset.a);
     const o=(k,dflt)=>open.length?open.includes(k):dflt;
     ov.innerHTML=`<button class="acx" type="button" aria-label="${t("back")}">✕</button><h1>${t("acT")}</h1><div class="acs">${t("acSub")}</div>
 <div class="acg">${["w","m","y"].map(k=>`<button type="button" data-p="${k}" class="${k===per?"on":""}">${t("ac"+k.toUpperCase())}</button>`).join("")}</div>
 <div class="acd"><div class="acbg"><b>${tot}</b>${prev||df?`<span>${df>0?"+":""}${df} ${t("acVs")}</span>`:""}</div><div class="acp">${t(c.cap)}</div>
-<div class="acch"><svg viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none"><defs><linearGradient id="acg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38BDF8" stop-opacity=".5"/><stop offset="1" stop-color="#38BDF8" stop-opacity="0"/></linearGradient><linearGradient id="acg2" x1="0" x2="1"><stop offset="0" stop-color="#A855F7"/><stop offset="1" stop-color="#38BDF8"/></linearGradient></defs><path d="${d} L${xs[last]} ${Hh} L${xs[0]} ${Hh}Z" fill="url(#acg1)"/><path d="${d}" fill="none" stroke="url(#acg2)" stroke-width="3.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><i class="acdot" style="left:${lx}%;top:${ys[last]/Hh*100}%"></i></div>
+<div class="acch"><svg viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none"><defs><linearGradient id="acg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4DA3FF" stop-opacity=".5"/><stop offset="1" stop-color="#4DA3FF" stop-opacity="0"/></linearGradient><linearGradient id="acg2" x1="0" x2="1"><stop offset="0" stop-color="#4DA3FF"/><stop offset="1" stop-color="#4DA3FF"/></linearGradient></defs><path d="${d} L${xs[last]} ${Hh} L${xs[0]} ${Hh}Z" fill="url(#acg1)"/><path d="${d}" fill="none" stroke="url(#acg2)" stroke-width="3.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><i class="acdot" style="left:${lx}%;top:${ys[last]/Hh*100}%"></i></div>
 <div class="acl">${lab.map(l=>`<span>${l}</span>`).join("")}</div></div>
-<div class="acls">${sec("m","rgba(56,189,248,.18)","📅",t("acMeet"),t("acMeetS"),tot,meetB,o("m",true))}${sec("c","rgba(168,85,247,.2)","💬",t("acChat"),t("acChatS"),(+s0.msgs||0),row("#A855F7",t("acMsg"),[+s0.msgs||0,Math.max(1,+s0.msgs||0,+s0.photos||0)])+row("#38BDF8",t("acPho"),[+s0.photos||0,Math.max(1,+s0.msgs||0,+s0.photos||0)]),o("c",false))}${sec("g","rgba(255,79,134,.2)","👥",t("acCrew"),t("acCrewS"),(+s0.groups||0),row("#FF4F86",t("acGrp"),[+s0.groups||0,Math.max(1,+s0.groups||0,(S.con&&S.con.size)||0)])+row("#FFD84D",t("acFr"),[(S.con&&S.con.size)||0,Math.max(1,+s0.groups||0,(S.con&&S.con.size)||0)]),o("g",false))}</div>`;
+<div class="acls">${sec("m","rgba(77,163,255,.18)","📅",t("acMeet"),t("acMeetS"),tot,meetB,o("m",true))}${sec("c","rgba(77,163,255,.18)","💬",t("acChat"),t("acChatS"),(+s0.msgs||0),row("#4DA3FF",t("acMsg"),[+s0.msgs||0,Math.max(1,+s0.msgs||0,+s0.photos||0)])+row("#4DA3FF",t("acPho"),[+s0.photos||0,Math.max(1,+s0.msgs||0,+s0.photos||0)]),o("c",false))}${sec("g","rgba(77,163,255,.18)","👥",t("acCrew"),t("acCrewS"),(+s0.groups||0),row("#4DA3FF",t("acGrp"),[+s0.groups||0,Math.max(1,+s0.groups||0,(S.con&&S.con.size)||0)])+row("#4DA3FF",t("acFr"),[(S.con&&S.con.size)||0,Math.max(1,+s0.groups||0,(S.con&&S.con.size)||0)]),o("g",false))}</div>`;
     ov.querySelector(".acx").onclick=()=>{vib(8);ov.remove()};
     ov.querySelectorAll(".acg button").forEach(b=>b.onclick=()=>{vib(6);per=b.dataset.p;draw()});
     ov.querySelectorAll(".ach").forEach(b=>b.onclick=()=>{vib(6);b.parentElement.classList.toggle("op")})};
