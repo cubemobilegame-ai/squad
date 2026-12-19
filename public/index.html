@@ -4818,6 +4818,9 @@ html body #app .scr.dv .hv .hpill:not(#x):not(#y){display:block!important;width:
 <style id="rnd">html[data-hv]:not(.dsk) body #app .scr.hm #list.crl{flex-direction:column!important;align-items:center!important;overflow:visible!important;scroll-snap-type:none!important;margin:20px 0 0!important;padding:0 0 12px!important;gap:14px;width:100%!important}
 html[data-hv]:not(.dsk) body #app .scr.hm .cx{scroll-snap-align:none}
 html[data-hv]:not(.dsk) body #app .scr.hm #list.crl{padding-right:12px!important}
+html[data-hv]:not(.dsk) body #app .scr.hm:has(#list .cx){overflow-y:auto!important;overflow-x:hidden!important;touch-action:pan-y!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none}
+html[data-hv]:not(.dsk) body #app .scr.hm::-webkit-scrollbar{display:none}
+html[data-hv]:not(.dsk) body #app .scr.hm #list.crl{padding-bottom:130px!important}
 html[data-hv]:not(.dsk) body #app .scr.hm .crd:not([hidden]){position:fixed;right:calc((12px + (100vw - 12px - min(100vw - 60px,350px)) / 2) / 2 - 3.5px);top:50%;transform:translateY(-50%);flex-direction:column;align-items:center;gap:7px;margin:0;z-index:20}
 html[data-hv]:not(.dsk) body #app .scr.hm .crd i{width:7px;height:7px;transition:height .2s,background .2s}
 html[data-hv]:not(.dsk) body #app .scr.hm .crd i.a{width:7px;height:19px}
