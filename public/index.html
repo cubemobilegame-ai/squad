@@ -11476,6 +11476,14 @@ html.dsk .acv>*{max-width:520px;margin-left:auto;margin-right:auto}`;document.he
   const cfg={w:{n:7,span:7*D,cap:"acCW"},m:{n:4,span:30*D,cap:"acCM"},y:{n:12,span:365*D,cap:"acCY"}};
   let per="m";
   const ov=document.createElement("div");ov.className="acv";document.body.append(ov);
+  /* cofanie gestem od lewej krawędzi: okno idzie za palcem, ekran pod spodem jest rozmyty i wyostrza się w miarę cofania */
+  {const BL=()=>[document.getElementById("app"),...document.querySelectorAll("nav")].filter(Boolean);const setB=(px)=>BL().forEach(e=>{e.style.transition="none";e.style.filter=px>0.2?"blur("+px.toFixed(1)+"px)":""});const clrB=(anim)=>BL().forEach(e=>{e.style.transition=anim?"filter .22s ease":"";e.style.filter="";if(anim)setTimeout(()=>{e.style.transition=""},260)});
+   let sx=0,sy=0,on=false,mv=false,dx=0,t0=0;const W=()=>innerWidth;
+   ov.addEventListener("touchstart",e=>{on=false;mv=false;if(e.touches.length!==1||document.querySelector(".sheetbg"))return;const t=e.touches[0];if(t.clientX>26)return;sx=t.clientX;sy=t.clientY;dx=0;t0=Date.now();on=true},{passive:true});
+   ov.addEventListener("touchmove",e=>{if(!on)return;const t=e.touches[0],x=t.clientX-sx,y=Math.abs(t.clientY-sy);if(!mv&&y>Math.max(16,x)){on=false;return}if(!mv&&x>8){mv=true;ov.style.transition="none";ov.style.overflow="hidden"}if(!mv)return;if(e.cancelable)e.preventDefault();dx=Math.max(0,x);ov.style.transform="translateX("+dx+"px)";ov.style.boxShadow="-14px 0 40px rgba(0,0,0,"+(.5*(1-dx/W())).toFixed(2)+")";setB(14*(1-Math.min(1,dx/(W()*.9))))},{passive:false});
+   const end=()=>{if(!on)return;on=false;if(!mv)return;const v=dx/Math.max(1,Date.now()-t0);const go2=dx>W()*.3||v>.7;ov.style.transition="transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .24s";if(go2){vib(6);ov.style.transform="translateX("+W()+"px)";ov.style.boxShadow="none";clrB(true);setTimeout(()=>ov.remove(),240)}else{ov.style.transform="";ov.style.boxShadow="";clrB(true);setTimeout(()=>{ov.style.transition="";ov.style.overflow=""},250)}};
+   ov.addEventListener("touchend",end,{passive:true});ov.addEventListener("touchcancel",end,{passive:true});
+   window.__acSw=(x)=>{ov.style.transform="translateX("+x+"px)";setB(14*(1-Math.min(1,x/(W()*.9))))}}
   const cnt=(a,b,k)=>ev.filter(e=>e.ts>=a&&e.ts<b&&(!k||e.s===k)).length;
   const fm=(k,o)=>t(k).replace(/\{(\w+)\}/g,(m,x)=>o[x]);
   /* kontener „ostatnie 30 dni” – zawsze 30 dni, niezależnie od przełącznika */
