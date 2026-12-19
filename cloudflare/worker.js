@@ -575,6 +575,37 @@ async function stt(envRaw, req, cors) {
   } catch (e) { return json({ ok: false, error: "net " + String(e.message || e).slice(0, 40) }, 502, cors); }
 }
 
+// ---------- wyszukiwanie miejsc: Apple Maps Server API (sekrety: APPLE_P8, APPLE_TEAM_ID, APPLE_KEY_ID) ----------
+let AMT = null, AMT_EXP = 0;
+async function appleToken(env) {
+  if (AMT && Date.now() < AMT_EXP) return AMT;
+  const now = Math.floor(Date.now() / 1000);
+  const head = b64uStr(JSON.stringify({ alg: "ES256", kid: env.APPLE_KEY_ID, typ: "JWT" }));
+  const claim = b64uStr(JSON.stringify({ iss: env.APPLE_TEAM_ID, iat: now, exp: now + 1800 }));
+  const pem = String(env.APPLE_P8).replace(/-----[^-]+-----/g, "").replace(/\s+/g, "");
+  const key = await crypto.subtle.importKey("pkcs8", Uint8Array.from(atob(pem), (c) => c.charCodeAt(0)), { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]);
+  const sig = b64u(await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, key, new TextEncoder().encode(head + "." + claim)));
+  const r = await fetch("https://maps-api.apple.com/v1/token", { headers: { Authorization: `Bearer ${head}.${claim}.${sig}` } });
+  const j = await r.json().catch(() => ({}));
+  if (!j.accessToken) throw new Error("apple " + r.status);
+  AMT = j.accessToken; AMT_EXP = Date.now() + Math.min(+j.expiresInSeconds || 1800, 1800) * 1e3 - 120e3; return AMT;
+}
+async function places(envRaw, req, cors) {
+  if (!envRaw.APPLE_P8 || !envRaw.APPLE_TEAM_ID || !envRaw.APPLE_KEY_ID) return json({ ok: false, error: "nokey" }, 200, cors);
+  const SA = JSON.parse(envRaw.FIREBASE_SA);
+  try { await verifyIdToken((req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, ""), SA.project_id); } catch { return json({ error: "auth" }, 401, cors); }
+  const b = await req.json().catch(() => ({})), q = String(b.q || "").trim().slice(0, 80), la = +b.la, lo = +b.lo;
+  if (q.length < 2) return json({ ok: true, r: [] }, 200, cors);
+  const u = new URL("https://maps-api.apple.com/v1/search");
+  u.searchParams.set("q", q); u.searchParams.set("lang", String(b.lang || "pl-PL")); u.searchParams.set("limitToCountries", String(b.cc || "PL"));
+  if (isFinite(la) && isFinite(lo)) { u.searchParams.set("userLocation", `${la},${lo}`); u.searchParams.set("searchRegion", `${la + 0.35},${lo + 0.55},${la - 0.35},${lo - 0.55}`); }
+  let r = await fetch(u, { headers: { Authorization: "Bearer " + (await appleToken(envRaw)) } });
+  if (r.status === 401) { AMT = null; r = await fetch(u, { headers: { Authorization: "Bearer " + (await appleToken(envRaw)) } }); }
+  if (!r.ok) return json({ ok: false, error: "apple " + r.status }, 200, cors);
+  const j = await r.json();
+  return json({ ok: true, r: (j.results || []).slice(0, 15).map((x) => ({ la: x.coordinate && x.coordinate.latitude, lo: x.coordinate && x.coordinate.longitude, nm: x.name, ad: (x.formattedAddressLines || []).slice(0, 2).join(", "), ct: x.structuredAddress && x.structuredAddress.locality || "" })) }, 200, cors);
+}
+
 export default {
   async scheduled(ev, envRaw, ctx) { ctx.waitUntil(qrClean(envRaw).catch(() => {})); ctx.waitUntil(launchMail(envRaw).catch(() => {})); ctx.waitUntil(liveStart(envRaw).catch((e) => logEv({ SA: JSON.parse(envRaw.FIREBASE_SA), PID: JSON.parse(envRaw.FIREBASE_SA).project_id }, { kind: "live", err: String(e.message || e).slice(0, 120) }))); ctx.waitUntil(reminders(envRaw).catch((e) => logEv({ SA: JSON.parse(envRaw.FIREBASE_SA), PID: JSON.parse(envRaw.FIREBASE_SA).project_id }, { kind: "rem", err: e.message }))); },
   async fetch(req, envRaw, ctx) {
@@ -595,6 +626,7 @@ export default {
       let envq; try { const SA = JSON.parse(envRaw.FIREBASE_SA); envq = { SA, PID: SA.project_id }; } catch { return json({ error: "config" }, 500, cors); }
       try { return await qrApi(envq, url.pathname, req, cors); } catch (e) { return json({ error: String(e.message || e).slice(0, 80) }, 500, cors); }
     }
+    if (req.method === "POST" && url.pathname === "/places") { try { return await places(envRaw, req, cors); } catch (e) { return json({ ok: false, error: String(e.message || e).slice(0, 60) }, 200, cors); } }
     if (req.method === "POST" && url.pathname === "/stt") return stt(envRaw, req, cors);
     if (req.method !== "POST" || url.pathname !== "/notify") return json({ error: "not found" }, 404, cors);
     let env;
