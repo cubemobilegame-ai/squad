@@ -4847,6 +4847,13 @@ html[data-hv]:not(.dsk) body #app .scr.hm .crd i.a{width:7px;height:19px}
 #mf .mfp::after,.nzsb::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;background:conic-gradient(from var(--ga),transparent 0 84%,rgba(255,255,255,.42) 92%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask-composite:exclude;animation:sqglint 7s linear infinite}
 :root[data-theme="light"] #mf .mfp::after,:root[data-theme="light"] .nzsb::after{background:conic-gradient(from var(--ga),transparent 0 84%,rgba(20,30,60,.3) 92%,transparent 100%)}
 @media(prefers-reduced-motion:reduce){#mf .mfp::after,.nzsb::after{animation:none;display:none}}</style>
+<style id="voicefield">#say .mfp{--a:0;transition:transform .12s ease-out}
+#say.listen .mfp{transform:scale(calc(1 + var(--a)*.014));filter:drop-shadow(0 0 calc(var(--a)*14px) rgba(120,150,255,calc(var(--a)*.5)))}
+#say.listen #mf .mfp::after{animation-duration:3.2s;opacity:calc(.55 + var(--a)*.45)}
+#say .vbars{display:none;align-items:center;gap:3px;height:34px;position:absolute;right:22px;top:50%;transform:translateY(-50%);pointer-events:none}
+#say.listen .vbars{display:flex}
+#say .vbars i{display:block;width:3px;height:3px;border-radius:3px;background:linear-gradient(#9db4ff,#c79bff);opacity:.9}
+@media(prefers-reduced-motion:reduce){#say.listen .mfp{transform:none}}</style>
 </head>
 <body style="background:#000;margin:0">
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="ng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4F86"/><stop offset="1" stop-color="#38BDF8"/></linearGradient></defs></svg>
@@ -17471,7 +17478,7 @@ function sayView(){
   view(`<div class="scr say sk" id="say"><button class="bk ic bkb sayx" id="sayx" type="button" aria-label="${t("cancel")}">${sv('<path d="M6 6l12 12M18 6L6 18"/>')}</button>
     <div class="sayo"><div class="sayb"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="sayg"></i></div></div>
     <div class="sayh"><h2 id="sayh">${t("sayT")}</h2><p id="sayp">${t("sayS")}</p><div class="sayc" id="sayc">${saySugg().map(x=>`<button type="button" class="sayq">${esc(x)}</button>`).join("")}</div></div>
-    <form id="mf" class="sayf"><div class="mfp"><textarea id="mi" rows="1" placeholder="${esc(t("sayP"))}" maxlength="300" autocomplete="off" enterkeyhint="send"></textarea><button id="msb" type="submit" aria-label="${t("send2")}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 12 20 4l-5 16-3.5-6.5z"/><path d="M11.5 13.5 20 4"/></svg></button></div></form></div>`);
+    <form id="mf" class="sayf"><div class="mfp"><textarea id="mi" rows="1" placeholder="${esc(t("sayP"))}" maxlength="300" autocomplete="off" enterkeyhint="send"></textarea><div class="vbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><button id="msb" type="submit" aria-label="${t("send2")}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 12 20 4l-5 16-3.5-6.5z"/><path d="M11.5 13.5 20 4"/></svg></button></div></form></div>`);
   const root=$("#say"),mi=$("#mi");let busy=false;
   const grow=()=>{mi.style.height="auto";mi.style.height=Math.min(mi.scrollHeight,120)+"px"};mi.addEventListener("input",()=>{grow();$("#mf").classList.toggle("hastx",!!mi.value.trim())});
   $("#sayx").onclick=()=>{vib(8);const f=window.__from||"";go(/^\/(chats|k|me|w|n)$/.test(f)?f:"/")};
@@ -17495,7 +17502,7 @@ function sayView(){
   const b64=u8=>{let s="";for(let i=0;i<u8.length;i+=8192)s+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));return btoa(s)};
   let rec=null;const sayb=()=>document.querySelector("#say .sayb");
   const idle=()=>{root.classList.remove("listen","think");$("#sayh").textContent=t("sayT");$("#sayp").textContent=t("sayS");const b=sayb();if(b)b.style.transform=""};
-  const stopRec=async(cancel)=>{const r=rec;if(!r)return;rec=null;cancelAnimationFrame(r.raf);try{r.pr.disconnect();r.s.getTracks().forEach(x=>x.stop());r.ac.close()}catch{}
+  const stopRec=async(cancel)=>{const r=rec;if(!r)return;rec=null;cancelAnimationFrame(r.raf);try{const m=document.querySelector("#say .mfp");if(m){m.style.setProperty("--a","0");m.querySelectorAll(".vbars i").forEach(e=>e.style.height="")}}catch{}try{r.pr.disconnect();r.s.getTracks().forEach(x=>x.stop());r.ac.close()}catch{}
     if(cancel||!document.body.contains(root))return;
     if(!r.spoke){idle();toast(t("sayNoV"));return}
     busy=true;root.classList.remove("listen");root.classList.add("think");const b=sayb();if(b)b.style.transform="";$("#sayh").textContent=t("sayWait");$("#sayp").textContent="";
@@ -17514,7 +17521,7 @@ function sayView(){
       const src=ac.createMediaStreamSource(s),an=ac.createAnalyser();an.fftSize=512;src.connect(an);const chunks=[],pr=ac.createScriptProcessor(4096,1,1),mu=ac.createGain();mu.gain.value=0;pr.onaudioprocess=e=>{chunks.push(new Float32Array(e.inputBuffer.getChannelData(0)))};src.connect(pr);pr.connect(mu);mu.connect(ac.destination);
       rec={s,ac,an,pr,chunks,sr:ac.sampleRate,t0:performance.now(),spoke:0,silT:performance.now(),raf:0};
       root.classList.add("listen");$("#sayh").textContent=t("sayLis");$("#sayp").textContent=t("sayTap");vib(10);
-      const buf=new Uint8Array(an.fftSize),tick=()=>{if(!rec)return;an.getByteTimeDomainData(buf);let q=0;for(let i=0;i<buf.length;i++){const x=(buf[i]-128)/128;q+=x*x}const lv=Math.sqrt(q/buf.length),now=performance.now(),b=sayb();if(b)b.style.transform="scale("+(1+Math.min(1,lv*5)*.14).toFixed(3)+")";
+      const buf=new Uint8Array(an.fftSize),tick=()=>{if(!rec)return;an.getByteTimeDomainData(buf);let q=0;for(let i=0;i<buf.length;i++){const x=(buf[i]-128)/128;q+=x*x}const lv=Math.sqrt(q/buf.length),now=performance.now(),b=sayb();if(b)b.style.transform="scale("+(1+Math.min(1,lv*5)*.14).toFixed(3)+")";{const m=document.querySelector("#say .mfp");if(m){const a=Math.min(1,lv*5),p=rec.sm||0;rec.sm=p+(a-p)*(a>p?.55:.16);m.style.setProperty("--a",rec.sm.toFixed(3));m.querySelectorAll(".vbars i").forEach((e,i)=>{const c=1-Math.abs(i-4)/5,ph=Math.sin(now/110+i*.9)*.5+.5;e.style.height=(3+rec.sm*(6+24*c*ph)).toFixed(1)+"px"})}}
         if(lv>.025){rec.spoke=1;rec.silT=now}if(rec.spoke&&now-rec.silT>1700||now-rec.t0>20000||(!rec.spoke&&now-rec.t0>9000)){stopRec();return}rec.raf=requestAnimationFrame(tick)};tick();
     }catch(e){try{s.getTracks().forEach(x=>x.stop())}catch{}rec=null;toast(t("vcNone"))}};
   document.querySelector("#say .sayo").onclick=()=>{if(busy)return;vib(10);rec?stopRec():startRec()};
