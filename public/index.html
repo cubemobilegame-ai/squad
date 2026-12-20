@@ -17599,6 +17599,7 @@ function sayView(){
     const ti=$("#syti");if(ti.value!==(r.title||"")){ti.value=r.title||"";fitT();if(r.title)pop(ti)}else fitT();
     lvSet($("#lvw"),when,cpL(t("sayWhen")));lvSet($("#lvp"),(r.people||[]).join(", "),cpL(t("sayPpl")));lvSet($("#lvl"),r.place?shortPl(r.place):"",cpL(t("sayWhere")))};
   fitT();
+  {const tl=root.querySelector(".sy2n");tl.onclick=e=>{e.preventDefault();vib(6);if(root.classList.contains("listen")||root.classList.contains("think"))return;mi.focus();try{mi.setSelectionRange(mi.value.length,mi.value.length)}catch{}root.querySelectorAll(".syp").forEach(x=>x.classList.remove("lvon"));$("#sayhint").textContent=t("nzNm")}}
   {const ph0=mi.placeholder,ex={lvw:t("sayWhen"),lvp:t("sayPpl"),lvl:t("sayWhere")};
    ["lvw","lvp","lvl"].forEach(id=>{const b=$("#"+id);b.style.pointerEvents="auto";b.onclick=()=>{vib(6);if(root.classList.contains("listen")||root.classList.contains("think"))return;mi.focus();try{mi.setSelectionRange(mi.value.length,mi.value.length)}catch{}
      root.classList.add("lvf");root.querySelectorAll(".syp").forEach(x=>x.classList.toggle("lvon",x===b));$("#sayhint").textContent=id==="lvw"?t("sayWhen"):id==="lvp"?t("sayPpl"):t("sayWhere")}});
