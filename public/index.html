@@ -4854,6 +4854,16 @@ html[data-hv]:not(.dsk) body #app .scr.hm .crd i.a{width:7px;height:19px}
 #say.listen .vbars{display:flex}
 #say .vbars i{display:block;width:3px;height:3px;border-radius:3px;background:linear-gradient(#9db4ff,#c79bff);opacity:.9}
 @media(prefers-reduced-motion:reduce){#say.listen .mfp{transform:none}}</style>
+<style id="orb2">#say .sayo{--a:0}
+#say:not(.res) .sayo::before{content:"";position:absolute;inset:-20%;border-radius:50%;background:radial-gradient(circle,rgba(120,150,255,calc(.16 + var(--a)*.34)) 0,rgba(190,110,255,calc(.08 + var(--a)*.18)) 42%,transparent 68%);filter:blur(14px);transform:scale(calc(1 + var(--a)*.2));pointer-events:none}
+#say:not(.res) .sayo::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(160,180,255,.5);opacity:0;pointer-events:none}
+#say.listen:not(.res) .sayo::after{animation:sqring 1.15s ease-out infinite}
+@keyframes sqring{0%{transform:scale(1);opacity:calc(.15 + var(--a)*.75)}100%{transform:scale(1.4);opacity:0}}
+#say .sayb{background:#0a0a14;box-shadow:inset 0 0 40px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.1),0 0 60px rgba(100,120,255,calc(.25 + var(--a)*.35))}
+#say .sayb i:not(.sayg){mix-blend-mode:screen;filter:blur(22px);opacity:.78}
+#say.res .sayb i:not(.sayg){filter:blur(7px)}
+#say .sayb .sayg{background:radial-gradient(120% 90% at 30% 14%,rgba(255,255,255,.55) 0,rgba(255,255,255,.08) 22%,transparent 40%),radial-gradient(100% 60% at 70% 105%,rgba(255,255,255,.16),transparent 55%);box-shadow:inset 0 -18px 30px rgba(10,10,30,.55),inset 0 0 0 1px rgba(255,255,255,.12)}
+@media(prefers-reduced-motion:reduce){#say.listen .sayo::after{animation:none}}</style>
 </head>
 <body style="background:#000;margin:0">
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="ng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4F86"/><stop offset="1" stop-color="#38BDF8"/></linearGradient></defs></svg>
@@ -17502,7 +17512,7 @@ function sayView(){
   const b64=u8=>{let s="";for(let i=0;i<u8.length;i+=8192)s+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));return btoa(s)};
   let rec=null;const sayb=()=>document.querySelector("#say .sayb");
   const idle=()=>{root.classList.remove("listen","think");$("#sayh").textContent=t("sayT");$("#sayp").textContent=t("sayS");const b=sayb();if(b)b.style.transform=""};
-  const stopRec=async(cancel)=>{const r=rec;if(!r)return;rec=null;cancelAnimationFrame(r.raf);try{const m=document.querySelector("#say .mfp");if(m){m.style.setProperty("--a","0");m.querySelectorAll(".vbars i").forEach(e=>e.style.height="")}}catch{}try{r.pr.disconnect();r.s.getTracks().forEach(x=>x.stop());r.ac.close()}catch{}
+  const stopRec=async(cancel)=>{const r=rec;if(!r)return;rec=null;cancelAnimationFrame(r.raf);try{const m=document.querySelector("#say .mfp");if(m){m.style.setProperty("--a","0");m.querySelectorAll(".vbars i").forEach(e=>e.style.height="")}const so=document.querySelector("#say .sayo");if(so)so.style.setProperty("--a","0")}catch{}try{r.pr.disconnect();r.s.getTracks().forEach(x=>x.stop());r.ac.close()}catch{}
     if(cancel||!document.body.contains(root))return;
     if(!r.spoke){idle();toast(t("sayNoV"));return}
     busy=true;root.classList.remove("listen");root.classList.add("think");const b=sayb();if(b)b.style.transform="";$("#sayh").textContent=t("sayWait");$("#sayp").textContent="";
@@ -17521,7 +17531,7 @@ function sayView(){
       const src=ac.createMediaStreamSource(s),an=ac.createAnalyser();an.fftSize=512;src.connect(an);const chunks=[],pr=ac.createScriptProcessor(4096,1,1),mu=ac.createGain();mu.gain.value=0;pr.onaudioprocess=e=>{chunks.push(new Float32Array(e.inputBuffer.getChannelData(0)))};src.connect(pr);pr.connect(mu);mu.connect(ac.destination);
       rec={s,ac,an,pr,chunks,sr:ac.sampleRate,t0:performance.now(),spoke:0,silT:performance.now(),raf:0};
       root.classList.add("listen");$("#sayh").textContent=t("sayLis");$("#sayp").textContent=t("sayTap");vib(10);
-      const buf=new Uint8Array(an.fftSize),tick=()=>{if(!rec)return;an.getByteTimeDomainData(buf);let q=0;for(let i=0;i<buf.length;i++){const x=(buf[i]-128)/128;q+=x*x}const lv=Math.sqrt(q/buf.length),now=performance.now(),b=sayb();if(b)b.style.transform="scale("+(1+Math.min(1,lv*5)*.14).toFixed(3)+")";{const m=document.querySelector("#say .mfp");if(m){const a=Math.min(1,lv*5),p=rec.sm||0;rec.sm=p+(a-p)*(a>p?.55:.16);m.style.setProperty("--a",rec.sm.toFixed(3));m.querySelectorAll(".vbars i").forEach((e,i)=>{const c=1-Math.abs(i-4)/5,ph=Math.sin(now/110+i*.9)*.5+.5;e.style.height=(3+rec.sm*(6+24*c*ph)).toFixed(1)+"px"})}}
+      const buf=new Uint8Array(an.fftSize),tick=()=>{if(!rec)return;an.getByteTimeDomainData(buf);let q=0;for(let i=0;i<buf.length;i++){const x=(buf[i]-128)/128;q+=x*x}const lv=Math.sqrt(q/buf.length),now=performance.now(),b=sayb();if(b)b.style.transform="scale("+(1+Math.min(1,lv*5)*.14).toFixed(3)+")";{const m=document.querySelector("#say .mfp");if(m){const a=Math.min(1,lv*5),p=rec.sm||0;rec.sm=p+(a-p)*(a>p?.55:.16);m.style.setProperty("--a",rec.sm.toFixed(3));{const so=document.querySelector("#say .sayo");if(so)so.style.setProperty("--a",rec.sm.toFixed(3))}m.querySelectorAll(".vbars i").forEach((e,i)=>{const c=1-Math.abs(i-4)/5,ph=Math.sin(now/110+i*.9)*.5+.5;e.style.height=(3+rec.sm*(6+24*c*ph)).toFixed(1)+"px"})}}
         if(lv>.025){rec.spoke=1;rec.silT=now}if(rec.spoke&&now-rec.silT>1700||now-rec.t0>20000||(!rec.spoke&&now-rec.t0>9000)){stopRec();return}rec.raf=requestAnimationFrame(tick)};tick();
     }catch(e){try{s.getTracks().forEach(x=>x.stop())}catch{}rec=null;toast(t("vcNone"))}};
   document.querySelector("#say .sayo").onclick=()=>{if(busy)return;vib(10);rec?stopRec():startRec()};
