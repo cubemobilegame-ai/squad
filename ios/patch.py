@@ -18,6 +18,7 @@ open(os.path.join(APP, "AppDelegate.swift"), "w").write(s)
 pp = os.path.join(APP, "Info.plist")
 d = plistlib.load(open(pp, "rb"))
 d["CFBundleDisplayName"] = "Squad"
+d["CFBundleLocalizations"] = ["en","pl","es","de","fr","it","cs","uk","pt","ru","hu","ar","ja","hi","id","tr"]
 d["ITSAppUsesNonExemptEncryption"] = False
 d["UIBackgroundModes"] = ["remote-notification"]
 d["NSSupportsLiveActivities"] = True
