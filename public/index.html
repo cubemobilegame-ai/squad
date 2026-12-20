@@ -4893,8 +4893,8 @@ html:root[data-theme="light"]:root #vrb .vmid.rev .vpl{background:#0e1016!import
 #say.listen .sayh h2,#say.think .sayh h2{font-size:15px;font-weight:600;color:#8d8fa6;letter-spacing:0}
 #say.think .sayh h2{animation:sayTh 1.2s ease-in-out infinite}@keyframes sayTh{50%{opacity:.35}}
 #say .sayhint{font-family:inherit;font-weight:400;text-align:center;color:#6d6e7c;font-size:13px;margin:0 0 14px}
-#say:not(.res) #mi{color:transparent!important;-webkit-text-fill-color:transparent;caret-color:var(--sayfg,#fff)}
-#say:not(.res) #mi::placeholder{color:rgba(255,255,255,.4)!important;-webkit-text-fill-color:rgba(255,255,255,.4)}
+#say.lv #mi{color:transparent!important;-webkit-text-fill-color:transparent;caret-color:var(--sayfg,#fff)}
+#say.lv #mi::placeholder{color:rgba(255,255,255,.4)!important;-webkit-text-fill-color:rgba(255,255,255,.4)}
 #say.listen #mi::placeholder{color:transparent!important;-webkit-text-fill-color:transparent}
 #say .mfp{position:relative}
 #say .mhl{font-family:inherit;position:absolute;pointer-events:none;white-space:pre-wrap;word-wrap:break-word;overflow:hidden;box-sizing:border-box;color:var(--sayfg,#fff);background:none;border:0;margin:0;z-index:1}
@@ -4906,7 +4906,7 @@ html:root body .sk #mf .mfp.mfp #smic{order:4!important;flex:none;width:40px!imp
 html body .scr.say #mf.sayf .mfp.mfp{padding-right:16px!important}
 #say .vbars{right:68px!important;z-index:2}
 :root[data-theme="light"] #say{--sayfg:#0e1016;--sayhl:#3556e0}
-:root[data-theme="light"] #say:not(.res) #mi::placeholder{color:rgba(0,0,0,.4)!important;-webkit-text-fill-color:rgba(0,0,0,.4)}
+:root[data-theme="light"] #say.lv #mi::placeholder{color:rgba(0,0,0,.4)!important;-webkit-text-fill-color:rgba(0,0,0,.4)}
 :root[data-theme="light"] html body .sk #mf .mfp.mfp #smic{background:#0e1016!important;color:#fff!important}
 </style>
 <style id="say4">#say .lt b.tmx,#say .mhl b.tmx{color:var(--saytm,#ffb86b)}
@@ -4917,6 +4917,18 @@ html body .scr.say #mf.sayf .mfp.mfp{padding-right:16px!important}
 #say .mfp:has(.sgc) #mi{margin-top:8px!important;margin-bottom:8px!important}#say .mfp:has(.sgc) #smic,#say .mfp:has(.sgc) #msb{margin-bottom:16px!important}
 :root[data-theme="light"] #say{--saytm:#c26a00}
 :root[data-theme="light"] #say .sgc{background:rgba(0,0,0,.07);color:#0e1016}
+</style>
+<style id="say5">
+#say.lv .lvd{pointer-events:none;opacity:.42}
+#say.lv .syp.e{color:rgba(255,255,255,.4)}
+#say.lv #lvw:not(.e){color:var(--saytm,#ffb86b);font-weight:700}
+#say.lv #lvp:not(.e){color:var(--sayhl,#a9b9ff);font-weight:700}
+#say.lv .sy2i{pointer-events:none}
+@keyframes lvpop{0%{transform:scale(.94);opacity:.4}60%{transform:scale(1.04)}100%{transform:none;opacity:1}}
+#say.lv .lvpop{animation:lvpop .42s cubic-bezier(.3,1.5,.5,1)}
+#say.lv.listen .saysg,#say.lv.think .saysg{display:none}
+#say.lv .sgd{font-weight:500}
+@media(prefers-reduced-motion:reduce){#say.lv .lvpop{animation:none}}
 </style>
 </head>
 <body style="background:#000;margin:0">
@@ -17551,9 +17563,11 @@ const sayPlaces0=async q=>{q=String(q||"");if(!/(^|\s)(w|we|na|u|przy|obok|koło
   return out.slice(0,8)};
 function sayView(){
   const u=authed();if(!u)return;if(u.isAnonymous){go("/");setTimeout(()=>guestUp("/new"),200);return}
-  view(`<div class="scr say sk" id="say"><button class="bk ic bkb sayx" id="sayx" type="button" aria-label="${t("cancel")}">${sv('<path d="M6 6l12 12M18 6L6 18"/>')}</button>
-    <div class="sayo"><div class="sayb"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="sayg"></i></div></div>
-    <div class="sayh"><h2 id="sayh">${t("sayT")}</h2><div class="lt" id="lt"></div><p id="sayp">${t("sayS")}</p><div class="sayc" id="sayc">${saySugg().map(x=>`<button type="button" class="sayq">${esc(x)}</button>`).join("")}</div></div>
+  const cpL=x=>{x=String(x||"");return x.charAt(0).toUpperCase()+x.slice(1)};
+  view(`<div class="scr say sk res s2 lv" id="say"><button class="bk ic bkb sayx" id="sayx" type="button" aria-label="${t("cancel")}">${sv('<path d="M6 6l12 12M18 6L6 18"/>')}</button>
+    <div hidden><h2 id="sayh"></h2><p id="sayp"></p><div class="sayc" id="sayc"></div><div class="lt" id="lt"></div><div class="sayo"><div class="sayb"></div></div></div>
+    <div class="sy2"><label class="sy2n"><small>${esc(cpL(String(t("nzNm")).toLocaleLowerCase(LANG)))}</small><span class="sy2tt"><input id="syti" class="sy2i" readonly tabindex="-1" value="" placeholder="${esc(t("nzNP"))}" autocomplete="off"></span></label>
+      <div class="sy2c"><button type="button" class="sayq syp e" id="lvw" tabindex="-1">${esc(cpL(t("sayWhen")))}</button><button type="button" class="sayq syp e" id="lvp" tabindex="-1">${esc(cpL(t("sayPpl")))}</button><button type="button" class="sayq syp e" id="lvl" tabindex="-1">${esc(cpL(t("sayWhere")))}</button><i class="sy2s"></i><button type="button" class="sayq lvd" id="syrep" tabindex="-1">${t("sayRep")}<small>${t("rep_no")}</small></button><button type="button" class="sayq lvd" id="sypub" tabindex="-1">${t("sayPub")}<span class="syw"></span></button><button type="button" class="sayq lvd" id="syfit" tabindex="-1">${t("sayFit")}<span class="syw"></span></button></div></div>
     <form id="mf" class="sayf"><div class="sayhint" id="sayhint">${t("sayMicH")}</div><div class="mfp"><div class="saysg" id="saysg"></div><textarea id="mi" rows="1" placeholder="${esc(t("sayP"))}" maxlength="300" autocomplete="off" enterkeyhint="send"></textarea><div class="mhl" id="mhl" aria-hidden="true"></div><div class="vbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><button type="button" id="smic" aria-label="${t("sayLis")}"><svg class="im" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><svg class="is" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="3" fill="currentColor"/></svg></button><button id="msb" type="submit" aria-label="${t("send2")}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 12 20 4l-5 16-3.5-6.5z"/><path d="M11.5 13.5 20 4"/></svg></button></div></form></div>`);
   const root=$("#say"),mi=$("#mi");let busy=false;
   /* podświetlanie ksywek z kontaktów: w polu (nakładka pod przezroczystym tekstem) i w dyktowanym tekście */
@@ -17573,43 +17587,56 @@ function sayView(){
     const pos=new Map();ix.forEach((p,k)=>pos.set(p,k));
     return parts.map((x,i)=>{if(!x||/^\s+$/.test(x))return esc(x);const k=pos.get(i);if(isT(k))return '<b class="tmx">'+esc(x)+"</b>";return isNm(x,tk,live&&i===last&&!ends)?"<b>"+esc(x)+"</b>":esc(x)}).join("")};
   const syncHl=()=>{if(!mhl||!document.body.contains(mi))return;const cs=getComputedStyle(mi);Object.assign(mhl.style,{left:mi.offsetLeft+"px",top:mi.offsetTop+"px",width:mi.offsetWidth+"px",height:mi.offsetHeight+"px",font:cs.font,letterSpacing:cs.letterSpacing,lineHeight:cs.lineHeight,padding:cs.padding});mhl.innerHTML=hlTx(mi.value,true)+"\u200b";mhl.scrollTop=mi.scrollTop};
-  const setLt=(txt)=>{ltb.innerHTML=hlTx(txt,false)};
+  const setLt=(txt)=>fill(txt);
+  const pop=el=>{el.classList.remove("lvpop");void el.offsetWidth;el.classList.add("lvpop")};
+  const fitT=()=>{try{const ti=$("#syti"),c=fitT.c||(fitT.c=document.createElement("canvas").getContext("2d"));c.font="700 30px -apple-system,BlinkMacSystemFont,Roboto,sans-serif";const mx=window.innerWidth-120,w0=Math.ceil(c.measureText(ti.value||ti.placeholder).width)+20,fs=w0>mx?Math.max(16,Math.floor(30*mx/w0)):30;ti.style.setProperty("font-size",fs+"px","important");ti.style.setProperty("width",Math.min(Math.ceil((w0-20)*fs/30)+24,mx)+"px","important")}catch{}};
+  const lvSet=(el,txt,ph)=>{const had=el.dataset.v||"";if(had!==txt){el.dataset.v=txt;el.textContent=txt||ph;el.classList.toggle("e",!txt);if(txt)pop(el)}};
+  const fill=(txt)=>{txt=String(txt||"").trim();let r=null;if(txt){try{r=sayLocal(txt,conList().map(p=>clean(p.nickname)).filter(Boolean),new Date())}catch{}}
+    r=r||{title:"",date:null,time:null,place:"",people:[]};
+    const td=ymd(new Date()),tw=ymd(new Date(Date.now()+864e5)),a=r.date?(r.date===td?String(t("today")).toLocaleLowerCase(LANG):r.date===tw?String(t("tomorrow")).toLocaleLowerCase(LANG):new Date(r.date+"T12:00").toLocaleDateString(LANG,{weekday:"short",day:"numeric",month:"short"})):"";
+    const when=(a+(r.time?(a?" · ":"")+r.time:"")).trim();
+    const ti=$("#syti");if(ti.value!==(r.title||"")){ti.value=r.title||"";fitT();if(r.title)pop(ti)}else fitT();
+    lvSet($("#lvw"),when,cpL(t("sayWhen")));lvSet($("#lvp"),(r.people||[]).join(", "),cpL(t("sayPpl")));lvSet($("#lvl"),r.place?shortPl(r.place):"",cpL(t("sayWhere")))};
+  fitT();
+  mi.addEventListener("input",()=>{clearTimeout(fill.t);fill.t=setTimeout(()=>fill(mi.value),120)});
   const sg=$("#saysg");
   const sugg=()=>{const v=mi.value,m=/(^|\s)([^\s]*)$/.exec(v),w=(m?m[2]:"").toLowerCase().replace(/[^\p{L}\p{N}]/gu,""),before=v.slice(0,v.length-(m?m[2].length:0)).trim().split(/\s+/).pop().toLowerCase();
     const have=" "+v.toLowerCase()+" ";let L=[];
+    if(!v.trim()){let D2=[];try{D2=saySugg()}catch{}
+      sg.innerHTML=D2.map(n=>'<button type="button" class="sgc sgd" data-t="'+esc(n)+'">'+esc(n)+"</button>").join("");root.classList.toggle("sgon",D2.length>0);
+      sg.querySelectorAll(".sgd").forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>{vib(6);mi.value=b.dataset.t;grow();mi.dispatchEvent(new Event("input"));fill(mi.value);run()}});return}
     if(w.length>=2||(w===""&&/^(z|ze|i|oraz|with|and|mit|und|con|y|avec|et)$/.test(before))){
       L=conList().map(p=>clean(p.nickname)).filter(Boolean).filter(n=>{const nl=n.toLowerCase();return !have.includes(" "+nl+" ")&&(w===""||nl.split(/\s+/).some(t2=>t2.startsWith(w)))}).slice(0,6)}
     sg.innerHTML=L.map(n=>'<button type="button" class="sgc" data-n="'+esc(n)+'">'+esc(n)+"</button>").join("");root.classList.toggle("sgon",L.length>0);
     sg.querySelectorAll(".sgc").forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>{vib(6);const n=b.dataset.n,m2=/(^|\s)([^\s]*)$/.exec(mi.value),cut=mi.value.length-(m2?m2[2].length:0);mi.value=(mi.value.slice(0,cut)+n+" ").slice(0,300);grow();mi.dispatchEvent(new Event("input"));mi.focus()}})};
-  mi.addEventListener("input",sugg);
+  mi.addEventListener("input",sugg);sugg();
   mi.addEventListener("input",()=>requestAnimationFrame(syncHl));mi.addEventListener("scroll",()=>{mhl.scrollTop=mi.scrollTop});window.addEventListener("resize",syncHl);setTimeout(syncHl,0);setTimeout(syncHl,400);
 
   const grow=()=>{mi.style.height="auto";mi.style.height=Math.min(mi.scrollHeight,120)+"px"};mi.addEventListener("input",()=>{grow();$("#mf").classList.toggle("hastx",!!mi.value.trim())});if(window.__sayPre){mi.value=String(window.__sayPre).slice(0,300);window.__sayPre="";grow();$("#mf").classList.toggle("hastx",!!mi.value.trim())}
   $("#sayx").onclick=()=>{vib(8);const f=window.__from||"";go(/^\/(chats|k|me|w|n)$/.test(f)?f:"/")};
-  document.querySelectorAll(".sayq").forEach(b=>b.onclick=()=>{vib(6);mi.value=b.textContent;grow();mi.dispatchEvent(new Event("input"));run()});
   mi.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();run()}});
   $("#mf").onsubmit=e=>{e.preventDefault();run()};
   $("#mf .mfp").addEventListener("click",e=>{if(e.target.closest("#msb"))return;mi.focus()});
   mi.addEventListener("focus",()=>root.classList.add("typ"));mi.addEventListener("blur",()=>setTimeout(()=>{if(document.activeElement!==mi)root.classList.remove("typ")},120));
-  const fail=(k,c)=>{vib([50,30,50]);toast(t(k)+(c?" ("+c+")":""));busy=false;root.classList.remove("think");$("#sayh").textContent=t("sayT");$("#sayp").textContent=t("sayS")};
-  const run=async()=>{const txt=mi.value.trim();if(!txt||busy)return;busy=true;vib(10);mi.blur();setLt(txt);root.classList.add("think");$("#sayh").textContent=t("sayWait");$("#sayp").textContent="";
+  const fail=(k,c)=>{vib([50,30,50]);toast(t(k)+(c?" ("+c+")":""));busy=false;root.classList.remove("think");$("#sayhint").textContent=t("sayMicH")};
+  const run=async()=>{const txt=mi.value.trim();if(!txt||busy)return;busy=true;vib(10);mi.blur();fill(txt);root.classList.add("think");$("#sayhint").textContent=t("sayWait");
     try{
       const C=conList().filter(p=>clean(p.nickname)),names=C.map(p=>clean(p.nickname));let r;
       if(AI_LOCAL){await new Promise(x=>setTimeout(x,700));r=sayLocal(txt,names,new Date())}
       else{const tk=await u.getIdToken(),resp=await fetch(AIB,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+tk},body:JSON.stringify({text:txt,names,today:ymd(new Date())})});if(resp.status===429)return fail("sayLim");r=await resp.json().catch(()=>null);if(!r||!r.ok||!r.title)return fail("sayErr",resp.status+(r&&r.error?" "+r.error:""))}
       const low=new Map(C.map(p=>[clean(p.nickname).toLowerCase(),p.id])),ids=(r.people||[]).map(n=>low.get(String(n).toLowerCase())).filter(Boolean);
       const hm=/^(\d\d):(\d\d)$/.exec(r.time||"");
-      sayRes({ti:"",d:r.date||null,h:hm?+hm[1]:null,m:hm?+hm[2]:null,pl:r.place||"",ids,nm:ids.map(i=>clean((S.con.get(i)||{}).nickname)).filter(Boolean)},txt);
+      sayRes({ti:clean(r.title||"").slice(0,40),d:r.date||null,h:hm?+hm[1]:null,m:hm?+hm[2]:null,pl:r.place||"",ids,nm:ids.map(i=>clean((S.con.get(i)||{}).nickname)).filter(Boolean)},txt);
     }catch(e){fail("sayErr",String(e&&e.message||e).slice(0,40))}};
   /* nagrywanie głosu: dotknięcie kuli = start, cisza lub drugie dotknięcie = koniec; serwer zamienia mowę na tekst */
   const pcm16=(chunks,sr)=>{let n=0;chunks.forEach(c=>n+=c.length);const all=new Float32Array(n);let o=0;chunks.forEach(c=>{all.set(c,o);o+=c.length});const k=sr/16000,m=Math.floor(n/k),out=new Int16Array(m);for(let i=0;i<m;i++){const a=Math.floor(i*k),b=Math.min(n,Math.max(a+1,Math.floor((i+1)*k)));let q=0;for(let j=a;j<b;j++)q+=all[j];const v=Math.max(-1,Math.min(1,q/(b-a)));out[i]=v<0?v*32768:v*32767}return out};
   const b64=u8=>{let s="";for(let i=0;i<u8.length;i+=8192)s+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));return btoa(s)};
   let rec=null;const sayb=()=>document.querySelector("#say .sayb");
-  const idle=()=>{root.classList.remove("listen","think");ltb.innerHTML="";$("#sayhint").textContent=t("sayMicH");$("#sayh").textContent=t("sayT");$("#sayp").textContent=t("sayS");const b=sayb();if(b)b.style.transform=""};
+  const idle=()=>{root.classList.remove("listen","think");fill(mi.value);sugg();$("#sayhint").textContent=t("sayMicH");$("#sayh").textContent=t("sayT");$("#sayp").textContent=t("sayS");const b=sayb();if(b)b.style.transform=""};
   const stopRec=async(cancel)=>{const r=rec;if(!r)return;rec=null;cancelAnimationFrame(r.raf);clearInterval(r.poll);$("#sayhint").textContent=t("sayMicH");try{const m=document.querySelector("#say .mfp");if(m){m.style.setProperty("--a","0");m.querySelectorAll(".vbars i").forEach(e=>e.style.height="")}const so=document.querySelector("#say .sayo");if(so)so.style.setProperty("--a","0")}catch{}try{r.pr.disconnect();r.s.getTracks().forEach(x=>x.stop());r.ac.close()}catch{}
     if(cancel||!document.body.contains(root))return;
     if(!r.spoke){idle();toast(t("sayNoV"));return}
-    busy=true;root.classList.remove("listen");root.classList.add("think");const b=sayb();if(b)b.style.transform="";$("#sayh").textContent=t("sayWait");$("#sayp").textContent="";
+    busy=true;root.classList.remove("listen");root.classList.add("think");const b=sayb();if(b)b.style.transform="";$("#sayhint").textContent=t("sayWait");
     try{
       let text;
       if(DEMO){await new Promise(x=>setTimeout(x,900));text="piątek 20 kino z Kasią"}
@@ -17624,7 +17651,7 @@ function sayView(){
     try{const AC=window.AudioContext||window.webkitAudioContext,ac=new AC();if(ac.state==="suspended")ac.resume().catch(()=>{});
       const src=ac.createMediaStreamSource(s),an=ac.createAnalyser();an.fftSize=512;src.connect(an);const chunks=[],pr=ac.createScriptProcessor(4096,1,1),mu=ac.createGain();mu.gain.value=0;pr.onaudioprocess=e=>{chunks.push(new Float32Array(e.inputBuffer.getChannelData(0)))};src.connect(pr);pr.connect(mu);mu.connect(ac.destination);
       rec={s,ac,an,pr,chunks,sr:ac.sampleRate,t0:performance.now(),spoke:0,silT:performance.now(),raf:0};
-      root.classList.add("listen");$("#sayh").textContent=t("sayLis");$("#sayp").textContent=t("sayTap");$("#sayhint").textContent=t("sayMicH2");ltb.innerHTML="";vib(10);{const r0=rec;if(DEMO){const W0="piątek dwudziesta kino z Kasią".split(" ");let k=0;r0.poll=setInterval(()=>{k=Math.min(W0.length,k+1);setLt(W0.slice(0,k).join(" "))},700)}
+      root.classList.add("listen");$("#sayh").textContent=t("sayLis");$("#sayp").textContent=t("sayTap");$("#sayhint").textContent=t("sayMicH2");sg.innerHTML="";fill("");vib(10);{const r0=rec;if(DEMO){const W0="piątek dwudziesta kino z Kasią".split(" ");let k=0;r0.poll=setInterval(()=>{k=Math.min(W0.length,k+1);setLt(W0.slice(0,k).join(" "))},700)}
       else{const Wb=(FB.__c&&FB.__c.pushUrl||"").replace(/\/$/,"");if(Wb){let tk0=null,fl=0,n0=0;u.getIdToken().then(x=>tk0=x).catch(()=>{});r0.poll=setInterval(async()=>{if(fl||!tk0||rec!==r0||!r0.spoke||++n0>13)return;fl=1;try{const pc=pcm16(r0.chunks,r0.sr),resp=await fetch(Wb+"/stt",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+tk0},body:JSON.stringify({audio:b64(new Uint8Array(pc.buffer)),lang:LANG,names:conList().map(p=>clean(p.nickname)).filter(Boolean)})});const j=await resp.json().catch(()=>null);if(rec===r0&&j&&j.ok&&j.text)setLt(j.text)}catch{}fl=0},1500)}}}
       const buf=new Uint8Array(an.fftSize),tick=()=>{if(!rec)return;an.getByteTimeDomainData(buf);let q=0;for(let i=0;i<buf.length;i++){const x=(buf[i]-128)/128;q+=x*x}const lv=Math.sqrt(q/buf.length),now=performance.now(),b=sayb();if(b)b.style.transform="scale("+(1+Math.min(1,lv*5)*.14).toFixed(3)+")";{const m=document.querySelector("#say .mfp");if(m){const a=Math.min(1,lv*5),p=rec.sm||0;rec.sm=p+(a-p)*(a>p?.55:.16);m.style.setProperty("--a",rec.sm.toFixed(3));{const so=document.querySelector("#say .sayo");if(so)so.style.setProperty("--a",rec.sm.toFixed(3))}m.querySelectorAll(".vbars i").forEach((e,i)=>{const c=1-Math.abs(i-4)/5,ph=Math.sin(now/110+i*.9)*.5+.5;e.style.height=(3+rec.sm*(6+24*c*ph)).toFixed(1)+"px"})}}
         if(lv>.025){rec.spoke=1;rec.silT=now}if(rec.spoke&&now-rec.silT>1700||now-rec.t0>20000||(!rec.spoke&&now-rec.t0>9000)){stopRec();return}rec.raf=requestAnimationFrame(tick)};tick();
