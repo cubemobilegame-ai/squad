@@ -4885,7 +4885,6 @@ html:root[data-theme="light"]:root #vrb .vmid.rev .vpl{background:#0e1016!import
 #say:not(.res) .sayo{display:none!important}
 #say:not(.res) .sayh{margin:0!important;padding:0 28px!important;flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
 #say:not(.res) .sayh p{display:none}
-#say:not(.res) .sayh{text-align:left}#say:not(.res) .sayh h2{text-align:left}#say:not(.res) .sayc{justify-content:flex-start!important}
 #say .lt{display:none;font-family:inherit;font-weight:700;font-size:36px;line-height:1.16;letter-spacing:-.02em;text-transform:none;text-align:left;color:var(--sayfg,#fff);margin-top:20px;min-height:140px;word-break:break-word}
 #say .lt b{color:var(--sayhl,#a9b9ff);font-weight:700}
 #say .mhl b{color:var(--sayhl,#a9b9ff);font-weight:inherit}
@@ -4911,11 +4910,11 @@ html body .scr.say #mf.sayf .mfp.mfp{padding-right:16px!important}
 :root[data-theme="light"] html body .sk #mf .mfp.mfp #smic{background:#0e1016!important;color:#fff!important}
 </style>
 <style id="say4">#say .lt b.tmx,#say .mhl b.tmx{color:var(--saytm,#ffb86b)}
-#say .saysg{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:0 2px;margin:0 0 12px}
+#say .saysg{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1 0 100%;order:-1;box-sizing:border-box;padding:12px 4px 0 12px;margin:0}
 #say .saysg::-webkit-scrollbar{display:none}#say .saysg:empty{display:none}
 #say .sgc{all:unset;box-sizing:border-box;flex:none;height:38px;padding:0 16px;border-radius:99px;background:rgba(255,255,255,.1);color:#f1f2f8;font-family:inherit;font-weight:600;font-size:15px;line-height:38px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #say .sgc:active{opacity:.6}
-#say.sgon .sayhint{display:none}
+#say .mfp:has(.sgc) #mi{margin-top:8px!important;margin-bottom:8px!important}#say .mfp:has(.sgc) #smic,#say .mfp:has(.sgc) #msb{margin-bottom:16px!important}
 :root[data-theme="light"] #say{--saytm:#c26a00}
 :root[data-theme="light"] #say .sgc{background:rgba(0,0,0,.07);color:#0e1016}
 </style>
@@ -17555,7 +17554,7 @@ function sayView(){
   view(`<div class="scr say sk" id="say"><button class="bk ic bkb sayx" id="sayx" type="button" aria-label="${t("cancel")}">${sv('<path d="M6 6l12 12M18 6L6 18"/>')}</button>
     <div class="sayo"><div class="sayb"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="sayg"></i></div></div>
     <div class="sayh"><h2 id="sayh">${t("sayT")}</h2><div class="lt" id="lt"></div><p id="sayp">${t("sayS")}</p><div class="sayc" id="sayc">${saySugg().map(x=>`<button type="button" class="sayq">${esc(x)}</button>`).join("")}</div></div>
-    <form id="mf" class="sayf"><div class="sayhint" id="sayhint">${t("sayMicH")}</div><div class="saysg" id="saysg"></div><div class="mfp"><textarea id="mi" rows="1" placeholder="${esc(t("sayP"))}" maxlength="300" autocomplete="off" enterkeyhint="send"></textarea><div class="mhl" id="mhl" aria-hidden="true"></div><div class="vbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><button type="button" id="smic" aria-label="${t("sayLis")}"><svg class="im" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><svg class="is" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="3" fill="currentColor"/></svg></button><button id="msb" type="submit" aria-label="${t("send2")}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 12 20 4l-5 16-3.5-6.5z"/><path d="M11.5 13.5 20 4"/></svg></button></div></form></div>`);
+    <form id="mf" class="sayf"><div class="sayhint" id="sayhint">${t("sayMicH")}</div><div class="mfp"><div class="saysg" id="saysg"></div><textarea id="mi" rows="1" placeholder="${esc(t("sayP"))}" maxlength="300" autocomplete="off" enterkeyhint="send"></textarea><div class="mhl" id="mhl" aria-hidden="true"></div><div class="vbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><button type="button" id="smic" aria-label="${t("sayLis")}"><svg class="im" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><svg class="is" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="3" fill="currentColor"/></svg></button><button id="msb" type="submit" aria-label="${t("send2")}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 12 20 4l-5 16-3.5-6.5z"/><path d="M11.5 13.5 20 4"/></svg></button></div></form></div>`);
   const root=$("#say"),mi=$("#mi");let busy=false;
   /* podświetlanie ksywek z kontaktów: w polu (nakładka pod przezroczystym tekstem) i w dyktowanym tekście */
   const mhl=$("#mhl"),ltb=$("#lt");
