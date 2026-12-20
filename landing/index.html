@@ -228,7 +228,35 @@ footer .wrap .sp{margin-left:auto}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.chip,.radar::after,.dotp{animation:none}html{scroll-behavior:auto}}
-</style>
+
+/* nowy hero + karty (2026-12-20) */
+.nh{position:relative;text-align:center;padding:46px 0 0;margin-top:-10px;-webkit-mask-image:linear-gradient(#000 90%,transparent);mask-image:linear-gradient(#000 90%,transparent)}
+.nh-g{position:absolute;border-radius:50%;filter:blur(120px);pointer-events:none;width:480px;height:440px;top:210px;z-index:-1}
+.nh-g1{left:8%;background:#2d5bff;opacity:.45}.nh-g2{left:38%;background:#b13dff;opacity:.4}.nh-g3{right:8%;background:#ff7a1a;opacity:.32}
+.nh-wm{position:relative;width:min(420px,72vw);margin:0 auto}
+.nh-wm i{position:absolute;inset:0;background:linear-gradient(100deg,#22d3ee,#4f7bff 35%,#b13dff 65%,#ff7a1a);-webkit-mask:url(img/sq-wm.webp) center/100% 100% no-repeat;mask:url(img/sq-wm.webp) center/100% 100% no-repeat;filter:blur(30px);opacity:.9}
+.nh-wm img{position:relative;width:100%;height:auto;filter:drop-shadow(0 0 3px rgba(255,255,255,.5))}
+.nh-tag{font-size:clamp(18px,2vw,26px);font-weight:500;letter-spacing:-.01em;color:#c9cde0;margin-top:4px;text-wrap:balance}
+.nh .stores{justify-content:center;margin-top:26px}
+.nh-row{position:relative;width:1100px;max-width:100%;height:560px;margin:56px auto 0}
+.nh-ph{position:absolute;aspect-ratio:1/2;border-radius:40px;padding:9px;background:linear-gradient(145deg,#565a68,#15161b 40%,#2b2d36);box-shadow:0 40px 100px rgba(0,0,0,.9)}
+.nh-ph>div{width:100%;height:100%;border-radius:32px;overflow:hidden;background:#000}.nh-ph img{width:100%;height:100%;object-fit:cover;object-position:top}
+.nh-l{left:150px;top:110px;width:250px;transform:rotate(-6deg)}.nh-r{right:150px;top:110px;width:250px;transform:rotate(6deg)}
+.nh-c{left:50%;margin-left:-155px;top:30px;width:310px;z-index:3}
+.nh-sk{position:absolute;filter:drop-shadow(0 16px 24px rgba(0,0,0,.6));z-index:6;height:auto}
+.nh-a{left:0;top:40px;width:130px;transform:rotate(-12deg)}.nh-b{right:0;top:30px;width:150px;transform:rotate(10deg)}
+.nc{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:60px;align-items:start}
+.nc-i h3{font-size:34px;letter-spacing:-.04em;margin-top:34px}.nc-i p{margin-top:6px;font-size:17px}
+.nd{position:relative;background:#fff;border-radius:40px;padding:12px;box-shadow:0 0 0 1px rgba(255,255,255,.15),0 30px 70px rgba(0,0,0,.7),0 0 90px var(--c)}
+.nd1{transform:rotate(-2deg);--c:#2d5bff55}.nd2{transform:rotate(1.5deg) translateY(36px);--c:#b13dff55}.nd3{transform:rotate(-1.5deg);--c:#ff7a1a55}
+.nd .ni{border-radius:30px;overflow:hidden;background:#0b0c11;aspect-ratio:540/700}.nd .ni img{width:100%;height:100%;object-fit:cover}
+.nb{position:absolute;top:-18px;z-index:9;padding:10px 18px;border-radius:24px;font-weight:800;font-size:18px;color:#000;box-shadow:0 12px 30px rgba(0,0,0,.5);border:4px solid #fff;line-height:1.1}
+.nl{padding:20px;display:flex;flex-direction:column;gap:14px;justify-content:center;background:radial-gradient(80% 60% at 50% 0%,#3b1d6b,#0b0c11)}
+.nt{display:flex;align-items:center;gap:12px;background:rgba(20,21,28,.92);border:1px solid var(--line);border-radius:22px;padding:12px 16px;font-weight:700;font-size:17px;color:#fff}
+.nt img{width:44px;height:44px;border-radius:50%;object-fit:cover}.nt span{margin-left:auto;padding:6px 14px;border-radius:16px;font-size:15px}
+@media(max-width:860px){.nh-row{width:100%;height:400px;margin-top:36px}.nh-l,.nh-r{display:none}.nh-c{width:220px;margin-left:-110px;top:10px}.nh-sk{width:84px;top:230px}.nh-a{left:6px}.nh-b{right:6px}
+.nc{grid-template-columns:1fr;gap:80px}.nd2{transform:rotate(1.5deg)}.nc-i h3{margin-top:28px}.nd{padding:9px;border-radius:32px}.nd .ni{border-radius:24px}.nb{font-size:15px}.nh-g{width:300px;height:300px}}
+.nd .nl .nt img{width:44px;height:44px;flex:none;object-fit:cover}.nd .nl{aspect-ratio:540/700}.nc{padding:0 14px}</style>
 </head>
 <body>
 
@@ -240,26 +268,20 @@ footer .wrap .sp{margin-left:auto}
 
 <main id="top" class="wrap">
 
-<!-- START -->
-<div class="cta top" id="pobierz">
- <img src="img/mark.webp" alt="" width="84" height="84">
- <h2>Zbierz ekipę.</h2>
- <p class="lead">Pierwszy drop zajmie Ci mniej niż minutę.</p>
+<!-- HERO -->
+<header class="nh" id="pobierz">
+ <div class="nh-g nh-g1"></div><div class="nh-g nh-g2"></div><div class="nh-g nh-g3"></div>
+ <div class="nh-wm"><i></i><img src="img/sq-wm.webp" alt="squad" width="900" height="491"></div>
+ <h1 class="nh-tag">Każdy plan dostaje własny czat.</h1>
  <div class="stores">
   <a class="btn store apple" href="https://apps.apple.com/app/id6833583410"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.15-2.8.85-3.5.85s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.75 3-.75s1.8.75 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.2-2.5 1.3-2.6-.05 0-2.5-1-2.5-3.7zM14.2 5.8c.6-.8 1.1-1.8.95-2.8-.9.05-2 .6-2.6 1.4-.55.65-1.05 1.7-.9 2.7 1 .1 2-.5 2.55-1.3z"/></svg><span><small>Pobierz z</small><b>App Store</b></span></a>
   <a class="btn store gp" href="https://play.google.com/store/apps/details?id=com.cubemobilegames.squad&referrer=utm_source%3Dlanding%26utm_medium%3Dcta%26utm_campaign%3Dweb"><svg viewBox="0 0 24 24"><path fill="#000" d="M5 3.2v17.6c0 .4.4.6.7.4l14.6-8.8c.3-.2.3-.6 0-.8L5.7 2.8c-.3-.2-.7 0-.7.4z"/></svg><span><small>Pobierz z</small><b>Google Play</b></span></a>
  </div>
-</div>
-
-
-<!-- HERO -->
-<header class="hero">
- <div>
-  <h1>Umów się<span>w 15 minut.</span></h1>
-  <p class="lead">Każdy plan dostaje własny czat.</p>
- </div>
- <div class="stage one" aria-hidden="true">
-  <div class="ph"><img src="img/app-chat.webp" width="660" height="1428" alt=""></div>
+ <div class="nh-row" aria-hidden="true">
+  <div class="nh-ph nh-l"><div><img src="img/sq-p2.webp" alt="" loading="lazy"></div></div>
+  <div class="nh-ph nh-r"><div><img src="img/sq-p4.webp" alt="" loading="lazy"></div></div>
+  <div class="nh-ph nh-c"><div><img src="img/sq-p1.webp" alt=""></div></div>
+  <img class="nh-sk nh-a" src="img/sq-st14.webp" alt=""><img class="nh-sk nh-b" src="img/sq-st19.webp" alt="">
  </div>
 </header>
 
@@ -270,23 +292,18 @@ footer .wrap .sp{margin-left:auto}
   <h2>Od pomysłu do spotkania w trzech ruchach.</h2>
   <p class="lead">Bez ustalania w kółko „to kto idzie?”. Wszyscy widzą, kto się zapisał, o której i gdzie.</p>
  </div>
- <div class="steps">
-  <div class="step rv">
-   <h3>Dropnij pomysł</h3>
-   <p>Wybierz, co robicie, ustaw godzinę i miejsce. Zajmuje to mniej niż minutę.</p>
-   <div class="ui"><div class="pill">Pizza po treningu <small>Pizza</small></div><div class="pill">Dziś · 18:40 <small>za 42 min</small></div></div>
-  </div>
-  <div class="step rv">
-   <h3>Wyślij link</h3>
-   <p>Znajomi wchodzą z linku. Nie muszą mieć konta, wystarczy wejść jako gość.</p>
-   <div class="ui"><div class="pill">getsquad.web.app/d/pizza <small>kopiuj</small></div>
-    <div class="av"><b style="background:#f7a8c4">M</b><b style="background:#9fe3c8">O</b><b style="background:#ffd58a">P</b><b style="background:#a9c7ff">Z</b></div></div>
-  </div>
-  <div class="step rv">
-   <h3>Zbierz ekipę</h3>
-   <p>Każdy odpowiada jednym tapem. Wszystko dogadujecie na czacie tego dropa.</p>
-   <div class="ui"><div class="seg"><span class="on">IN</span><span>LATE</span><span>OUT</span></div><div class="pill">4 IN · 1 LATE <small>czat otwarty</small></div></div>
-  </div>
+ <div class="nc">
+  <div class="nc-i rv"><div class="nd nd1"><span class="nb" style="background:#ffd23f;left:18px;transform:rotate(-5deg)">15 sek</span><div class="ni"><img src="img/sq-c6.webp" alt="" loading="lazy"></div></div>
+   <h3>Dropnij pomysł</h3><p>Wybierz, co robicie, ustaw godzinę i miejsce. Zajmuje to mniej niż minutę.</p></div>
+  <div class="nc-i rv"><div class="nd nd2"><span class="nb" style="background:#7df9c4;right:18px;transform:rotate(4deg)">bez konta</span><div class="ni"><img src="img/sq-c3.webp" alt="" loading="lazy"></div></div>
+   <h3>Wyślij link</h3><p>Znajomi wchodzą z linku. Nie muszą mieć konta, wystarczy wejść jako gość.</p></div>
+  <div class="nc-i rv"><div class="nd nd3"><span class="nb" style="background:#ff8fb8;left:18px;transform:rotate(-5deg)">na żywo</span><div class="ni nl">
+   <div class="nt"><img src="img/sq-f-bartek.webp" alt="">Bartek<span style="background:#1f9d55;color:#fff">IN</span></div>
+   <div class="nt"><img src="img/sq-f-ola.webp" alt="">Ola<span style="background:#f5c542">LATE</span></div>
+   <div class="nt"><img src="img/sq-f-aga.webp" alt="">Aga<span style="background:#1f9d55;color:#fff">IN</span></div>
+   <div class="nt"><img src="img/sq-f-tymek.webp" alt="">Tymek<span style="background:#ff5d6c">OUT</span></div>
+   <div class="nt"><img src="img/sq-f-gosia.webp" alt="">Gosia<span style="background:#1f9d55;color:#fff">IN</span></div></div></div>
+   <h3>Zbierz ekipę</h3><p>Każdy odpowiada jednym tapem. Wszystko dogadujecie na czacie tego dropa.</p></div>
  </div>
 </section>
 
