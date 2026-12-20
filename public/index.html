@@ -16589,12 +16589,13 @@ async function pubMapLoad(P,hint){try{await pubMapLoad0(P,hint)}catch(e){console
 /* pobranie dropów dla komórek geohash do wspólnego magazynu P.items (mapa i lista czytają z tego samego) */
 async function pubFetch(P,cs){const m=P.map,now=Date.now(),need=cs.filter(c=>!(P.loaded.get(c)>now-120e3));
   if(DEMO){if(!P.items.size){const c=m.getCenter(),L0=demoPub({la:c.lat,lo:c.lng});L0.forEach((d,i)=>{const a=i*2.4;P.items.set(d.id,{...d,geo:{la:c.lat+Math.sin(a)*.05*(1+i%3),lo:c.lng+Math.cos(a)*.09*(1+i%2)}})})}}
+  else if(cs[0]==="*"){if(!(P.worldAt>now-300e3)){P.worldAt=now;try{const q=await getDocs(query(collection(db,"drops"),where("public","==",true),limit(2500)));q.docs.forEach(x=>{const d={...x.data(),id:x.id};if(d.geo&&!isHid(d.id))P.items.set(d.id,d)})}catch(e){P.worldAt=0;throw e}}}
   else if(need.length){
     const ch=[];for(let i=0;i<need.length;i+=4)ch.push(need.slice(i,i+4));
     const rs=await Promise.all(ch.map(c=>getDocs(query(collection(db,"drops"),where("public","==",true),where("gh4","in",c),limit(250)))));
     need.forEach(c=>P.loaded.set(c,now));
     rs.forEach(q=>q.docs.forEach(x=>{const d={...x.data(),id:x.id};if(d.geo&&!isHid(d.id))P.items.set(d.id,d)}))}}
-const pubBoxCells=m=>{const b=m.getBounds();let cs=cellsBox(b.getSouth(),b.getWest(),b.getNorth(),b.getEast());return cs.length>120?cs.slice(0,120):cs};
+const pubBoxCells=m=>{const b=m.getBounds();let cs=cellsBox(b.getSouth(),b.getWest(),b.getNorth(),b.getEast());return cs.length>120?["*"]:cs};
 /* lista = to, co widać na mapie (jej bieżący obszar) */
 const pubBoxList=()=>{const P=PUB.M,b=P.map.getBounds(),now=Date.now();return[...P.items.values()].filter(d=>d.startsAt?.toMillis?.()>now&&d.geo&&d.hostId!==me()&&!isBlk(d.hostId)&&b.contains(dmp(d))).sort((a,c)=>a.startsAt.toMillis()-c.startsAt.toMillis())};
 const pubBoxKey=()=>{const b=PUB.M.map.getBounds(),f=v=>v.toFixed(3);return[b.getSouth(),b.getWest(),b.getNorth(),b.getEast()].map(f).join(",")};
@@ -16603,7 +16604,7 @@ async function pubBoxLoad(){const P=PUB.M;if(!P||!P.map)return;try{await pubFetc
   }catch(e){console.warn("box",e)}finally{try{PUB.bat=Date.now();PUB.bkey=pubBoxKey()}catch{}}}
 const pubLoadAny=()=>PUB.M&&PUB.M.map?pubBoxLoad():loadPub();
 async function pubMapLoad0(P,hint){pmMe(P);const m=P.map;if(!m)return;
-  const b=m.getBounds().pad(.1);let cs=cellsBox(b.getSouth(),b.getWest(),b.getNorth(),b.getEast());if(cs.length>120)cs=cs.slice(0,120);
+  const b=m.getBounds().pad(.1);let cs=cellsBox(b.getSouth(),b.getWest(),b.getNorth(),b.getEast());if(cs.length>120)cs=["*"];
   const now=Date.now();
   try{await pubFetch(P,cs)}catch(e){hint(t("pmErr"));return}
   const mf=sget("mflt");let vis;
