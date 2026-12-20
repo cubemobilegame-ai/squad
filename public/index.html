@@ -17602,7 +17602,7 @@ function sayView(){
   const sg=$("#saysg");
   const sugg=()=>{const v=mi.value,m=/(^|\s)([^\s]*)$/.exec(v),w=(m?m[2]:"").toLowerCase().replace(/[^\p{L}\p{N}]/gu,""),before=v.slice(0,v.length-(m?m[2].length:0)).trim().split(/\s+/).pop().toLowerCase();
     const have=" "+v.toLowerCase()+" ";let L=[];
-    if(!v.trim()){let D2=[];try{D2=saySugg()}catch{}
+    if(!v.trim()){let D2=[];
       sg.innerHTML=D2.map(n=>'<button type="button" class="sgc sgd" data-t="'+esc(n)+'">'+esc(n)+"</button>").join("");root.classList.toggle("sgon",D2.length>0);
       sg.querySelectorAll(".sgd").forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>{vib(6);mi.value=b.dataset.t;grow();mi.dispatchEvent(new Event("input"));fill(mi.value);run()}});return}
     if(w.length>=2||(w===""&&/^(z|ze|i|oraz|with|and|mit|und|con|y|avec|et)$/.test(before))){
