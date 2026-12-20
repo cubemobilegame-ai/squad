@@ -4881,6 +4881,33 @@ html:root[data-theme="light"]:root #vrb .vmid.rev .vpl{background:#0e1016!import
 #vrb .vbr.rv i{background:#6b6f86;opacity:1}
 #vrb .vbr.rv i.on{background:linear-gradient(#9db4ff,#c79bff)}
 @media(prefers-reduced-motion:reduce){#vrb::before{animation:none}#vrb{transform:none}}</style>
+<style id="say3">
+#say:not(.res) .sayo{display:none!important}
+#say:not(.res) .sayh{margin:0!important;padding:0 28px!important;flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+#say:not(.res) .sayh p{display:none}
+#say .lt{display:none;font:700 36px/1.16 -apple-system,BlinkMacSystemFont,'SF Pro Display',Roboto,sans-serif;letter-spacing:-.02em;text-transform:none;text-align:left;color:var(--sayfg,#fff);margin-top:20px;min-height:140px;word-break:break-word}
+#say .lt b,#say .mhl b{color:var(--sayhl,#a9b9ff);font-weight:700}
+#say.listen .lt,#say.think .lt{display:block}
+#say.listen:not(.res) .sayh,#say.think:not(.res) .sayh{justify-content:flex-start;padding-top:140px!important;text-align:left}
+#say.listen .sayh h2,#say.think .sayh h2{font-size:15px;font-weight:600;color:#8d8fa6;letter-spacing:0}
+#say.think .sayh h2{animation:sayTh 1.2s ease-in-out infinite}@keyframes sayTh{50%{opacity:.35}}
+#say .sayhint{font-weight:400;text-align:center;color:#6d6e7c;font-size:13px;margin:0 0 14px}
+#say:not(.res) #mi{color:transparent!important;-webkit-text-fill-color:transparent;caret-color:var(--sayfg,#fff)}
+#say:not(.res) #mi::placeholder{color:rgba(255,255,255,.4)!important;-webkit-text-fill-color:rgba(255,255,255,.4)}
+#say.listen #mi::placeholder{color:transparent!important;-webkit-text-fill-color:transparent}
+#say .mfp{position:relative}
+#say .mhl{position:absolute;pointer-events:none;white-space:pre-wrap;word-wrap:break-word;overflow:hidden;box-sizing:border-box;color:var(--sayfg,#fff);background:none;border:0;margin:0;z-index:1}
+#say .mhl b{-webkit-text-stroke:.55px currentColor}
+html:root body .sk #mf .mfp.mfp #smic{order:4!important;flex:none;width:40px!important;height:40px!important;min-width:40px!important;border-radius:50%!important;margin:0 0 16px!important;align-self:flex-end!important;padding:0;border:0;background:#fff!important;color:#0b0b0b!important;display:grid;place-items:center;position:relative;z-index:3;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#say #smic svg{width:21px;height:21px;grid-area:1/1}
+#say #smic .is{display:none}#say.listen #smic .im{display:none}#say.listen #smic .is{display:block;color:#ff453a}
+#say #mf.hastx #smic{display:none!important}
+html body .scr.say #mf.sayf .mfp.mfp{padding-right:16px!important}
+#say .vbars{right:68px!important;z-index:2}
+:root[data-theme="light"] #say{--sayfg:#0e1016;--sayhl:#3556e0}
+:root[data-theme="light"] #say:not(.res) #mi::placeholder{color:rgba(0,0,0,.4)!important;-webkit-text-fill-color:rgba(0,0,0,.4)}
+:root[data-theme="light"] html body .sk #mf .mfp.mfp #smic{background:#0e1016!important;color:#fff!important}
+</style>
 </head>
 <body style="background:#000;margin:0">
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="ng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4F86"/><stop offset="1" stop-color="#38BDF8"/></linearGradient></defs></svg>
@@ -17504,9 +17531,18 @@ function sayView(){
   const u=authed();if(!u)return;if(u.isAnonymous){go("/");setTimeout(()=>guestUp("/new"),200);return}
   view(`<div class="scr say sk" id="say"><button class="bk ic bkb sayx" id="sayx" type="button" aria-label="${t("cancel")}">${sv('<path d="M6 6l12 12M18 6L6 18"/>')}</button>
     <div class="sayo"><div class="sayb"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="sayg"></i></div></div>
-    <div class="sayh"><h2 id="sayh">${t("sayT")}</h2><p id="sayp">${t("sayS")}</p><div class="sayc" id="sayc">${saySugg().map(x=>`<button type="button" class="sayq">${esc(x)}</button>`).join("")}</div></div>
-    <form id="mf" class="sayf"><div class="mfp"><textarea id="mi" rows="1" placeholder="${esc(t("sayP"))}" maxlength="300" autocomplete="off" enterkeyhint="send"></textarea><div class="vbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><button id="msb" type="submit" aria-label="${t("send2")}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 12 20 4l-5 16-3.5-6.5z"/><path d="M11.5 13.5 20 4"/></svg></button></div></form></div>`);
+    <div class="sayh"><h2 id="sayh">${t("sayT")}</h2><div class="lt" id="lt"></div><p id="sayp">${t("sayS")}</p><div class="sayc" id="sayc">${saySugg().map(x=>`<button type="button" class="sayq">${esc(x)}</button>`).join("")}</div></div>
+    <form id="mf" class="sayf"><div class="sayhint" id="sayhint">${t("sayMicH")}</div><div class="mfp"><textarea id="mi" rows="1" placeholder="${esc(t("sayP"))}" maxlength="300" autocomplete="off" enterkeyhint="send"></textarea><div class="mhl" id="mhl" aria-hidden="true"></div><div class="vbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><button type="button" id="smic" aria-label="${t("sayLis")}"><svg class="im" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><svg class="is" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="3" fill="currentColor"/></svg></button><button id="msb" type="submit" aria-label="${t("send2")}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 12 20 4l-5 16-3.5-6.5z"/><path d="M11.5 13.5 20 4"/></svg></button></div></form></div>`);
   const root=$("#say"),mi=$("#mi");let busy=false;
+  /* podświetlanie ksywek z kontaktów: w polu (nakładka pod przezroczystym tekstem) i w dyktowanym tekście */
+  const mhl=$("#mhl"),ltb=$("#lt");
+  const toks=()=>{const o=[];conList().forEach(p=>{const n=clean(p.nickname);if(n)n.toLowerCase().split(/\s+/).forEach(w=>{w=w.replace(/[^\p{L}\p{N}]/gu,"");if(w.length>=2)o.push(w)})});return o};
+  const isNm=(w,tk,live)=>{const l=w.toLowerCase().replace(/[^\p{L}\p{N}]/gu,"");if(l.length<2)return false;return tk.some(k=>l===k||(live&&k.startsWith(l))||(()=>{let p=0;while(p<l.length&&p<k.length&&l[p]===k[p])p++;return k.length>=4?(p>=Math.max(3,k.length-2)&&l.length<=k.length+4):(l.length===k.length&&p>=k.length-1)})())};
+  const hlTx=(txt,live)=>{const tk=toks();const ends=/\s$/.test(txt);const parts=String(txt).split(/(\s+)/);let last=-1;parts.forEach((x,i)=>{if(x&&!/^\s+$/.test(x))last=i});return parts.map((x,i)=>/^\s+$/.test(x)||!x?esc(x):(isNm(x,tk,live&&i===last&&!ends)?"<b>"+esc(x)+"</b>":esc(x))).join("")};
+  const syncHl=()=>{if(!mhl||!document.body.contains(mi))return;const cs=getComputedStyle(mi);Object.assign(mhl.style,{left:mi.offsetLeft+"px",top:mi.offsetTop+"px",width:mi.offsetWidth+"px",height:mi.offsetHeight+"px",font:cs.font,letterSpacing:cs.letterSpacing,lineHeight:cs.lineHeight,padding:cs.padding});mhl.innerHTML=hlTx(mi.value,true)+"\u200b";mhl.scrollTop=mi.scrollTop};
+  const setLt=(txt)=>{ltb.innerHTML=hlTx(txt,false)};
+  mi.addEventListener("input",()=>requestAnimationFrame(syncHl));mi.addEventListener("scroll",()=>{mhl.scrollTop=mi.scrollTop});window.addEventListener("resize",syncHl);setTimeout(syncHl,0);setTimeout(syncHl,400);
+
   const grow=()=>{mi.style.height="auto";mi.style.height=Math.min(mi.scrollHeight,120)+"px"};mi.addEventListener("input",()=>{grow();$("#mf").classList.toggle("hastx",!!mi.value.trim())});if(window.__sayPre){mi.value=String(window.__sayPre).slice(0,300);window.__sayPre="";grow();$("#mf").classList.toggle("hastx",!!mi.value.trim())}
   $("#sayx").onclick=()=>{vib(8);const f=window.__from||"";go(/^\/(chats|k|me|w|n)$/.test(f)?f:"/")};
   document.querySelectorAll(".sayq").forEach(b=>b.onclick=()=>{vib(6);mi.value=b.textContent;grow();mi.dispatchEvent(new Event("input"));run()});
@@ -17515,7 +17551,7 @@ function sayView(){
   $("#mf .mfp").addEventListener("click",e=>{if(e.target.closest("#msb"))return;mi.focus()});
   mi.addEventListener("focus",()=>root.classList.add("typ"));mi.addEventListener("blur",()=>setTimeout(()=>{if(document.activeElement!==mi)root.classList.remove("typ")},120));
   const fail=(k,c)=>{vib([50,30,50]);toast(t(k)+(c?" ("+c+")":""));busy=false;root.classList.remove("think");$("#sayh").textContent=t("sayT");$("#sayp").textContent=t("sayS")};
-  const run=async()=>{const txt=mi.value.trim();if(!txt||busy)return;busy=true;vib(10);mi.blur();root.classList.add("think");$("#sayh").textContent=t("sayWait");$("#sayp").textContent="";
+  const run=async()=>{const txt=mi.value.trim();if(!txt||busy)return;busy=true;vib(10);mi.blur();setLt(txt);root.classList.add("think");$("#sayh").textContent=t("sayWait");$("#sayp").textContent="";
     try{
       const C=conList().filter(p=>clean(p.nickname)),names=C.map(p=>clean(p.nickname));let r;
       if(AI_LOCAL){await new Promise(x=>setTimeout(x,700));r=sayLocal(txt,names,new Date())}
@@ -17528,8 +17564,8 @@ function sayView(){
   const pcm16=(chunks,sr)=>{let n=0;chunks.forEach(c=>n+=c.length);const all=new Float32Array(n);let o=0;chunks.forEach(c=>{all.set(c,o);o+=c.length});const k=sr/16000,m=Math.floor(n/k),out=new Int16Array(m);for(let i=0;i<m;i++){const a=Math.floor(i*k),b=Math.min(n,Math.max(a+1,Math.floor((i+1)*k)));let q=0;for(let j=a;j<b;j++)q+=all[j];const v=Math.max(-1,Math.min(1,q/(b-a)));out[i]=v<0?v*32768:v*32767}return out};
   const b64=u8=>{let s="";for(let i=0;i<u8.length;i+=8192)s+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));return btoa(s)};
   let rec=null;const sayb=()=>document.querySelector("#say .sayb");
-  const idle=()=>{root.classList.remove("listen","think");$("#sayh").textContent=t("sayT");$("#sayp").textContent=t("sayS");const b=sayb();if(b)b.style.transform=""};
-  const stopRec=async(cancel)=>{const r=rec;if(!r)return;rec=null;cancelAnimationFrame(r.raf);try{const m=document.querySelector("#say .mfp");if(m){m.style.setProperty("--a","0");m.querySelectorAll(".vbars i").forEach(e=>e.style.height="")}const so=document.querySelector("#say .sayo");if(so)so.style.setProperty("--a","0")}catch{}try{r.pr.disconnect();r.s.getTracks().forEach(x=>x.stop());r.ac.close()}catch{}
+  const idle=()=>{root.classList.remove("listen","think");ltb.innerHTML="";$("#sayhint").textContent=t("sayMicH");$("#sayh").textContent=t("sayT");$("#sayp").textContent=t("sayS");const b=sayb();if(b)b.style.transform=""};
+  const stopRec=async(cancel)=>{const r=rec;if(!r)return;rec=null;cancelAnimationFrame(r.raf);clearInterval(r.poll);$("#sayhint").textContent=t("sayMicH");try{const m=document.querySelector("#say .mfp");if(m){m.style.setProperty("--a","0");m.querySelectorAll(".vbars i").forEach(e=>e.style.height="")}const so=document.querySelector("#say .sayo");if(so)so.style.setProperty("--a","0")}catch{}try{r.pr.disconnect();r.s.getTracks().forEach(x=>x.stop());r.ac.close()}catch{}
     if(cancel||!document.body.contains(root))return;
     if(!r.spoke){idle();toast(t("sayNoV"));return}
     busy=true;root.classList.remove("listen");root.classList.add("think");const b=sayb();if(b)b.style.transform="";$("#sayh").textContent=t("sayWait");$("#sayp").textContent="";
@@ -17538,8 +17574,8 @@ function sayView(){
       if(DEMO){await new Promise(x=>setTimeout(x,900));text="piątek 20 kino z Kasią"}
       else{const W=(FB.__c&&FB.__c.pushUrl||"").replace(/\/$/,"");if(!W)throw new Error("brak serwera");const tk=await u.getIdToken(),pc=pcm16(r.chunks,r.sr);
         const resp=await fetch(W+"/stt",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+tk},body:JSON.stringify({audio:b64(new Uint8Array(pc.buffer)),lang:LANG,names:conList().map(p=>clean(p.nickname)).filter(Boolean)})});
-        const j=await resp.json().catch(()=>null);if(resp.status===429){busy=false;return fail("sayLim")}if(!j||!j.ok){busy=false;return fail("sayErr",(j&&j.error)||resp.status)}if(!j.text){busy=false;idle();toast(t("sayNoV"));return}text=j.text}
-      mi.value=text;grow();$("#mf").classList.toggle("hastx",true);busy=false;run();
+        const j=await resp.json().catch(()=>null);if(resp.status===429){busy=false;return fail("sayLim")}if(!j||!j.ok){busy=false;return fail("sayErr",(j&&j.error)||resp.status)}if(!j.text){busy=false;idle();toast(t("sayNoV"));return}text=j.text;setLt(text)}
+      mi.value=text;grow();$("#mf").classList.toggle("hastx",true);syncHl();busy=false;run();
     }catch(e){busy=false;fail("sayErr",String(e&&e.message||e).slice(0,40))}};
   const startRec=async()=>{
     let s;try{s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(e){toast(t(e&&/NotAllowed|Security|Denied/.test(e.name)?"vcDeny":"vcNone"));return}
@@ -17547,11 +17583,12 @@ function sayView(){
     try{const AC=window.AudioContext||window.webkitAudioContext,ac=new AC();if(ac.state==="suspended")ac.resume().catch(()=>{});
       const src=ac.createMediaStreamSource(s),an=ac.createAnalyser();an.fftSize=512;src.connect(an);const chunks=[],pr=ac.createScriptProcessor(4096,1,1),mu=ac.createGain();mu.gain.value=0;pr.onaudioprocess=e=>{chunks.push(new Float32Array(e.inputBuffer.getChannelData(0)))};src.connect(pr);pr.connect(mu);mu.connect(ac.destination);
       rec={s,ac,an,pr,chunks,sr:ac.sampleRate,t0:performance.now(),spoke:0,silT:performance.now(),raf:0};
-      root.classList.add("listen");$("#sayh").textContent=t("sayLis");$("#sayp").textContent=t("sayTap");vib(10);
+      root.classList.add("listen");$("#sayh").textContent=t("sayLis");$("#sayp").textContent=t("sayTap");$("#sayhint").textContent=t("sayMicH2");ltb.innerHTML="";vib(10);{const r0=rec;if(DEMO){const W0="piątek dwudziesta kino z Kasią".split(" ");let k=0;r0.poll=setInterval(()=>{k=Math.min(W0.length,k+1);setLt(W0.slice(0,k).join(" "))},700)}
+      else{const Wb=(FB.__c&&FB.__c.pushUrl||"").replace(/\/$/,"");if(Wb){let tk0=null,fl=0,n0=0;u.getIdToken().then(x=>tk0=x).catch(()=>{});r0.poll=setInterval(async()=>{if(fl||!tk0||rec!==r0||!r0.spoke||++n0>8)return;fl=1;try{const pc=pcm16(r0.chunks,r0.sr),resp=await fetch(Wb+"/stt",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+tk0},body:JSON.stringify({audio:b64(new Uint8Array(pc.buffer)),lang:LANG,names:conList().map(p=>clean(p.nickname)).filter(Boolean)})});const j=await resp.json().catch(()=>null);if(rec===r0&&j&&j.ok&&j.text)setLt(j.text)}catch{}fl=0},2300)}}}
       const buf=new Uint8Array(an.fftSize),tick=()=>{if(!rec)return;an.getByteTimeDomainData(buf);let q=0;for(let i=0;i<buf.length;i++){const x=(buf[i]-128)/128;q+=x*x}const lv=Math.sqrt(q/buf.length),now=performance.now(),b=sayb();if(b)b.style.transform="scale("+(1+Math.min(1,lv*5)*.14).toFixed(3)+")";{const m=document.querySelector("#say .mfp");if(m){const a=Math.min(1,lv*5),p=rec.sm||0;rec.sm=p+(a-p)*(a>p?.55:.16);m.style.setProperty("--a",rec.sm.toFixed(3));{const so=document.querySelector("#say .sayo");if(so)so.style.setProperty("--a",rec.sm.toFixed(3))}m.querySelectorAll(".vbars i").forEach((e,i)=>{const c=1-Math.abs(i-4)/5,ph=Math.sin(now/110+i*.9)*.5+.5;e.style.height=(3+rec.sm*(6+24*c*ph)).toFixed(1)+"px"})}}
         if(lv>.025){rec.spoke=1;rec.silT=now}if(rec.spoke&&now-rec.silT>1700||now-rec.t0>20000||(!rec.spoke&&now-rec.t0>9000)){stopRec();return}rec.raf=requestAnimationFrame(tick)};tick();
     }catch(e){try{s.getTracks().forEach(x=>x.stop())}catch{}rec=null;toast(t("vcNone"))}};
-  document.querySelector("#say .sayo").onclick=()=>{if(busy)return;vib(10);rec?stopRec():startRec()};
+  const micGo=()=>{if(busy)return;vib(10);rec?stopRec():startRec()};document.querySelector("#say .sayo").onclick=micGo;$("#smic").onclick=micGo;
   document.addEventListener("visibilitychange",()=>{if(document.hidden&&rec)stopRec(true)&&idle()});
   const kv=setInterval(()=>{if(!document.body.contains(root)){clearInterval(kv);stopRec(true)}},500);
 }
@@ -19228,6 +19265,22 @@ Object.assign(L.uk,{"sayBtn": "Опиши одним реченням", "sayT": 
 Object.assign(L.pt,{"sayBtn": "Descreve numa frase", "sayT": "Descreve o vosso plano", "sayS": "Toca na esfera e fala, ou escreve abaixo. Eu faço o resto.", "sayP": "Ex. sexta 20h cinema com a Ana", "sayE1": "Sexta 20h cinema com a Ana", "sayE2": "Amanhã churrasco em casa do Tomás", "sayE3": "Sábado de manhã corrida", "sayWait": "A preparar o drop…", "sayErr": "Não correu bem. Tenta outras palavras ou usa o criador normal.", "sayLim": "Demasiadas tentativas. Tenta daqui a pouco."});
 Object.assign(L.ru,{"sayBtn": "Опиши одним предложением", "sayT": "Опиши, что планируете", "sayS": "Коснись шара и говори или пиши ниже. Остальное сделаю я.", "sayP": "Напр. пятница 20:00 кино с Катей", "sayE1": "Пятница 20:00 кино с Катей", "sayE2": "Завтра гриль у Тома", "sayE3": "Суббота утром пробежка", "sayWait": "Собираю дроп…", "sayErr": "Не получилось. Попробуй другие слова или обычное создание.", "sayLim": "Слишком много попыток. Попробуй чуть позже."});
 Object.assign(L.hu,{"sayBtn": "Írd le egy mondatban", "sayT": "Írd le, mit terveztek", "sayS": "Koppints a gömbre és beszélj, vagy írj lent. A többit én intézem.", "sayP": "Pl. péntek 20:00 mozi Annával", "sayE1": "Péntek 20:00 mozi Annával", "sayE2": "Holnap grillezés Tomiéknál", "sayE3": "Szombat reggel futás", "sayWait": "Drop készítése…", "sayErr": "Nem sikerült. Próbálj más szavakat, vagy használd a szokásos készítőt.", "sayLim": "Túl sok próba. Próbáld újra egy kis idő múlva."});
+Object.assign(L.pl,{"sayMicH": "Dotknij mikrofonu i mów", "sayMicH2": "Dotknij ponownie, aby skończyć"});
+Object.assign(L.en,{"sayMicH": "Tap the mic and speak", "sayMicH2": "Tap again to finish"});
+Object.assign(L.es,{"sayMicH": "Toca el micrófono y habla", "sayMicH2": "Toca de nuevo para terminar"});
+Object.assign(L.de,{"sayMicH": "Tippe auf das Mikrofon und sprich", "sayMicH2": "Tippe erneut, um zu beenden"});
+Object.assign(L.fr,{"sayMicH": "Touche le micro et parle", "sayMicH2": "Touche à nouveau pour terminer"});
+Object.assign(L.it,{"sayMicH": "Tocca il microfono e parla", "sayMicH2": "Tocca di nuovo per finire"});
+Object.assign(L.cs,{"sayMicH": "Klepni na mikrofon a mluv", "sayMicH2": "Klepni znovu pro dokončení"});
+Object.assign(L.uk,{"sayMicH": "Торкнись мікрофона й говори", "sayMicH2": "Торкнись ще раз, щоб завершити"});
+Object.assign(L.pt,{"sayMicH": "Toca no microfone e fala", "sayMicH2": "Toca de novo para terminar"});
+Object.assign(L.ru,{"sayMicH": "Нажми на микрофон и говори", "sayMicH2": "Нажми ещё раз, чтобы закончить"});
+Object.assign(L.hu,{"sayMicH": "Koppints a mikrofonra, és beszélj", "sayMicH2": "Koppints újra a befejezéshez"});
+Object.assign(L.ar,{"sayMicH": "المس الميكروفون وتحدّث", "sayMicH2": "المس مرة أخرى للإنهاء"});
+Object.assign(L.ja,{"sayMicH": "マイクをタップして話してください", "sayMicH2": "もう一度タップして終了"});
+Object.assign(L.hi,{"sayMicH": "माइक पर टैप करें और बोलें", "sayMicH2": "खत्म करने के लिए फिर से टैप करें"});
+Object.assign(L.id,{"sayMicH": "Ketuk mikrofon lalu bicara", "sayMicH2": "Ketuk lagi untuk selesai"});
+Object.assign(L.tr,{"sayMicH": "Mikrofona dokun ve konuş", "sayMicH2": "Bitirmek için tekrar dokun"});
 Object.assign(L.pl,{"sayDo": "Zrobię z tego drop:", "sayWhere": "gdzie?", "sayWhen": "kiedy?", "sayPpl": "Dodaj osoby", "sayHint": "Dotknij słowa, żeby je zmienić. Miejsce jest potrzebne, żeby utworzyć drop.", "sayGo": "Zrób drop", "sayGo2": "Zrób drop i zaproś", "sayAddP": "Dodaj miejsce"});
 Object.assign(L.en,{"sayDo": "I'll make this a drop:", "sayWhere": "where?", "sayWhen": "when?", "sayPpl": "Add people", "sayHint": "Tap a word to change it. A place is needed to create the drop.", "sayGo": "Make drop", "sayGo2": "Make drop and invite", "sayAddP": "Add place"});
 Object.assign(L.es,{"sayDo": "Lo convierto en un drop:", "sayWhere": "¿dónde?", "sayWhen": "¿cuándo?", "sayPpl": "Añadir personas", "sayHint": "Toca una palabra para cambiarla. Hace falta un lugar para crear el drop.", "sayGo": "Crear drop", "sayGo2": "Crear drop e invitar", "sayAddP": "Añadir lugar"});
