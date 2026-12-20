@@ -17499,12 +17499,24 @@ const saySugg=()=>{try{
   const N=conList().map(p=>clean(p.nickname)).filter(Boolean).map(n=>({n,i:sayIns(n)})).filter(x=>x.i);
   for(let i=N.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[N[i],N[j]]=[N[j],N[i]]}
   let city=null;const ps=lastPos();if(ps){let bd=1e9;for(const c of SAYCITY){const dx=(c[3]-ps.lo)*Math.cos(ps.la*Math.PI/180)*111.3,dy=(c[2]-ps.la)*111.3,d=Math.hypot(dx,dy);if(d<bd){bd=d;city=c}}if(bd>35)city=null}
-  const DW=["w niedzielę","w poniedziałek","we wtorek","w środę","w czwartek","w piątek","w sobotę"],now=new Date(),dw=k=>DW[(now.getDay()+k)%7];
-  const cap=x=>x.charAt(0).toUpperCase()+x.slice(1),w=(a,b)=>a.length?" z "+a.map(x=>x.i).join(" i "):"";
-  const o=[];
-  o.push(cap("jutro o 19 kino"+w(N.slice(0,1))));
-  {const ac=["piątek","sobotę"].some(d=>dw(2).includes(d))?"piwo":"kawa";o.push(cap(dw(2)+" "+ac+(city?" "+city[1]:w(N.slice(1,2)))))}
-  o.push(N.length>3?cap("w niedzielę rano bieganie"+w(N.slice(3,4))):cap("w sobotę rano bieganie"));
+  const DW=["w niedzielę","w poniedziałek","we wtorek","w środę","w czwartek","w piątek","w sobotę"],now=new Date(),h=now.getHours(),dw=k=>DW[(now.getDay()+k)%7];
+  const cap=x=>x.charAt(0).toUpperCase()+x.slice(1),w=(a,b)=>a.length?" z "+a.map(x=>x.i).join(" i "):"",cy=city?" "+city[1]:"";
+  const dn=k=>(now.getDay()+k)%7,wk=k=>dn(k)===0||dn(k)===6,fr=k=>dn(k)===5;
+  const o=[];let ni=0;const nx=()=>w(N.slice(ni,ni+1)),adv=()=>{ni++};
+  const hh=Math.min(21,Math.max(h+2,10)),nxt=hh+(now.getMinutes()>30?1:0);
+  /* dziś – tylko gdy nie za późno */
+  if(h<19){const t0=wk(0)?(h<12?"dziś o 13":"dziś o "+Math.max(15,nxt)):(h<16?"dziś o 18":"dziś o 19");
+    const a0=wk(0)?(h<13?"brunch":"spacer"):(h<16?"kawa":"piwo");o.push(cap(t0+" "+a0+(cy||nx())));adv()}
+  /* jutro – dopasowane do dnia tygodnia */
+  {const k=1;let t1,a1;
+    if(dn(k)===6){t1="jutro o 11";a1="śniadanie"}else if(dn(k)===0){t1="jutro o 12";a1="spacer"}else if(dn(k)===5){t1="jutro o 20";a1="piwo"}else{t1=o.length?"jutro o 18":"jutro o 19";a1=o.length?"bieganie":"kino"}
+    o.push(cap(t1+" "+a1+(a1==="kino"||a1==="bieganie"?nx():(cy||nx()))));adv()}
+  /* najbliższy weekend lub piątek wieczór */
+  {let k=2;while(k<8&&!(dn(k)===5||dn(k)===6||dn(k)===0))k++;const d=dn(k);
+    const a2=d===5?"piwo":d===6?"grill":"spacer",t2=d===5?"o 20":d===6?"o 18":"o 12";
+    o.push(cap(dw(k)+" "+t2+" "+a2+(d===5?(cy||nx()):nx())))}
+  if(o.length<3){let k=2,c=0;while(k<10&&c<1){if(dn(k)===6||dn(k)===0){c++;o.push(cap(dw(k)+(dn(k)===6?" o 18 grill":" o 12 spacer")+nx()))}else k++}}
+  while(o.length>3)o.shift();
   return o}catch{return[t("sayE1"),t("sayE2"),t("sayE3")]}};
 /* podpowiedzi miejsc po nazwie (Photon + Nominatim), najbliższe pierwsze; używane w oknie miejsca „Jedno zdanie” */
 const opx=async(ql,ms)=>{const H=["https://overpass-api.de/api/interpreter","https://overpass.kumi.systems/api/interpreter","https://overpass.private.coffee/api/interpreter"],ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),ms);try{return await Promise.any(H.map(async u=>{let r;try{r=await fetch(u,{method:"POST",body:"data="+encodeURIComponent(ql),signal:ctl.signal,headers:{"Content-Type":"application/x-www-form-urlencoded"}})}catch(e){if(!/abort/i.test(String(e&&e.message)))(window.__plDbg||[]).push("ov"+H.indexOf(u)+"E:"+String(e&&e.message).slice(0,18));throw 0}if(!r.ok){(window.__plDbg||[]).push("ov"+H.indexOf(u)+":"+r.status);throw 0}const j=await r.json();if(!j||!Array.isArray(j.elements))throw 0;(window.__plDbg||[]).push("ov"+H.indexOf(u)+"ok"+j.elements.length);return j}))}catch{return{elements:[]}}finally{clearTimeout(tm);ctl.abort()}};
