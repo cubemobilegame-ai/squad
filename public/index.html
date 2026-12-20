@@ -4990,6 +4990,12 @@ html body .lvm .lvp2.f{color:#fff}html body .lvm .lvp2.lvw{color:var(--saytm,#ff
 html body .lvm .lvq.on{background:#fff!important;color:#000;border-color:#fff!important}
 html body .lvm .lvp2:active,html body .lvm .lvc:active{transform:scale(.97)}
 html body .lvm .lvmore{margin-top:4px}
+</style><style id="say13">
+html body .lvm .lvday{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(255,255,255,.14)!important}
+html body .lvm .lvdays{display:flex;gap:8px;overflow-x:auto;margin:0 -6px 12px;padding:8px 6px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}.lvm .lvdays::-webkit-scrollbar{display:none}
+html body .lvm .lvday{flex:none;margin:0!important;height:48px;padding:0 20px;font-size:18px;white-space:nowrap;scroll-snap-align:center;text-transform:capitalize}
+html body .lvm .lvrow .lvsel{flex:1;margin:0;text-align:center;text-align-last:center;-webkit-appearance:none;appearance:none;font-size:22px;font-weight:500;letter-spacing:.5px;padding:0}
+html body .lvm .lvt2{margin-top:2px}
 </style></head>
 <body style="background:#000;margin:0">
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="ng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4F86"/><stop offset="1" stop-color="#38BDF8"/></linearGradient></defs></svg>
@@ -17692,11 +17698,15 @@ function sayView(){
       if(a==="rep"){const R=["no","w","2w","m"];P.rep=R[(R.indexOf(P.rep)+1)%R.length];b.querySelector("small").textContent=t("rep_"+P.rep);return}
       if(a==="pub"){if(!P.pub&&P.fit){P.fit=false;m.querySelector('[data-a="fit"] .lvt').classList.remove("on")}if(!P.pub){if(!pubOk()){vib([50,30,50]);return toast(t(sget("pub16")==="no"?"pubLockT":"pubAgeT"))}if(sget("pubRules")!=="1"){vib([50,30,50]);return toast(t("prNeed"))}}P.pub=!P.pub;b.querySelector(".lvt").classList.toggle("on",P.pub);return}
       if(a==="fit"){if(!P.fit&&P.pub){vib([50,30,50]);return toast(t("fitPubX"))}P.fit=!P.fit;b.querySelector(".lvt").classList.toggle("on",P.fit)}}};
-   const rdWhen=()=>{sub("");const td=ymd(new Date()),tw=ymd(new Date(Date.now()+864e5));
-     m.innerHTML=bkb+`<div class="lvt2">${esc(cpL(t("sayWhen")))}</div><div class="lvrow"><button type="button" class="lvp2 lvq" data-d="${td}">${t("today")}</button><button type="button" class="lvp2 lvq" data-d="${tw}">${t("tomorrow")}</button></div><input class="lvi" id="lvd1" type="date" value="${V.d||""}" min="${td}"><input class="lvi" id="lvt1" type="time" step="300" value="${V.h!=null?pad(V.h)+":"+pad(V.m):"19:00"}">`+okb;
-     const di=m.querySelector("#lvd1"),ti=m.querySelector("#lvt1"),mk=()=>m.querySelectorAll(".lvq").forEach(c=>c.classList.toggle("on",c.dataset.d===di.value));mk();
-     m.querySelectorAll(".lvq").forEach(c=>c.onclick=()=>{vib(8);di.value=c.dataset.d;mk()});di.onchange=mk;subBack();
-     m.querySelector(".lvok").onclick=()=>{vib(10);V.d=di.value||null;const x=/^(\d\d):(\d\d)$/.exec(ti.value||"");V.h=x?+x[1]:null;V.m=x?+x[2]:null;V.mw=1;fill(mi.value);toMenu()}};
+   const rdWhen=()=>{sub("",1);const now=new Date(),td=ymd(now),days=[];for(let i=0;i<30;i++){const d=new Date(now.getTime()+i*864e5);days.push({v:ymd(d),l:i===0?t("today"):i===1?t("tomorrow"):d.toLocaleDateString(LANG,{weekday:"short",day:"numeric",month:"short"})})}
+     const cur=V.d||ymd(new Date(now.getTime()+864e5)),h0=V.h!=null?V.h:19,m0=V.h!=null?V.m:0;
+     const opt=(n,sel,f)=>Array.from({length:n},(_,i)=>`<option value="${i}"${i===sel?" selected":""}>${f(i)}</option>`).join("");
+     m.innerHTML=bkb+`<div class="lvt2">${esc(cpL(t("sayWhen")))}</div><div class="lvdays">${days.map(d=>`<button type="button" class="lvp2 lvq lvday" data-d="${d.v}">${esc(d.l)}</button>`).join("")}</div><div class="lvrow"><select class="lvi lvsel" id="lvh1">${opt(24,h0,i=>pad(i))}</select><select class="lvi lvsel" id="lvm1">${opt(12,Math.round(m0/5)%12,i=>pad(i*5))}</select></div>`+okb;
+     let sel=cur;const mk=()=>m.querySelectorAll(".lvday").forEach(c=>c.classList.toggle("on",c.dataset.d===sel));mk();
+     m.querySelectorAll(".lvday").forEach(c=>c.onclick=()=>{vib(8);sel=c.dataset.d;mk()});
+     {const on=m.querySelector(".lvday.on");if(on)setTimeout(()=>on.scrollIntoView({inline:"center",block:"nearest"}),30)}
+     subBack();
+     m.querySelector(".lvok").onclick=()=>{vib(10);V.d=sel;V.h=+m.querySelector("#lvh1").value;V.m=+m.querySelector("#lvm1").value*5;V.mw=1;fill(mi.value);toMenu()}};
    const rdPpl=()=>{sub("",1);const C=conList().filter(p=>clean(p.nickname)),cur=V.mp?V.ids:((fill.last&&fill.last.people)||[]).map(n=>{const c=C.find(p=>clean(p.nickname).toLowerCase()===String(n).toLowerCase());return c&&c.id}).filter(Boolean),sel=new Set(cur);
      m.innerHTML=bkb+`<div class="lvt2">${esc(cpL(t("sayPpl")))}</div>`+(C.length?`<input class="lvi" id="lvq" maxlength="40" placeholder="${esc(t("nzSrC"))}" autocomplete="off"><div class="lvl2">${C.map(p=>`<button type="button" class="lvc" data-i="${esc(p.id)}">${avc("mini",avIdx(p))}<b>${esc(clean(p.nickname))}</b><span class="lvck${sel.has(p.id)?" on":""}"></span></button>`).join("")}</div>`:`<p class="lvmut">${t("nzNoCon")}</p>`)+okb;
      const nn=x=>String(x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ł/g,"l"),qi=m.querySelector("#lvq");
@@ -17745,7 +17755,7 @@ function sayView(){
   $("#mf").onsubmit=e=>{e.preventDefault();run()};
   $("#mf .mfp").addEventListener("click",e=>{if(e.target.closest("#msb"))return;mi.focus()});
   mi.addEventListener("focus",()=>root.classList.add("typ"));mi.addEventListener("blur",()=>setTimeout(()=>{if(document.activeElement!==mi)root.classList.remove("typ")},120));
-  const fail=(k,c)=>{vib([50,30,50]);toast(t(k)+(c?" ("+c+")":""));busy=false;root.classList.remove("think");$("#sayhint").textContent=t("sayOrbH")};
+  const fail=(k,c)=>{vib([50,30,50]);toast(t(k)+(c?" ("+c+")":""));busy=false;lvdis=false;autoMenu(500);root.classList.remove("think");$("#sayhint").textContent=t("sayOrbH")};
   const run=async()=>{const txt=mi.value.trim();if(!txt||busy)return;busy=true;vib(10);mi.blur();root.classList.remove("fld");fill(txt);root.classList.add("think");$("#sayhint").textContent=t("sayWait");
     try{
       const C=conList().filter(p=>clean(p.nickname)),names=C.map(p=>clean(p.nickname));let r;
@@ -17757,7 +17767,7 @@ function sayView(){
   const pcm16=(chunks,sr)=>{let n=0;chunks.forEach(c=>n+=c.length);const all=new Float32Array(n);let o=0;chunks.forEach(c=>{all.set(c,o);o+=c.length});const k=sr/16000,m=Math.floor(n/k),out=new Int16Array(m);for(let i=0;i<m;i++){const a=Math.floor(i*k),b=Math.min(n,Math.max(a+1,Math.floor((i+1)*k)));let q=0;for(let j=a;j<b;j++)q+=all[j];const v=Math.max(-1,Math.min(1,q/(b-a)));out[i]=v<0?v*32768:v*32767}return out};
   const b64=u8=>{let s="";for(let i=0;i<u8.length;i+=8192)s+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));return btoa(s)};
   let rec=null;const sayb=()=>document.querySelector("#say .sayb");
-  const idle=()=>{root.classList.remove("listen","think");fill(mi.value);sugg();$("#sayhint").textContent=t("sayOrbH");$("#sayh").textContent=t("sayT");$("#sayp").textContent=t("sayS");const b=sayb();if(b)b.style.transform=""};
+  const idle=()=>{lvdis=false;autoMenu(350);root.classList.remove("listen","think");fill(mi.value);sugg();$("#sayhint").textContent=t("sayOrbH");$("#sayh").textContent=t("sayT");$("#sayp").textContent=t("sayS");const b=sayb();if(b)b.style.transform=""};
   const stopRec=async(cancel)=>{const r=rec;if(!r)return;rec=null;cancelAnimationFrame(r.raf);clearInterval(r.poll);$("#sayhint").textContent=t("sayOrbH");try{const m=document.querySelector("#say .mfp");if(m){m.style.setProperty("--a","0");m.querySelectorAll(".vbars i").forEach(e=>e.style.height="")}const so=document.querySelector("#say .sayo");if(so)so.style.setProperty("--a","0")}catch{}try{r.pr.disconnect();r.s.getTracks().forEach(x=>x.stop());r.ac.close()}catch{}
     if(cancel||!document.body.contains(root))return;
     if(!r.spoke){idle();toast(t("sayNoV"));return}
