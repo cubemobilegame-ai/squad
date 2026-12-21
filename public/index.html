@@ -4983,7 +4983,6 @@ html body .scr.say #mf.sayf .mfp.mfp{padding-right:16px!important}
 .scr.md .mdfin{display:none}.scr.md .mdsh.mdmin{padding:12px 16px 16px}.scr.md .mdsh.mdmin>*:not(.mdgr):not(.mdfin){display:none!important}.scr.md .mdsh.mdmin .mdgr{margin-bottom:12px}.scr.md .mdsh.mdmin .mdfin{display:block}
 .scr.md #mdgo,.scr.md #mdfin{background:#fff!important;color:#000!important;border-radius:28px!important;box-shadow:none!important;height:56px}
 .scr.md .mdrw,.scr.md .mdpr,.scr.md .mdsr,.scr.md .mdgo.g,.scr.md .mdc:not(.on){background:#1e1e1e!important;box-shadow:none!important;border:0!important}.scr.md .mdsr{height:46px}
-.scr.md .mdsh.mdmin{background:transparent!important;box-shadow:none!important;padding:0 8px!important}.scr.md .mdsh.mdmin .mdgr{background:rgba(255,255,255,.95);box-shadow:0 1px 6px rgba(0,0,0,.35);margin:0 auto 10px}
 .scr.md .mdgl{border-radius:26px;background:#1c1c1e;margin:0 0 12px;overflow:hidden}
 .scr.md .mdgl .mdrw{height:56px;border-radius:0!important;margin:0!important;background:transparent!important;padding:0 16px 0 14px;gap:12px;position:relative}
 .scr.md .mdgl .mdrw+.mdrw::before{content:"";position:absolute;top:0;left:58px;right:0;height:.5px;background:rgba(84,84,88,.55)}
@@ -17690,6 +17689,8 @@ function mapDropView(){
   /* panel główny */
   const row=(k,ic,col,lbl,val,vc)=>`<button type="button" class="mdrw" data-k="${k}"><i class="mdti" style="background:${col}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round">${IC[ic]}</svg></i><span class="mdt">${esc(lbl)}</span><span class="mdv"${val?` style="color:${vc};font-weight:600"`:""}>${esc(val||(k==="p"?t("mdAdd"):t("mdSet")))}${chv}</span></button>`;
   const shake=el=>{if(!el)return;el.classList.remove("mdshk");void el.offsetWidth;el.classList.add("mdshk")};
+  const collapse=()=>{const ti=$("#mdti");if(ti)ti.blur();sh.classList.add("mdmin");if(!D.pl){if(MP)MP.unpin();$("#mdpc").hidden=false}};
+  const expand=async()=>{const pc=$("#mdpc");if(!D.pl&&pc&&!pc.hidden){const b=$("#mdfin");if(b)b.disabled=true;const c=MP?MP.center():pos0;D.pt={la:c.la,lo:c.lo};let nm="";try{nm=await Promise.race([revGeo({la:c.la,lo:c.lo}),new Promise(x=>setTimeout(()=>x(""),3500))])}catch{}D.pl=(nm||t("pinPlace")).slice(0,80);D.cf=1;D.pk=0;q.value=shortPl(D.pl);qx.hidden=false;setPin(c.la,c.lo);main()}else{sh.classList.remove("mdmin");pc.hidden=true}};
   const qchips=()=>{const n=new Date(),L2=[],at=(off,h,lb)=>{const d=new Date(n.getTime()+off*864e5);L2.push({d:ymd(d),h,l:lb(d)+" "+pad(h)+":00"})};
     if(n.getHours()<18)at(0,19,()=>cap(t("today")));at(1,18,()=>cap(t("tomorrow")));
     let k=2;while(new Date(n.getTime()+k*864e5).getDay()!==6)k++;at(k,16,d=>d.toLocaleDateString(LANG,{weekday:"short"}).replace(/\.$/,"").replace(/^./,c=>c.toUpperCase()));
@@ -17697,11 +17698,11 @@ function mapDropView(){
   const qcset=()=>{const n=new Date(),L2=[],at=(off,h)=>L2.push({d:ymd(new Date(n.getTime()+off*864e5)),h});if(n.getHours()<18)at(0,19);at(1,18);let k=2;while(new Date(n.getTime()+k*864e5).getDay()!==6)k++;at(k,16);return L2};
   const main=()=>{mode="main";root.classList.remove("mdsub","mdpkm");sh.classList.remove("mdmin");$("#mdpc").hidden=true;
     sh.innerHTML=`<div class="mdgr"></div><input id="mdti" class="mdti2" maxlength="40" value="${esc(D.ti)}" placeholder="${esc(t("nzNP"))}" autocomplete="off" autocapitalize="sentences" enterkeyhint="done">`+qchips()+`<div class="mdgl">`+row("l","pin","#ff453a",cap(ql(t("sayWhere"))),D.pl?shortPl(D.pl):"","#8e8e93")+row("w","clk","#ff9f0a",ql(t("mdWhen")),whenTxt(),"#8e8e93")+row("p","ppl","#0a84ff",ql(t("mdWho")),whoTxt(),"#8e8e93")+`</div>`+`<button type="button" class="mdgo${D.pl?"":" g"}" id="mdgo">${esc(D.pl?t(D.ids.length?"sayGo2":"sayGo"):t("mdPick"))}</button><button type="button" class="mdgo mdfin" id="mdfin">${esc(t("mdFin"))}</button>`;
-    $("#mdfin").onclick=()=>{vib(8);sh.classList.remove("mdmin")};sh.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{vib(8);const x=qcset()[+b.dataset.q];D.d=x.d;D.h=x.h;D.m=0;main()});const ti=$("#mdti");ti.oninput=()=>{D.ti=clean(ti.value).trim()};ti.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();ti.blur()}};
+    $("#mdfin").onclick=()=>{vib(8);expand()};sh.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{vib(8);const x=qcset()[+b.dataset.q];D.d=x.d;D.h=x.h;D.m=0;main()});const ti=$("#mdti");ti.oninput=()=>{D.ti=clean(ti.value).trim()};ti.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();ti.blur()}};
     sh.querySelectorAll(".mdrw").forEach(b=>b.onclick=()=>{vib(8);ti.blur();b.dataset.k==="l"?q.focus():b.dataset.k==="w"?whenV():whoV()});$("#mdgo").onclick=create};
   {let y0=null,ok=false;sh.addEventListener("touchstart",e=>{ok=mode==="main"&&!e.target.closest("input");y0=e.touches[0].clientY},{passive:true});
    sh.addEventListener("touchend",e=>{if(y0==null||!ok){y0=null;return}const dy=e.changedTouches[0].clientY-y0;y0=null;
-    if(dy>36&&!sh.classList.contains("mdmin")){vib(8);const ti=$("#mdti");if(ti)ti.blur();sh.classList.add("mdmin")}else if(dy<-36&&sh.classList.contains("mdmin")){vib(8);sh.classList.remove("mdmin")}},{passive:true})}
+    if(dy>36&&!sh.classList.contains("mdmin")){vib(8);collapse()}else if(dy<-36&&sh.classList.contains("mdmin")){vib(8);expand()}},{passive:true})}
   /* Kiedy */
   const whenV=()=>{mode="sub";root.classList.add("mdsub");const now=new Date(),days=[];for(let i=0;i<30;i++){const d=new Date(now.getTime()+i*864e5);days.push({v:ymd(d),l:i===0?cap(t("today")):i===1?cap(t("tomorrow")):d.toLocaleDateString(LANG,{weekday:"short",day:"numeric"})})}
     let sel=D.d||ymd(new Date(now.getTime()+864e5)),h=D.h!=null?D.h:19,m=D.h!=null?D.m:0,fit=D.fit,rep=D.rep||"no";const hs=Array.from({length:24},(_,i)=>pad(i)),ms=Array.from({length:12},(_,i)=>pad(i*5));
