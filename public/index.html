@@ -5076,6 +5076,8 @@ html body #app .scr.md.mdpkm .mdsear{display:none!important}
 .scr.md.mds2.mdtyp .mdsh{opacity:1!important;pointer-events:none!important;background:transparent!important;box-shadow:none!important;padding:0 8px!important;bottom:calc(var(--kb,0px) + 10px)!important}
 .scr.md.mds2.mdtyp .mdsh>*:not(.mdqs){display:none!important}
 .scr.md.mds2.mdtyp .mdsh .mdqs{pointer-events:none;margin:0}
+.scr.md .mdpp,.scr.md .mdpc .mdpp{left:-19px;top:-36px;width:38px;height:38px}
+.scr.md .mdpp svg{display:block;filter:drop-shadow(0 4px 5px rgba(0,0,0,.38))}
 </style>
 <style id="hmup">html:not(.dsk) body #app .scr.chl{padding-top:env(safe-area-inset-top,0px)!important}html:not(.dsk):not([data-hv]) body #app .scr.hm{padding-top:max(36px,calc(env(safe-area-inset-top,0px) + 7px))!important}.scr.hm .top.hd2{margin-top:0!important}html body #app .scr.hm #list.crl{margin-top:18px!important}</style>
 <style id="dsbtn">
@@ -17763,7 +17765,7 @@ function mapDropView(){
     <label class="mdsear"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round">${IC.lens}</svg><input id="mdq" maxlength="80" placeholder="${esc(t("mdSrch"))}" autocomplete="off" enterkeyhint="search"><button type="button" class="mdqx" id="mdqx" hidden aria-label="X"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3.200" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></label>
     <button class="bk ic bkb sayx mdback" id="mdback" type="button" aria-label="${t("back")}">${sv('<path d="M15 5l-7 7 7 7"/>')}</button>
     <button class="bk ic bkb sayx mdx" id="mdx" type="button" aria-label="${t("cancel")}">${sv('<path d="M6 6l12 12M18 6L6 18"/>')}</button>
-    <button type="button" class="mdpkb" id="mdpkb"></button><div class="mdlist" id="mdlist" hidden></div><div class="mdpc" id="mdpc" hidden><div class="mdpp"><i></i><b>+</b></div></div>
+    <button type="button" class="mdpkb" id="mdpkb"></button><div class="mdlist" id="mdlist" hidden></div><div class="mdpc" id="mdpc" hidden><div class="mdpp"><svg viewBox="0 0 24 24" width="38" height="38" fill="none"><path d="M12 22.5s7.5-6.4 7.5-12.4a7.5 7.5 0 10-15 0c0 6 7.5 12.4 7.5 12.4z" fill="#c6f73a"/><circle cx="12" cy="10" r="3" fill="#0c0c0e"/></svg></div></div>
     <div class="mdsh" id="mdsh"></div></div>`);
   const root=$("#md"),sh=$("#mdsh"),q=$("#mdq"),lst=$("#mdlist"),qx=$("#mdqx");let mode="main",MP=null,pinEl=null;
   const pos0=lastPos()||{la:52.23,lo:21.01};
@@ -17772,7 +17774,7 @@ function mapDropView(){
   const whenTxt=()=>{if(!D.d)return"";const td=ymd(new Date()),tw=ymd(new Date(Date.now()+864e5)),a=D.d===td?String(t("today")).toLocaleLowerCase(LANG):D.d===tw?String(t("tomorrow")).toLocaleLowerCase(LANG):new Date(D.d+"T12:00").toLocaleDateString(LANG,{weekday:"short",day:"numeric",month:"short"});return a+(D.h!=null?" · "+pad(D.h)+":"+pad(D.m):"")};
   const whoTxt=()=>D.nm.length?(D.nm.length>2?D.nm.slice(0,2).join(", ")+" +"+(D.nm.length-2):D.nm.join(", ")):"";
   /* mapa */
-  const mkPin=()=>{const w=document.createElement("div");w.className="mdpw";w.innerHTML='<div class="mdlb"><b></b><small></small></div><div class="mdpp"><i></i><b>+</b></div>';return w};
+  const mkPin=()=>{const w=document.createElement("div");w.className="mdpw";w.innerHTML='<div class="mdlb"><b></b><small></small></div><div class="mdpp"><svg viewBox="0 0 24 24" width="38" height="38" fill="none"><path d="M12 22.5s7.5-6.4 7.5-12.4a7.5 7.5 0 10-15 0c0 6 7.5 12.4 7.5 12.4z" fill="#c6f73a"/><circle cx="12" cy="10" r="3" fill="#0c0c0e"/></svg></div>';return w};
   const setPin=(la,lo)=>{if(!MP)return;MP.pin(la,lo);const e=pinEl;if(e){e.querySelector("b").textContent=shortPl(D.pl||"");const d=dist({la,lo});e.querySelector("small").textContent=d?d+" "+t("mdFrom"):""}};
   (async()=>{
     try{let mk=null;try{mk=await loadMK()}catch{}const el=$("#mdmap");if(!el)return;
