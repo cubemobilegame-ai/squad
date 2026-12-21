@@ -5106,6 +5106,10 @@ html body #app .scr.md.mdpkm .mdsear{display:none!important}
 .scr.md .mdtv b{margin:0!important;padding:0!important;width:auto}.scr.md .mdtv{gap:0}.scr.md .mdwd u{font-size:12px}
 .scr.md .mdtv input,.scr.md .mdtv b{font-size:26px!important;line-height:1!important}.scr.md .mdtv b{padding-bottom:3px!important}
 .scr.md .mdcd.far{color:rgba(255,255,255,.3);font-weight:500}
+html .scr.md,html.fwd .scr.md{animation:none!important;opacity:1!important;transform:none!important}
+@keyframes mdUp{from{transform:translateY(28px)}to{transform:none}}
+.scr.md .mdsh{animation:mdUp .38s cubic-bezier(.22,1,.36,1) both}
+@media (prefers-reduced-motion:reduce){.scr.md .mdsh{animation:none}}
 </style>
 <style id="hmup">html:not(.dsk) body #app .scr.chl{padding-top:env(safe-area-inset-top,0px)!important}html:not(.dsk):not([data-hv]) body #app .scr.hm{padding-top:max(36px,calc(env(safe-area-inset-top,0px) + 7px))!important}.scr.hm .top.hd2{margin-top:0!important}html body #app .scr.hm #list.crl{margin-top:18px!important}</style>
 <style id="dsbtn">
