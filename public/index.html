@@ -4918,7 +4918,56 @@ html body .scr.say #mf.sayf .mfp.mfp{padding-right:16px!important}
 :root[data-theme="light"] #say{--saytm:#c26a00}
 :root[data-theme="light"] #say .sgc{background:rgba(0,0,0,.07);color:#0e1016}
 </style>
-</head>
+<style id="mdcss">.scr.md{position:fixed;inset:0;background:#e9e7e1;overflow:hidden;padding:0!important;color:#fff;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',Roboto,sans-serif}
+.scr.md .mdmap{position:absolute;inset:0}.scr.md .mddim{position:absolute;inset:0;background:rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .25s;z-index:4}
+.scr.md.mdsub:not(.mdpkm) .mddim,.scr.md.mdsr2 .mddim{opacity:1;pointer-events:auto}
+.scr.md .mdsear{position:absolute;z-index:6;top:calc(env(safe-area-inset-top,0px) + 8px);left:16px;right:72px;height:46px;border-radius:23px;display:flex;align-items:center;gap:10px;padding:0 14px;background:rgba(26,26,28,.74);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);box-shadow:inset 0 .7px 0 rgba(255,255,255,.26),inset 0 -.7px 0 rgba(255,255,255,.1),0 6px 18px rgba(0,0,0,.22);color:rgba(255,255,255,.7)}
+.scr.md .mdsear input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font:400 17px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text',Roboto,sans-serif;padding:0}.scr.md .mdsear input::placeholder{color:rgba(255,255,255,.5)}
+.scr.md .mdqx{flex:none;width:22px;height:22px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;display:flex;align-items:center;justify-content:center;padding:0}
+.scr.md .mdx{position:absolute;top:calc(env(safe-area-inset-top,0px) + 7px);right:16px;left:auto;z-index:9}
+.scr.md.mdsr2 .mdsear,.scr.md.mdsub .mdsear{z-index:8}.scr.md.mdsub:not(.mdpkm) .mdsear{display:none}
+.scr.md .mdsh{position:absolute;z-index:6;left:8px;right:8px;bottom:calc(var(--kb,0px) + env(safe-area-inset-bottom,0px) + 8px);border-radius:46px;padding:12px 16px 16px;background:rgba(16,16,18,.93);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);box-shadow:inset 0 .8px 0 rgba(255,255,255,.2),0 -10px 40px rgba(0,0,0,.28);max-height:calc(100% - 120px);overflow:hidden;transition:bottom .2s}
+.scr.md.mdsub:not(.mdpkm) .mdsh{z-index:9;background:rgba(18,18,20,.88)}
+.scr.md.mdtyp:not(.mdsr2) .mdsh{opacity:.0;pointer-events:none}
+.scr.md .mdgr{width:38px;height:5px;border-radius:3px;background:rgba(255,255,255,.26);margin:0 auto 14px}
+.scr.md .mdlab{display:block;font-size:14px;color:rgba(255,255,255,.5);margin:0 4px 4px}
+.scr.md .mdti2{display:block;width:100%;background:none;border:0;outline:0;color:#fff;font:800 28px/1.15 -apple-system,BlinkMacSystemFont,'SF Pro Display',Roboto,sans-serif;letter-spacing:-.5px;padding:0 4px;margin:0 0 14px;-webkit-user-select:text;user-select:text}.scr.md .mdti2::placeholder{color:rgba(255,255,255,.28)}
+.scr.md .mdrw{display:flex;align-items:center;gap:14px;width:100%;height:58px;border:0;border-radius:22px;padding:0 16px 0 10px;margin:0 0 10px;background:rgba(255,255,255,.07);box-shadow:inset 0 .7px 0 rgba(255,255,255,.16),inset 0 -.7px 0 rgba(255,255,255,.07);color:#fff;font:500 17px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text',Roboto,sans-serif;text-align:left;cursor:pointer}
+.scr.md .mdrw:active{transform:scale(.985)}
+.scr.md .mdti{flex:none;width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.scr.md .mdv{margin-left:auto;display:flex;align-items:center;gap:6px;color:rgba(255,255,255,.55);font-weight:400;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.scr.md .mdch{flex:none;color:rgba(255,255,255,.4)}
+.scr.md .mdgo{display:block;flex:1;width:100%;height:56px;border:0;border-radius:22px;background:#fff;color:#000;font:700 18px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text',Roboto,sans-serif;cursor:pointer}
+.scr.md .mdgo.g{background:rgba(255,255,255,.1);color:rgba(255,255,255,.7);box-shadow:inset 0 .7px 0 rgba(255,255,255,.2),inset 0 -.7px 0 rgba(255,255,255,.08)}.scr.md .mdgo:disabled{opacity:.5}
+.scr.md .mdgo:active{transform:scale(.985)}.scr.md .mdrr .mdgo{font-size:16px;font-weight:600;padding:0 8px}.scr.md .mdrr .mdgo:last-child{font-weight:700}
+.scr.md .mdh{font:800 28px/1.15 -apple-system,BlinkMacSystemFont,'SF Pro Display',Roboto,sans-serif;letter-spacing:-.5px;margin:2px 4px 14px}
+.scr.md .mdrr{display:flex;gap:10px;margin:0 0 10px}
+.scr.md .mdc{flex:none;height:44px;padding:0 18px;border:0;border-radius:22px;background:rgba(255,255,255,.08);box-shadow:inset 0 .7px 0 rgba(255,255,255,.2),inset 0 -.7px 0 rgba(255,255,255,.08);color:#fff;font:400 16px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text',Roboto,sans-serif;white-space:nowrap;cursor:pointer}
+.scr.md .mdrr .mdc{flex:1}.scr.md .mdc.on{background:#fff;color:#000;font-weight:700;box-shadow:none}
+.scr.md .mdds{display:flex;gap:8px;overflow-x:auto;margin:0 -8px 14px;padding:0 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.scr.md .mdds::-webkit-scrollbar{display:none}
+.scr.md .mdwb{position:relative;height:220px;border-radius:26px;background:rgba(255,255,255,.05);box-shadow:inset 0 .7px 0 rgba(255,255,255,.14);display:flex;justify-content:center;gap:40px;margin:0 0 12px;overflow:hidden}
+.scr.md .mdsel{position:absolute;left:14px;right:14px;top:88px;height:44px;border-radius:14px;background:rgba(255,255,255,.1);pointer-events:none}
+.scr.md .mdw{position:relative;width:90px;height:220px;overflow-y:scroll;padding:88px 0;scroll-snap-type:y mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;box-sizing:content-box}.scr.md .mdw::-webkit-scrollbar{display:none}
+.scr.md .mdwi{height:44px;display:flex;align-items:center;justify-content:center;font-size:30px;scroll-snap-align:start}
+.scr.md .mdw{height:44px;padding:88px 0;box-sizing:content-box;height:220px;margin:0}.scr.md .mdw{box-sizing:border-box;padding:88px 0;scroll-padding-top:88px}
+.scr.md .mdcl{position:absolute;left:0;right:0;top:88px;height:44px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:600;pointer-events:none}
+.scr.md .mdsr{display:flex;align-items:center;gap:10px;height:46px;border-radius:23px;padding:0 16px;margin:0 0 10px;background:rgba(255,255,255,.07);color:rgba(255,255,255,.5)}.scr.md .mdsr input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font:400 17px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text',Roboto,sans-serif}
+.scr.md .mdcl2{max-height:32vh;overflow-y:auto;margin:0 0 10px;-webkit-overflow-scrolling:touch}
+.scr.md .mdpr{display:flex;align-items:center;gap:12px;width:100%;height:54px;border:0;border-radius:20px;padding:0 14px 0 10px;margin:0 0 8px;background:rgba(255,255,255,.07);box-shadow:inset 0 .7px 0 rgba(255,255,255,.14);color:#fff;font:500 17px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text',Roboto,sans-serif;text-align:left}.scr.md .mdpr b{flex:1;min-width:0;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scr.md .mdck{flex:none;width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35);position:relative}.scr.md .mdck.on{background:#fff;box-shadow:none}.scr.md .mdck.on::after{content:"";position:absolute;left:9px;top:5px;width:6px;height:11px;border:solid #000;border-width:0 2.500px 2.500px 0;transform:rotate(45deg)}
+.scr.md .mdmut{color:rgba(255,255,255,.6);text-align:center;margin:0 0 12px}
+.scr.md .mdlist{position:absolute;z-index:8;left:8px;right:8px;top:calc(env(safe-area-inset-top,0px) + 62px);border-radius:34px;padding:8px 14px;background:rgba(18,18,20,.88);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);box-shadow:inset 0 .8px 0 rgba(255,255,255,.2),0 14px 40px rgba(0,0,0,.35);max-height:calc(100% - 140px);overflow-y:auto}
+.scr.md .mdres{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;border:0;background:none;color:#fff;padding:0 6px;text-align:left;font:inherit}.scr.md .mdres+.mdres{border-top:.5px solid rgba(255,255,255,.1)}
+.scr.md .mdri{flex:none;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center}
+.scr.md .mdres span{flex:1;min-width:0}.scr.md .mdres b{display:block;font-size:17px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.scr.md .mdres small{display:block;font-size:14px;color:rgba(255,255,255,.5);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.scr.md .mdres em{font-style:normal;font-size:14px;color:rgba(255,255,255,.5);flex:none}
+.scr.md .mdmp{min-height:54px;justify-content:center}.scr.md .mdrad{text-align:center;font-size:13px;color:rgba(255,255,255,.45);padding:8px 0 4px}.scr.md .mdfd{padding:14px 6px;color:rgba(255,255,255,.6)}
+.scr.md .mdpw{position:relative;width:0;height:0}.scr.md .mdpw .mdlb{position:absolute;left:50%;bottom:50px;transform:translateX(-50%);min-width:130px;max-width:210px;padding:9px 14px;border-radius:20px;text-align:center;background:rgba(22,22,24,.86);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:inset 0 .7px 0 rgba(255,255,255,.2),0 6px 18px rgba(0,0,0,.3);color:#fff;white-space:nowrap}
+.scr.md .mdpw .mdlb b{display:block;font-size:16px;overflow:hidden;text-overflow:ellipsis}.scr.md .mdpw .mdlb small{display:block;font-size:13px;color:rgba(255,255,255,.55);margin-top:2px}.scr.md .mdpw .mdlb small:empty{display:none}
+.scr.md .mdpp{position:absolute;left:-17px;top:-40px;width:34px;height:34px}.scr.md .mdpw .mdpp{transform:scale(1.25);transform-origin:50% 100%}
+.scr.md .mdpp i{display:block;width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#0b0b0c;box-shadow:0 5px 12px rgba(0,0,0,.35)}.scr.md .mdpp b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:300;color:#fff;margin-top:-2px}
+.scr.md .mdpc{position:absolute;z-index:5;left:50%;top:50%;width:0;height:0;pointer-events:none}.scr.md .mdpc .mdpp{left:-17px;top:-40px}
+.scr.md .mdshk{animation:mdshk .4s}@keyframes mdshk{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.scr.md .mapkit-copyright,.scr.md .mk-legal,.scr.md [class*="mk-legal"]{opacity:.6}
+</style></head>
 <body style="background:#000;margin:0">
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="ng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4F86"/><stop offset="1" stop-color="#38BDF8"/></linearGradient></defs></svg>
 <div class="spl" id="spl" role="status" aria-label="Squad"><canvas id="spsn" aria-hidden="true"></canvas><canvas id="spc" width="480" height="262" aria-hidden="true"></canvas><img class="spg" src="/e/tagline.png?v=2" alt="" width="146" height="38"><div class="spt" id="spt" style="display:none"></div><div class="sbar" style="display:none"><i></i></div></div><script>try{var E=localStorage.accE;if(/^#[0-9a-fA-F]{6}$/.test(E)){var R=document.documentElement.style;R.setProperty("--acc",E);R.setProperty("--accr",[1,3,5].map(function(i){return parseInt(E.slice(i,i+2),16)}).join(","))}}catch(e){}</script><script>(function(){try{var d=new Date(),m=d.getMonth(),dd=d.getDate();if(!(m===11||(m===0&&dd<=6)))return;if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)return;var S=document.getElementById("spl"),c=document.getElementById("spsn");if(!S||!c)return;c.style.display="block";var x=c.getContext("2d"),W=0,H=0,R=Math.min(2,window.devicePixelRatio||1),F=[],t0=performance.now();function rs(){W=innerWidth;H=innerHeight;c.width=W*R;c.height=H*R;x.setTransform(R,0,0,R,0,0)}rs();for(var i=0;i<70;i++){var z=Math.random();F.push({x:Math.random()*W,y:Math.random()*H,r:.7+z*2,v:18+z*38,p:Math.random()*6,a:.25+z*.65,w:6+z*12})}function f(n){if(!S.isConnected)return;var t=(n-t0)/1000;x.clearRect(0,0,W,H);x.fillStyle="#fff";for(var i=0;i<F.length;i++){var q=F[i],y=((q.y+q.v*t)%(H+20))-10,xx=q.x+Math.sin(t*.9+q.p)*q.w;x.globalAlpha=q.a*Math.min(1,t/.8);x.beginPath();x.arc(xx,y,q.r,0,7);x.fill()}requestAnimationFrame(f)}requestAnimationFrame(f)}catch(e){}})();</script>
@@ -15663,7 +15712,7 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 function route(){try{if(window.__acRet){const q=gp();if(q==="/new"){window.__acRet=2}else if(window.__acRet===2){window.__acRet=0;if(q==="/me")setTimeout(()=>{try{window.actOpen()}catch{}},350)}}}catch{}if(mailPending()){if(!document.querySelector("#mp2"))mailView();return}const p=gp(),m=r=>p.match(r),ka0=m(/^\/k\/([A-Za-z0-9]{10,40})/),ql=ka0&&/^QL[A-Z0-9]{8}$/.test(ka0[1])?ka0:null,ka=ql?null:ka0,qq=ql?[0,ql[1].slice(2)]:m(/^\/q\/([A-Za-z0-9]{8})/),d=m(/^\/d\/(\w+)/),c=m(/^\/c\/(\w+)/),g=m(/^\/g\/(\w+)/),gc=m(/^\/gc\/(\w+)/);
   window.__chk=c?c[1].toUpperCase():gc?"g_"+gc[1].toUpperCase():null;try{chatLook()}catch{}
   if(qq){const cu=auth.currentUser;if(cu&&!cu.isAnonymous){history.replaceState(null,"","/");home();qrConfirm(qq[1])}else login()}else if(d)dropView(d[1].toUpperCase());else if(c)chatView(c[1].toUpperCase(),0);else if(g)groupView(g[1].toUpperCase());else if(gc)chatView(gc[1].toUpperCase(),1);
-  else if(p==="/new")newView();else if(p==="/say")sayView();else if(p==="/n")notifView();else if(p==="/chats")chatsView();else if(p==="/w")wlView();else if(p==="/me")profileView();else if(p==="/k"||ka)contactsView(ka?ka[1]:null);else if(p==="/blocked")blockedView();
+  else if(p==="/new")newView();else if(p==="/say"){let o=0;try{o=localStorage.getItem("oldSay")==="1"}catch{}o?sayView():mapDropView()}else if(p==="/n")notifView();else if(p==="/chats")chatsView();else if(p==="/w")wlView();else if(p==="/me")profileView();else if(p==="/k"||ka)contactsView(ka?ka[1]:null);else if(p==="/blocked")blockedView();
   else if(["/terms","/privacy","/safety","/child-safety"].includes(p))legalView(p==="/child-safety"?"child":p.slice(1));else if(p==="/support"||p==="/help")supportView();else home()}
 let first=true;window.__rdy=()=>!first;
 /* Android (TWA): aplikacja dopisuje do adresu ?inst=<losowy id instalacji> (SharedPreferences znikają przy odinstalowaniu). Inny id niż zapamiętany = nowa instalacja => wylogowanie. */
@@ -17549,6 +17598,111 @@ const sayPlaces0=async q=>{q=String(q||"");if(!/(^|\s)(w|we|na|u|przy|obok|koło
   if(ps){const dk=x=>Math.hypot((x.la-ps.la)*111,(x.lo-ps.lo)*111*Math.cos(ps.la*Math.PI/180)),ql=q.toLowerCase();out.forEach(x=>{x.d=dk(x);x.m=x.ct&&ql.includes(x.ct.toLowerCase())?0:1});if(out.some(x=>x.d<60)){const nn=out.filter(x=>x.d<150);if(nn.length)out=nn}out.sort((a,b)=>a.m-b.m||a.d-b.d);out.forEach(x=>{if(x.d<200)x.sub=(x.sub?x.sub+" · ":"")+(x.d<10?x.d.toFixed(1):Math.round(x.d))+" km"})}
   {const nz=x=>String(x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ł/g,"l"),qq=nz(q.trim()),f=out.filter(x=>nz(x.nm+" "+x.sub).includes(qq));if(f.length)out=f}
   return out.slice(0,8)};
+/* ---------- Nowy drop: mapa najpierw ---------- */
+Object.assign(L.pl,{mdSrch:"Gdzie się spotykamy?",mdPick:"Wybierz miejsce",mdRad:"Wyniki w promieniu 35 km od Ciebie",mdFit:"Ustali ekipa",mdWho:"Kto",mdWhen:"Kiedy",mdSet:"Wybierz",mdAdd:"Dodaj",mdLater:"Zaproszę później",mdFrom:"od Ciebie"});
+Object.assign(L.en,{mdSrch:"Where are we meeting?",mdPick:"Choose a place",mdRad:"Results within 35 km of you",mdFit:"Group decides",mdWho:"Who",mdWhen:"When",mdSet:"Choose",mdAdd:"Add",mdLater:"Invite later",mdFrom:"from you"});
+Object.assign(L.es,{mdSrch:"¿Dónde quedamos?",mdPick:"Elige un lugar",mdRad:"Resultados a menos de 35 km de ti",mdFit:"Decide el grupo",mdWho:"Quién",mdWhen:"Cuándo",mdSet:"Elegir",mdAdd:"Añadir",mdLater:"Invitar después",mdFrom:"de ti"});
+Object.assign(L.de,{mdSrch:"Wo treffen wir uns?",mdPick:"Ort wählen",mdRad:"Ergebnisse im Umkreis von 35 km",mdFit:"Gruppe entscheidet",mdWho:"Wer",mdWhen:"Wann",mdSet:"Wählen",mdAdd:"Hinzufügen",mdLater:"Später einladen",mdFrom:"von dir"});
+Object.assign(L.fr,{mdSrch:"Où se retrouve-t-on ?",mdPick:"Choisir un lieu",mdRad:"Résultats à moins de 35 km de toi",mdFit:"Le groupe décide",mdWho:"Qui",mdWhen:"Quand",mdSet:"Choisir",mdAdd:"Ajouter",mdLater:"Inviter plus tard",mdFrom:"de toi"});
+Object.assign(L.it,{mdSrch:"Dove ci vediamo?",mdPick:"Scegli un luogo",mdRad:"Risultati entro 35 km da te",mdFit:"Decide il gruppo",mdWho:"Chi",mdWhen:"Quando",mdSet:"Scegli",mdAdd:"Aggiungi",mdLater:"Invita dopo",mdFrom:"da te"});
+Object.assign(L.cs,{mdSrch:"Kde se sejdeme?",mdPick:"Vyber místo",mdRad:"Výsledky do 35 km od tebe",mdFit:"Rozhodne parta",mdWho:"Kdo",mdWhen:"Kdy",mdSet:"Vybrat",mdAdd:"Přidat",mdLater:"Pozvu později",mdFrom:"od tebe"});
+Object.assign(L.uk,{mdSrch:"Де зустрічаємось?",mdPick:"Обери місце",mdRad:"Результати в межах 35 км від тебе",mdFit:"Вирішить команда",mdWho:"Хто",mdWhen:"Коли",mdSet:"Обрати",mdAdd:"Додати",mdLater:"Запрошу пізніше",mdFrom:"від тебе"});
+Object.assign(L.pt,{mdSrch:"Onde nos encontramos?",mdPick:"Escolher um local",mdRad:"Resultados a até 35 km de ti",mdFit:"O grupo decide",mdWho:"Quem",mdWhen:"Quando",mdSet:"Escolher",mdAdd:"Adicionar",mdLater:"Convidar depois",mdFrom:"de ti"});
+Object.assign(L.ru,{mdSrch:"Где встречаемся?",mdPick:"Выбери место",mdRad:"Результаты в радиусе 35 км от тебя",mdFit:"Решит компания",mdWho:"Кто",mdWhen:"Когда",mdSet:"Выбрать",mdAdd:"Добавить",mdLater:"Приглашу позже",mdFrom:"от тебя"});
+Object.assign(L.hu,{mdSrch:"Hol találkozunk?",mdPick:"Válassz helyet",mdRad:"Találatok 35 km-en belül",mdFit:"A csapat dönt",mdWho:"Ki",mdWhen:"Mikor",mdSet:"Választ",mdAdd:"Hozzáad",mdLater:"Később hívom meg",mdFrom:"tőled"});
+Object.assign(L.ar,{mdSrch:"أين نلتقي؟",mdPick:"اختر مكاناً",mdRad:"النتائج ضمن 35 كم منك",mdFit:"المجموعة تقرر",mdWho:"مَن",mdWhen:"متى",mdSet:"اختر",mdAdd:"أضف",mdLater:"سأدعو لاحقاً",mdFrom:"منك"});
+Object.assign(L.ja,{mdSrch:"どこで会う?",mdPick:"場所を選ぶ",mdRad:"あなたから35km以内の結果",mdFit:"みんなで決める",mdWho:"誰と",mdWhen:"いつ",mdSet:"選ぶ",mdAdd:"追加",mdLater:"あとで招待",mdFrom:"ここから"});
+Object.assign(L.hi,{mdSrch:"कहाँ मिल रहे हैं?",mdPick:"जगह चुनें",mdRad:"आपसे 35 किमी के भीतर के परिणाम",mdFit:"ग्रुप तय करेगा",mdWho:"कौन",mdWhen:"कब",mdSet:"चुनें",mdAdd:"जोड़ें",mdLater:"बाद में बुलाऊँगा",mdFrom:"आपसे"});
+Object.assign(L.id,{mdSrch:"Di mana kita bertemu?",mdPick:"Pilih tempat",mdRad:"Hasil dalam radius 35 km darimu",mdFit:"Grup yang menentukan",mdWho:"Siapa",mdWhen:"Kapan",mdSet:"Pilih",mdAdd:"Tambah",mdLater:"Undang nanti",mdFrom:"dari kamu"});
+Object.assign(L.tr,{mdSrch:"Nerede buluşuyoruz?",mdPick:"Yer seç",mdRad:"Sana 35 km mesafedeki sonuçlar",mdFit:"Grup karar versin",mdWho:"Kim",mdWhen:"Ne zaman",mdSet:"Seç",mdAdd:"Ekle",mdLater:"Sonra davet ederim",mdFrom:"senden"});
+function mapDropView(){
+  const cap=x=>{x=String(x||"");return x.charAt(0).toUpperCase()+x.slice(1).toLocaleLowerCase(LANG)},ql=x=>String(x||"").replace(/[?？؟]+$/,"").trim();
+  const D={ti:"",d:null,h:null,m:null,pl:"",pt:null,pk:0,cf:0,ids:[],nm:[],rep:"no",pub:0,fit:0};
+  const IC={clk:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',ppl:'<circle cx="9" cy="9" r="3.400"/><path d="M3 20c.5-3.600 3-5.400 6-5.400s5.500 1.800 6 5.400M16 6.500a3 3 0 0 1 0 5.600M18 15c1.800.6 3 2.300 3.200 5"/>',pin:'<path d="M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>',lens:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>'};
+  const chv='<svg class="mdch" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
+  view(`<div class="scr md" id="md"><div id="mdmap" class="mdmap"></div><div class="mddim" id="mddim"></div>
+    <label class="mdsear"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round">${IC.lens}</svg><input id="mdq" maxlength="80" placeholder="${esc(t("mdSrch"))}" autocomplete="off" enterkeyhint="search"><button type="button" class="mdqx" id="mdqx" hidden aria-label="X"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3.200" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></label>
+    <button class="bk ic bkb sayx mdx" id="mdx" type="button" aria-label="${t("cancel")}">${sv('<path d="M6 6l12 12M18 6L6 18"/>')}</button>
+    <div class="mdlist" id="mdlist" hidden></div><div class="mdpc" id="mdpc" hidden><div class="mdpp"><i></i><b>+</b></div></div>
+    <div class="mdsh" id="mdsh"></div></div>`);
+  const root=$("#md"),sh=$("#mdsh"),q=$("#mdq"),lst=$("#mdlist"),qx=$("#mdqx");let mode="main",MP=null,pinEl=null;
+  const pos0=lastPos()||{la:52.23,lo:21.01};
+  const km=(a,b)=>{const R=6371,r=x=>x*Math.PI/180,dl=r(b.la-a.la),dn=r(b.lo-a.lo),h=Math.sin(dl/2)**2+Math.cos(r(a.la))*Math.cos(r(b.la))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+  const dist=p=>{const me=lastPos();if(!me||!p)return"";const d=km(me,p);return d<1?Math.round(d*10)*100+" m":(d<10?d.toFixed(1):Math.round(d))+" km"};
+  const whenTxt=()=>{if(!D.d)return"";const td=ymd(new Date()),tw=ymd(new Date(Date.now()+864e5)),a=D.d===td?String(t("today")).toLocaleLowerCase(LANG):D.d===tw?String(t("tomorrow")).toLocaleLowerCase(LANG):new Date(D.d+"T12:00").toLocaleDateString(LANG,{weekday:"short",day:"numeric",month:"short"});return a+(D.h!=null?" · "+pad(D.h)+":"+pad(D.m):"")};
+  const whoTxt=()=>D.nm.length?(D.nm.length>2?D.nm.slice(0,2).join(", ")+" +"+(D.nm.length-2):D.nm.join(", ")):"";
+  /* mapa */
+  const mkPin=()=>{const w=document.createElement("div");w.className="mdpw";w.innerHTML='<div class="mdlb"><b></b><small></small></div><div class="mdpp"><i></i><b>+</b></div>';return w};
+  const setPin=(la,lo)=>{if(!MP)return;MP.pin(la,lo);const e=pinEl;if(e){e.querySelector("b").textContent=shortPl(D.pl||"");const d=dist({la,lo});e.querySelector("small").textContent=d?d+" "+t("mdFrom"):""}};
+  (async()=>{
+    try{let mk=null;try{mk=await loadMK()}catch{}const el=$("#mdmap");if(!el)return;
+      if(mk){const M=new mk.Map(el,{center:new mk.Coordinate(pos0.la,pos0.lo),showsCompass:mk.FeatureVisibility.Hidden,showsZoomControl:false,showsMapTypeControl:false,isRotationEnabled:false,colorScheme:mk.Map.ColorSchemes.Light,showsUserLocationControl:false,showsScale:mk.FeatureVisibility.Hidden});M.region=new mk.CoordinateRegion(new mk.Coordinate(pos0.la,pos0.lo),new mk.CoordinateSpan(.012,.012));let an=null;pinEl=mkPin();
+        MP={center:()=>({la:M.center.latitude,lo:M.center.longitude}),go:(la,lo,z)=>{M.setRegionAnimated(new mk.CoordinateRegion(new mk.Coordinate(la,lo),new mk.CoordinateSpan(z||.006,z||.006)),true)},pin:(la,lo)=>{if(an)M.removeAnnotation(an);an=new mk.Annotation(new mk.Coordinate(la,lo),()=>pinEl,{anchorOffset:new DOMPoint(0,0)});M.addAnnotation(an)},unpin:()=>{if(an){M.removeAnnotation(an);an=null}}};}
+      else{await loadLeaflet();const M=window.L.map(el,{center:[pos0.la,pos0.lo],zoom:15,zoomControl:false,attributionControl:false});window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19}).addTo(M);setTimeout(()=>M.invalidateSize(),80);let mm=null;pinEl=mkPin();
+        MP={center:()=>({la:M.getCenter().lat,lo:M.getCenter().lng}),go:(la,lo,z)=>M.setView([la,lo],z&&z>.01?14:16),pin:(la,lo)=>{if(mm)mm.remove();mm=window.L.marker([la,lo],{icon:window.L.divIcon({className:"mdlf",html:pinEl.outerHTML,iconSize:[0,0]})}).addTo(M);pinEl=mm.getElement().firstChild},unpin:()=>{if(mm){mm.remove();mm=null}}}}
+      if(D.pt)setPin(D.pt.la,D.pt.lo)}catch{}})();
+  const flyTo=(la,lo)=>{if(!MP)return;MP.go(la,lo);setTimeout(()=>setPin(la,lo),120)};
+  /* panel główny */
+  const row=(k,ic,col,lbl,val,vc)=>`<button type="button" class="mdrw" data-k="${k}"><i class="mdti" style="background:${col}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round">${IC[ic]}</svg></i><span class="mdt">${esc(lbl)}</span><span class="mdv"${val?` style="color:${vc};font-weight:600"`:""}>${esc(val||(k==="w"?t("mdSet"):t("mdAdd")))}${chv}</span></button>`;
+  const shake=el=>{if(!el)return;el.classList.remove("mdshk");void el.offsetWidth;el.classList.add("mdshk")};
+  const main=()=>{mode="main";root.classList.remove("mdsub","mdpkm");$("#mdpc").hidden=true;
+    sh.innerHTML=`<div class="mdgr"></div><label class="mdlab">${esc(cap(t("nzNm")))}</label><input id="mdti" class="mdti2" maxlength="40" value="${esc(D.ti)}" placeholder="${esc(t("nzNP"))}" autocomplete="off" autocapitalize="sentences" enterkeyhint="done">`+row("w","clk","#ff9f43",ql(t("mdWhen")),whenTxt(),"#ffb86b")+row("p","ppl","#5b7cff",ql(t("mdWho")),whoTxt(),"#a9b9ff")+`<button type="button" class="mdgo${D.pl?"":" g"}" id="mdgo">${esc(D.pl?t(D.ids.length?"sayGo2":"sayGo"):t("mdPick"))}</button>`;
+    const ti=$("#mdti");ti.oninput=()=>{D.ti=clean(ti.value).trim()};ti.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();ti.blur()}};
+    sh.querySelectorAll(".mdrw").forEach(b=>b.onclick=()=>{vib(8);ti.blur();b.dataset.k==="w"?whenV():whoV()});$("#mdgo").onclick=create};
+  /* Kiedy */
+  const whenV=()=>{mode="sub";root.classList.add("mdsub");const now=new Date(),days=[];for(let i=0;i<30;i++){const d=new Date(now.getTime()+i*864e5);days.push({v:ymd(d),l:i===0?cap(t("today")):i===1?cap(t("tomorrow")):d.toLocaleDateString(LANG,{weekday:"short",day:"numeric"})})}
+    let sel=D.d||ymd(new Date(now.getTime()+864e5)),h=D.h!=null?D.h:19,m=D.h!=null?D.m:0,fit=D.fit,rep=D.rep||"no";const hs=Array.from({length:24},(_,i)=>pad(i)),ms=Array.from({length:12},(_,i)=>pad(i*5));
+    const wh=(id,vals)=>`<div class="mdw" id="${id}">${vals.map(v=>`<div class="mdwi">${v}</div>`).join("")}</div>`;
+    sh.innerHTML=`<div class="mdgr"></div><div class="mdh">${esc(cap(ql(t("sayWhen"))))}?</div><div class="mdds">${days.map(d=>`<button type="button" class="mdc mdday" data-d="${d.v}">${esc(d.l)}</button>`).join("")}</div><div class="mdwb"><i class="mdsel"></i>${wh("mdwh",hs)}<span class="mdcl">:</span>${wh("mdwm",ms)}</div><div class="mdrr"><button type="button" class="mdc" id="mdfit">${esc(t("mdFit"))}</button><button type="button" class="mdc" id="mdrep">${esc(t("sayRep"))}${rep!=="no"?": "+esc(t("rep_"+rep)):""}</button></div><button type="button" class="mdgo" id="mdok">${esc(t("nzDn"))}</button>`;
+    const mk=()=>{sh.querySelectorAll(".mdday").forEach(c=>c.classList.toggle("on",c.dataset.d===sel));$("#mdfit").classList.toggle("on",!!fit)};mk();
+    sh.querySelectorAll(".mdday").forEach(c=>c.onclick=()=>{vib(8);sel=c.dataset.d;mk()});
+    $("#mdfit").onclick=()=>{if(!fit&&D.pub){vib([50,30,50]);return toast(t("fitPubX"))}vib(8);fit=fit?0:1;mk()};
+    $("#mdrep").onclick=()=>{vib(8);const R=["no","w","2w","m"];rep=R[(R.indexOf(rep)+1)%R.length];$("#mdrep").textContent=t("sayRep")+(rep!=="no"?": "+t("rep_"+rep):"")};
+    const wsel=(el,i)=>{el.scrollTop=i*44;const up=()=>{const k=Math.max(0,Math.min(el.children.length-1,Math.round(el.scrollTop/44)));[...el.children].forEach((c,j)=>{const d=Math.abs(j-k);c.style.opacity=d===0?1:d===1?.5:.22;c.style.fontWeight=d===0?600:400});return k};up();el.addEventListener("scroll",()=>{up();const k=Math.round(el.scrollTop/44);if(el.__k!==k){el.__k=k;vib(3)}},{passive:true});return up};
+    const wH=$("#mdwh"),wM=$("#mdwm");setTimeout(()=>{window.__mdH=wsel(wH,h);window.__mdM=wsel(wM,Math.round(m/5)%12)},30);
+    const on=sh.querySelector(".mdday.on");if(on)setTimeout(()=>on.scrollIntoView({inline:"center",block:"nearest"}),40);
+    $("#mdok").onclick=()=>{vib(10);D.d=sel;D.h=Math.round(wH.scrollTop/44);D.m=Math.round(wM.scrollTop/44)*5;D.fit=fit;D.rep=rep;main()}};
+  /* Kto */
+  const whoV=()=>{mode="sub";root.classList.add("mdsub");const C=conList().filter(p=>clean(p.nickname)),sel=new Set(D.ids);let pub=D.pub;
+    sh.innerHTML=`<div class="mdgr"></div><div class="mdh">${esc(cap(ql(t("mdWho"))))}?</div>`+(C.length?`<label class="mdsr"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round">${IC.lens}</svg><input id="mdsq" maxlength="40" placeholder="${esc(t("nzSrC"))}" autocomplete="off"></label><div class="mdcl2">${C.map(p=>`<button type="button" class="mdpr" data-i="${esc(p.id)}">${avc("mini",avIdx(p))}<b>${esc(clean(p.nickname))}</b><span class="mdck${sel.has(p.id)?" on":""}"></span></button>`).join("")}</div>`:`<p class="mdmut">${esc(t("nzNoCon"))}</p>`)+`<div class="mdrr"><button type="button" class="mdc" id="mdpub">${esc(t("sayPub"))}</button></div><div class="mdrr"><button type="button" class="mdgo g" id="mdlt">${esc(t("mdLater"))}</button><button type="button" class="mdgo" id="mdok">${esc(t("nzDn"))}</button></div>`;
+    const nn=x=>String(x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ł/g,"l"),qi=sh.querySelector("#mdsq");
+    if(qi)qi.addEventListener("input",()=>{const v=nn(qi.value.trim());sh.querySelectorAll(".mdpr").forEach(b=>{b.style.display=!v||nn(b.querySelector("b").textContent).includes(v)?"":"none"})});
+    const cnt=()=>{$("#mdok").textContent=t("nzDn")+(sel.size?" ("+sel.size+")":"");sh.querySelector("#mdpub").classList.toggle("on",!!pub)};cnt();
+    sh.querySelectorAll(".mdpr").forEach(b=>b.onclick=()=>{vib(8);const id=b.dataset.i;sel.has(id)?sel.delete(id):sel.add(id);b.querySelector(".mdck").classList.toggle("on",sel.has(id));cnt()});
+    $("#mdpub").onclick=()=>{if(!pub){if(D.fit){vib([50,30,50]);return toast(t("fitPubX"))}if(!pubOk()){vib([50,30,50]);return toast(t(sget("pub16")==="no"?"pubLockT":"pubAgeT"))}if(sget("pubRules")!=="1"){vib([50,30,50]);return toast(t("prNeed"))}}vib(8);pub=pub?0:1;cnt()};
+    const fin=ids=>{D.ids=ids;D.nm=ids.map(i=>clean((S.con.get(i)||{}).nickname)).filter(Boolean);D.pub=pub;main()};
+    $("#mdlt").onclick=()=>{vib(8);fin([])};$("#mdok").onclick=()=>{vib(10);fin([...sel])}};
+  /* miejsce */
+  let sq=0,qT=0;
+  const hideList=()=>{lst.hidden=true;lst.innerHTML="";root.classList.remove("mdsr2")};
+  const choose=x=>{vib(10);D.pl=(x.nm+(x.ct&&!x.nm.includes(x.ct)?", "+x.ct:"")).slice(0,80);D.pt={la:x.la,lo:x.lo};D.cf=1;D.pk=0;q.value=x.nm;qx.hidden=false;q.blur();hideList();flyTo(x.la,x.lo);if(mode==="main")main()};
+  const showList=async v=>{const my=++sq;lst.hidden=false;root.classList.add("mdsr2");lst.innerHTML=`<div class="mdfd">${SRCHF()}</div>`;
+    let Lr=v.length>=2?await sayPlaces(v).catch(()=>[]):[];if(!Lr.length&&v.length>=2){const w=v.split(/\s+/);if(w.length>1){for(const s of [w.slice(0,-1).join(" "),w[0]]){if(my!==sq)return;if(s.length<3)continue;Lr=await sayPlaces(s).catch(()=>[]);if(Lr.length)break}}}
+    if(my!==sq||!lst.isConnected)return;const L5=Lr.slice(0,5);
+    lst.innerHTML=L5.map((x,k)=>`<button type="button" class="mdres" data-k="${k}"><i class="mdri"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC.pin}</svg></i><span><b>${esc(x.nm)}</b>${x.sub?`<small>${esc(x.sub)}</small>`:""}</span><em>${esc(dist(x))}</em></button>`).join("")+(v.length>=2?`<button type="button" class="mdres mdus"><i class="mdri"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC.lens}</svg></i><span><b>${esc(t("sayUse"))} „${esc(v.slice(0,40))}”</b></span></button>`:"")+`<button type="button" class="mdres mdmp"><span style="text-align:center;width:100%"><b>${esc(t("sayMapPick"))}</b></span></button><p class="mdrad">${esc(t("mdRad"))}</p>`;
+    lst.querySelectorAll(".mdres[data-k]").forEach(b=>b.onclick=()=>choose(L5[+b.dataset.k]));
+    const u=lst.querySelector(".mdus");if(u)u.onclick=()=>{vib(8);D.pl=v;D.pt=null;D.pk=1;D.cf=1;q.blur();hideList();if(mode==="main")main()};
+    lst.querySelector(".mdmp").onclick=()=>{vib(8);q.blur();hideList();pickMap()}};
+  q.addEventListener("input",()=>{qx.hidden=!q.value;clearTimeout(qT);const v=q.value.trim();if(v.length<2){hideList();return}lst.hidden=false;lst.innerHTML=`<div class="mdfd">${SRCHF()}</div>`;qT=setTimeout(()=>{if(q.value.trim()===v)showList(v)},220)});
+  q.addEventListener("focus",()=>{if(mode==="main")root.classList.add("mdtyp")});q.addEventListener("blur",()=>{root.classList.remove("mdtyp")});
+  q.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();const v=q.value.trim();if(v.length>=2)showList(v)}});
+  qx.onmousedown=e=>e.preventDefault();qx.onclick=()=>{vib(6);q.value="";qx.hidden=true;hideList();D.pl="";D.pt=null;D.pk=0;D.cf=0;if(MP)MP.unpin();q.focus();if(mode==="main")main()};
+  const pickMap=()=>{mode="pick";root.classList.add("mdsub","mdpkm");$("#mdpc").hidden=false;if(MP)MP.unpin();
+    sh.innerHTML=`<div class="mdgr"></div><div class="mdh" style="font-size:20px">${esc(t("sayPin"))}</div><div class="mdrr"><button type="button" class="mdgo g" id="mdbk">${esc(t("back"))}</button><button type="button" class="mdgo" id="mdok">${esc(t("nzDn"))}</button></div>`;
+    $("#mdbk").onclick=()=>{vib(6);if(D.pt)setPin(D.pt.la,D.pt.lo);main()};
+    $("#mdok").onclick=async()=>{vib(12);const b=$("#mdok");b.disabled=true;const c=MP?MP.center():pos0;D.pt={la:c.la,lo:c.lo};let nm="";try{nm=await Promise.race([revGeo({la:c.la,lo:c.lo}),new Promise(x=>setTimeout(()=>x(""),3500))])}catch{}D.pl=(nm||t("pinPlace")).slice(0,80);D.cf=1;D.pk=0;q.value=shortPl(D.pl);qx.hidden=false;setPin(c.la,c.lo);main()}};
+  /* utworzenie */
+  const create=async()=>{vib(12);if(!D.pl){q.focus();shake(root.querySelector(".mdsear"));return}
+    if(!String(D.ti||"").trim()){vib([50,30,50]);const ti=$("#mdti");if(ti){ti.focus();shake(ti)}return}
+    if(!D.d){vib([50,30,50]);return whenV()}
+    const b=$("#mdgo");b.disabled=true;let ok=!!DEMO||!!D.pt||!!D.pk;if(!ok){try{const pt=await Promise.race([placeGeo(D.pl,lastPos()||null),new Promise(x=>setTimeout(()=>x(null),5000))]);ok=!!(pt&&pt.la!=null)}catch{ok=false}}
+    if(!$("#mdgo"))return;if(!ok){b.disabled=false;toast(t("sayNoMap"));q.focus();return}
+    sessionStorage.setItem("aiDrop",JSON.stringify({t:Date.now(),ti:D.ti,d:D.d,h:D.h,m:D.m,pl:D.pl,ids:D.ids,pt:D.pt||null,rep:D.rep||"no",pub:D.pub?1:0,fit:D.fit?1:0,step:0,run:1}));window.__from="/say";document.documentElement.classList.add("nosl");go("/new")};
+  $("#mdx").onclick=()=>{vib(8);go("/")};$("#mddim").onclick=()=>{if(mode==="sub")main()};
+  try{const vv=window.visualViewport;if(vv){const f=()=>{if(!root.isConnected)return;const kb=Math.max(0,innerHeight-vv.height-vv.offsetTop);root.style.setProperty("--kb",kb+"px")};vv.addEventListener("resize",f);vv.addEventListener("scroll",f)}}catch{}
+  main();
+}
+
 function sayView(){
   const u=authed();if(!u)return;if(u.isAnonymous){go("/");setTimeout(()=>guestUp("/new"),200);return}
   view(`<div class="scr say sk" id="say"><button class="bk ic bkb sayx" id="sayx" type="button" aria-label="${t("cancel")}">${sv('<path d="M6 6l12 12M18 6L6 18"/>')}</button>
