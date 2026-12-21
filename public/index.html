@@ -4980,6 +4980,7 @@ html body .scr.say #mf.sayf .mfp.mfp{padding-right:16px!important}
 .scr.md .mdsear,.scr.md .mdsr{background:rgba(20,20,22,.78)!important;border:0!important}
 .scr.md .mdx.mdx.mdx.mdx{width:44px;height:44px;background:#1e1e1e!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;box-shadow:inset 0 .8px 0 rgba(255,255,255,.16),inset 0 -.8px 0 rgba(255,255,255,.08)!important;color:#fff!important}
 .scr.md .mdx svg{width:18px;height:18px}
+.scr.md .mdfin{display:none}.scr.md .mdsh.mdmin{padding:12px 16px 16px}.scr.md .mdsh.mdmin>*:not(.mdgr):not(.mdfin){display:none!important}.scr.md .mdsh.mdmin .mdgr{margin-bottom:12px}.scr.md .mdsh.mdmin .mdfin{display:block}
 </style>/head>
 <body style="background:#000;margin:0">
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="ng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4F86"/><stop offset="1" stop-color="#38BDF8"/></linearGradient></defs></svg>
@@ -17628,6 +17629,22 @@ Object.assign(L.ja,{mdSrch:"どこで会う?",mdPick:"場所を選ぶ",mdRad:"�
 Object.assign(L.hi,{mdSrch:"कहाँ मिल रहे हैं?",mdPick:"जगह चुनें",mdRad:"आपसे 35 किमी के भीतर के परिणाम",mdFit:"ग्रुप तय करेगा",mdWho:"कौन",mdWhen:"कब",mdSet:"चुनें",mdAdd:"जोड़ें",mdLater:"बाद में बुलाऊँगा",mdFrom:"आपसे"});
 Object.assign(L.id,{mdSrch:"Di mana kita bertemu?",mdPick:"Pilih tempat",mdRad:"Hasil dalam radius 35 km darimu",mdFit:"Grup yang menentukan",mdWho:"Siapa",mdWhen:"Kapan",mdSet:"Pilih",mdAdd:"Tambah",mdLater:"Undang nanti",mdFrom:"dari kamu"});
 Object.assign(L.tr,{mdSrch:"Nerede buluşuyoruz?",mdPick:"Yer seç",mdRad:"Sana 35 km mesafedeki sonuçlar",mdFit:"Grup karar versin",mdWho:"Kim",mdWhen:"Ne zaman",mdSet:"Seç",mdAdd:"Ekle",mdLater:"Sonra davet ederim",mdFrom:"senden"});
+Object.assign(L.pl,{mdFin:"Dokończ drop"});
+Object.assign(L.en,{mdFin:"Finish drop"});
+Object.assign(L.es,{mdFin:"Terminar drop"});
+Object.assign(L.de,{mdFin:"Drop fertigstellen"});
+Object.assign(L.fr,{mdFin:"Terminer le drop"});
+Object.assign(L.it,{mdFin:"Completa il drop"});
+Object.assign(L.cs,{mdFin:"Dokončit drop"});
+Object.assign(L.uk,{mdFin:"Завершити дроп"});
+Object.assign(L.pt,{mdFin:"Concluir drop"});
+Object.assign(L.ru,{mdFin:"Завершить дроп"});
+Object.assign(L.hu,{mdFin:"Drop befejezése"});
+Object.assign(L.ar,{mdFin:"أكمل الدروب"});
+Object.assign(L.ja,{mdFin:"ドロップを仕上げる"});
+Object.assign(L.hi,{mdFin:"ड्रॉप पूरा करें"});
+Object.assign(L.id,{mdFin:"Selesaikan drop"});
+Object.assign(L.tr,{mdFin:"Drop'u tamamla"});
 function mapDropView(){
   const cap=x=>{x=String(x||"");return x.charAt(0).toUpperCase()+x.slice(1).toLocaleLowerCase(LANG)},ql=x=>String(x||"").replace(/[?？؟]+$/,"").trim();
   const D={ti:"",d:null,h:null,m:null,pl:"",pt:null,pk:0,cf:0,ids:[],nm:[],rep:"no",pub:0,fit:0};
@@ -17658,10 +17675,13 @@ function mapDropView(){
   /* panel główny */
   const row=(k,ic,col,lbl,val,vc)=>`<button type="button" class="mdrw" data-k="${k}"><i class="mdti" style="background:${col}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round">${IC[ic]}</svg></i><span class="mdt">${esc(lbl)}</span><span class="mdv"${val?` style="color:${vc};font-weight:600"`:""}>${esc(val||(k==="w"?t("mdSet"):t("mdAdd")))}${chv}</span></button>`;
   const shake=el=>{if(!el)return;el.classList.remove("mdshk");void el.offsetWidth;el.classList.add("mdshk")};
-  const main=()=>{mode="main";root.classList.remove("mdsub","mdpkm");$("#mdpc").hidden=true;
-    sh.innerHTML=`<div class="mdgr"></div><label class="mdlab">${esc(cap(t("nzNm")))}</label><input id="mdti" class="mdti2" maxlength="40" value="${esc(D.ti)}" placeholder="${esc(t("nzNP"))}" autocomplete="off" autocapitalize="sentences" enterkeyhint="done">`+row("w","clk","#ff9f43",ql(t("mdWhen")),whenTxt(),"#ffb86b")+row("p","ppl","#5b7cff",ql(t("mdWho")),whoTxt(),"#a9b9ff")+`<button type="button" class="mdgo${D.pl?"":" g"}" id="mdgo">${esc(D.pl?t(D.ids.length?"sayGo2":"sayGo"):t("mdPick"))}</button>`;
-    const ti=$("#mdti");ti.oninput=()=>{D.ti=clean(ti.value).trim()};ti.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();ti.blur()}};
+  const main=()=>{mode="main";root.classList.remove("mdsub","mdpkm");sh.classList.remove("mdmin");$("#mdpc").hidden=true;
+    sh.innerHTML=`<div class="mdgr"></div><label class="mdlab">${esc(cap(t("nzNm")))}</label><input id="mdti" class="mdti2" maxlength="40" value="${esc(D.ti)}" placeholder="${esc(t("nzNP"))}" autocomplete="off" autocapitalize="sentences" enterkeyhint="done">`+row("w","clk","#ff9f43",ql(t("mdWhen")),whenTxt(),"#ffb86b")+row("p","ppl","#5b7cff",ql(t("mdWho")),whoTxt(),"#a9b9ff")+`<button type="button" class="mdgo${D.pl?"":" g"}" id="mdgo">${esc(D.pl?t(D.ids.length?"sayGo2":"sayGo"):t("mdPick"))}</button><button type="button" class="mdgo mdfin" id="mdfin">${esc(t("mdFin"))}</button>`;
+    $("#mdfin").onclick=()=>{vib(8);sh.classList.remove("mdmin")};const ti=$("#mdti");ti.oninput=()=>{D.ti=clean(ti.value).trim()};ti.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();ti.blur()}};
     sh.querySelectorAll(".mdrw").forEach(b=>b.onclick=()=>{vib(8);ti.blur();b.dataset.k==="w"?whenV():whoV()});$("#mdgo").onclick=create};
+  {let y0=null,ok=false;sh.addEventListener("touchstart",e=>{ok=mode==="main"&&!e.target.closest("input");y0=e.touches[0].clientY},{passive:true});
+   sh.addEventListener("touchend",e=>{if(y0==null||!ok){y0=null;return}const dy=e.changedTouches[0].clientY-y0;y0=null;
+    if(dy>36&&!sh.classList.contains("mdmin")){vib(8);const ti=$("#mdti");if(ti)ti.blur();sh.classList.add("mdmin")}else if(dy<-36&&sh.classList.contains("mdmin")){vib(8);sh.classList.remove("mdmin")}},{passive:true})}
   /* Kiedy */
   const whenV=()=>{mode="sub";root.classList.add("mdsub");const now=new Date(),days=[];for(let i=0;i<30;i++){const d=new Date(now.getTime()+i*864e5);days.push({v:ymd(d),l:i===0?cap(t("today")):i===1?cap(t("tomorrow")):d.toLocaleDateString(LANG,{weekday:"short",day:"numeric"})})}
     let sel=D.d||ymd(new Date(now.getTime()+864e5)),h=D.h!=null?D.h:19,m=D.h!=null?D.m:0,fit=D.fit,rep=D.rep||"no";const hs=Array.from({length:24},(_,i)=>pad(i)),ms=Array.from({length:12},(_,i)=>pad(i*5));
