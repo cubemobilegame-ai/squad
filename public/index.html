@@ -5164,6 +5164,7 @@ html body #app .scr.dv.n2>.mcd{order:5;position:relative;display:block;overflow:
 .mcd .mcm .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.7)}
 :root[data-theme="light"] body #app .scr.dv.n2>.mcd{background:#eceef3;border:.5px solid rgba(20,30,60,.1);box-shadow:none;color:#0e1016}
 :root[data-theme="light"] .mcd .mct span{color:rgba(14,16,24,.62)}:root[data-theme="light"] .mcd .mcm{border-top-color:rgba(20,30,60,.1)}:root[data-theme="light"] .mcd .mcm .leaflet-tile-pane{filter:none}
+.mcpn{display:block;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle,#fff 0 6px,var(--c) 6.5px 11px,transparent 11.5px),color-mix(in srgb,var(--c) 28%,transparent)}
 html body #app .scr.dv #dpw{display:none!important}
 html:not([data-theme="light"]) body #app .scr.dv .n2a button[data-k="q"]>i{background:linear-gradient(135deg,#ff6bd6,#7a5cff)!important}
 </style>
@@ -20233,20 +20234,21 @@ function potSheet(d,code,P,getPD,isHost,ref,reg){vib(8);
     const sb=box.querySelector("#pzs");if(sb)sb.onclick=async()=>{const v=parseInt((box.querySelector("#pza").value||"").replace(/\D/g,""),10);if(!(v>=1&&v<=99999)){vib(12);return toast(t("pzAmt"))}vib(10);const np2={a:v,c:cur};try{if(DEMO){d.pot=np2;pot=np2;draw();try{window.__n2d&&window.__n2d()}catch{}return}await updateDoc(ref,{pot:np2});pushNow({kind:"pot",code});pot=np2;s.close();toast(t("fitSaved"))}catch{toast(t("err"))}};
     const xb=box.querySelector("#pzx");if(xb)xb.onclick=async()=>{vib(10);try{if(DEMO){delete d.pot;pot=null;draw();return}await updateDoc(ref,{pot:deleteField()});s.close()}catch{toast(t("err"))}}};
   reg(draw);draw();return s}
+async function drawPlaceMap(box,pt,o){o=o||{};const DK=!!o.DK,ac=getComputedStyle(document.documentElement).getPropertyValue("--acc").trim()||"#FF4F86";let LB;try{LB=await pickLib()}catch{LB=null}if(!LB||!box.isConnected)throw new Error("nolib");
+  if(LB===window.L){const m=LB.map(box,{center:[pt.la,pt.lo],zoom:DK?16:15,zoomControl:DK,attributionControl:false,scrollWheelZoom:DK,dragging:DK,touchZoom:DK,doubleClickZoom:DK,boxZoom:false,keyboard:false,tap:false});LB.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19}).addTo(m);LB.circleMarker([pt.la,pt.lo],{radius:16,color:ac,weight:0,fillColor:ac,fillOpacity:.25}).addTo(m);LB.circleMarker([pt.la,pt.lo],{radius:7,color:"#fff",weight:3,fillColor:ac,fillOpacity:1}).addTo(m);
+    const fx=()=>{try{m.invalidateSize(false);m.setView([pt.la,pt.lo],DK?16:15,{animate:false})}catch{}};fx();setTimeout(fx,80);setTimeout(fx,450);return}
+  const m=LB.map(box,{center:[pt.la,pt.lo],zoom:o.zoom||16});LB.marker([pt.la,pt.lo],{interactive:false,icon:LB.divIcon({className:"",iconSize:[36,36],iconAnchor:[18,18],html:'<span class="mcpn" style="--c:'+ac+'"></span>'})}).addTo(m);
+  const fx=()=>{try{m.setView([pt.la,pt.lo],o.zoom||16,{animate:false})}catch{}};setTimeout(fx,80);setTimeout(fx,450)}
 async function mcInit(d){const box=document.getElementById("mcm");if(!box)return;let pt=null;try{pt=DEMO?{la:52.2297,lo:21.0122}:(d.pt&&isFinite(+d.pt.la)&&isFinite(+d.pt.lo)?{la:+d.pt.la,lo:+d.pt.lo}:await placeGeo(d.place,wxPt(d)||PUB.pos))}catch{}
   if(!pt||!box.isConnected){box.classList.add("nm");return}
-  try{await loadLeaflet();if(!box.isConnected)return;const m=window.L.map(box,{center:[pt.la,pt.lo],zoom:16,zoomControl:false,attributionControl:false,scrollWheelZoom:false,dragging:false,touchZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,tap:false});window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19}).addTo(m);
-    const ac=getComputedStyle(document.documentElement).getPropertyValue("--acc").trim()||"#FF4F86";window.L.circleMarker([pt.la,pt.lo],{radius:16,color:ac,weight:0,fillColor:ac,fillOpacity:.25}).addTo(m);window.L.circleMarker([pt.la,pt.lo],{radius:7,color:"#fff",weight:3,fillColor:ac,fillOpacity:1}).addTo(m);
-    const fx=()=>{try{m.invalidateSize(false);m.setView([pt.la,pt.lo],16,{animate:false})}catch{}};fx();setTimeout(fx,80);setTimeout(fx,450)}catch{box.classList.add("nm")}}
+  try{await drawPlaceMap(box,pt,{zoom:16})}catch{box.classList.add("nm")}}
 async function mapSheet(d){vib(8);const ios=/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
   const s=sheet(`<div class="dsh"><h2>${esc(d.place||"")}</h2><div class="dmm" id="dsmm"></div><div class="dsb lst"><a class="dsx" id="dso" target="_blank" rel="noopener" href="#">${lic("pin")}<span>${t("dsMaps")}</span></a><button class="dsx g" id="dsn">${lic("nav")}<span>${t("navH").replace(/\?$/,"")}</span></button></div></div>`);
   s.querySelector("#dsn").onclick=()=>{s.close();setTimeout(()=>navSheet(d),260)};
   let pt=null;try{pt=DEMO?{la:52.2297,lo:21.0122}:(d.pt&&isFinite(+d.pt.la)&&isFinite(+d.pt.lo)?{la:+d.pt.la,lo:+d.pt.lo}:await placeGeo(d.place,wxPt(d)||PUB.pos))}catch{}
   const q=pt?pt.la+","+pt.lo:encodeURIComponent(d.place||""),o=s.querySelector("#dso");o.href=ios?"https://maps.apple.com/?q="+q:"https://www.google.com/maps/search/?api=1&query="+q;o.onclick=e=>{if(NATAPP){e.preventDefault();location.href=o.href}};
   const box=s.querySelector("#dsmm");if(!pt){box.style.display="none";return}
-  const DK=document.documentElement.classList.contains("dsk");try{await loadLeaflet();if(!box.isConnected)return;const m=window.L.map(box,{center:[pt.la,pt.lo],zoom:DK?16:15,zoomControl:DK,attributionControl:false,scrollWheelZoom:DK,dragging:DK,touchZoom:DK,doubleClickZoom:DK,boxZoom:false,keyboard:false,tap:false});window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19}).addTo(m);try{if(DK&&m.zoomControl)m.zoomControl.setPosition("bottomright")}catch{}
-    const ac=getComputedStyle(document.documentElement).getPropertyValue("--acc").trim()||"#FF4F86";window.L.circleMarker([pt.la,pt.lo],{radius:16,color:ac,weight:0,fillColor:ac,fillOpacity:.25}).addTo(m);window.L.circleMarker([pt.la,pt.lo],{radius:7,color:"#fff",weight:3,fillColor:ac,fillOpacity:1}).addTo(m);
-    const fx=()=>{try{m.invalidateSize(false);m.setView([pt.la,pt.lo],DK?16:15,{animate:false})}catch{}};fx();setTimeout(fx,80);setTimeout(fx,450)}catch{box.style.display="none"}}
+  const DK=document.documentElement.classList.contains("dsk");try{await drawPlaceMap(box,pt,{DK})}catch{box.style.display="none"}}
 function peopleSheet(d,code){vib(8);const host=d.hostId===me(),ps=window.__cP||[],pids=new Set(ps.map(p=>p.id)),pend=host?(d.invd||[]).filter(u=>!pids.has(u)&&u!==d.hostId).map(u=>{const c=S.con.get(u)||{};return{id:u,nickname:c.nickname||"?",av:c.av,ph:c.ph,status:"wait"}}):[];
   const ord={in:0,late:1,out:2},hx=d.official===true&&d.hostId&&!pids.has(d.hostId)?{id:d.hostId,nickname:d.hostNick||"Squad",ph:d.hostPh||null,av:d.hostAv,status:"in",__h:1}:null,all=[...(hx?[hx]:[]),...ps].sort((a,b)=>(a.id===d.hostId?-1:b.id===d.hostId?1:0)||(ord[a.status]??3)-(ord[b.status]??3)),nIn=ps.filter(p=>p.status==="in").length,nLa=ps.filter(p=>p.status==="late").length;
   const TB=[["all",t("dsAll"),all.length]];if(nIn)TB.push(["in","IN",nIn]);if(nLa)TB.push(["late","LATE",nLa]);if(pend.length)TB.push(["wait",t("dsWait"),pend.length]);
