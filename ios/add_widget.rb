@@ -38,5 +38,18 @@ embed.symbol_dst_subfolder_spec = :plug_ins
 bf = embed.add_file_reference(wt.product_reference, true)
 bf.settings = { 'ATTRIBUTES' => ['RemoveHeadersOnCopy'] }
 app.add_dependency(wt)
+# Pliki tłumaczeń (InfoPlist.strings) dla 16 języków - dzięki nim App Store pokazuje wszystkie języki aplikacji
+langs = %w[en pl es de fr it cs uk pt ru hu ar ja hi id tr]
+agrp = proj.main_group['App'] || proj.main_group.new_group('App', 'App')
+vg = agrp.new_variant_group('InfoPlist.strings')
+langs.each do |l|
+  d = File.join(a, 'App', "#{l}.lproj"); FileUtils.mkdir_p(d)
+  File.write(File.join(d, 'InfoPlist.strings'), "\"CFBundleDisplayName\" = \"Squad\";\n")
+  r = vg.new_reference("#{l}.lproj/InfoPlist.strings")
+  r.name = l
+  r.last_known_file_type = 'text.plist.strings'
+end
+app.resources_build_phase.add_file_reference(vg, true)
+proj.root_object.known_regions = (proj.root_object.known_regions.to_a + langs + ['Base']).uniq
 proj.save
 puts 'widget target OK'
