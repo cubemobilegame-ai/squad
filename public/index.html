@@ -5121,6 +5121,9 @@ html body #app .scr.md:not(.mdtyp) .mdsh #mdpv:not(.on):not(.a):not(.sel):not([d
 html body #app .scr.md:not(.mdtyp) .mdsh #mdpv[disabled]{background:rgba(255,255,255,.07)!important}
 html body #app .scr.md.mds2:not(.mdtyp) .mdsear.mdsear{background:rgba(255,255,255,.14)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)!important}
 html body #app .scr.md:not(.mdtyp) .mdsh.mdsh{-webkit-backdrop-filter:blur(22px)!important;backdrop-filter:blur(22px)!important}
+.scr.md .mdme{position:relative;width:0;height:0;pointer-events:none}
+.scr.md .mdme .mdmeh{position:absolute;left:-22px;top:-22px;width:44px;height:44px;border-radius:50%;border:3.5px solid #0c0c0e;background:#0c0c0e;overflow:hidden;box-sizing:border-box;box-shadow:0 0 0 6px rgba(198,247,58,.24),0 4px 12px rgba(0,0,0,.32)}
+.scr.md .mdme .mdmeh .av{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden}.scr.md .mdme .mdmeh .av img{width:100%;height:100%;object-fit:cover;display:block}
 </style>
 <style id="hmup">html:not(.dsk) body #app .scr.chl{padding-top:env(safe-area-inset-top,0px)!important}html:not(.dsk):not([data-hv]) body #app .scr.hm{padding-top:max(36px,calc(env(safe-area-inset-top,0px) + 7px))!important}.scr.hm .top.hd2{margin-top:0!important}html body #app .scr.hm #list.crl{margin-top:18px!important}</style>
 <style id="dsbtn">
@@ -17829,13 +17832,14 @@ Object.assign(L.pl,{"stHr":"Godzina"});Object.assign(L.en,{"stHr":"Time"});Objec
   const whoTxt=()=>D.nm.length?(D.nm.length>2?D.nm.slice(0,2).join(", ")+" +"+(D.nm.length-2):D.nm.join(", ")):"";
   /* mapa */
   const updPins=()=>{try{let u="";try{u=cardPhoto({title:D.ti||""})||""}catch{}const h=u?`<img src="${esc(u)}" alt="" decoding="async">`:'<i class="mdpd"></i>';const set=r=>{if(r&&r.querySelectorAll)r.querySelectorAll(".mdpi").forEach(e=>{if(e.dataset.u!==u){e.dataset.u=u;e.innerHTML=h}})};set(root);set(pinEl)}catch{}};
+  const mkMe=()=>{const w=document.createElement("div");w.className="mdme";try{w.innerHTML='<div class="mdmeh">'+avc("",meAv())+'</div>'}catch{}return w};
   const mkPin=()=>{const w=document.createElement("div");w.className="mdpw";w.innerHTML='<div class="mdlb"><b></b><small></small></div><div class="mdpp"><div class="mdpi"></div></div>';return w};
   const setPin=(la,lo)=>{if(!MP)return;MP.pin(la,lo);updPins();const e=pinEl;if(e){e.querySelector("b").textContent=shortPl(D.pl||"");const d=dist({la,lo});e.querySelector("small").textContent=d?d+" "+t("mdFrom"):""}};
   (async()=>{
     try{let mk=null;try{mk=await loadMK()}catch{}const el=$("#mdmap");if(!el)return;
-      if(mk){const M=new mk.Map(el,{center:new mk.Coordinate(pos0.la,pos0.lo),showsCompass:mk.FeatureVisibility.Hidden,showsZoomControl:false,showsMapTypeControl:false,isRotationEnabled:false,colorScheme:mk.Map.ColorSchemes.Light,showsUserLocationControl:false,showsScale:mk.FeatureVisibility.Hidden});M.region=new mk.CoordinateRegion(new mk.Coordinate(pos0.la,pos0.lo),new mk.CoordinateSpan(.012,.012));let an=null;pinEl=mkPin();
+      if(mk){const M=new mk.Map(el,{center:new mk.Coordinate(pos0.la,pos0.lo),showsCompass:mk.FeatureVisibility.Hidden,showsZoomControl:false,showsMapTypeControl:false,isRotationEnabled:false,colorScheme:mk.Map.ColorSchemes.Light,showsUserLocationControl:false,showsScale:mk.FeatureVisibility.Hidden});M.region=new mk.CoordinateRegion(new mk.Coordinate(pos0.la,pos0.lo),new mk.CoordinateSpan(.012,.012));let an=null;pinEl=mkPin();try{const me=lastPos();if(me)M.addAnnotation(new mk.Annotation(new mk.Coordinate(me.la,me.lo),()=>mkMe(),{anchorOffset:new DOMPoint(0,0),enabled:false}))}catch{}
         MP={center:()=>({la:M.center.latitude,lo:M.center.longitude}),go:(la,lo,z)=>{M.setRegionAnimated(new mk.CoordinateRegion(new mk.Coordinate(la,lo),new mk.CoordinateSpan(z||.006,z||.006)),true)},pin:(la,lo)=>{if(an)M.removeAnnotation(an);an=new mk.Annotation(new mk.Coordinate(la,lo),()=>pinEl,{anchorOffset:new DOMPoint(0,0)});M.addAnnotation(an)},unpin:()=>{if(an){M.removeAnnotation(an);an=null}}};}
-      else{await loadLeaflet();const M=window.L.map(el,{center:[pos0.la,pos0.lo],zoom:15,zoomControl:false,attributionControl:false});window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19}).addTo(M);setTimeout(()=>M.invalidateSize(),80);let mm=null;pinEl=mkPin();
+      else{await loadLeaflet();const M=window.L.map(el,{center:[pos0.la,pos0.lo],zoom:15,zoomControl:false,attributionControl:false});window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19}).addTo(M);setTimeout(()=>M.invalidateSize(),80);let mm=null;pinEl=mkPin();try{const me=lastPos();if(me)window.L.marker([me.la,me.lo],{icon:window.L.divIcon({className:"mdlf",html:mkMe().outerHTML,iconSize:[0,0]}),interactive:false,zIndexOffset:-200}).addTo(M)}catch{}
         MP={center:()=>({la:M.getCenter().lat,lo:M.getCenter().lng}),go:(la,lo,z)=>M.setView([la,lo],z&&z>.01?14:16),pin:(la,lo)=>{if(mm)mm.remove();mm=window.L.marker([la,lo],{icon:window.L.divIcon({className:"mdlf",html:pinEl.outerHTML,iconSize:[0,0]})}).addTo(M);pinEl=mm.getElement().firstChild},unpin:()=>{if(mm){mm.remove();mm=null}}}}
       if(D.pt)setPin(D.pt.la,D.pt.lo)}catch{}})();
   const flyTo=(la,lo)=>{if(!MP)return;MP.go(la,lo);setTimeout(()=>setPin(la,lo),120)};
