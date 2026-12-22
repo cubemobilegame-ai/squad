@@ -5270,6 +5270,14 @@ html body #app .scr.nnv .nn-top .nn-x,html body #app .scr.nnv .nn-top .nn-pv,htm
 html body #app .scr.nnv .nn-top .nn-pv.dis{color:rgba(255,255,255,.55)!important}
 html body #app .scr.nnv .nn-top .nn-pv{padding:0 20px}
 .nn-x.bk{display:flex;align-items:center;justify-content:center}.nn-x.bk svg{width:21px;height:21px}
+/* karta kroku 1: jedna szklana karta, wiersze z ikoną w kółku i strzałką */
+html body #app .scr.nnv .nn-card{background:rgba(255,255,255,.075)!important;-webkit-backdrop-filter:blur(42px) saturate(1.5)!important;backdrop-filter:blur(42px) saturate(1.5)!important;border:.5px solid rgba(255,255,255,.2)!important;border-radius:40px!important;box-shadow:inset 0 .5px 0 rgba(255,255,255,.28)!important}
+html body #app .scr.nnv .nn-tw{height:76px!important;padding:0 24px}
+html body #app .scr.nnv .nn-r{flex-direction:row!important;justify-content:flex-start!important;gap:14px!important;height:60px!important;padding:0 16px!important;border-top:.5px solid rgba(255,255,255,.16)!important;text-align:left}
+html body #app .scr.nnv .nn-r .nn-ri{flex:none;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center}
+html body #app .scr.nnv .nn-r .nn-ri svg{width:18px;height:18px}
+html body #app .scr.nnv .nn-r b{flex:1;min-width:0;font-weight:500;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #app .scr.nnv .nn-r:after{content:"";flex:none;width:8px;height:8px;margin:0 10px 0 0;border-right:2px solid rgba(255,255,255,.42);border-top:2px solid rgba(255,255,255,.42);border-radius:1px;transform:rotate(45deg)}
 .pvx{white-space:nowrap;position:fixed;left:50%;transform:translateX(-50%);bottom:max(18px,calc(env(safe-area-inset-bottom,0px) + 8px));z-index:99999;height:48px;padding:0 24px;border-radius:24px;border:1px solid rgba(255,255,255,.16);background:rgba(30,30,36,.72);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);color:#fff;font:700 16px -apple-system,BlinkMacSystemFont,'SF Pro Text',Roboto,sans-serif}
 .nn-2b{display:flex;gap:10px;margin-top:14px}html body #app .scr.nnv .nn-2b .nn-cta{flex:1;margin:0}html body #app .scr.nnv .nn-2b .nn-sec{background:rgba(255,255,255,.12);color:#fff;box-shadow:none}.nn-sh .nn-sn{text-align:center;margin:8px 0 0}
 .nn-pw{position:absolute;inset:0;z-index:12;background:#0d0d11;opacity:0;transition:opacity .3s}.nn-pw.on{opacity:1}.nn-pw[hidden]{display:none}
