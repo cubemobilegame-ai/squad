@@ -5265,6 +5265,7 @@ html body #app .scr.nnv .nn-ta textarea::placeholder{color:rgba(255,255,255,.4);
 .nn-ch{display:flex;flex-wrap:wrap;gap:10px}.nn-c{all:unset;box-sizing:border-box;height:40px;min-width:46px;padding:0 16px;border-radius:20px;background:rgba(255,255,255,.1);font:600 15px/40px -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Rbt,Roboto,sans-serif;text-align:center;cursor:pointer;color:#fff}.nn-c.on{background:#b4f02a;color:#0b0b0e}
 .nn-ac.dim{opacity:.4}
 .scr.nwz.nzrun>*:not(.sheetbg){visibility:hidden}
+.nn-pw{overflow:auto}.nn-pw .scr.dv.n2{position:relative;isolation:isolate;overflow:hidden;min-height:100%;padding-bottom:90px}.nn-pw .dtop,.nn-pw .dpl{visibility:hidden}.nn-pxb{position:fixed;left:16px;top:calc(env(safe-area-inset-top,0px) + 12px);z-index:20}
 .nn-2b{display:flex;gap:10px;margin-top:14px}html body #app .scr.nnv .nn-2b .nn-cta{flex:1;margin:0}html body #app .scr.nnv .nn-2b .nn-sec{background:rgba(255,255,255,.12);color:#fff;box-shadow:none}.nn-sh .nn-sn{text-align:center;margin:8px 0 0}
 .nn-pw{position:absolute;inset:0;z-index:12;background:#0d0d11;opacity:0;transition:opacity .3s}.nn-pw.on{opacity:1}.nn-pw[hidden]{display:none}
 .nn-pph{position:absolute;left:0;right:0;top:0;height:68%;background:center 25%/cover no-repeat;-webkit-mask-image:linear-gradient(#000 0,#000 62%,transparent 100%);mask-image:linear-gradient(#000 0,#000 62%,transparent 100%)}.nn-pph:after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.4),transparent 22%)}
@@ -18067,9 +18068,12 @@ function ndView(){
       U();s.querySelector("#nnd").onclick=()=>{vib(8);shClose()}})};
   /* --- podgląd --- */
   const openPv=()=>{if(!D.ti)return;const w=q("#nnpw");w.hidden=false;const wh=when(),pl=D.pl?shortPl(D.pl):"",wo=who();
-    w.innerHTML=`<div class="nn-pph" style="background-image:url('${curU}')"></div><div class="nn-top"><button type="button" class="nn-g nn-x" id="nnpx" aria-label="${esc(t("cancel"))}">${I.x}</button></div>
-      <div class="nn-pc"><h1>${esc(D.ti)}</h1><div class="nn-pcd">${wh?`<p>${I.cal}<span>${esc(wh)}</span></p>`:""}${pl?`<p>${I.pin}<span>${esc(pl)}</span></p>`:""}${wo?`<p>${I.ppl}<span>${esc(wo)}</span></p>`:""}</div></div>`;
-    requestAnimationFrame(()=>w.classList.add("on"));const c=()=>{w.classList.remove("on");setTimeout(()=>{w.hidden=true},300)};w.querySelector("#nnpx").onclick=()=>{vib(8);c()};w.onclick=e=>{if(!e.target.closest("button"))c()}};
+    let st0=Date.now()+36e5;if(D.d){st0=new Date(D.d+"T"+pad(D.h)+":"+pad(D.m)+":00").getTime()||st0}
+    const fd={title:D.ti,place:D.pl||"",hostId:me(),hostNick:sget("nick")||"",hostAv:meAv(),startsAt:{toMillis:()=>st0},expiresAt:{toMillis:()=>st0+864e5},public:!!D.pub,fit:!!D.fit,repeat:D.rep&&D.rep!=="no"?D.rep:undefined};
+    let hero="";try{hero=nhero(fd,"PREVIEW",[],true,true,meAv())}catch(e){console.error(e)}
+    w.innerHTML=`<div class="scr dv n2 nnpvs"><div id="dvamb"><i class="ap"></i><i class="ap apb"></i></div><div id="cb">${hero}</div>${D.pl?`<div class="dvl n2x"><div class="mcd"><div class="mct"><small>${esc(t("mcPl"))}</small><b>${esc(D.pl.split(/,\s*/)[0])}</b>${D.pl.split(/,\s*/).slice(1).join(", ")?`<span>${esc(D.pl.split(/,\s*/).slice(1).join(", "))}</span>`:""}</div></div></div>`:""}</div><button type="button" class="nn-g nn-x nn-pxb" id="nnpx" aria-label="${esc(t("cancel"))}">${I.x}</button>`;
+    try{window.n2tk&&window.n2tk()}catch{}try{const pu=dropPh({...fd,id:"PREVIEW"});w.querySelectorAll("#dvamb .ap").forEach(e=>{e.style.backgroundImage='url("'+String(pu).replace(/"/g,"%22")+'")'})}catch{}
+    requestAnimationFrame(()=>w.classList.add("on"));const c=()=>{w.classList.remove("on");setTimeout(()=>{w.hidden=true},300)};w.querySelector("#nnpx").onclick=()=>{vib(8);c()};};
   q("#nnr1").onclick=()=>{vib(8);openWhen()};q("#nnr2").onclick=()=>{vib(8);openWhere()};q("#nnr3").onclick=()=>{vib(8);openWho()};q("#nnm").onclick=()=>{vib(8);openMore()};
   pv.onclick=()=>{if(!D.ti){vib([50,30,50]);return}vib(8);openPv()};
   q("#nnx").onclick=()=>{vib(8);try{document.activeElement&&document.activeElement.blur()}catch{}setTimeout(()=>{go("/");try{scrollTo(0,0)}catch{}[120,500,1200,2400].forEach(ms=>setTimeout(()=>{try{scrollTo(0,0);window.__fitCx&&window.__fitCx()}catch{}},ms))},180)};
