@@ -5266,6 +5266,7 @@ html body #app .scr.nnv .nn-ta textarea::placeholder{color:rgba(255,255,255,.4);
 .nn-ac.dim{opacity:.4}
 .scr.nwz.nzrun>*:not(.sheetbg){visibility:hidden}
 .nn-pw{overflow:auto}.nn-pw .scr.dv.n2{position:relative;isolation:isolate;overflow:hidden;min-height:100%;padding-bottom:90px}.nn-pw .dtop,.nn-pw .dpl{visibility:hidden}.nn-pxb{position:fixed;left:16px;top:calc(env(safe-area-inset-top,0px) + 12px);z-index:20}
+.pvx{white-space:nowrap;position:fixed;left:50%;transform:translateX(-50%);bottom:max(18px,calc(env(safe-area-inset-bottom,0px) + 8px));z-index:99999;height:48px;padding:0 24px;border-radius:24px;border:1px solid rgba(255,255,255,.16);background:rgba(30,30,36,.72);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);color:#fff;font:700 16px -apple-system,BlinkMacSystemFont,'SF Pro Text',Roboto,sans-serif}
 .nn-2b{display:flex;gap:10px;margin-top:14px}html body #app .scr.nnv .nn-2b .nn-cta{flex:1;margin:0}html body #app .scr.nnv .nn-2b .nn-sec{background:rgba(255,255,255,.12);color:#fff;box-shadow:none}.nn-sh .nn-sn{text-align:center;margin:8px 0 0}
 .nn-pw{position:absolute;inset:0;z-index:12;background:#0d0d11;opacity:0;transition:opacity .3s}.nn-pw.on{opacity:1}.nn-pw[hidden]{display:none}
 .nn-pph{position:absolute;left:0;right:0;top:0;height:68%;background:center 25%/cover no-repeat;-webkit-mask-image:linear-gradient(#000 0,#000 62%,transparent 100%);mask-image:linear-gradient(#000 0,#000 62%,transparent 100%)}.nn-pph:after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.4),transparent 22%)}
@@ -17968,10 +17969,26 @@ Object.assign(L.ja,{"nnTi": "ドロップに名前を付ける", "nnCd": "日付
 Object.assign(L.hi,{"nnTi": "ड्रॉप का नाम लिखें", "nnCd": "तारीख और समय", "nnPl": "जगह", "nnCr": "टोली", "nnGo": "ड्रॉप बनाएँ", "nnPv": "पूर्वावलोकन", "nnTm": "समय", "nnMo": "और विकल्प"});
 Object.assign(L.id,{"nnTi": "Beri nama drop", "nnCd": "Tanggal dan jam", "nnPl": "Tempat", "nnCr": "Geng", "nnGo": "Buat drop", "nnPv": "Pratinjau", "nnTm": "Jam", "nnMo": "Opsi lainnya"});
 Object.assign(L.tr,{"nnTi": "Drop'a ad ver", "nnCd": "Tarih ve saat", "nnPl": "Yer", "nnCr": "Ekip", "nnGo": "Drop oluştur", "nnPv": "Önizleme", "nnTm": "Saat", "nnMo": "Daha fazla seçenek"});
+Object.assign(L.pl,{"nnPvT": "To tylko podgląd", "nnPvX": "Wróć do tworzenia"});
+Object.assign(L.en,{"nnPvT": "This is just a preview", "nnPvX": "Back to editing"});
+Object.assign(L.es,{"nnPvT": "Solo es una vista previa", "nnPvX": "Volver a editar"});
+Object.assign(L.de,{"nnPvT": "Das ist nur eine Vorschau", "nnPvX": "Zurück zum Bearbeiten"});
+Object.assign(L.fr,{"nnPvT": "Ce n'est qu'un aperçu", "nnPvX": "Retour à la création"});
+Object.assign(L.it,{"nnPvT": "È solo un'anteprima", "nnPvX": "Torna alla modifica"});
+Object.assign(L.cs,{"nnPvT": "Je to jen náhled", "nnPvX": "Zpět k úpravám"});
+Object.assign(L.uk,{"nnPvT": "Це лише попередній перегляд", "nnPvX": "Назад до створення"});
+Object.assign(L.pt,{"nnPvT": "É só uma pré-visualização", "nnPvX": "Voltar à edição"});
+Object.assign(L.ru,{"nnPvT": "Это только предпросмотр", "nnPvX": "Назад к созданию"});
+Object.assign(L.hu,{"nnPvT": "Ez csak előnézet", "nnPvX": "Vissza a szerkesztéshez"});
+Object.assign(L.ar,{"nnPvT": "هذه معاينة فقط", "nnPvX": "العودة للتعديل"});
+Object.assign(L.ja,{"nnPvT": "プレビューです", "nnPvX": "作成に戻る"});
+Object.assign(L.hi,{"nnPvT": "यह सिर्फ़ पूर्वावलोकन है", "nnPvX": "वापस बनाने पर"});
+Object.assign(L.id,{"nnPvT": "Ini hanya pratinjau", "nnPvX": "Kembali mengedit"});
+Object.assign(L.tr,{"nnPvT": "Bu yalnızca önizleme", "nnPvX": "Düzenlemeye dön"});
 /* ---------- Nowy drop: pełnoekranowe zdjęcie + szklana karta (tytuł, kiedy, gdzie, ekipa); po utworzeniu dalej jak kreator (/new) ---------- */
 function ndView(){
   const cap=x=>{x=String(x||"");return x.charAt(0).toUpperCase()+x.slice(1)};
-  const D={ti:"",d:null,h:null,m:null,pl:"",pt:null,pk:0,cf:0,ids:[],gids:[],nm:[],rep:"no",pub:0,fit:0,ltr:0};
+  const D=window.__ndKeep&&window.__ndD?window.__ndD:{ti:"",d:null,h:null,m:null,pl:"",pt:null,pk:0,cf:0,ids:[],gids:[],nm:[],rep:"no",pub:0,fit:0,ltr:0};window.__ndKeep=0;try{S.items.delete("PREVIEW");delete S.ppl.PREVIEW}catch{}
   const SVG=(d,w=20,s=2)=>`<svg viewBox="0 0 24 24" width="${w}" height="${w}" fill="none" stroke="currentColor" stroke-width="${s}" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
   const I={x:SVG('<path d="M6 6l12 12M18 6L6 18"/>',20,2.4),dots:SVG('<circle cx="5.5" cy="12" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="18.5" cy="12" r="1.2" fill="currentColor"/>',22,2.2),cal:SVG('<rect x="4" y="5" width="16" height="15" rx="4"/><path d="M8 3v4M16 3v4M4 10h16"/>',19),pin:SVG('<path d="M12 21s6.5-5.6 6.5-11A6.5 6.5 0 0 0 5.5 10C5.5 15.4 12 21 12 21z"/><circle cx="12" cy="10" r="2.3"/>',19),ppl:SVG('<circle cx="9" cy="9" r="3.2"/><path d="M3.5 19c.6-3.2 2.7-4.8 5.5-4.8s4.9 1.6 5.5 4.8M16 6.3a3 3 0 0 1 0 5.8M17.5 14.4c1.9.6 3.1 2.2 3.5 4.6"/>',19),pl:SVG('<path d="M15 6l-6 6 6 6"/>',20,2.4),pr:SVG('<path d="M9 6l6 6-6 6"/>',20,2.4),mg:SVG('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',20),ok:SVG('<path d="M5 12.5l4.5 4.5L19 7.5"/>',16,3),glb:SVG('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3 3.2 3 13.8 0 17M12 3.5c-3 3.2-3 13.8 0 17"/>',20),map:SVG('<path d="M9 4L3.5 6.5v13L9 17l6 3 5.5-2.5v-13L15 7zM9 4v13M15 7v13"/>',20),cx:SVG('<path d="M7 7l10 10M17 7L7 17"/>',12,3),rep:SVG('<path d="M4 12a8 8 0 0113.5-5.8L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 01-13.5 5.8L4 15.5M4 20v-4.5h4.5"/>',20),clk:SVG('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',20),later:SVG('<path d="M4 12l16-7-6 15-3-6z"/>',20)};
   const E=h=>{const d=document.createElement("div");d.innerHTML=h;return d.firstElementChild};
@@ -18067,13 +18084,13 @@ function ndView(){
       s.querySelector("#nnpu").onclick=()=>{if(!D.pub){if(D.fit){vib([50,30,50]);return toast(t("fitPubX"))}if(!pubOk()){vib([50,30,50]);return toast(t(sget("pub16")==="no"?"pubLockT":"pubAgeT"))}if(sget("pubRules")!=="1"){vib([50,30,50]);return toast(t("prNeed"))}}vib(8);D.pub=D.pub?0:1;U();upd()};
       U();s.querySelector("#nnd").onclick=()=>{vib(8);shClose()}})};
   /* --- podgląd --- */
-  const openPv=()=>{if(!D.ti)return;const w=q("#nnpw");w.hidden=false;const wh=when(),pl=D.pl?shortPl(D.pl):"",wo=who();
+  const openPv=()=>{if(!D.ti)return;
     let st0=Date.now()+36e5;if(D.d){st0=new Date(D.d+"T"+pad(D.h)+":"+pad(D.m)+":00").getTime()||st0}
-    const fd={title:D.ti,place:D.pl||"",hostId:me(),hostNick:sget("nick")||"",hostAv:meAv(),startsAt:{toMillis:()=>st0},expiresAt:{toMillis:()=>st0+864e5},public:!!D.pub,fit:!!D.fit,repeat:D.rep&&D.rep!=="no"?D.rep:undefined};
-    let hero="";try{hero=nhero(fd,"PREVIEW",[],true,true,meAv())}catch(e){console.error(e)}
-    w.innerHTML=`<div class="scr dv n2 nnpvs"><div id="dvamb"><i class="ap"></i><i class="ap apb"></i></div><div id="cb">${hero}</div>${D.pl?`<div class="dvl n2x"><div class="mcd"><div class="mct"><small>${esc(t("mcPl"))}</small><b>${esc(D.pl.split(/,\s*/)[0])}</b>${D.pl.split(/,\s*/).slice(1).join(", ")?`<span>${esc(D.pl.split(/,\s*/).slice(1).join(", "))}</span>`:""}</div></div></div>`:""}</div><button type="button" class="nn-g nn-x nn-pxb" id="nnpx" aria-label="${esc(t("cancel"))}">${I.x}</button>`;
-    try{window.n2tk&&window.n2tk()}catch{}try{const pu=dropPh({...fd,id:"PREVIEW"});w.querySelectorAll("#dvamb .ap").forEach(e=>{e.style.backgroundImage='url("'+String(pu).replace(/"/g,"%22")+'")'})}catch{}
-    requestAnimationFrame(()=>w.classList.add("on"));const c=()=>{w.classList.remove("on");setTimeout(()=>{w.hidden=true},300)};w.querySelector("#nnpx").onclick=()=>{vib(8);c()};};
+    const mk=ms=>({toMillis:()=>ms,toDate:()=>new Date(ms),seconds:Math.floor(ms/1e3)}),nk=sget("nick")||"";
+    const fd={code:"PREVIEW",hostId:"pvhost",hostNick:nk,hostAv:meAv(),hostPh:sget("photo")||null,title:D.ti,place:D.pl||"",surprise:false,public:!!D.pub,fit:!!D.fit,repeat:D.rep&&D.rep!=="no"?D.rep:null,startsAt:mk(st0),expiresAt:mk(st0+864e5),createdAt:mk(Date.now())};
+    if(D.pt){fd.pt={la:D.pt.la,lo:D.pt.lo,ap:0};fd.geo={la:D.pt.la,lo:D.pt.lo}}
+    S.items.set("PREVIEW",fd);S.ppl=S.ppl||{};S.ppl.PREVIEW=[{id:"pvhost",nickname:nk||"?",status:"in",av:meAv(),ph:sget("photo")||null}];
+    window.__ndD=D;window.__ndKeep=1;window.__pvOn=1;go("/d/PREVIEW")};
   q("#nnr1").onclick=()=>{vib(8);openWhen()};q("#nnr2").onclick=()=>{vib(8);openWhere()};q("#nnr3").onclick=()=>{vib(8);openWho()};q("#nnm").onclick=()=>{vib(8);openMore()};
   pv.onclick=()=>{if(!D.ti){vib([50,30,50]);return}vib(8);openPv()};
   q("#nnx").onclick=()=>{vib(8);try{document.activeElement&&document.activeElement.blur()}catch{}setTimeout(()=>{go("/");try{scrollTo(0,0)}catch{}[120,500,1200,2400].forEach(ms=>setTimeout(()=>{try{scrollTo(0,0);window.__fitCx&&window.__fitCx()}catch{}},ms))},180)};
@@ -18084,7 +18101,7 @@ function ndView(){
     busy=1;cta.classList.add("ld");let ok=!!DEMO||!!D.pt||!!D.pk;if(!ok){try{const pt=await Promise.race([placeGeo(D.pl,lastPos()||null),new Promise(x=>setTimeout(()=>x(null),5000))]);ok=!!(pt&&pt.la!=null)}catch{ok=false}}
     if(!nn.isConnected)return;if(!ok){busy=0;cta.classList.remove("ld");toast(t("sayNoMap"));return openWhere()}
     sessionStorage.setItem("aiDrop",JSON.stringify({t:Date.now(),ti:D.ti,d:D.d,h:D.h,m:D.m,pl:D.pl,ids:D.ids,gids:D.gids,ltr:D.ltr&&!D.ids.length&&!D.gids.length?1:0,pt:D.pt||null,rep:D.rep||"no",pub:D.pub?1:0,fit:D.fit?1:0,step:0,run:1}));window.__from="/say";document.documentElement.classList.add("nosl");go("/new")};
-  upd();
+  if(D.ti){ti.value=D.ti;fit1();phT()}upd();
 }
 
 function mapDropView(){
@@ -18383,7 +18400,11 @@ function fitCardMount(code,ref,d0,owner){
   unsubs.push(onSnapshot(collection(ref,"votes"),sn=>{V={};VT={};sn.docs.forEach(x=>{V[x.id]=x.data().days||[];VT[x.id]=x.data().at?.toMillis?.()||Date.now()});draw()},()=>{}));
   unsubs.push(onSnapshot(collection(ref,"participants"),sn=>{P=sn.docs.map(x=>({...x.data(),id:x.id}));draw()},()=>{}));
   every(draw,15000);draw()}
-async function dropView(code){window.__askOn=0;
+/* podgląd nowego dropa: prawdziwa strona dropa z danymi z kreatora; zapisy zablokowane */
+function pvMode2(){if(window.__pvT)return;const lv=()=>{try{S.items.delete("PREVIEW");delete S.ppl.PREVIEW}catch{}document.querySelectorAll(".pvx").forEach(e=>e.remove());clearInterval(window.__pvT);window.__pvT=0;document.removeEventListener("click",gd,true)};
+  const gd=e=>{if(gp()!=="/d/PREVIEW")return;if(e.target.closest(".pvx"))return;if(e.target.closest(".dtop .bk:not(.ic)"))return;const b=e.target.closest("button,a,[role=button],.rb,.mcd,.mapr,.map");if(!b||!b.closest(".scr.dv"))return;e.stopPropagation();e.preventDefault();vib([20,30]);toast(t("nnPvT"))};
+  document.addEventListener("click",gd,true);window.__pvT=setInterval(()=>{if(gp()!=="/d/PREVIEW")lv();else if(!document.querySelector(".pvx")&&document.querySelector(".scr.dv")){const x=document.createElement("button");x.type="button";x.className="pvx";x.innerHTML=t("nnPvX");x.onclick=()=>{vib(8);history.length>1?history.back():go("/say")};document.body.append(x)}},250)}
+async function dropView(code){window.__askOn=0;if(code==="PREVIEW")pvMode2();
   nsSeenDrop(code);
   /* szybki start: drop znamy już z listy czatów/dropów – pokazujemy od razu, bez ekranu ładowania; dane i tak odświeżają się na żywo */
   const pc0=S.items.get(code),fast=!!(pc0&&typeof pc0.startsAt?.toMillis==="function"&&typeof pc0.expiresAt?.toMillis==="function"&&pc0.expiresAt.toMillis()>Date.now());
@@ -18534,7 +18555,7 @@ async function dropView(code){window.__askOn=0;
   unsubs.push(onSnapshot(collection(ref,"photos"),s=>{PH=s.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>(a.createdAt?.toMillis?.()||0)-(b.createdAt?.toMillis?.()||0));drawAlbum()},()=>{}));
   if(d.fit||(d.fitDone&&d.fitDone.f))fitCardMount(code,ref,d,d.hostId);
   const sig=x=>[x.title,x.place,x.startsAt?.toMillis?.(),!!x.surprise,x.pot?x.pot.a+x.pot.c:""].join("|"),sig0=sig(d);
-  unsubs.push(onSnapshot(ref,x=>{if(!x.exists())return gone();try{const xp=x.data().pot||null;if(JSON.stringify(xp)!==JSON.stringify(d.pot||null)){if(xp)d.pot=xp;else delete d.pot;subPaid();n2draw()}}catch{}if(sig(x.data())!==sig0){/* najpierw aktualizujemy lokalną kopię dropa – inaczej ponowne rysowanie bierze starą godzinę, widzi „zmianę” jeszcze raz i pętla miga ekranem oraz mnoży komunikaty */try{S.items.set(code,{...(S.items.get(code)||{}),...x.data(),id:code})}catch{}if(!isHost&&Date.now()-(window.__dcT||0)>4000){window.__dcT=Date.now();toast(t("dropChanged"))}dropView(code)}},()=>{}));
+  unsubs.push(onSnapshot(ref,x=>{if(!x.exists())return code==="PREVIEW"?void 0:gone();try{const xp=x.data().pot||null;if(JSON.stringify(xp)!==JSON.stringify(d.pot||null)){if(xp)d.pot=xp;else delete d.pot;subPaid();n2draw()}}catch{}if(sig(x.data())!==sig0){/* najpierw aktualizujemy lokalną kopię dropa – inaczej ponowne rysowanie bierze starą godzinę, widzi „zmianę” jeszcze raz i pętla miga ekranem oraz mnoży komunikaty */try{S.items.set(code,{...(S.items.get(code)||{}),...x.data(),id:code})}catch{}if(!isHost&&Date.now()-(window.__dcT||0)>4000){window.__dcT=Date.now();toast(t("dropChanged"))}dropView(code)}},()=>{}));
   if(!isHost&&d.surprise){const ms=d.startsAt.toMillis()-36e5-Date.now();if(ms>0&&ms<2e9){const TT=setTimeout(()=>{if(gp()==="/d/"+code){dropView(code)}},ms+500);unsubs.push(()=>clearTimeout(TT))}}
   drawAlbum();
   if(SAFE&&logged&&(isHost||mine)&&Date.now()>=start)safeBtn(d,code,P);
