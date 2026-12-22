@@ -5264,9 +5264,12 @@ html body #app .scr.nnv .nn-ta textarea::placeholder{color:rgba(255,255,255,.4);
 .nn-sub{padding:10px 8px 2px}.nn-sub[hidden]{display:none}.nn-sub p{font:400 13px/1.4 -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Rbt,Roboto,sans-serif;color:rgba(255,255,255,.55);margin:8px 0 0}
 .nn-ch{display:flex;flex-wrap:wrap;gap:10px}.nn-c{all:unset;box-sizing:border-box;height:40px;min-width:46px;padding:0 16px;border-radius:20px;background:rgba(255,255,255,.1);font:600 15px/40px -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Rbt,Roboto,sans-serif;text-align:center;cursor:pointer;color:#fff}.nn-c.on{background:#b4f02a;color:#0b0b0e}
 .nn-ac.dim{opacity:.4}
+.scr.nwz.nzrun>*:not(.sheetbg){visibility:hidden}
+.nn-2b{display:flex;gap:10px;margin-top:14px}html body #app .scr.nnv .nn-2b .nn-cta{flex:1;margin:0}html body #app .scr.nnv .nn-2b .nn-sec{background:rgba(255,255,255,.12);color:#fff;box-shadow:none}.nn-sh .nn-sn{text-align:center;margin:8px 0 0}
 .nn-pw{position:absolute;inset:0;z-index:12;background:#0d0d11;opacity:0;transition:opacity .3s}.nn-pw.on{opacity:1}.nn-pw[hidden]{display:none}
-.nn-pc{position:absolute;left:24px;right:24px;bottom:max(44px,calc(env(safe-area-inset-bottom,0px) + 20px));z-index:4;display:flex;flex-direction:column;gap:14px}
-.nn-pc h1{font:800 34px/1.08 Nun,Rbt,Roboto,system-ui,sans-serif;letter-spacing:-.03em;margin:0 0 6px;color:#fff;text-wrap:balance;word-break:break-word}
+.nn-pph{position:absolute;left:0;right:0;top:0;height:68%;background:center 25%/cover no-repeat;-webkit-mask-image:linear-gradient(#000 0,#000 62%,transparent 100%);mask-image:linear-gradient(#000 0,#000 62%,transparent 100%)}.nn-pph:after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.4),transparent 22%)}
+.nn-pc{position:absolute;left:20px;right:20px;bottom:max(36px,calc(env(safe-area-inset-bottom,0px) + 20px));z-index:4;display:flex;flex-direction:column;gap:16px}.nn-pcd{display:flex;flex-direction:column;gap:12px;padding:18px 18px;border-radius:28px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}.nn-pcd:empty{display:none}
+.nn-pc h1{text-shadow:0 2px 18px rgba(0,0,0,.45);font:800 34px/1.08 Nun,Rbt,Roboto,system-ui,sans-serif;letter-spacing:-.03em;margin:0 0 6px;color:#fff;text-wrap:balance;word-break:break-word}
 .nn-pc p{display:flex;align-items:center;gap:12px;margin:0;font:500 17px/1.3 -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Rbt,Roboto,sans-serif;color:rgba(255,255,255,.92)}.nn-pc p svg{flex:none;opacity:.85}
 @media (prefers-reduced-motion:reduce){.nn-bg,.nn-sh,.nn-dim,.nn-pw{transition:none}}
 html body #app .scr.nnv .nn-main .nn-cta{margin:0 16px}
@@ -18064,8 +18067,8 @@ function ndView(){
       U();s.querySelector("#nnd").onclick=()=>{vib(8);shClose()}})};
   /* --- podgląd --- */
   const openPv=()=>{if(!D.ti)return;const w=q("#nnpw");w.hidden=false;const wh=when(),pl=D.pl?shortPl(D.pl):"",wo=who();
-    w.innerHTML=`<div class="nn-bgw"><div class="nn-bg on" style="--p:url('${curU}')"><div class="bl"></div><div class="ph"></div></div></div><div class="nn-scrim"></div><div class="nn-top"><button type="button" class="nn-g nn-x" id="nnpx" aria-label="${esc(t("cancel"))}">${I.x}</button></div>
-      <div class="nn-pc"><h1>${esc(D.ti)}</h1>${wh?`<p>${I.cal}<span>${esc(wh)}</span></p>`:""}${pl?`<p>${I.pin}<span>${esc(pl)}</span></p>`:""}${wo?`<p>${I.ppl}<span>${esc(wo)}</span></p>`:""}</div>`;
+    w.innerHTML=`<div class="nn-pph" style="background-image:url('${curU}')"></div><div class="nn-top"><button type="button" class="nn-g nn-x" id="nnpx" aria-label="${esc(t("cancel"))}">${I.x}</button></div>
+      <div class="nn-pc"><h1>${esc(D.ti)}</h1><div class="nn-pcd">${wh?`<p>${I.cal}<span>${esc(wh)}</span></p>`:""}${pl?`<p>${I.pin}<span>${esc(pl)}</span></p>`:""}${wo?`<p>${I.ppl}<span>${esc(wo)}</span></p>`:""}</div></div>`;
     requestAnimationFrame(()=>w.classList.add("on"));const c=()=>{w.classList.remove("on");setTimeout(()=>{w.hidden=true},300)};w.querySelector("#nnpx").onclick=()=>{vib(8);c()};w.onclick=e=>{if(!e.target.closest("button"))c()}};
   q("#nnr1").onclick=()=>{vib(8);openWhen()};q("#nnr2").onclick=()=>{vib(8);openWhere()};q("#nnr3").onclick=()=>{vib(8);openWho()};q("#nnm").onclick=()=>{vib(8);openMore()};
   pv.onclick=()=>{if(!D.ti){vib([50,30,50]);return}vib(8);openPv()};
@@ -18073,6 +18076,7 @@ function ndView(){
   /* utworzenie: tytuł → termin → miejsce, potem jak dotąd (kreator /new tworzy drop i wysyła zaproszenia) */
   let busy=0;cta.onclick=async()=>{if(busy)return;vib(12);if(!D.ti){vib([50,30,50]);toast(t("nzNeed"));try{ti.focus()}catch{}return}
     if(!D.d){vib(8);return openWhen()}if(!D.pl){vib([50,30,50]);return openWhere()}
+    if(!D.ids.length&&!D.gids.length&&!D.ltr&&!D.pub&&!D.fit&&!cta.dataset.ok){shOpen(`<div class="nn-grab"></div><h2>${esc(t("nzAskT"))}</h2><p class="nn-sn">${esc(t("nzAskD"))}</p><div class="nn-2b"><button type="button" class="nn-cta nn-sec" id="nnaN">${esc(t("nzAskN"))}</button><button type="button" class="nn-cta" id="nnaY">${esc(t("nzAskY"))}</button></div>`,s=>{s.querySelector("#nnaN").onclick=()=>{vib(8);shClose();setTimeout(openWho,260)};s.querySelector("#nnaY").onclick=()=>{vib(10);D.ltr=1;cta.dataset.ok="1";shClose();cta.onclick()}});return}
     busy=1;cta.classList.add("ld");let ok=!!DEMO||!!D.pt||!!D.pk;if(!ok){try{const pt=await Promise.race([placeGeo(D.pl,lastPos()||null),new Promise(x=>setTimeout(()=>x(null),5000))]);ok=!!(pt&&pt.la!=null)}catch{ok=false}}
     if(!nn.isConnected)return;if(!ok){busy=0;cta.classList.remove("ld");toast(t("sayNoMap"));return openWhere()}
     sessionStorage.setItem("aiDrop",JSON.stringify({t:Date.now(),ti:D.ti,d:D.d,h:D.h,m:D.m,pl:D.pl,ids:D.ids,gids:D.gids,ltr:D.ltr&&!D.ids.length&&!D.gids.length?1:0,pt:D.pt||null,rep:D.rep||"no",pub:D.pub?1:0,fit:D.fit?1:0,step:0,run:1}));window.__from="/say";document.documentElement.classList.add("nosl");go("/new")};
