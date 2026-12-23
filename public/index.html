@@ -19381,7 +19381,7 @@ function dropBannerWeb(code,d,P){try{
 window.shareDrop=c=>{const d=S.items.get(c)||(typeof PUB!=="undefined"&&((PUB.items&&PUB.items.get&&PUB.items.get(c))||(PUB.list||[]).find(x=>x.id===c)));if(d)openShare("d",{...d,P:S.ppl[c]||[]})};
 const dStarted=o=>{try{return o&&o.startsAt&&o.startsAt.toMillis()<=Date.now()}catch{return false}};
 function openShare(k,o,first){const G=k==="g",url=base()+(G?"/g/":"/d/")+o.id;if(!G&&dStarted(o)){vib([30,30]);return toast(t("invClosed"))}
-  shareSheet({grp:G,qr:!!first,later:!!first,title:t(G?"shTG":"shT"),url,txt:G?t("shTxtG",o.name,url):t("shTxt",o.title,o.surprise?t("surP").toLowerCase():o.place,when(o.startsAt.toMillis()),url,o.hostNick||sget("nick")),noImg:!!first,head:G?o.name:o.title,invL:t(G?"invG":"invD"),fname:"squad-"+o.id+".jpg",make:first?null:()=>makeInviteH(k,o),ar:undefined,opts:[],
+  shareSheet({grp:G,qr:!!first,later:!!first,title:t(G?"shTG":"shT"),url,txt:G?t("shTxtG",o.name,url):t("shTxt",o.title,o.surprise?t("surP").toLowerCase():o.place,when(o.startsAt.toMillis()),url,o.hostNick||sget("nick")),noImg:!!first,head:G?o.name:o.title,invL:t(G?"invG":"invD"),fname:"squad-"+o.id+".jpg",make:()=>makeInviteH(k,o),ar:undefined,opts:[],
   kc:auth.currentUser&&!auth.currentUser.isAnonymous?{kind:k,code:o.id,title:G?o.name:o.title,inSet:new Set([o.hostId||o.ownerId,...(o.P||o.M||[]).map(p=>p.id)])}:null,kgrp:!G&&S.groups.size?()=>sendToGroup(o,o.id):null})}
 function openCollage(o,PH){shareSheet({title:t("colT"),url:null,txt:t("colTxt",o.title),fname:"squad-album-"+o.id+".jpg",make:st=>makeCollage(o,PH,st),
   opts:[],big:true})}
@@ -19397,7 +19397,7 @@ function shareSheet({title,url,txt,fname,make,opts,kon,kc,kgrp,noImg,head,invL,q
   let blob=null,ready=Promise.resolve(),gen=0;const W=s.querySelector("#shw");
   const render=()=>{const my=++gen;W.classList.add("ld");W.style.aspectRatio=ar||(st.fmt==="post"?"4/5":"9/16");
     ready=make(st).then(b=>{if(my!==gen||!b)return;blob=b;const i=s.querySelector("#shi");i.onload=()=>{W.classList.remove("ld");s.querySelector("#shl")?.remove()};i.src=URL.createObjectURL(b)}).catch(()=>{})};
-  if(!noImg)render();
+  if(!noImg)render();else if(make)ready=make(st).then(b=>{blob=b}).catch(()=>{});
   s.querySelectorAll(".chips").forEach(row=>row.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{const k=row.dataset.k;if(st[k]===c.dataset.v)return;st[k]=c.dataset.v;sset("sh_"+k,st[k]);
     row.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===c));vib(8);sfx("react");render()}));
   const copy=async()=>{if(!url)return false;try{await navigator.clipboard.writeText(url);return true}catch{return false}};
