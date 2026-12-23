@@ -19402,7 +19402,7 @@ function shareSheet({title,url,txt,fname,make,opts,kon,kc,kgrp,noImg,head,invL,q
     row.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===c));vib(8);sfx("react");render()}));
   const copy=async()=>{if(!url)return false;try{await navigator.clipboard.writeText(url);return true}catch{return false}};
   const open=u=>{const a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener";document.body.append(a);a.click();a.remove()};
-  const save=async()=>{await ready;if(!blob)return false;const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fname;document.body.append(a);a.click();a.remove();return true};
+  const save=async()=>{await ready;if(!blob)return false;{const f=new File([blob],fname,{type:"image/jpeg"});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return true}catch(e){if(e&&e.name==="AbortError")return false}}}const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fname;document.body.append(a);a.click();a.remove();return true};
   const sys=async withImg=>{await ready;if(!navigator.share)return false;const d={text:txt};
     if(withImg&&blob){const f=[new File([blob],fname,{type:"image/jpeg"})];if(navigator.canShare?.({files:f}))d.files=f}if(!d.files&&url)d.url=url;
     try{await navigator.share(d);return true}catch(e){return e?.name==="AbortError"}};
