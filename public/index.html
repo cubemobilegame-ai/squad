@@ -5315,11 +5315,19 @@ html body #app .scr.nnv .nn-main .nn-cta{margin:0 16px}
 html body #app .scr.nnv .nn-sh .nn-cta.nn-sd{margin:20px 0 0;box-shadow:none}
 html body #app .scr.nnv .nn-tw textarea{all:unset;font-size:34px!important;line-height:1.12!important;box-sizing:border-box;display:block;width:100%;height:42px;max-height:76px;resize:none;text-align:center;color:#fff;-webkit-text-fill-color:#fff;caret-color:#b4f02a;font:800 34px/1.12 Nunito,-apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:-.03em;white-space:pre-wrap;word-break:break-word;overflow:hidden}
 html body #app .scr.nnv .nn-tw textarea::placeholder{color:rgba(255,255,255,.5);-webkit-text-fill-color:rgba(255,255,255,.5);opacity:1;font-size:30px!important}
+/* górne przyciski (wstecz, ⋯, Podgląd) jak systemowy „Wyzeruj” z iOS: lekkie szkło, połysk tylko u góry i u dołu, cienka ciemna linia po bokach */
+html body #app .scr.nnv .nn-top .nn-x,html body #app .scr.nnv .nn-top .nn-pv{position:relative;overflow:visible!important;background:rgba(88,88,94,.34)!important;-webkit-backdrop-filter:blur(14px) saturate(1.25)!important;backdrop-filter:blur(14px) saturate(1.25)!important;box-shadow:none!important;border:0!important}
+html body #app .scr.nnv .nn-top .nn-pv,html body #app .scr.nnv .nn-top .nn-pv.dis{font-weight:400;font-size:17px;color:#fff!important;padding:0 17px;opacity:1!important}
+html body #app .scr.nnv .nn-top :is(.nn-x,.nn-pv)::before{content:"";position:absolute!important;inset:0!important;border-radius:inherit!important;pointer-events:none!important;background:none!important;border:0!important;opacity:1!important;box-shadow:inset 0 1px .6px rgba(255,255,255,.42),inset 0 -1px .6px rgba(255,255,255,.34),inset 0 5px 6px -4px rgba(255,255,255,.2),inset 0 -5px 6px -4px rgba(255,255,255,.14)!important;-webkit-mask-image:linear-gradient(90deg,transparent 1px,rgba(0,0,0,.55) 14%,#000 32%,#000 68%,rgba(0,0,0,.55) 86%,transparent calc(100% - 1px))!important;mask-image:linear-gradient(90deg,transparent 1px,rgba(0,0,0,.55) 14%,#000 32%,#000 68%,rgba(0,0,0,.55) 86%,transparent calc(100% - 1px))!important}
+html body #app .scr.nnv .nn-top :is(.nn-x,.nn-pv)::after{content:"";position:absolute!important;inset:-.5px!important;border-radius:999px!important;pointer-events:none!important;border:.6px solid rgba(0,0,0,.55)!important;background:none!important;box-shadow:none!important;opacity:1!important;-webkit-mask-image:linear-gradient(90deg,#000 0 6px,transparent 24px calc(100% - 24px),#000 calc(100% - 6px))!important;mask-image:linear-gradient(90deg,#000 0 6px,transparent 24px calc(100% - 24px),#000 calc(100% - 6px))!important}
+html body #app .scr.nnv .nn-top :is(.nn-x,.nn-pv):active{background:rgba(255,255,255,.2)!important}
 /* tytuł w osobnym polu nad listą (kiedy, gdzie, ekipa); wszystkie pola tej samej szerokości co przycisk */
 html body #app .scr.nnv .nn-main .nn-card{margin:0 16px}
 html body #app .scr.nnv .nn-main .nn-tf{position:relative;margin-bottom:-13px;border-radius:34px!important}
-html body #app .scr.nnv .nn-tf .nn-tw{height:auto!important;min-height:68px;padding:13px 24px}
-html body #app .scr.nnv .nn-tf.has .nn-tw{padding:13px 54px}
+html body #app .scr.nnv .nn-tf .nn-tw{height:auto!important;min-height:68px;padding:8px 24px}
+html body #app .scr.nnv .nn-tf.has .nn-tw{padding:8px 54px}
+html body #app .scr.nnv .nn-ct{position:absolute;left:8px;top:50%;width:44px;margin-top:-7px;display:none;text-align:center;font:500 11px/14px -apple-system,BlinkMacSystemFont,'SF Pro Text',Rbt,Roboto,sans-serif;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.5);pointer-events:none}
+html body #app .scr.nnv .nn-tf.has .nn-ct{display:block}html body #app .scr.nnv .nn-tf.full .nn-ct{color:#fff;font-weight:700}
 html body #app .scr.nnv .nn-tf .nn-tw textarea{max-height:90px!important}
 html body #app .scr.nnv .nn-tf.lg .nn-tw textarea{font-size:26px!important}
 html body #app .scr.nnv .nn-lc .nn-r:first-child{border-top:0!important}
@@ -18061,7 +18069,7 @@ function ndView(){
   const row=(k,ic,lab)=>`<button type="button" class="nn-r" id="nnr${k}"><span class="nn-ri">${ic}</span><b>${esc(lab)}</b></button>`;
   view(`<div class="scr nnv nn-root" id="nn" style="--nnh:${H0}px;--k:${(H0/852).toFixed(3)}"><div class="nn-bgw"><div class="nn-bg"><div class="bl"></div><div class="ph"></div></div><div class="nn-bg"><div class="bl"></div><div class="ph"></div></div></div><div class="nn-scrim"></div>
     <div class="nn-top"><button type="button" class="bk ic nn-x" id="nnx" aria-label="${esc(t("cancel"))}">${I.x}</button><div class="nn-tr"><button type="button" class="bk ic nn-x" id="nnm" aria-label="${esc(t("nnMo"))}">${I.dots}</button><button type="button" class="nn-pv dis" id="nnpv">${esc(t("nnPv"))}</button></div></div>
-    <div class="nn-main"><div class="nn-card nn-tf"><div class="nn-tw"><textarea id="nnti" rows="1" maxlength="40" placeholder="${esc(t("nnTi"))}" aria-label="${esc(t("nnTi"))}" autocomplete="off" autocapitalize="sentences" enterkeyhint="done"></textarea></div><button type="button" class="nn-tx" id="nntx" aria-label="${esc(t("nnClr"))}"><i>${I.cx}</i></button></div><div class="nn-card nn-lc">${row(1,I.cal,t("nnCd"))}${row(2,I.pin,t("nnPl"))}${row(3,I.ppl,t("nnCr"))}</div><button type="button" class="nn-cta off" id="nnc">${esc(t("nnGo"))}</button></div>
+    <div class="nn-main"><div class="nn-card nn-tf"><div class="nn-tw"><textarea id="nnti" rows="1" maxlength="40" placeholder="${esc(t("nnTi"))}" aria-label="${esc(t("nnTi"))}" autocomplete="off" autocapitalize="sentences" enterkeyhint="done"></textarea></div><small class="nn-ct" id="nnct" aria-hidden="true"></small><button type="button" class="nn-tx" id="nntx" aria-label="${esc(t("nnClr"))}"><i>${I.cx}</i></button></div><div class="nn-card nn-lc">${row(1,I.cal,t("nnCd"))}${row(2,I.pin,t("nnPl"))}${row(3,I.ppl,t("nnCr"))}</div><button type="button" class="nn-cta off" id="nnc">${esc(t("nnGo"))}</button></div>
     <div class="nn-dim" id="nndim"></div><div class="nn-sh" id="nnsh" role="dialog" aria-modal="true"></div><div class="nn-pw" id="nnpw" hidden></div></div>`);
   const nn=document.querySelector("#nn"),q=s=>nn.querySelector(s),ti=q("#nnti"),cta=q("#nnc"),pv=q("#nnpv"),SH=q("#nnsh"),DM=q("#nndim"),lay=[...nn.querySelectorAll(".nn-bg")];
   try{const vv=window.visualViewport;if(vv){const f=()=>{if(!nn.isConnected)return;nn.style.setProperty("--kb",Math.max(0,innerHeight-vv.height-vv.offsetTop)+"px")};vv.addEventListener("resize",f);vv.addEventListener("scroll",f)}}catch{}
@@ -18072,7 +18080,15 @@ function ndView(){
   const when=()=>{if(D.fit)return cap(t("mdFit"));if(!D.d)return"";const td=ymd(new Date()),tw=ymd(new Date(Date.now()+864e5)),a=D.d===td?cap(String(t("today")).toLocaleLowerCase(LANG)):D.d===tw?cap(String(t("tomorrow")).toLocaleLowerCase(LANG)):new Date(D.d+"T12:00").toLocaleDateString(LANG,{weekday:"short",day:"numeric",month:"short"});return a+", "+pad(D.h)+":"+pad(D.m)};
   const who=()=>{const n=D.nm.length;if(n)return n>2?D.nm.slice(0,2).join(", ")+" +"+(n-2):D.nm.join(", ");if(D.pub)return t("sayPub");if(D.ltr)return t("mdLater");return""};
   const upd=()=>{const has=!!D.ti;cta.classList.toggle("off",!has);pv.classList.toggle("dis",!has);q("#nnr1 b").textContent=when()||t("nnCd");q("#nnr2 b").textContent=D.pl?shortPl(D.pl):t("nnPl");q("#nnr3 b").textContent=who()||t("nnCr")};
-  const fit1=()=>{const tf=q(".nn-tf");tf.classList.toggle("has",!!ti.value);tf.classList.remove("lg");ti.style.height="0";if(ti.scrollHeight>80){tf.classList.add("lg")}ti.style.height=Math.min(ti.scrollHeight,90)+"px";ti.scrollTop=0;requestAnimationFrame(()=>{ti.scrollTop=0})};
+  /* tytuł: licznik znaków i idealne wyśrodkowanie w pionie – liczone od widocznego kształtu liter (góra pierwszej i dół ostatniej linii), a nie od wysokości wiersza */
+  const mcx=document.createElement("canvas").getContext("2d");
+  const fit1=()=>{const tf=q(".nn-tf"),v=ti.value,MAX=ti.maxLength;tf.classList.toggle("has",!!v);tf.classList.toggle("full",v.length>=MAX);q("#nnct").textContent=v.length+"/"+MAX;tf.classList.remove("lg");ti.style.height="0";
+    let fs=v?34:30;if(v&&ti.scrollHeight>80){tf.classList.add("lg");fs=26}
+    const lh=fs*1.12,n=v?Math.max(1,Math.min(3,Math.round(ti.scrollHeight/lh-.1))):1;ti.style.height=n*lh+"px";ti.scrollTop=0;requestAnimationFrame(()=>{ti.scrollTop=0});
+    try{mcx.font="800 "+fs+"px Nun,Rbt,Roboto,system-ui,sans-serif";const W=ti.clientWidth,wd=x=>mcx.measureText(x).width-x.length*fs*.03,L=[];(v.trim()||ti.placeholder).split(/\s+/).forEach(w=>{const k=L.length-1;if(k>=0&&(n===1||wd(L[k]+" "+w)<=W))L[k]+=" "+w;else L.push(w)});
+      const F=mcx.measureText(L[0]),E=mcx.measureText(L[L.length-1]),fa=F.fontBoundingBoxAscent,fd=F.fontBoundingBoxDescent,bl=(lh-fa-fd)/2+fa,up=bl-F.actualBoundingBoxAscent,dn=lh-bl-Math.max(0,E.actualBoundingBoxDescent);
+      const dy=(dn-up)/2;ti.style.transform=isFinite(dy)?"translateY("+dy.toFixed(2)+"px)":""}catch{}};
+  try{document.fonts.load("800 34px Nun").then(()=>nn.isConnected&&fit1())}catch{}fit1();
   /* ✕ czyści tytuł i zostawia klawiaturę */
   q("#nntx").addEventListener("pointerdown",e=>e.preventDefault());q("#nntx").onclick=()=>{ti.value="";ti.dispatchEvent(new Event("input"));ti.focus()};
   let pt=0;ti.addEventListener("input",()=>{if(/\n/.test(ti.value))ti.value=ti.value.replace(/\n+/g," ");fit1();D.ti=clean(ti.value).trim();clearTimeout(pt);pt=setTimeout(phT,260);upd()});
