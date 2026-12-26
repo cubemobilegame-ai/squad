@@ -5315,6 +5315,19 @@ html body #app .scr.nnv .nn-main .nn-cta{margin:0 16px}
 html body #app .scr.nnv .nn-sh .nn-cta.nn-sd{margin:20px 0 0;box-shadow:none}
 html body #app .scr.nnv .nn-tw textarea{all:unset;font-size:34px!important;line-height:1.12!important;box-sizing:border-box;display:block;width:100%;height:42px;max-height:76px;resize:none;text-align:center;color:#fff;-webkit-text-fill-color:#fff;caret-color:#b4f02a;font:800 34px/1.12 Nunito,-apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:-.03em;white-space:pre-wrap;word-break:break-word;overflow:hidden}
 html body #app .scr.nnv .nn-tw textarea::placeholder{color:rgba(255,255,255,.5);-webkit-text-fill-color:rgba(255,255,255,.5);opacity:1;font-size:30px!important}
+/* tytuł w osobnym polu nad listą (kiedy, gdzie, ekipa); wszystkie pola tej samej szerokości co przycisk */
+html body #app .scr.nnv .nn-main .nn-card{margin:0 16px}
+html body #app .scr.nnv .nn-main .nn-tf{position:relative;margin-bottom:-13px;border-radius:34px!important}
+html body #app .scr.nnv .nn-tf .nn-tw{height:auto!important;min-height:68px;padding:13px 24px}
+html body #app .scr.nnv .nn-tf.has .nn-tw{padding:13px 54px}
+html body #app .scr.nnv .nn-tf .nn-tw textarea{max-height:90px!important}
+html body #app .scr.nnv .nn-tf.lg .nn-tw textarea{font-size:26px!important}
+html body #app .scr.nnv .nn-lc .nn-r:first-child{border-top:0!important}
+html body #app .scr.nnv .nn-tx{all:unset;position:absolute;right:8px;top:50%;width:44px;height:44px;margin-top:-22px;display:none;place-items:center;cursor:pointer;color:#fff}
+html body #app .scr.nnv .nn-tf.has .nn-tx{display:grid}
+.nn-tx i{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center}.nn-tx:active i{background:rgba(255,255,255,.32)}
+html body #app .scr.nnv .nn-cta:not(.off):not(.nn-sec){color:#0b0b0e}
+.scr.nnv.nn-kb .nn-lc{display:none}html body #app .scr.nnv.nn-kb .nn-main .nn-tf{margin-bottom:0}
 .nn-fd{padding:18px 0;text-align:center;color:rgba(255,255,255,.55);font-size:15px}
 .nn-sl{display:flex;flex-direction:column}
 .scr.nnv .nn-us .nn-pi{background:rgba(255,255,255,.1)}
@@ -18010,6 +18023,7 @@ Object.assign(L.ja,{"nnTi": "ドロップに名前を付ける", "nnCd": "日付
 Object.assign(L.hi,{"nnTi": "ड्रॉप का नाम लिखें", "nnCd": "तारीख और समय", "nnPl": "जगह", "nnCr": "टोली", "nnGo": "ड्रॉप बनाएँ", "nnPv": "पूर्वावलोकन", "nnTm": "समय", "nnMo": "और विकल्प"});
 Object.assign(L.id,{"nnTi": "Beri nama drop", "nnCd": "Tanggal dan jam", "nnPl": "Tempat", "nnCr": "Geng", "nnGo": "Buat drop", "nnPv": "Pratinjau", "nnTm": "Jam", "nnMo": "Opsi lainnya"});
 Object.assign(L.tr,{"nnTi": "Drop'a ad ver", "nnCd": "Tarih ve saat", "nnPl": "Yer", "nnCr": "Ekip", "nnGo": "Drop oluştur", "nnPv": "Önizleme", "nnTm": "Saat", "nnMo": "Daha fazla seçenek"});
+Object.assign(L.pl,{nnClr:"Wyczyść"});Object.assign(L.en,{nnClr:"Clear"});Object.assign(L.es,{nnClr:"Borrar"});Object.assign(L.de,{nnClr:"Löschen"});Object.assign(L.fr,{nnClr:"Effacer"});Object.assign(L.it,{nnClr:"Cancella"});Object.assign(L.cs,{nnClr:"Vymazat"});Object.assign(L.uk,{nnClr:"Очистити"});Object.assign(L.pt,{nnClr:"Limpar"});Object.assign(L.ru,{nnClr:"Очистить"});Object.assign(L.hu,{nnClr:"Törlés"});Object.assign(L.ar,{nnClr:"مسح"});Object.assign(L.ja,{nnClr:"消去"});Object.assign(L.hi,{nnClr:"मिटाएँ"});Object.assign(L.id,{nnClr:"Hapus"});Object.assign(L.tr,{nnClr:"Temizle"});
 Object.assign(L.pl,{"nnPvT": "To tylko podgląd", "nnPvX": "Wróć do tworzenia"});
 Object.assign(L.en,{"nnPvT": "This is just a preview", "nnPvX": "Back to editing"});
 Object.assign(L.es,{"nnPvT": "Solo es una vista previa", "nnPvX": "Volver a editar"});
@@ -18037,7 +18051,7 @@ function ndView(){
   const row=(k,ic,lab)=>`<button type="button" class="nn-r" id="nnr${k}"><span class="nn-ri">${ic}</span><b>${esc(lab)}</b></button>`;
   view(`<div class="scr nnv nn-root" id="nn" style="--nnh:${H0}px;--k:${(H0/852).toFixed(3)}"><div class="nn-bgw"><div class="nn-bg"><div class="bl"></div><div class="ph"></div></div><div class="nn-bg"><div class="bl"></div><div class="ph"></div></div></div><div class="nn-scrim"></div>
     <div class="nn-top"><button type="button" class="bk ic nn-x" id="nnx" aria-label="${esc(t("cancel"))}">${I.x}</button><div class="nn-tr"><button type="button" class="bk ic nn-x" id="nnm" aria-label="${esc(t("nnMo"))}">${I.dots}</button><button type="button" class="nn-pv dis" id="nnpv">${esc(t("nnPv"))}</button></div></div>
-    <div class="nn-main"><div class="nn-card"><div class="nn-tw"><textarea id="nnti" rows="1" maxlength="40" placeholder="${esc(t("nnTi"))}" aria-label="${esc(t("nnTi"))}" autocomplete="off" autocapitalize="sentences" enterkeyhint="done"></textarea></div>${row(1,I.cal,t("nnCd"))}${row(2,I.pin,t("nnPl"))}${row(3,I.ppl,t("nnCr"))}</div><button type="button" class="nn-cta off" id="nnc">${esc(t("nnGo"))}</button></div>
+    <div class="nn-main"><div class="nn-card nn-tf"><div class="nn-tw"><textarea id="nnti" rows="1" maxlength="40" placeholder="${esc(t("nnTi"))}" aria-label="${esc(t("nnTi"))}" autocomplete="off" autocapitalize="sentences" enterkeyhint="done"></textarea></div><button type="button" class="nn-tx" id="nntx" aria-label="${esc(t("nnClr"))}"><i>${I.cx}</i></button></div><div class="nn-card nn-lc">${row(1,I.cal,t("nnCd"))}${row(2,I.pin,t("nnPl"))}${row(3,I.ppl,t("nnCr"))}</div><button type="button" class="nn-cta off" id="nnc">${esc(t("nnGo"))}</button></div>
     <div class="nn-dim" id="nndim"></div><div class="nn-sh" id="nnsh" role="dialog" aria-modal="true"></div><div class="nn-pw" id="nnpw" hidden></div></div>`);
   const nn=document.querySelector("#nn"),q=s=>nn.querySelector(s),ti=q("#nnti"),cta=q("#nnc"),pv=q("#nnpv"),SH=q("#nnsh"),DM=q("#nndim"),lay=[...nn.querySelectorAll(".nn-bg")];
   try{const vv=window.visualViewport;if(vv){const f=()=>{if(!nn.isConnected)return;nn.style.setProperty("--kb",Math.max(0,innerHeight-vv.height-vv.offsetTop)+"px")};vv.addEventListener("resize",f);vv.addEventListener("scroll",f)}}catch{}
@@ -18048,11 +18062,13 @@ function ndView(){
   const when=()=>{if(D.fit)return cap(t("mdFit"));if(!D.d)return"";const td=ymd(new Date()),tw=ymd(new Date(Date.now()+864e5)),a=D.d===td?cap(String(t("today")).toLocaleLowerCase(LANG)):D.d===tw?cap(String(t("tomorrow")).toLocaleLowerCase(LANG)):new Date(D.d+"T12:00").toLocaleDateString(LANG,{weekday:"short",day:"numeric",month:"short"});return a+", "+pad(D.h)+":"+pad(D.m)};
   const who=()=>{const n=D.nm.length;if(n)return n>2?D.nm.slice(0,2).join(", ")+" +"+(n-2):D.nm.join(", ");if(D.pub)return t("sayPub");if(D.ltr)return t("mdLater");return""};
   const upd=()=>{const has=!!D.ti;cta.classList.toggle("off",!has);pv.classList.toggle("dis",!has);q("#nnr1 b").textContent=when()||t("nnCd");q("#nnr2 b").textContent=D.pl?shortPl(D.pl):t("nnPl");q("#nnr3 b").textContent=who()||t("nnCr")};
-  const fit1=()=>{ti.style.height="0";ti.style.height=Math.min(ti.scrollHeight,76)+"px"};
+  const fit1=()=>{const tf=q(".nn-tf");tf.classList.toggle("has",!!ti.value);tf.classList.remove("lg");ti.style.height="0";if(ti.scrollHeight>80){tf.classList.add("lg")}ti.style.height=Math.min(ti.scrollHeight,90)+"px";ti.scrollTop=0;requestAnimationFrame(()=>{ti.scrollTop=0})};
+  /* ✕ czyści tytuł i zostawia klawiaturę */
+  q("#nntx").addEventListener("pointerdown",e=>e.preventDefault());q("#nntx").onclick=()=>{ti.value="";ti.dispatchEvent(new Event("input"));ti.focus()};
   let pt=0;ti.addEventListener("input",()=>{if(/\n/.test(ti.value))ti.value=ti.value.replace(/\n+/g," ");fit1();D.ti=clean(ti.value).trim();clearTimeout(pt);pt=setTimeout(phT,260);upd()});
   ti.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();ti.blur()}});
   ti.addEventListener("focus",()=>nn.classList.add("nn-kb"));ti.addEventListener("blur",()=>{nn.classList.remove("nn-kb");phT()});
-  nn.addEventListener("pointerdown",e=>{if(nn.classList.contains("nn-kb")&&!e.target.closest("#nnti"))ti.blur()});
+  nn.addEventListener("pointerdown",e=>{if(nn.classList.contains("nn-kb")&&!e.target.closest(".nn-tf"))ti.blur()});
   /* arkusze */
   let cl=[];const shClose=()=>{SH.classList.remove("on");DM.classList.remove("on");cl.forEach(f=>{try{f()}catch{}});cl=[];try{const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName))a.blur()}catch{}upd()};
   const shOpen=(html,bind)=>{try{ti.blur()}catch{}cl.forEach(f=>{try{f()}catch{}});cl=[];SH.innerHTML=html;SH.scrollTop=0;SH.classList.add("on");DM.classList.add("on");bind&&bind(SH);
