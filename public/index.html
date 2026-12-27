@@ -4490,7 +4490,7 @@ html:root:not([data-theme="light"]) body #app .bell.bell.bell,html:root:not([dat
 .lb img{touch-action:none;will-change:transform;transform-origin:50% 50%;-webkit-touch-callout:none;-webkit-user-select:none}
 .lb{touch-action:none}
 
-.sk .cpan>.grt:not([hidden]){margin-bottom:104px;position:relative;z-index:7}
+.sk .cpan>.grt:not([hidden]){margin-bottom:52px;position:relative;z-index:7}
 
 :root:not([data-theme="light"]) .tldr{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
 :root[data-theme="light"] .scr.prf.pf .srow .pcv{color:rgba(14,16,24,.36)!important}
@@ -19081,7 +19081,7 @@ async function chatView(code,g){
     b.dataset.n=M.length;b.dataset.mt=Math.max(+b.dataset.mt||0,...M.map(tms));drawDown();drawTyp();drawGrt()};
   const grtK="gr_"+(g?"g_":"")+code,GI=g?["👋","💬","😎"]:["👋","🙌","📍"];
   const drawGrt=()=>{const el=$("#grt");if(!el)return;const show=!!mine&&!!$("#mf")&&(!M.length||sget(grtK)!=="1")&&!M.some(m=>isMe(m.authorId));
-    if(!show){el.hidden=true;return}if(!el.dataset.k){el.dataset.k=1;el.innerHTML=[1,2,3,4,5,6].map(i=>`<button type="button" class="qkp" data-q="${i}">${esc(t("qk"+i))}</button>`).join("")}el.hidden=false};
+    if(!show){el.hidden=true;return}if(!el.dataset.k){el.dataset.k=1;el.innerHTML=[1,2,3,4,5,6].map(i=>`<button type="button" class="qkp iosb" data-q="${i}"><span class="ig" aria-hidden="true"><i></i><i></i><i></i></span><em>${esc(t("qk"+i))}</em></button>`).join("")}el.hidden=false};
   const drawDown=()=>{const el=$("#mdn");if(!el)return;el.hidden=below<1;el.querySelector("b").textContent=below};
   /* czat zawsze przyklejony do najnowszej wiadomości: także gdy dociągają się obrazki, otwiera klawiatura albo zwija grafika u góry */
   {const b=$("#msgs");if(b){let pin=true;const toEnd=()=>{if(pin)b.scrollTop=b.scrollHeight};
@@ -21038,7 +21038,7 @@ function peopleSheet(d,code){vib(8);const host=d.hostId===me(),ps=window.__cP||[
     const L2=[...all,...pend];
     s.querySelector("#dpl").innerHTML=L2.map(p=>`<div class="dpr${p.__h||p.id===me()?"":" dpt"}" data-u="${esc(p.id)}"><span class="avw" data-pu="${esc(p.id)}">${avc("",avIdx(p))}</span><div><b>${esc(p.nickname||"?")}${stBd(p.id)}${p.id===d.hostId&&d.official===true?ofb(d.hostId,1):""}</b>${p.id===d.hostId?`<small>★ ${t("pcOrg")}</small>`:""}</div>${p.__h?"":pill(p.status)}</div>`).join("")||`<p class="dhn">${t("dsNone")}</p>`;onlineDots(s.querySelector("#dpl"),".avw[data-pu]");
     const f=s.querySelector("#dpf");f.innerHTML="";
-    if(pend.length){if(left()>0)f.innerHTML=`<p class="dhn">${t("dsRemSent",Math.ceil(left()/36e5))}</p>`;else{f.innerHTML=`<div class="dsb"><button class="dsx a" id="dsr">${t("dsRem")}</button></div><p class="dhn">${t("dsRem12")}</p>`;
+    if(pend.length){if(left()>0)f.innerHTML=`<p class="dhn">${t("dsRemSent",Math.ceil(left()/36e5))}</p>`;else{f.innerHTML=`<div class="dsb"><button class="dsx a iosb" id="dsr">${IOSG}<span>${t("dsRem")}</span></button></div><p class="dhn">${t("dsRem12")}</p>`;
       f.querySelector("#dsr").onclick=async()=>{if(left()>0)return;const b=f.querySelector("#dsr");b.disabled=true;try{if(!DEMO)await updateDoc(doc(db,"drops",code),{remAt:Date.now()});d.remAt=Date.now();pushNow({kind:"inv",to:pend.map(p=>p.id),k:"d",code});sfx("send");vib([20,30,20])}catch{b.disabled=false;return toast(t("err"))}draw()}}}};
   s.querySelector("#dpl").onclick=e=>{const r=e.target.closest(".dpr.dpt");if(!r)return;const q=[...ps,...pend].find(x=>x.id===r.dataset.u);if(q)pickUser(r,q,{target:"user",chat:"drop",code})};
   const kh=e=>{if(!e.detail||e.detail.code!==code)return;if(!s.isConnected){removeEventListener("sq-kicked",kh);return}[ps,all].forEach(a=>{const i=a.findIndex(x=>x.id===e.detail.id);if(i>=0)a.splice(i,1)});draw()};addEventListener("sq-kicked",kh);
@@ -21616,6 +21616,29 @@ html body #app .scr.pmx .pmw :is(.pmme,.pmadd).iosb.rnd .ig i:nth-child(3){backg
 </style>
 <style id="droidig">/* Android: bez backdrop-filter (wyłączony dla płynności) szkło .iosb zastępujemy zwykłymi przezroczystymi wypełnieniami */
 html.droid body #app .iosb:not(.drk) .ig i:nth-child(1){background:rgba(255,255,255,.13)}html.droid body #app .iosb:not(.drk) .ig i:nth-child(2){background:rgba(255,255,255,.3)}html.droid body #app .iosb:not(.drk):active .ig i:nth-child(1){background:rgba(255,255,255,.22)}</style>
+<style id="qkp2">/* podpowiedzi w pustym czacie: szkło iOS jak znaczniki na kartach */
+html body #app .grt .qkp.iosb.iosb.iosb.iosb{position:relative!important;min-width:0!important;flex:none;display:flex!important;align-items:center;justify-content:center;height:44px!important;width:max-content;padding:0 18px!important;border:0!important;border-radius:22px!important;background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;color:#fff!important;font:400 17px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text',Rbt,Roboto,sans-serif!important}
+html body #app .grt .qkp.iosb::after{display:none!important}
+html body #app .grt .qkp.iosb em{position:relative;font-style:normal;white-space:nowrap}
+.qkp.iosb .ig i:nth-child(1){border-radius:22px}
+.qkp.iosb .ig i:nth-child(2){-webkit-mask:var(--ig-l) 0 0/36.667px 44px no-repeat,var(--ig-m) 36.667px 0/calc(100% - 73.333px) 44px no-repeat,var(--ig-r) 100% 0/36.667px 44px no-repeat;mask:var(--ig-l) 0 0/36.667px 44px no-repeat,var(--ig-m) 36.667px 0/calc(100% - 73.333px) 44px no-repeat,var(--ig-r) 100% 0/36.667px 44px no-repeat}
+.qkp.iosb .ig i:nth-child(3){background:var(--ig-dl) 0 0/12.222px 44px no-repeat,var(--ig-dr) 100% 0/12.222px 44px no-repeat}
+:root[data-theme="light"] body #app .grt .qkp.iosb.iosb{color:#0e1016!important}
+</style>
+<style id="dsr2">/* „Przypomnij oczekującym”: szklany przycisk iOS, biały */
+html body #app .dsb #dsr.iosb.iosb.iosb.iosb{width:100%!important;max-width:none;height:48px!important;border-radius:24px!important;color:#fff!important;display:flex!important;align-items:center;justify-content:center;font:600 17px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text',Rbt,Roboto,sans-serif!important}
+html body #app .dsb #dsr.iosb span:not(.ig){position:relative;color:#fff}
+</style>
+<style id="nms2">/* potwierdzenie „Usuń wszystkie” w powiadomieniach: płaskie okno z dwoma prawdziwymi przyciskami */
+html body #app .sheet .dsh.popm.nms h2{display:none}
+html body #app .sheet .dsh.popm.nms .hint{margin:2px 4px 14px;text-align:left!important;font:400 15px/1.35 -apple-system,BlinkMacSystemFont,'SF Pro Text',Rbt,Roboto,sans-serif;color:rgba(255,255,255,.62)}
+html body #app .sheet .dsh.popm.nms .dsb{display:flex;flex-direction:column;gap:8px}
+html body #app .sheet .dsh.popm.nms .dsb .dsx.g{height:46px!important;padding:0 16px!important;border-radius:23px!important;justify-content:center!important;background:rgba(255,255,255,.09)!important;color:#fff!important;font:600 17px -apple-system,BlinkMacSystemFont,'SF Pro Text',Rbt,Roboto,sans-serif}
+html body #app .sheet .dsh.popm.nms .dsb .dsx.g::before,html body #app .sheet .dsh.popm.nms .dsb .dsx.g::after{display:none!important}
+html body #app .sheet .dsh.popm.nms .dsb #nq1.dsx.g{color:#ff6b61!important}
+:root[data-theme="light"] body #app .sheet .dsh.popm.nms .dsb .dsx.g{background:rgba(14,16,24,.07)!important;color:#0e1016!important}
+:root[data-theme="light"] body #app .sheet .dsh.popm.nms .dsb #nq1.dsx.g{color:#d1334a!important}
+</style>
 <style id="droidrsp">/* Android: pasek IN/LATE/OUT był zakryty warstwą zdjęcia dropu (brak rozmycia tła) – wynosimy go nad nią */
 html.droid body #app .scr.dv #rpl{position:relative;z-index:3}
 </style>
