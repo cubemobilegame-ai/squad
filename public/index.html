@@ -2962,7 +2962,7 @@ html:root body .bub.phbub:not(.phcap),html:root body .m.me .bub.phbub:not(.phcap
 .mmh .mmg0{position:absolute;top:9px;left:50%;width:38px;height:5px;margin-left:-19px;border-radius:3px;background:rgba(255,255,255,.28)}
 .mmh b{font:700 17px -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Rbt,Roboto,sans-serif;color:#fff}
 .mmh .mmc{font:600 15px -apple-system,BlinkMacSystemFont,sans-serif;color:rgba(255,255,255,.45)}
-.mmp .mmg{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:8px 14px calc(14px + env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain;align-content:start}
+.mmo,.mmp{overscroll-behavior:none;touch-action:none}.mmp .mmg{touch-action:pan-y;flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:8px 14px calc(14px + env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain;align-content:start}
 .mmp .mmg[hidden]{display:none}
 .mmp .mme{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:rgba(255,255,255,.5);font:600 16px -apple-system,BlinkMacSystemFont,sans-serif;padding:0 30px 40px;text-align:center}
 .mmp .mme[hidden]{display:none}
@@ -19239,6 +19239,10 @@ async function mediaSheet(ref,code,extra,isG){
   let PP=[];getDocs(collection(ref,isG?"members":"participants")).then(sn=>{PP=sn.docs.map(x=>({...x.data(),id:x.id}))}).catch(()=>{});
   const close=()=>{if(bg.__c)return;bg.__c=1;bg.classList.remove("on");setTimeout(()=>bg.remove(),320)};
   bg.onclick=ev=>{if(ev.target===bg)close()};
+  /* przewijanie tylko siatki zdjęć – tło pod spodem stoi w miejscu */
+  {let ty=0;bg.addEventListener("touchstart",ev=>{ty=ev.touches[0].clientY},{passive:true});
+   bg.addEventListener("touchmove",ev=>{const gg=ev.target.closest&&ev.target.closest("#mmg");if(!gg||gg.hidden){ev.preventDefault();return}const dy=ev.touches[0].clientY-ty,top=gg.scrollTop<=0,bot=gg.scrollTop+gg.clientHeight>=gg.scrollHeight-1;if((dy>0&&top)||(dy<0&&bot)||gg.scrollHeight<=gg.clientHeight+1)ev.preventDefault()},{passive:false});
+   bg.addEventListener("wheel",ev=>{const gg=ev.target.closest&&ev.target.closest("#mmg");if(!gg)ev.preventDefault()},{passive:false})}
   /* przeciągnięcie za uchwyt: w górę – na całość, w dół – z powrotem do połowy / zamknięcie */
   let dy0=null,h0=0,t0=0;hd.addEventListener("pointerdown",ev=>{dy0=ev.clientY;h0=pn.offsetHeight;t0=Date.now();try{hd.setPointerCapture(ev.pointerId)}catch{}pn.style.transition="none"});
   hd.addEventListener("pointermove",ev=>{if(dy0==null)return;const h=Math.max(120,Math.min(full(),h0+(dy0-ev.clientY)));pn.style.height=h+"px"});
