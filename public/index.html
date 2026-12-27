@@ -17822,7 +17822,7 @@ function notifView(){
   $("#nmo").onclick=()=>{vib(8);const has=nIds().length>0,s6=sheet(`<div class="dsh popm nms"><h2>${t("nMenu")}</h2><div class="dsb lst"><button class="dsx g" id="nm0"${unrN()?"":" disabled"}>${lic("bell")}<span>${t("nReadAll2")}</span></button><button class="dsx g" id="nm1"${has?"":" disabled"}>${lic("pen")}<span>${t("nPick")}</span></button><button class="dsx g cmd" id="nm3"${has?"":" disabled"}>${lic("trash")}<span>${t("nDelAll")}</span></button></div></div>`);s6
     s6.querySelector("#nm0").onclick=()=>{s6.close();try{window.__nMarkAll()}catch{}};
     s6.querySelector("#nm1").onclick=()=>{s6.close();window.__nsm=true;window.__nsel=new Set();redo()};
-    s6.querySelector("#nm3").onclick=()=>{s6.close();const ids=nIds(),s7=sheet(`<div class="dsh popm nms"><h2>${t("nDelAll")}</h2><p class="hint" style="text-align:center">${t("nDelAllQ")}</p><div class="dsb"><button class="dsx g" id="nq1" style="color:#ff6b7a">${t("nDelAll")}</button><button class="dsx g" id="nq2">${t("cancel")}</button></div></div>`);s7.querySelector("#nq1").onclick=()=>{s7.close();nDelIds(ids)};s7.querySelector("#nq2").onclick=()=>s7.close()}};
+    s6.querySelector("#nm3").onclick=()=>{s6.close();const ids=nIds(),s7=sheet(`<div class="dsh popm nms"><h2>${t("nDelAll")}</h2><p class="hint" style="text-align:center">${t("nDelAllQ")}</p><div class="dsb"><button class="dsx g" id="nq1" style="color:#ff6b7a"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg><span>${t("nDelAll")}</span></button><button class="dsx g" id="nq2"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span>${t("cancel")}</span></button></div></div>`);s7.querySelector("#nq1").onclick=()=>{s7.close();nDelIds(ids)};s7.querySelector("#nq2").onclick=()=>s7.close()}};
   $("#nsx").onclick=()=>{vib(8);window.__nsm=false;window.__nsel=new Set();redo()};
   $("#nsa").onclick=()=>{vib(8);const ids=nIds();if(window.__nsel.size===ids.length)window.__nsel=new Set();else window.__nsel=new Set(ids);redo()};
   $("#nsd").onclick=()=>{if(window.__nsel.size)nDelIds([...window.__nsel])};
@@ -21629,11 +21629,13 @@ html body #app .grt .qkp.iosb em{position:relative;font-style:normal;white-space
 html body #app .dsb #dsr.iosb.iosb.iosb.iosb{width:100%!important;max-width:none;height:48px!important;border-radius:24px!important;color:#fff!important;display:flex!important;align-items:center;justify-content:center;font:600 17px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text',Rbt,Roboto,sans-serif!important}
 html body #app .dsb #dsr.iosb span:not(.ig){position:relative;color:#fff}
 </style>
-<style id="nms2">/* potwierdzenie „Usuń wszystkie” w powiadomieniach: płaskie okno z dwoma prawdziwymi przyciskami */
+<style id="nms2">/* potwierdzenie „Usuń wszystkie” w powiadomieniach: jak menu opcji – wiersze-pigułki z ikonami, z oddechem od zaokrągleń okna */
+html body .sheetbg .sheet .dsh.popm.nms{padding:12px 12px 12px!important}
 html body .sheetbg .sheet .dsh.popm.nms h2{display:none}
-html body .sheetbg .sheet .dsh.popm.nms .hint{margin:2px 4px 14px;text-align:left!important;font:400 15px/1.35 -apple-system,BlinkMacSystemFont,'SF Pro Text',Rbt,Roboto,sans-serif;color:rgba(255,255,255,.62)}
-html body .sheetbg .sheet .dsh.popm.nms .dsb{display:flex;flex-direction:column;gap:8px}
-html body .sheetbg .sheet .dsh.popm.nms .dsb .dsx.g{height:46px!important;padding:0 16px!important;border-radius:23px!important;justify-content:center!important;background:rgba(255,255,255,.09)!important;color:#fff!important;font:600 17px -apple-system,BlinkMacSystemFont,'SF Pro Text',Rbt,Roboto,sans-serif}
+html body .sheetbg .sheet .dsh.popm.nms .hint{margin:4px 14px 14px!important;padding:0;text-align:left!important;font:400 15px/1.4 -apple-system,BlinkMacSystemFont,'SF Pro Text',Rbt,Roboto,sans-serif;color:rgba(255,255,255,.62)}
+html body .sheetbg .sheet .dsh.popm.nms .dsb{display:flex;flex-direction:column;gap:8px;padding:0!important;margin:0!important}
+html body .sheetbg .sheet .dsh.popm.nms .dsb .dsx.g{height:52px!important;padding:0 18px!important;border-radius:26px!important;justify-content:flex-start!important;gap:14px!important;background:rgba(255,255,255,.09)!important;color:#fff!important;font:600 17px -apple-system,BlinkMacSystemFont,'SF Pro Text',Rbt,Roboto,sans-serif}
+html body .sheetbg .sheet .dsh.popm.nms .dsb .dsx.g svg{flex:none}
 html body .sheetbg .sheet .dsh.popm.nms .dsb .dsx.g::before,html body .sheetbg .sheet .dsh.popm.nms .dsb .dsx.g::after{display:none!important}
 html body .sheetbg .sheet .dsh.popm.nms .dsb #nq1.dsx.g{color:#ff6b61!important}
 :root[data-theme="light"] body .sheetbg .sheet .dsh.popm.nms .dsb .dsx.g{background:rgba(14,16,24,.07)!important;color:#0e1016!important}
