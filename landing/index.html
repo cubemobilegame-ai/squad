@@ -231,17 +231,17 @@ footer .wrap .sp{margin-left:auto}
 
 /* nowy hero + karty (2026-12-20) */
 .nh{position:relative;text-align:center;padding:46px 0 0;margin-top:-10px;-webkit-mask-image:linear-gradient(#000 90%,transparent);mask-image:linear-gradient(#000 90%,transparent)}
-.nh-g{position:absolute;border-radius:50%;filter:blur(120px);pointer-events:none;width:480px;height:440px;top:210px;z-index:-1}
-.nh-g1{left:8%;background:#2d5bff;opacity:.45}.nh-g2{left:38%;background:#b13dff;opacity:.4}.nh-g3{right:8%;background:#ff7a1a;opacity:.32}
+.nh-g{position:absolute;border-radius:50%;pointer-events:none;width:640px;height:600px;top:130px;z-index:-1}
+.nh-g1{left:0;background:radial-gradient(closest-side,rgba(45,91,255,.45),rgba(45,91,255,0))}.nh-g2{left:calc(50% - 320px);background:radial-gradient(closest-side,rgba(177,61,255,.4),rgba(177,61,255,0))}.nh-g3{right:0;background:radial-gradient(closest-side,rgba(255,122,26,.32),rgba(255,122,26,0))}
 .nh-wm{position:relative;width:min(420px,72vw);margin:0 auto}
 .nh-wm i{position:absolute;inset:0;background:linear-gradient(100deg,#22d3ee,#4f7bff 35%,#b13dff 65%,#ff7a1a);-webkit-mask:url(img/sq-wm.webp) center/100% 100% no-repeat;mask:url(img/sq-wm.webp) center/100% 100% no-repeat;filter:blur(30px);opacity:.9}
 .nh-wm img{position:relative;width:100%;height:auto;filter:drop-shadow(0 0 3px rgba(255,255,255,.5))}
 .nh-tag{font-size:clamp(18px,2vw,26px);font-weight:500;letter-spacing:-.01em;color:#c9cde0;margin-top:4px;text-wrap:balance}
 .nh .stores{justify-content:center;margin-top:26px}
-.nh-row{position:relative;width:1100px;max-width:100%;height:560px;margin:56px auto 0}
-.nh-ph{position:absolute;aspect-ratio:1/2;border-radius:40px;padding:9px;background:linear-gradient(145deg,#565a68,#15161b 40%,#2b2d36);box-shadow:0 40px 100px rgba(0,0,0,.9)}
-.nh-ph>div{width:100%;height:100%;border-radius:32px;overflow:hidden;background:#000}.nh-ph img{width:100%;height:100%;object-fit:cover;object-position:top}
-.nh-l{left:150px;top:110px;width:250px;transform:rotate(-6deg)}.nh-r{right:150px;top:110px;width:250px;transform:rotate(6deg)}
+.nh-row{position:relative;width:1100px;max-width:100%;height:640px;margin:56px auto 0}
+.nh-ph{position:absolute;border-radius:50px;padding:8px;background:linear-gradient(145deg,#565a68,#15161b 40%,#2b2d36);box-shadow:0 40px 100px rgba(0,0,0,.9)}
+.nh-ph>div{width:100%;aspect-ratio:540/1080;border-radius:42px;overflow:hidden;background:#000;isolation:isolate;-webkit-mask-image:-webkit-radial-gradient(#fff,#000);transform:translateZ(0)}.nh-ph img{display:block;width:100%;height:100%;object-fit:fill}
+.nh-l{left:150px;top:110px;width:250px;border-radius:41px;transform:rotate(-6deg)}.nh-r{right:150px;top:110px;width:250px;border-radius:41px;transform:rotate(6deg)}.nh-l>div,.nh-r>div{border-radius:33px}
 .nh-c{left:50%;margin-left:-155px;top:30px;width:310px;z-index:3}
 .nh-sk{position:absolute;filter:drop-shadow(0 16px 24px rgba(0,0,0,.6));z-index:6;height:auto}
 .nh-a{left:0;top:40px;width:130px;transform:rotate(-12deg)}.nh-b{right:0;top:30px;width:150px;transform:rotate(10deg)}
@@ -254,7 +254,7 @@ footer .wrap .sp{margin-left:auto}
 .nl{padding:20px;display:flex;flex-direction:column;gap:14px;justify-content:center;background:radial-gradient(80% 60% at 50% 0%,#3b1d6b,#0b0c11)}
 .nt{display:flex;align-items:center;gap:12px;background:rgba(20,21,28,.92);border:1px solid var(--line);border-radius:22px;padding:12px 16px;font-weight:700;font-size:17px;color:#fff}
 .nt img{width:44px;height:44px;border-radius:50%;object-fit:cover}.nt span{margin-left:auto;padding:6px 14px;border-radius:16px;font-size:15px}
-@media(max-width:860px){.nh-row{width:100%;height:400px;margin-top:36px}.nh-l,.nh-r{display:none}.nh-c{width:220px;margin-left:-110px;top:10px}.nh-sk{width:84px;top:230px}.nh-a{left:6px}.nh-b{right:6px}
+@media(max-width:860px){.nh-row{width:100%;height:480px;margin-top:36px}.nh-l,.nh-r{display:none}.nh-c{width:226px;margin-left:-113px;top:10px;border-radius:38px;padding:6px}.nh-c>div{border-radius:32px}.nh-sk{width:84px;top:230px}.nh-a{left:6px}.nh-b{right:6px}
 .nc{grid-template-columns:1fr;gap:80px}.nd2{transform:rotate(1.5deg)}.nc-i h3{margin-top:28px}.nd{padding:9px;border-radius:32px}.nd .ni{border-radius:24px}.nb{font-size:15px}.nh-g{width:300px;height:300px}}
 .nd .nl .nt img{width:44px;height:44px;flex:none;object-fit:cover}.nd .nl{aspect-ratio:540/700}.nc{padding:0 14px}.logo .logow{height:38px;width:auto;margin-left:-2px;filter:drop-shadow(0 0 2px rgba(255,255,255,.35))}</style>
 </head>
