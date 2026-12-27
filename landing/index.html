@@ -7,7 +7,6 @@
 <meta name="description" content="Squad to komunikator do spotkań. Dropnij pomysł, wyślij link, ekipa odpowiada IN, LATE albo OUT i rozmawia w jednym miejscu.">
 <meta name="theme-color" content="#000000"><link rel="icon" href="img/icon.png"><link rel="preload" href="fonts/plus-jakarta.woff2" as="font" type="font/woff2" crossorigin><meta property="og:title" content="Squad – umów się w 15 minut"><meta property="og:description" content="Komunikator do spotkań. Jeden drop, jeden czat, zero zakładania grup."><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://getsquad.web.app/og.jpg"><meta property="og:url" content="https://getsquad.web.app/">
 <style>
-@font-face{font-family:"Plus Jakarta Sans";src:url(fonts/plus-jakarta.woff2) format("woff2");font-weight:200 800;font-display:swap}
 :root{
  --bg:#000;--card:#0c0c11;--card2:#13131a;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.16);
  --fg:#f5f5f7;--mut:#8b8b99;--dim:#5d5d6b;--blue:#4da3ff;--blue2:#2f7fe0;--peri:#8a97e8;--green:#2fd48a;--amber:#f2b51f;
@@ -15,12 +14,12 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--fg);font:400 17px/1.55 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-left:var(--gut);padding-right:max(20px,env(safe-area-inset-right,0px))}
+body{background:var(--bg);color:var(--fg);font:400 17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",system-ui,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-left:var(--gut);padding-right:max(20px,env(safe-area-inset-right,0px))}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:var(--max);margin:0 auto}
 main.wrap{overflow-x:clip}
-h1,h2,h3{font-weight:800;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
+h1,h2,h3{font-weight:700;letter-spacing:-.03em;line-height:1.04;text-wrap:balance}
 h2{font-size:clamp(34px,5.2vw,60px)}
 h3{font-size:22px;letter-spacing:-.02em;line-height:1.2}
 p{color:var(--mut);text-wrap:pretty}
@@ -31,7 +30,7 @@ p{color:var(--mut);text-wrap:pretty}
 /* nav */
 nav{position:sticky;top:0;z-index:50;margin:0 calc(-1*var(--gut)) 0 calc(-1*var(--gut));padding:0 var(--gut);background:rgba(0,0,0,.72);backdrop-filter:saturate(1.4) blur(18px);-webkit-backdrop-filter:saturate(1.4) blur(18px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:28px;height:68px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:25px;letter-spacing:-.05em}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:25px;letter-spacing:-.05em}
 .logo img{width:30px;height:30px}
 nav>.wrap>ul{display:flex;gap:30px;list-style:none;margin-left:auto;font-size:15.5px;font-weight:500;color:var(--mut)}
 nav>.wrap>ul a:hover{color:#fff}
@@ -49,7 +48,7 @@ nav>.wrap>ul a:hover{color:#fff}
 .sti.ap{background:#000;color:#fff;border:1px solid var(--line2)}
 .sti.gp{background:#fff;color:#000}
 .lang{position:relative}
-.lang button{height:42px;display:flex;align-items:center;gap:7px;padding:0 14px 0 12px;border-radius:13px;background:var(--card2);border:1px solid var(--line);color:var(--fg);font:700 14px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}
+.lang button{height:42px;display:flex;align-items:center;gap:7px;padding:0 14px 0 12px;border-radius:13px;background:var(--card2);border:1px solid var(--line);color:var(--fg);font:700 14px -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",system-ui,"Segoe UI",Roboto,Arial,sans-serif,system-ui,sans-serif;cursor:pointer}
 .lang button svg{width:18px;height:18px;color:var(--mut)}
 .lang button:hover{border-color:var(--line2)}
 .lang ul{position:absolute;right:0;top:calc(100% + 8px);min-width:200px;list-style:none;background:#0e0e14;border:1px solid var(--line2);border-radius:16px;padding:6px;box-shadow:0 20px 50px rgba(0,0,0,.7);display:none;max-height:min(80vh,560px);overflow:auto;z-index:60}
@@ -155,7 +154,7 @@ section{padding:110px 0}
 .bar .s{position:absolute;top:0;bottom:0;border-radius:99px;background:#5563e8}
 .bar .k{position:absolute;left:41%;top:50%;width:28px;height:28px;border-radius:50%;transform:translate(-50%,-50%);background:linear-gradient(145deg,#ffd0a8,#f08a5d)}
 .exp .xr,.lock .xr{display:flex;align-items:center;gap:12px}
-.exp .xr>i,.lock .xr>i{width:32px;height:32px;border-radius:50%;background:#2d2f45;display:grid;place-items:center;color:var(--peri);font:800 14px "Plus Jakarta Sans";font-style:normal;flex:none}
+.exp .xr>i,.lock .xr>i{width:32px;height:32px;border-radius:50%;background:#2d2f45;display:grid;place-items:center;color:var(--peri);font:800 14px -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",system-ui,"Segoe UI",Roboto,Arial,sans-serif;font-style:normal;flex:none}
 .exp .xr strong,.lock .xr strong{font-size:19px;letter-spacing:-.02em;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .exp .xr u,.lock .xr u{text-decoration:none;background:#fff;color:#000;font-weight:800;font-size:14px;border-radius:99px;padding:9px 16px;white-space:nowrap}
 .lock{background:#16161c;border-radius:26px;padding:18px 20px 20px}
@@ -288,7 +287,7 @@ footer .wrap .sp{margin-left:auto}
 <!-- JAK TO DZIAŁA -->
 <section id="jak">
  <div class="head rv">
-  <span class="tag">Jak to działa</span>
+  
   <h2>Od pomysłu do spotkania w trzech ruchach.</h2>
   <p class="lead">Bez ustalania w kółko „to kto idzie?”. Wszyscy widzą, kto się zapisał, o której i gdzie.</p>
  </div>
@@ -311,7 +310,7 @@ footer .wrap .sp{margin-left:auto}
 <section id="czat" style="padding-top:30px">
  <div class="row">
   <div class="txt rv">
-   <span class="tag">Ekran główny</span>
+   
    <h2>Cały tydzień i wszyscy, którzy mają dziś czas.</h2>
    <p class="lead">Jeden rzut oka i wiesz, co się dzieje: dropy na każdy dzień oraz znajomi, którzy dali znać, że są wolni.</p>
    <ul class="ul">
@@ -328,7 +327,7 @@ footer .wrap .sp{margin-left:auto}
 
  <div class="row rev">
   <div class="txt rv">
-   <span class="tag">Czat</span>
+   
    <h2>Czat, który wie, po co jest.</h2>
    <p class="lead">Rozmowa zaczyna się razem z dropem i znika razem z nim. Zero prywatnych wiadomości, zero spamu, tylko ekipa i plan.</p>
    <ul class="ul">
@@ -344,14 +343,14 @@ footer .wrap .sp{margin-left:auto}
 <!-- WYSPA -->
 <section id="wyspa" style="padding-top:20px">
  <div class="head rv">
-  <span class="tag">iPhone</span>
+  
   <h2>Twój drop na wyspie i ekranie blokady.</h2>
   <p class="lead">Nie musisz otwierać aplikacji, żeby wiedzieć, ile zostało do startu. Dynamic Island i ekran blokady pokazują najbliższy drop na dziś.</p>
  </div>
  <div class="isl">
   <div class="card big rv">
    <div>
-    <span class="tag">Dynamic Island</span>
+    
     <h3>Mała wyspa: ile zostało</h3>
     <p>Pierścień czasu i licznik minut. Gdy drop jest daleko, widzisz godzinę startu.</p>
    </div>
@@ -366,7 +365,7 @@ footer .wrap .sp{margin-left:auto}
    </div>
   </div>
   <div class="card rv">
-   <span class="tag">Ekran blokady</span>
+   
    <h3>Zerkasz i wiesz</h3>
    <p style="margin-bottom:22px">Ta sama oś dnia: przebyta część, kolejne dropy w fiolecie i przycisk, który otwiera dokładnie ten drop.</p>
    <div class="lock">
@@ -376,7 +375,7 @@ footer .wrap .sp{margin-left:auto}
    </div>
   </div>
   <div class="card rv">
-   <span class="tag">Gdy dziś pusto</span>
+   
    <h3>„Nie masz na dziś dropów”</h3>
    <p>Wyspa podpowiada, żeby dołączyć albo utworzyć drop, a przycisk „Utwórz drop” otwiera aplikację od razu na tworzeniu.</p>
    <p class="fine">Wyspę włączysz i wyłączysz w profilu. Działa na iPhone'ach z iOS 16.2 lub nowszym.</p>
@@ -387,7 +386,7 @@ footer .wrap .sp{margin-left:auto}
 <!-- FUNKCJE -->
 <section id="funkcje" style="padding-top:20px">
  <div class="head rv">
-  <span class="tag">Reszta</span>
+  
   <h2>Wszystko, czego ekipa potrzebuje. Nic więcej.</h2>
  </div>
  <div class="bento">
@@ -433,7 +432,7 @@ footer .wrap .sp{margin-left:auto}
 
 <!-- FAQ -->
 <section id="faq" style="padding-top:20px">
- <div class="head rv"><span class="tag">Pytania</span><h2>Zanim klikniesz Pobierz.</h2></div>
+ <div class="head rv"><h2>Zanim klikniesz Pobierz.</h2></div>
  <div class="faq rv">
   <details><summary>Czy Squad jest darmowy?</summary><p>Tak. Pobierasz i korzystasz za darmo, na iPhonie i na Androidzie.</p></details>
   <details><summary>Czy znajomi muszą mieć aplikację?</summary><p>Mogą wejść z linku jako goście i od razu odpowiedzieć IN, LATE albo OUT. Konto zakładają, kiedy chcą korzystać pełniej.</p></details>
@@ -445,7 +444,7 @@ footer .wrap .sp{margin-left:auto}
 <!-- ŚWIAT -->
 <section class="world" id="swiat">
  <div class="head rv" style="margin-bottom:34px">
-  <span class="tag">Zasięg</span>
+  
   <h2>Mówimy Twoim językiem. Na każdym kontynencie.</h2>
   <p class="lead">Squad mówi w 11 językach: po polsku, angielsku, hiszpańsku, niemiecku, francusku, włosku, czesku, ukraińsku, portugalsku, rosyjsku i węgiersku. Na mapie widać kraje, w których te języki są urzędowe lub używane na co dzień.</p>
  </div>
