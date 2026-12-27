@@ -17363,12 +17363,14 @@ function pmMe(P){try{const m=P.map,p=PUB.pos;if(m&&!p&&!P.wp&&LX()){P.wp=1;getPo
   if(P.scanReq&&P.me){const e0=P.me.getElement&&P.me.getElement();if(!e0&&P.eng==="mk"&&(P.sr=(P.sr||0)+1)<10){setTimeout(()=>pmMe(P),250);return}P.sr=0;P.scanReq=0;P.scanEnd=Date.now()+2300;const e=e0,w=e&&e.querySelector(".pmmw");if(w){w.classList.remove("scan");void w.offsetWidth;w.classList.add("scan")}}}catch(e){console.warn("me",e)}}
 function pmScanStop(P){try{const e=P.me&&P.me.getElement&&P.me.getElement(),w=e&&e.querySelector(".pmmw");if(w)w.classList.remove("scan")}catch{}}
 /* mała pogoda na mapie: aktualna temperatura i ikona dla środka widocznej mapy (Open-Meteo, cache 10 min) */
-function pmWx(P){const w=P&&P.wrap;if(!w||!w.isConnected||!P.map)return;let el=w.querySelector("#pmwx");if(!el){el=document.createElement("div");el.id="pmwx";el.className="pmwx";el.hidden=true;el.setAttribute("aria-hidden","true");w.append(el)}
+function pmWx(P){const w=P&&P.wrap;if(!w||!w.isConnected||!P.map)return;let el=w.querySelector("#pmwx");if(!el){el=document.createElement("div");el.id="pmwx";el.className="pmwx iosb";el.hidden=true;el.setAttribute("aria-hidden","true");el.innerHTML='<span class="ig" aria-hidden="true"><i></i><i></i><i></i></span><em></em>';w.append(el)}
+  /* widoczna tylko po przybliżeniu: szerokość widoku mapy do 40 km */
+  try{const c0=P.map.getCenter(),W0=(P.map.getContainer()||w).clientWidth||393,km=156543.03*Math.cos(c0.lat*Math.PI/180)/Math.pow(2,P.map.getZoom())*W0/1000;if(!(km<=40)){clearTimeout(P.wxT);el.hidden=true;return}}catch{}
   clearTimeout(P.wxT);P.wxT=setTimeout(async()=>{try{const c=P.map.getCenter(),la=Math.round(c.lat*10)/10,lo=Math.round(c.lng*10)/10;if(!isFinite(la)||!isFinite(lo))return;const key="pmwx_"+la+"_"+lo;let j=null;
     try{const o=JSON.parse(sessionStorage.getItem(key)||"null");if(o&&Date.now()-o.t<6e5)j=o.j}catch{}
     if(!j){const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&current=temperature_2m,weather_code,is_day&timezone=auto`);j=await r.json();try{sessionStorage.setItem(key,JSON.stringify({t:Date.now(),j}))}catch{}}
     const cu=j&&j.current;if(!cu||cu.temperature_2m==null)return;const k=wxKind(cu.weather_code),nt=cu.is_day===0,em=nt&&k==="c"?"🌙":nt&&k==="p"?"☁️":WXE[k];
-    el.innerHTML=`<span>${em}</span><b>${Math.round(cu.temperature_2m)}°</b>`;el.hidden=false}catch{}},700)}
+    el.querySelector("em").innerHTML=`<span>${em}</span><b>${Math.round(cu.temperature_2m)}°</b>`;el.hidden=false}catch{}},700)}
 function pmScanAgain(P){try{pmWx(P)}catch{}try{if(!P.me)return;if(P.map&&[...P.mk.values()].some(k=>P.map.getBounds().contains(k.getLatLng())))return;const e=P.me.getElement&&P.me.getElement(),w=e&&e.querySelector(".pmmw");if(w){w.classList.remove("scan");void w.offsetWidth;w.classList.add("scan")}}catch{}}
 /* przybliżenie: ok. 32 km na szerokość ekranu */
 function pmZ(P,p,el){const px=Math.max(Math.min(el.clientWidth||390,el.clientHeight||700),200);return Math.max(8,Math.min(17,Math.log2(156543.03*Math.cos(p.la*Math.PI/180)*px/32000)))}
@@ -21554,11 +21556,16 @@ setInterval(tick,700)})();
   window.addEventListener("load",q);q();
 }catch(e){}})();
 </script>
-<style id="pmwx1">/* pogoda na mapie – mały szklany znacznik pod wyborem dropów */
-.pmwx{position:absolute;left:20px;top:calc(env(safe-area-inset-top,0px) + 70px);z-index:11;height:34px;padding:0 13px 0 10px;border-radius:17px;display:flex;align-items:center;gap:6px;color:#fff;font:700 16px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text',Rbt,Roboto,sans-serif;background:rgba(27,27,31,.55);-webkit-backdrop-filter:blur(30px) saturate(1.5);backdrop-filter:blur(30px) saturate(1.5);box-shadow:inset 0 .5px 0 rgba(255,255,255,.18),0 0 0 .5px rgba(255,255,255,.1),0 6px 20px rgba(0,0,0,.28);pointer-events:none}
-.pmwx span{font-size:17px;line-height:1}.pmwx b{font-weight:700;letter-spacing:-.01em}
-.pmwx[hidden]{display:none}.pmw.fs .pmwx{display:none}
-html[data-theme="light"] .pmwx{left:12px}
+<style id="pmwx1">/* pogoda na mapie – małe szkło jak pozostałe przyciski, delikatnie niższe (40 px) */
+.pmwx{position:absolute;left:20px;top:calc(env(safe-area-inset-top,0px) + 70px);z-index:11;pointer-events:none}
+.pmwx em{display:flex;align-items:center;gap:6px;font-style:normal}
+.pmwx span:not(.ig){font-size:18px;line-height:1}.pmwx b{font-weight:600;letter-spacing:-.01em}
+.pmwx[hidden]{display:none!important}.pmw.fs .pmwx{display:none!important}
+html body #app .pmwx.iosb.iosb.iosb.iosb.iosb{position:absolute!important;left:20px!important;right:auto!important;top:calc(env(safe-area-inset-top,0px) + 70px)!important;width:max-content!important;display:flex!important;align-items:center;justify-content:center;height:40px!important;min-width:0!important;padding:0 16px 0 13px!important;border-radius:20px!important;font:600 17px/40px -apple-system,BlinkMacSystemFont,'SF Pro Text',Rbt,Roboto,sans-serif!important}
+.pmwx.iosb .ig i:nth-child(1){border-radius:20px}
+.pmwx.iosb .ig i:nth-child(2){-webkit-mask:var(--ig-l) 0 0/33.333px 40px no-repeat,var(--ig-m) 33.333px 0/calc(100% - 66.667px) 40px no-repeat,var(--ig-r) 100% 0/33.333px 40px no-repeat;mask:var(--ig-l) 0 0/33.333px 40px no-repeat,var(--ig-m) 33.333px 0/calc(100% - 66.667px) 40px no-repeat,var(--ig-r) 100% 0/33.333px 40px no-repeat}
+.pmwx.iosb .ig i:nth-child(3){background:var(--ig-dl) 0 0/11.111px 40px no-repeat,var(--ig-dr) 100% 0/11.111px 40px no-repeat}
+html[data-theme="light"] body #app .pmwx.iosb.iosb.iosb.iosb.iosb{left:12px!important}
 </style>
 <style id="rnd2">/* przyciski mapy (lokalizacja, dodaj drop): idealne koło – ta sama szerokość i wysokość, obrys bez wystawania na boki */
 html body #app .scr.pmx .pmw :is(.pmme,.pmadd).iosb.rnd{width:48px!important;min-width:48px!important;max-width:48px!important;height:48px!important;min-height:48px!important;max-height:48px!important;aspect-ratio:1/1!important;border-radius:50%!important;flex:none!important;transform:none}
