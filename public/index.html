@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pl" style="background:#000;color:#fff">
-<head>
+<head><link rel="preconnect" href="https://cdn.apple-mapkit.com" crossorigin><link rel="dns-prefetch" href="https://api.open-meteo.com">
 <link rel="preconnect" href="https://cdn.apple-mapkit.com" crossorigin>
 <link rel="dns-prefetch" href="https://cdn.apple-mapkit.com">
 <link rel="preload" href="/fonts/roboto.woff" as="font" type="font/woff" crossorigin>
@@ -17253,6 +17253,8 @@ const loadMK=()=>{if(window.__mkF&&Date.now()-window.__mkF<60e3)return Promise.r
   window.mapkit.init({authorizationCallback:async done=>{try{if(tok0){const t0=tok0;tok0=null;done(t0)}else done(await tokF())}catch{}},language:LANG});ok(window.mapkit)}catch(e){window.__mk=null;window.__mkF=Date.now();no(e)}}))};
 /* Apple MapKit: cienka warstwa zgodna z podzbiorem API Leaflet użytym na mapie dropów */
 const pickLib=async()=>{try{await loadMK();return MKL}catch{await loadLeaflet();return window.L}};
+/* szybsza mapa: kto już korzystał z mapy, ten dostaje silnik Apple Maps i token wczytane w tle zaraz po starcie */
+try{if(!DEMO)setTimeout(()=>{try{if(localStorage.getItem("mkTk")&&auth.currentUser&&!(window.mapkit&&window.mapkit.Map)&&!document.hidden)loadMK().catch(()=>{})}catch{}},3500)}catch{}
 const LX=()=>PUB.M&&PUB.M.eng==="mk"?MKL:window.L;
 const MKL=(()=>{const R=Math.PI/180;
   const ll=a=>Array.isArray(a)?{lat:+a[0],lng:+a[1]}:{lat:+a.lat,lng:+(a.lng!=null?a.lng:a.lon)};
@@ -17366,6 +17368,8 @@ function pmScanStop(P){try{const e=P.me&&P.me.getElement&&P.me.getElement(),w=e&
 function pmWx(P){const w=P&&P.wrap;if(!w||!w.isConnected||!P.map)return;let el=w.querySelector("#pmwx");if(!el){el=document.createElement("div");el.id="pmwx";el.className="pmwx iosb";el.hidden=true;el.setAttribute("aria-hidden","true");el.innerHTML='<span class="ig" aria-hidden="true"><i></i><i></i><i></i></span><em></em>';w.append(el)}
   /* widoczna tylko po przybliżeniu: szerokość widoku mapy do 40 km */
   try{const c0=P.map.getCenter(),W0=(P.map.getContainer()||w).clientWidth||393,km=156543.03*Math.cos(c0.lat*Math.PI/180)/Math.pow(2,P.map.getZoom())*W0/1000;if(!(km<=40)){clearTimeout(P.wxT);el.hidden=true;return}}catch{}
+  if(!P.mvB){P.mvB=1;try{const mc=P.map.getContainer(),R=document.documentElement;let rt=0;const on=()=>{clearTimeout(rt);R.classList.add("pmmv")},off=()=>{clearTimeout(rt);rt=setTimeout(()=>R.classList.remove("pmmv"),380)};
+    mc.addEventListener("touchstart",on,{passive:true});mc.addEventListener("touchend",off,{passive:true});mc.addEventListener("touchcancel",off,{passive:true});mc.addEventListener("wheel",()=>{on();off()},{passive:true});P.map.on("moveend",off)}catch{}}
   clearTimeout(P.wxT);P.wxT=setTimeout(async()=>{try{const c=P.map.getCenter(),la=Math.round(c.lat*10)/10,lo=Math.round(c.lng*10)/10;if(!isFinite(la)||!isFinite(lo))return;const key="pmwx_"+la+"_"+lo;let j=null;
     try{const o=JSON.parse(sessionStorage.getItem(key)||"null");if(o&&Date.now()-o.t<6e5)j=o.j}catch{}
     if(!j){const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&current=temperature_2m,weather_code,is_day&timezone=auto`);j=await r.json();try{sessionStorage.setItem(key,JSON.stringify({t:Date.now(),j}))}catch{}}
@@ -21566,6 +21570,10 @@ html body #app .pmwx.iosb.iosb.iosb.iosb.iosb{position:absolute!important;left:2
 .pmwx.iosb .ig i:nth-child(2){-webkit-mask:var(--ig-l) 0 0/33.333px 40px no-repeat,var(--ig-m) 33.333px 0/calc(100% - 66.667px) 40px no-repeat,var(--ig-r) 100% 0/33.333px 40px no-repeat;mask:var(--ig-l) 0 0/33.333px 40px no-repeat,var(--ig-m) 33.333px 0/calc(100% - 66.667px) 40px no-repeat,var(--ig-r) 100% 0/33.333px 40px no-repeat}
 .pmwx.iosb .ig i:nth-child(3){background:var(--ig-dl) 0 0/11.111px 40px no-repeat,var(--ig-dr) 100% 0/11.111px 40px no-repeat}
 html[data-theme="light"] body #app .pmwx.iosb.iosb.iosb.iosb.iosb{left:12px!important}
+</style>
+<style id="pmmv1">/* mapa: podczas przesuwania wyłączamy ciężkie rozmycie szkła pod przyciskami – płynniejsze przewijanie */
+html.pmmv .scr.pmx .iosb .ig i{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.pmmv .scr.pmx .iosb:not(.drk) .ig i:nth-child(1){background:rgba(28,44,42,.6)}
 </style>
 <style id="rnd2">/* przyciski mapy (lokalizacja, dodaj drop): idealne koło – ta sama szerokość i wysokość, obrys bez wystawania na boki */
 html body #app .scr.pmx .pmw :is(.pmme,.pmadd).iosb.rnd{width:48px!important;min-width:48px!important;max-width:48px!important;height:48px!important;min-height:48px!important;max-height:48px!important;aspect-ratio:1/1!important;border-radius:50%!important;flex:none!important;transform:none}
