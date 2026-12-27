@@ -50,6 +50,7 @@ async function notify(uids, kind, build, link) {
   for (const uid of [...new Set(uids)].filter(Boolean)) {
     const u = await user(uid);
     if (!u || !u.toks.length || (kind && u.notif && u.notif[kind] === false)) continue;
+    if (kind === "rem") { if (global.__offUid === undefined) { try { const h = await db.doc("handles/squadforfans").get(); global.__offUid = (h.exists && h.data().uid) || ""; } catch { global.__offUid = ""; } } if (global.__offUid && uid === global.__offUid) continue; }   // konto SquadFans: bez automatycznych przypomnień
     const L = TX[u.lang] ? u.lang : "en", [title, body] = build(TX[L], L);
     const r = await admin.messaging().sendEachForMulticast({
       tokens: u.toks.map((d) => d.id), notification: { title, body }, data: { url: link }, android: { priority: "high", notification: { channelId: "squad", sound: "default", tag: link, defaultVibrateTimings: true } },

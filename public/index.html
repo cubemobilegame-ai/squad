@@ -16281,7 +16281,7 @@ function watch(){const u=auth.currentUser;if(!u||(u.isAnonymous&&sget("guest")!=
   /* KONTAKTY + zaproszenia od kontaktów (tylko konta, nie goście) */
   if(!u.isAnonymous){
     if(SAFE&&!DEMO)W.push(onSnapshot(collection(db,"users",u.uid,"alerts"),x=>{window.__al=window.__al||{};x.docChanges().forEach(c=>{if(c.type==="removed")delete window.__al[c.doc.id];else window.__al[c.doc.id]={...c.doc.data(),id:c.doc.id}});try{if(typeof redraw==="function"&&gp()==="/n")redraw()}catch{}/* okno alarmu otwiera się dopiero po kliknięciu powiadomienia (/n?sos=...) albo wiersza na liście – nie samo przy starcie aplikacji */try{badges()}catch{}},()=>{}));
-    if(!DEMO)W.push(onSnapshot(query(collection(db,"users",u.uid,"inbox"),orderBy("at","desc"),limit(40)),x=>{window.__ib={};x.docs.forEach(c=>{window.__ib[c.id]={...c.data(),id:c.id}});try{if(typeof redraw==="function"&&gp()==="/n")redraw()}catch{}badges()},()=>{}));
+    if(!DEMO)W.push(onSnapshot(query(collection(db,"users",u.uid,"inbox"),orderBy("at","desc"),limit(40)),x=>{window.__ib={};x.docs.forEach(c=>{const z=c.data();if(z.kind==="rem"&&OFU.has(u.uid))return;window.__ib[c.id]={...z,id:c.id}});try{if(typeof redraw==="function"&&gp()==="/n")redraw()}catch{}badges()},()=>{}));
     W.push(onSnapshot(collection(db,"users",u.uid,"contacts"),x=>{S.con=new Map(x.docs.map(y=>[y.id,{id:y.id,...y.data()}]));changed()},()=>{}));
     W.push(onSnapshot(query(collection(db,"creq"),where("to","==",u.uid)),x=>{S.creqIn=x.docs.map(y=>({id:y.id,...y.data()}));changed()},()=>{}));
     W.push(onSnapshot(query(collection(db,"creq"),where("from","==",u.uid)),x=>{S.creqOut=x.docs.map(y=>({id:y.id,...y.data()}));changed()},()=>{}));

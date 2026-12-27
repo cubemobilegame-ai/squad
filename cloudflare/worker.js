@@ -114,6 +114,7 @@ async function notify(env, db, uids, kind, build, link, from, muteKey, ask) {
   let sent = 0; const st = env.stats = { to: 0, users: 0, toks: 0, errs: [] };
   await Promise.all([...new Set(uids)].filter(Boolean).map(async (uid) => {
     st.to++; const u = await db.get(`users/${uid}`); if (!u) { st.errs.push("brak profilu " + uid.slice(0, 6)); return; }
+    if (kind === "rem") { if (env.offUid === undefined) { try { const h = await db.get("handles/squadforfans"); env.offUid = (h && h.uid) || ""; } catch { env.offUid = ""; } } if (env.offUid && uid === env.offUid) { st.errs.push("konto oficjalne – bez przypomnień"); return; } }   // konto SquadFans nie dostaje automatycznych powiadomień o publicznych dropach
     if (kind && u.notif && u.notif[kind] === false) { st.errs.push("wyłączone " + uid.slice(0, 6)); return; }
     if (muteKey && u.muted && u.muted[muteKey]) { st.errs.push("wyciszony czat " + uid.slice(0, 6)); return; }
     const L = TX[u.lang] ? u.lang : "en", [title, body] = build(TX[L], L);
