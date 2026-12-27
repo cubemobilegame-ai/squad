@@ -5,6 +5,7 @@ var orig=new WeakMap(),nodes=[];
 function collect(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){if(n.parentElement.closest("script,style,svg,.lang"))continue;var s=n.nodeValue.trim();if(s&&D[s]){orig.set(n,n.nodeValue);nodes.push(n)}}}
 function apply(l){var i=L.indexOf(l)-1;
  nodes.forEach(function(n){var o=orig.get(n),s=o.trim();var lead=o.match(/^\s*/)[0],tail=o.match(/\s*$/)[0];n.nodeValue=i<0?o:lead+D[s][i]+tail});
+ document.querySelectorAll("img[data-en]").forEach(function(m){m.src=i<0?m.dataset.pl:m.dataset.en});
  document.documentElement.lang=l;
  var t=D["Komunikator do spotkań"],sub=i<0?"komunikator do spotkań":t[i];document.title="Squad – "+sub;
  var cur=document.getElementById("langCur");if(cur)cur.textContent=l.toUpperCase();
