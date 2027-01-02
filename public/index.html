@@ -19977,10 +19977,29 @@ async function makeInviteH(k,o,st={}){await fontsReady();try{await document.font
   for(let i=0;i<faces.length;i++){const cx=1032-48-FD/2-(faces.length-1-i)*(FD-FO),cy=1576;x.fillStyle="#3a2a26";x.beginPath();x.arc(cx,cy,FD/2+6,0,PI2);x.fill();x.fillStyle="#2a2d4a";x.beginPath();x.arc(cx,cy,FD/2,0,PI2);x.fill();await K.pic(faces[i],cx-FD/2,cy-FD/2,FD,FD,true)}
   const hw=t(G?"imgHowG":"imgHow");K.txt(hw,W/2,1752,K.fitF(hw,960,600,28,20),"rgba(255,255,255,.65)");const ul=url2(G,o.id);K.txt(ul,W/2,1806,K.fitF(ul,960,800,36,22),"#fff");
   return K.blob()}
+/* karta zaproszenia 1200×630: twarze w kółkach, tytuł, szklany przycisk (kontakty) */
+async function shFaces(K,o){const{x,F}=K,PI2=Math.PI*2;
+  const bg=x.createLinearGradient(0,0,0,630);bg.addColorStop(0,"#07080d");bg.addColorStop(1,"#0c0d12");x.fillStyle=bg;x.fillRect(0,0,1200,630);
+  {const g=x.createRadialGradient(600,560,0,600,560,520);g.addColorStop(0,"rgba(52,64,150,.85)");g.addColorStop(.5,"rgba(24,28,66,.7)");g.addColorStop(1,"rgba(12,13,18,0)");x.fillStyle=g;x.fillRect(0,0,1200,630)}
+  x.save();K.rr(52,40,64,64,18);x.clip();await K.pic("/icon-192.png",52,40,64,64);x.restore();K.txt("Squad",130,86,F(800,40),"#fff","left",-1);
+  const D=[160,172,196,172,160],cx0=[345,490,600,710,855],cy=[208,208,212,208,208];
+  for(const i of [0,4,1,3,2]){const d=D[i],r=d/2,cx=cx0[i],c=cy[i];
+    x.save();x.shadowColor="rgba(0,0,0,.45)";x.shadowBlur=24;x.shadowOffsetY=8;x.fillStyle="#0c0d12";x.beginPath();x.arc(cx,c,r+6,0,PI2);x.fill();x.restore();
+    x.fillStyle="#2a2d4a";x.beginPath();x.arc(cx,c,r,0,PI2);x.fill();await K.pic(o.faces[i],cx-r,c-r,d,d,true)}
+  x.save();x.shadowColor="rgba(0,0,0,.5)";x.shadowBlur=20;K.txt(o.who,600,398,K.fitF(o.who,1000,600,30,20),"rgba(255,255,255,.72)","center");x.restore();
+  K.txt(o.h,600,478,K.fitF(o.h,1040,800,76,40),"#fff","center",-3);
+  if(o.sub)K.txt(o.sub,600,520,K.fitF(o.sub,1000,500,28,18),"rgba(255,255,255,.6)","center")}
 async function makeContactCard(nick,url,st={}){await fontsReady();
   const K=kit(1200,630),nk=String(nick||"?"),hv=meAv(),hs0=typeof hv==="string"?hv:await genAv(hv,true);
-  await shBase(K,nk,hs0,t("imgK1"),t("imgK2"),t("imgKS"));shWhiteBtn(K,t("imgKJ2"));
+  const F2=["/ph/pf4.webp","/ph/pf2.webp",hs0,"/ph/pf1.webp","/ph/pf6.webp"];
+  await shFaces(K,{faces:F2,who:t("inv",nk).replace(/!$/,""),h:t("imgK1")+" "+t("imgK2"),sub:"",btn:t("imgKJ2")});
+  shGlassBtn(K,t("imgKJ2"),528);
   return K.blob()}
+function shGlassBtn(K,label,top){const{x,F}=K;x.font=F(500,27);const bw=Math.max(300,x.measureText(label).width+88),bx=600-bw/2,h=60;
+  x.save();x.shadowColor="rgba(0,0,0,.35)";x.shadowBlur=24;x.shadowOffsetY=8;K.rr(bx,top,bw,h,h/2);x.fillStyle="rgba(86,100,190,.38)";x.fill();x.restore();
+  const g=x.createLinearGradient(0,top,0,top+h);g.addColorStop(0,"rgba(255,255,255,.2)");g.addColorStop(.5,"rgba(255,255,255,.04)");g.addColorStop(1,"rgba(255,255,255,.1)");K.rr(bx,top,bw,h,h/2);x.fillStyle=g;x.fill();
+  K.rr(bx+.5,top+.5,bw-1,h-1,h/2-.5);x.lineWidth=1.5;x.strokeStyle="rgba(255,255,255,.28)";x.stroke();
+  K.txt(label,600,top+h/2+9,F(500,27),"#fff","center")}
 const url2=(G,id)=>(base()+(G?"/g/":"/d/")+id).replace(/^https?:\/\//,"");
 
 /* kolaż z albumu: story 1080×1920 albo post 1080×1350 */
