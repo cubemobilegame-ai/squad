@@ -16713,6 +16713,16 @@ const cardPhoto=d=>{
   if(/ (koncert[^ ]*|festiwal[^ ]*|festival[^ ]*|concert[^ ]*|konzert[^ ]*|concierto[^ ]*|концерт[^ ]*|fesztival[^ ]*) /.test(q))return"/ph/conc1.webp";
   if(/ (randk[^ ]*|rocznic[^ ]*|romantyczn[^ ]*|walentynk[^ ]*|anniversar[^ ]*|aniversari[^ ]*|jahrestag|romantic[^ ]*|valentin[^ ]*|свидани[^ ]*|годовщин[^ ]*|randevu[^ ]*) /.test(q))return"/ph/date1.webp";
   if(/ (szkol[^ ]*|lekcj[^ ]*|edukacj[^ ]*|school[^ ]*|schule[^ ]*|escuela[^ ]*|scuola[^ ]*|ecole[^ ]*|школ[^ ]*|урок[^ ]*|skola[^ ]*|iskola[^ ]*) /.test(q))return"/ph/study1.webp";
+  /* sporty i zajęcia, w których słowo później w tytule (rzeka, park, miasto) nie może przebić właściwego zdjęcia */
+  if(/ (lyzw[^ ]*|ice ?skat[^ ]*|eislauf[^ ]*|schlittschuh[^ ]*|patin(ar|age|aje)[^ ]*|patinoire|pattinaggio|hokej[^ ]*|hockey|bruslen[^ ]*|коньк[^ ]*|ковзан[^ ]*|korcsolya[^ ]*|trampolin[^ ]*) /.test(q))return"/ph/sport8.webp";
+  if(/ (rower[^ ]*|bike[sd]?|biking|bicycl[^ ]*|fahrrad[^ ]*|radtour[^ ]*|radfahr[^ ]*|bici[^ ]*|bicicl[^ ]*|velo|cycling|cyclisme|cyklo[^ ]*|велос[^ ]*|велик[^ ]*|bicikli[^ ]*|kerekpar[^ ]*|kolarstw[^ ]*) /.test(q))return"/ph/sport12.webp";
+  if(/ (hulajnog[^ ]*|hulajk[^ ]*|scooter[^ ]*|tretroller|trottinette[^ ]*|monopatin[^ ]*|самокат[^ ]*|roller ?elektryczn[^ ]*) /.test(q))return"/ph/sport13.webp";
+  if(/ (skate[^ ]*|deskorol[^ ]*|rolki|rolkach|rollerblad[^ ]*|inline|longboard[^ ]*|rollschuh[^ ]*|skateboard[^ ]*|скейт[^ ]*|ролик[^ ]*) /.test(q))return"/ph/sport5.webp";
+  if(/ (bieg[^ ]*|biegan[^ ]*|jogging|joggen|running|run|laufen|correr|courir|correre|parkrun|marathon|polmaraton[^ ]*|бег|біг) /.test(q))return"/ph/sport3.webp";
+  if(/ (silown[^ ]*|gym|crossfit|pilates|zumba|joga|yoga|boks|boxing|boxen|kickbox[^ ]*|mma|fitness|workout|wspinacz[^ ]*|climbing|klettern|escalada|arrampicata|boulder[^ ]*) /.test(q))return"/ph/sport2.webp";
+  if(/ (wedk[^ ]*|fishing|angeln|pesca|peche|rybolov[^ ]*|рыбалк[^ ]*|horgasz[^ ]*) /.test(q))return"/ph/summer3.webp";
+  if(/ (planszow[^ ]*|board ?games?|brettspiel[^ ]*|spieleabend|jeux de societe|giochi da tavolo|juegos de mesa|stolni hry|настольн[^ ]*|tarsasjatek[^ ]*) /.test(q))return"/ph/gaming2.webp";
+  if(/ (obiad[^ ]*|lunch|dinner|almuerzo|mittagessen|abendessen|dejeuner|diner|pranzo|cena|obed|обед[^ ]*|ebed) /.test(q))return"/ph/restaurant2.webp";
   if(/ (narty|narci[^ ]*|nart|snowboard[^ ]*|ski|skiing|skitour[^ ]*|esqui|skifahren|skiurlaub|lyz[^ ]*|лыж[^ ]*|лиж[^ ]*|ferie|sciare|sci) /.test(q))return"/ph/ski1.webp";
   if(/ (wakacj[^ ]*|urlop[^ ]*|lato|latem|lecie|summer|vacation[^ ]*|vacaciones|verano|sommer[^ ]*|urlaub[^ ]*|vacances|vacanze|лето|літо|каникул[^ ]*|канікул[^ ]*|nyaral[^ ]*) /.test(q)){/* wakacje: na zmianę (zależnie od tytułu) zdjęcie letnie i palma na plaży */if(/ (wakacj[^ ]*|vacation[^ ]*|holiday[^ ]*|vacaciones|urlaub[^ ]*|vacances|vacanze|каникул[^ ]*|канікул[^ ]*|nyaral[^ ]*) /.test(q)&&hs(phN(d.title||"").trim())%2===WKP)return"/ph/beach1.webp";return"/ph/sum1.webp"}
   /* film / serial w domu (nie kino) → zdjęcie z kanapy */
